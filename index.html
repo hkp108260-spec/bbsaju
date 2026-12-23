@@ -2723,6 +2723,9 @@ input.date-text[aria-invalid="true"] {
 /* ✨ AI 로딩 스켈레톤 — 정적 템플릿을 먼저 그리지 않고 첫 프레임부터 이 상태를 보여 준다 */
 .up-ai-skel { display: flex; flex-direction: column; gap: 12px; padding: 2px 0 8px; }
 .up-ai-skel .up-ai-chip { align-self: flex-start; margin: 6px 0 2px; }
+.up-ai-chip-text { display: inline-block; transition: opacity 0.18s ease, transform 0.18s ease; }
+.up-ai-chip-text.is-swapping { opacity: 0; transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) { .up-ai-chip-text { transition: none; } }
 .up-skel-card {
   background: linear-gradient(180deg, #FFFFFF 0%, #FBF6FF 100%);
   border: 1px solid rgba(138, 102, 194, 0.20);
@@ -8779,10 +8782,10 @@ function renderUpsellCorners() {
 
 /* ===== ✨ 맞춤 AI 풀이 (Gemini Edge Function) — 실패·오프라인·타임아웃이면 조용히 기본 풀이 유지 ===== */
   const AI_UI = {
-    ko: { loading: "맞춤 AI 풀이 다듬는 중...", badge: "맞춤 AI", advice: "바로 해볼 수 있는 3가지" },
-    en: { loading: "Refining your personalized AI reading...", badge: "AI personalized", advice: "3 things you can do right now" },
-    ja: { loading: "あなた専用のAI鑑定を整えています...", badge: "AI個別鑑定", advice: "今すぐできる3つのこと" },
-    zh: { loading: "正在為您潤飾專屬 AI 解讀...", badge: "專屬 AI", advice: "現在就能做的 3 件事" }
+    ko: { loading: ["사주를 꼼꼼히 읽어 보는 중...", "맞춤 풀이를 정리하고 있어요..."], badge: "맞춤 AI", advice: "바로 해볼 수 있는 3가지" },
+    en: { loading: ["Reading your chart carefully...", "Putting your personalized reading together..."], badge: "AI personalized", advice: "3 things you can do right now" },
+    ja: { loading: ["命式をていねいに読み解いています...", "あなた専用の鑑定をまとめています..."], badge: "AI個別鑑定", advice: "今すぐできる3つのこと" },
+    zh: { loading: ["正在細細解讀您的命盤...", "正在整理專屬解析內容..."], badge: "專屬 AI", advice: "現在就能做的 3 件事" }
   };
   function upAiT() { return AI_UI[curLang] || AI_UI.ko; }
   function upAiEsc(s) {
@@ -8936,14 +8939,55 @@ function renderUpsellCorners() {
     return { state: "pending", AI: AI, payload: payload };
   }
 
-  function upsAiSkeletonHTML() {
+  function upsAiSkelPhrases() {
     const ui = upAiT();
+    const list = Array.isArray(ui.loading) ? ui.loading : [ui.loading];
+    return list.filter(function (x) { return typeof x === "string" && x; });
+  }
+  /* 로딩 중 문구를 ~1.8초마다 부드럽게 번갈아 보여 주고, 로딩이 끝나거나 시트가 닫히면 타이머를 정리한다 */
+  let upsAiSkelTimer = 0;
+  let upsAiSkelSwapTimer = 0;
+  let upsAiSkelStep = 0;
+  function upsAiSkelStop() {
+    if (upsAiSkelTimer) { clearInterval(upsAiSkelTimer); upsAiSkelTimer = 0; }
+    if (upsAiSkelSwapTimer) { clearTimeout(upsAiSkelSwapTimer); upsAiSkelSwapTimer = 0; }
+  }
+  function upsAiSkelStart() {
+    upsAiSkelStop();
+    const el = document.querySelector("#upsellBody .up-ai-skel .up-ai-chip-text");
+    if (!el) return;
+    const list = upsAiSkelPhrases();
+    if (list.length < 2) return;
+    let idx = Number(el.getAttribute("data-phrase-idx")) || 0;
+    let reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+    upsAiSkelTimer = setInterval(function () {
+      if (!document.body.contains(el)) { upsAiSkelStop(); return; }
+      idx = (idx + 1) % list.length;
+      if (reduce) {
+        el.textContent = list[idx];
+        el.setAttribute("data-phrase-idx", String(idx));
+        return;
+      }
+      el.classList.add("is-swapping");
+      upsAiSkelSwapTimer = setTimeout(function () {
+        upsAiSkelSwapTimer = 0;
+        if (!document.body.contains(el)) return;
+        el.textContent = list[idx];
+        el.setAttribute("data-phrase-idx", String(idx));
+        el.classList.remove("is-swapping");
+      }, 180);
+    }, 1800);
+  }
+  function upsAiSkeletonHTML() {
+    const phrases = upsAiSkelPhrases();
+    const startIdx = phrases.length ? (upsAiSkelStep++ % phrases.length) : 0;
     const card = function (lines) {
       return '<div class="up-skel-card" aria-hidden="true"><span class="up-skel-line sk-title"></span>' +
         lines.map(function (w) { return '<span class="up-skel-line ' + w + '"></span>'; }).join("") + '</div>';
     };
     return '<div class="up-ai-skel" role="status" aria-live="polite" aria-busy="true">' +
-      '<div class="up-ai-chip"><span aria-hidden="true">✨</span><span>' + upAiEsc(ui.loading) + '</span></div>' +
+      '<div class="up-ai-chip"><span aria-hidden="true">✨</span><span class="up-ai-chip-text" aria-live="off" data-phrase-idx="' + startIdx + '">' + upAiEsc(phrases[startIdx] || "") + '</span></div>' +
       card(["w95", "w88", "w60"]) +
       card(["w95", "w88", "w76", "w60"]) +
       card(["w88", "w76", "w60"]) +
@@ -8980,8 +9024,9 @@ function upsOpenSheet(tier, topic, opts) {
     body.innerHTML = tmp.innerHTML;
   };
   if (body) {
+    upsAiSkelStop();
     if (plan.state === "cached") paintFinal(plan.reading);
-    else if (plan.state === "pending") body.innerHTML = upsAiSkeletonHTML();
+    else if (plan.state === "pending") { body.innerHTML = upsAiSkeletonHTML(); upsAiSkelStart(); }
     else paintFinal(null);
   }
   upsOpen = { tier: tier, topic: topic, pending: plan.state === "pending", savedId: 0 };
@@ -8990,6 +9035,7 @@ function upsOpenSheet(tier, topic, opts) {
   sheetEl.classList.add("open");
   const finish = function (res) {
     if (seq !== upsAiSeq) return;
+    upsAiSkelStop();
     if (!upsOpen || upsOpen.tier !== tier || upsOpen.topic !== topic || !upsOpen.pending) return;
     paintFinal((res && res.ok && res.reading) ? res.reading : null);
     upsOpen.pending = false;
@@ -9014,6 +9060,7 @@ function upsOpenSheet(tier, topic, opts) {
 }
 function upsCloseSheet() {
   upsAiSeq++;
+  upsAiSkelStop();
   const sheetEl = upsSheetEl();
   if (sheetEl) sheetEl.classList.remove("open");
   upsOpen = { tier: 0, topic: "" };
