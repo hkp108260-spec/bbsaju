@@ -909,6 +909,100 @@ body {
 }
 
 
+/* === 9th card: 펫궁합 (3×3 symmetrical grid) === */
+.menu-card.c-peach { background: #FFECE2; }
+.pet-form {
+  background: #FFF7F1;
+  border: 1px solid rgba(224, 142, 59, 0.20);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pet-form-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 15px;
+  color: #2C2320;
+}
+.pet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 0;
+}
+.pet-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pet-label {
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #7C685F;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.pet-input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(145, 110, 82, 0.22);
+  background: #FFFFFF;
+  color: #2C2320;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 16px;
+  min-width: 0;
+}
+.pet-input:focus { outline: 2px solid #EFA65A; outline-offset: 1px; }
+.pet-calc-btn {
+  min-height: 46px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFB38A 0%, #F58E62 100%);
+  color: #FFFFFF;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(224, 120, 70, 0.24);
+  transition: transform 0.12s ease;
+}
+.pet-calc-btn:active { transform: scale(0.97); }
+.synergy-box {
+  margin-top: 12px;
+  background: #FFF4EC;
+  border: 1px solid rgba(224, 142, 59, 0.22);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.synergy-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #9A5A2A;
+  margin-bottom: 4px;
+}
+.synergy-body {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #54453E;
+}
+#panel-pet.active .score-ring { animation: petRingPop 0.5s ease; }
+@keyframes petRingPop {
+  0% { transform: scale(0.82); opacity: 0.4; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@media (max-width: 380px) {
+  .pet-field-row { grid-template-columns: 1fr; }
+  .menu-card.c-peach .mc-title { font-size: 13px; }
+}
+
+
 .quick-links {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1694,7 +1788,7 @@ body {
     <span style="width:68px;"></span>
   </div>
 
-  <!-- HOME: Pastel 2x4 Cartoon Menu (3-column 3+3+2 grid) -->
+  <!-- HOME: Pastel 3×3 Cartoon Menu (9 cards) -->
   <section class="panel active" id="panel-home">
     <div class="menu-grid">
       <button class="menu-card c-yellow" data-go="today" type="button">
@@ -1784,6 +1878,17 @@ body {
           <span class="price-pill">990원</span>
         </div>
         <div class="mc-sub">컨디션·휴식·오행 균형</div>
+      </button>
+
+      <button class="menu-card c-peach" data-go="pet" type="button">
+        <div class="art-frame shape-rounded">
+          <img src="data:image/jpeg;base64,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" alt="펫궁합 만화 일러스트" />
+        </div>
+        <div class="mc-row">
+          <span class="mc-title">펫궁합</span>
+          <span class="price-pill">990원</span>
+        </div>
+        <div class="mc-sub">우리 애랑 나, 몇 점?</div>
       </button>
     </div>
 
@@ -2017,6 +2122,74 @@ body {
     </div>
     <div class="share-row">
       <button class="share-btn" type="button" data-share="health" id="shareBtn-health">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
+        <span class="share-label">친구에게 공유하기</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PET PANEL -->
+  <section class="panel" id="panel-pet">
+    <div class="card gold-ring">
+      <h2 class="card-title">
+        <span data-i18n="petHeading">펫궁합 · 우리 애랑 나, 몇 점?</span>
+        <span class="meta" data-i18n="petMeta">990원 상품 미리보기</span>
+      </h2>
+      <div class="preview-note" style="margin:0 0 12px;" data-i18n="previewBadge">990원 출시 전 무료 미리보기</div>
+
+      <div class="pet-form">
+        <div class="pet-form-title" data-i18n="petFormTitle">우리 애 정보</div>
+        <label class="pet-field">
+          <span class="pet-label" data-i18n="petTypeLabel">반려동물 종류</span>
+          <select id="petType" class="pet-input" data-i18n-aria="petTypeLabel">
+            <option value="dog">강아지</option>
+            <option value="cat">고양이</option>
+            <option value="other">기타</option>
+          </select>
+        </label>
+        <div class="pet-field-row">
+          <label class="pet-field">
+            <span class="pet-label" data-i18n="petNameLabel">이름 (선택)</span>
+            <input id="petName" class="pet-input" type="text" maxlength="14" autocomplete="off" placeholder="예: 초코" data-i18n-placeholder="petNamePlaceholder" />
+          </label>
+          <label class="pet-field">
+            <span class="pet-label" data-i18n="petDateLabel">생일 · 입양일 (선택)</span>
+            <input id="petDate" class="pet-input" type="date" />
+          </label>
+        </div>
+        <button class="pet-calc-btn" id="petCalcBtn" type="button" data-i18n="petCalcBtn">펫궁합 보기</button>
+      </div>
+
+      <div class="score-box" style="margin-top:14px;">
+        <div class="score-ring">
+          <div class="score-num" id="petScore">-</div>
+          <div class="score-unit" data-i18n="petUnit">펫궁합 지수</div>
+        </div>
+        <div>
+          <p class="reading-head" id="petHeadline" style="font-size:18px;margin-bottom:4px;"></p>
+          <p class="reading-body" id="petSummary" style="font-size:14px;"></p>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <div class="synergy-title" data-i18n="petSynergyTitle">보호자 × 반려동물 오행 조화</div>
+        <div class="synergy-body" id="petSynergy"></div>
+      </div>
+      <div class="lucky-row">
+        <div class="lucky-cell"><div class="k" data-i18n="petLuckyColorLabel">행운 색</div><div class="v" id="petLuckyColor">-</div></div>
+        <div class="lucky-cell"><div class="k" data-i18n="petLuckyPlayLabel">행운 놀이</div><div class="v" id="petLuckyPlay">-</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-title"><span data-i18n="petSubTitle">펫궁합 3가지 포인트</span></h2>
+      <div class="cat-list" id="petCats"></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title"><span data-i18n="petAdviceTitle">우리 애 맞춤 케어 조언</span></h2>
+      <ul class="tip-list" id="petAdvice"></ul>
+      <div class="preview-note" data-i18n="previewNote">출시 전 무료 미리보기 · 정식 출시 시 990원 결제 연동 예정</div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn" type="button" data-share="pet" id="shareBtn-pet">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
       </button>
@@ -4636,6 +4809,300 @@ body {
     });
   });
 
+  /* ================= 9th menu: 펫궁합 (pet) ================= */
+  const PET_I18N = {
+    ko: {
+      card: ["펫궁합", "990원", "우리 애랑 나, 몇 점?"],
+      cardAlt: "펫궁합 만화 일러스트",
+      pageTitle: "펫궁합 · 990원",
+      shareTitle: "별별사주 · 펫궁합",
+      shareText: "우리 {petName}와 나, 펫궁합 {score}점 — {headline}",
+      petHeading: "펫궁합 · 우리 애랑 나, 몇 점?",
+      petMeta: "990원 상품 미리보기",
+      petUnit: "펫궁합 지수",
+      petFormTitle: "우리 애 정보",
+      petTypeLabel: "반려동물 종류",
+      petTypeLabels: ["강아지", "고양이", "기타"],
+      petNameLabel: "이름 (선택)",
+      petNamePlaceholder: "예: 초코",
+      petDateLabel: "생일 · 입양일 (선택)",
+      petCalcBtn: "펫궁합 보기",
+      petSynergyTitle: "보호자 × 반려동물 오행 조화",
+      petSubTitle: "펫궁합 3가지 포인트",
+      petAdviceTitle: "우리 애 맞춤 케어 조언",
+      petLuckyColorLabel: "행운 색",
+      petLuckyPlayLabel: "행운 놀이",
+      petToastSaved: "펫궁합을 새로 봤어요!",
+      pet: {
+        defaultName: "우리 아이",
+        typeWords: ["강아지", "고양이", "반려동물"],
+        careMins: [30, 15, 20],
+        relWords: { gen: "상생", same: "같은 기운", ctrl: "조화" },
+        headlines: [
+          "천생연분 힐링 단짝!",
+          "서로가 서로에게 큰 힘이 돼요",
+          "조금만 천천히 다가가면 더 가까워져요",
+          "작은 순간을 함께 쌓으면 정이 깊어져요"
+        ],
+        summary: "보호자 일간 {dm}({dmEl}) × {petName}({petType})의 {petEl} 기운 — {relWord} 관계로 서로를 채워 주는 사이예요.",
+        synergy: {
+          gen: "{dmEl} 기운의 보호자가 {petEl} 기운의 {petName}에게 힘을 북돋아 주는 상생(相生) 흐름! 함께 있을수록 마음이 따뜻해지고 기운이 순환해요.",
+          same: "보호자와 {petName}, 같은 {dmEl} 기운으로 통하는 찰떡 케미! 취향과 생활 리듬이 닮아 말없이도 마음이 통해요.",
+          ctrl: "{dmEl} 보호자와 {petEl} 기운의 {petName}, 서로를 다잡아 주는 관계예요. 조금 다른 기질이 서로의 부족한 점을 채워 줘요."
+        },
+        subNames: ["애정·교감 지수", "산책·놀이 궁합", "소통·눈치 지수"],
+        sub0States: [
+          "보호자의 손길과 목소리는 {petName}에게 최고의 안식처예요. 눈을 맞추며 이름을 불러 주면 교감이 깊어져요.",
+          "{petName}, 함께 쌓아 온 애정이 차곡차곡 무르익는 중이에요. 쓰다듬을 때 좋아하는 부위를 찾아 주면 더 가까워져요.",
+          "아직 마음의 문을 조금 닫고 있어요. 같은 높이로 앉아 조용히 기다려 주면 {petName}가 먼저 다가와요.",
+        ],
+        sub1States: [
+          "오늘은 몸을 많이 움직이는 놀이가 잘 맞아요. 함께 {play}하며 에너지를 시원하게 풀어 주세요.",
+          "가볍게 10~15분 산책이나 놀이를 하면 {petName}의 기분이 한층 좋아져요.",
+          "짧게라도 매일 같은 시간에 놀아 주면 {petName}에게 기다리는 즐거움이 생겨요."
+        ],
+        sub2States: [
+          "{petName}의 몸짓과 소리를 잘 읽는 편이라 눈치가 빠르게 통하는 날이에요. 칭찬 한마디를 크게 해 주세요.",
+          "평소와 다른 행동을 보이면 지나치지 말고 이유를 살펴보세요. 작은 신호가 먼저 말을 걸어요.",
+          "{petName}의 신호에 천천히 반응해 주세요. 이름을 부드럽게 불러 주는 것만으로도 안심해요."
+        ],
+        advice0: "{petTypeWord} {petName} — 하루 {mins}분만 휴대폰을 내려놓고 온전히 눈을 맞춰 주면 애정·교감 지수가 쑥 올라요.",
+        advice1: {
+          dog: "산책은 {dir} 방향으로 살짝 돌아 보세요. 냄새를 맡는 시간을 충분히 주면 스트레스가 풀려요.",
+          cat: "{petName} 좋아하는 높은 자리나 숨숨집을 {dir} 쪽 창가에 두면 하루가 더 편안해져요.",
+          other: "{petName} 좋아하는 장난감이나 간식을 {dir} 방향에 숨겨 찾기 놀이를 해 보세요."
+        },
+        advice2: "행운 놀이 '{play}'를 {color} 색 장난감으로 해 주면 기분이 한층 좋아져요. 놀고 난 뒤엔 물 한 모금을 꼭 챙겨 주세요.",
+        plays: {
+          dog: ["공 가져오기", "줄다리기", "산책하며 냄새 맡기", "숨바꼭질 간식 찾기"],
+          cat: ["낚싯대 장난감 사냥", "상자 숨기 놀이", "터널 통과 놀이", "간식 숨기기"],
+          other: ["간식 찾기 놀이", "좋아하는 장난감 굴리기", "거울 앞 산책", "새 장난감 탐색"]
+        }
+      }
+    },
+    en: {
+      card: ["Pet Match", "$0.99", "Bond with your pet"],
+      cardAlt: "Pet match cartoon illustration",
+      pageTitle: "Pet Match · $0.99",
+      shareTitle: "StarSaju · Pet Match",
+      shareText: "My pet {petName} & me — Pet Match {score} — {headline}",
+      petHeading: "Pet Match · Bond with your pet",
+      petMeta: "$0.99 reading preview",
+      petUnit: "Pet match index",
+      petFormTitle: "About your pet",
+      petTypeLabel: "Pet type",
+      petTypeLabels: ["Dog", "Cat", "Other"],
+      petNameLabel: "Name (optional)",
+      petNamePlaceholder: "e.g. Choco",
+      petDateLabel: "Birthday · Adoption day (optional)",
+      petCalcBtn: "See pet match",
+      petSynergyTitle: "Guardian × pet five-element harmony",
+      petSubTitle: "Three pet-match points",
+      petAdviceTitle: "Care tips for your pet",
+      petLuckyColorLabel: "Lucky color",
+      petLuckyPlayLabel: "Lucky play",
+      petToastSaved: "Pet match updated!",
+      pet: {
+        defaultName: "my pet",
+        typeWords: ["puppy", "cat", "pet"],
+        careMins: [30, 15, 20],
+        relWords: { gen: "generating", same: "like-minded", ctrl: "balancing" },
+        headlines: [
+          "Soulmates in fluff — a healing duo!",
+          "You two give each other real strength",
+          "Take it slow and you'll grow even closer",
+          "Small moments together deepen your bond"
+        ],
+        summary: "Guardian Day Master {dm} ({dmEl}) × {petName} ({petType}) — {petEl} energy: a {relWord} bond that fills each other up.",
+        synergy: {
+          gen: "A generating flow: the {dmEl} guardian lifts up {petName}'s {petEl} energy. The more time you spend together, the warmer and smoother things feel.",
+          same: "You and {petName} share the same {dmEl} energy — instant chemistry! Your tastes and daily rhythms match, so you understand each other without words.",
+          ctrl: "The {dmEl} guardian and {petEl}-energy {petName} keep each other in check — a gentle balancing act where your differences fill in each other's gaps."
+        },
+        subNames: ["Affection · Bond", "Walk · Play", "Communication · Reading cues"],
+        sub0States: [
+          "{petName} sees your hands and voice as the safest place. Meet eyes and call their name to deepen the bond.",
+          "Affection with {petName} is building steadily. Find the spot they love to be petted and you'll get even closer.",
+          "{petName} is still a little guarded. Sit at their eye level and wait quietly — they'll come to you first."
+        ],
+        sub1States: [
+          "Today is great for active play. Burn off energy together with {play}.",
+          "A light 10–15 minute walk or play session lifts {petName}'s mood a lot.",
+          "Playing at the same time each day, even briefly, gives {petName} something to look forward to."
+        ],
+        sub2States: [
+          "You read {petName}'s body language and sounds well — a day your intuition clicks. Praise them out loud.",
+          "If you notice behavior that's off, check why instead of ignoring it. Small signals speak first.",
+          "Respond slowly when {petName} gives a cue. Calling their name gently is enough to reassure them."
+        ],
+        advice0: "{petName} is a {petTypeWord} — put your phone down for just {mins} minutes a day and connect eye to eye, and the affection bond rises fast.",
+        advice1: {
+          dog: "Take the walk a little toward the {dir} today. Give {petName} plenty of time to sniff — it melts stress away.",
+          cat: "Place {petName}'s favorite high perch or hideaway by the window on the {dir} side for a cozier day.",
+          other: "Hide {petName}'s favorite toy or treat toward the {dir} and turn it into a treasure hunt."
+        },
+        advice2: "Try the lucky play '{play}' with a {color} toy to boost their mood. Offer a sip of water right after play.",
+        plays: {
+          dog: ["fetch", "tug-of-war", "sniffari walk", "hide-and-seek treats"],
+          cat: ["feather wand chase", "box hide-and-seek", "tunnel dash", "treat hide-and-seek"],
+          other: ["treat hunt", "rolling a favorite toy", "mirror stroll", "new toy exploration"]
+        }
+      }
+    },
+    ja: {
+      card: ["ペット相性", "¥100", "うちの子との相性"],
+      cardAlt: "ペット相性のイラスト",
+      pageTitle: "ペット相性 · ¥100",
+      shareTitle: "星々四柱 · ペット相性",
+      shareText: "うちの{petName}と私、ペット相性 {score}点 — {headline}",
+      petHeading: "ペット相性 · うちの子との相性",
+      petMeta: "100円商品のプレビュー",
+      petUnit: "ペット相性指数",
+      petFormTitle: "うちの子の情報",
+      petTypeLabel: "ペットの種類",
+      petTypeLabels: ["犬", "猫", "その他"],
+      petNameLabel: "名前（任意）",
+      petNamePlaceholder: "例：チョコ",
+      petDateLabel: "誕生日・お迎え記念日（任意）",
+      petCalcBtn: "ペット相性を見る",
+      petSynergyTitle: "飼い主 × ペットの五行ハーモニー",
+      petSubTitle: "ペット相性 3ポイント",
+      petAdviceTitle: "うちの子に合わせたケアアドバイス",
+      petLuckyColorLabel: "ラッキーカラー",
+      petLuckyPlayLabel: "ラッキー遊び",
+      petToastSaved: "ペット相性を新しく見ました！",
+      pet: {
+        defaultName: "うちの子",
+        typeWords: ["わんちゃん", "ねこちゃん", "ペット"],
+        careMins: [30, 15, 20],
+        relWords: { gen: "相生", same: "同じ気", ctrl: "調和" },
+        headlines: [
+          "天の配剤ヒーリング相棒！",
+          "お互いに大きな支えになれます",
+          "ゆっくり近づくともっと仲良くなれます",
+          "小さな時間を重ねるほど絆が深まります"
+        ],
+        summary: "飼い主の日主 {dm}（{dmEl}）× {petName}（{petType}）の{petEl}気 — {relWord}の関係で互いを満たし合う間柄です。",
+        synergy: {
+          gen: "{dmEl}の飼い主が{petEl}気の{petName}を支える相生の流れ！ 一緒にいるほど心が温かくなり、気が巡ります。",
+          same: "飼い主と{petName}は同じ{dmEl}気で通じ合う抜群の相性！ 好みも生活リズムも似ていて、言葉なしでも心が通います。",
+          ctrl: "{dmEl}の飼い主と{petEl}気の{petName}は互いに引き締め合う関係。少し違う気質がお互いの足りない部分を埋めてくれます。"
+        },
+        subNames: ["愛情・絆指数", "散歩・遊び相性", "コミュニケーション指数"],
+        sub0States: [
+          "{petName}は飼い主の手と声を一番の安らぎに感じています。目を合わせて名前を呼ぶと絆が深まります。",
+          "{petName}との愛情は少しずつ積み重なっています。なでると喜ぶ場所を見つけてあげるともっと近づけます。",
+          "{petName}はまだ少し心を閉じています。同じ目線で座って静かに待つと、先に近づいてくれます。"
+        ],
+        sub1States: [
+          "今日は体をたくさん動かす遊びがぴったり。{petName}と{play}で気分をすっきりさせましょう。",
+          "10〜15分の軽い散歩や遊びで、{petName}の気分がぐっと良くなります。",
+          "短くても毎日同じ時間に遊ぶと、{petName}に待つ楽しみが生まれます。"
+        ],
+        sub2States: [
+          "{petName}のしぐさや声をよく読むタイプで、勘が鋭く通じる日です。大げさなくらい褒めてあげましょう。",
+          "普段と違う様子を見かけたら、無視せず理由を確かめてみてください。小さなサインが先に話しかけてきます。",
+          "{petName}がサインを出したらゆっくり応えてあげてください。優しく名前を呼ぶだけでも安心します。"
+        ],
+        advice0: "{petName}は{petTypeWord} — 1日{mins}分だけスマホを置いてじっくり目を合わせると、愛情・絆指数がぐんと上がります。",
+        advice1: {
+          dog: "散歩は{dir}方面へ少し遠回りしてみましょう。{petName}が匂いを嗅ぐ時間をゆっくり取るとストレスが解けます。",
+          cat: "{petName}お気に入りの高い場所や隠れ家を{dir}側の窓辺に置くと、一日がもっと快適になります。",
+          other: "{petName}の好きなおもちゃやおやつを{dir}方向に隠して、宝探し遊びをしてみましょう。"
+        },
+        advice2: "ラッキー遊び「{play}」を{color}系のおもちゃでしてあげると気分がさらにアップ。遊んだ後はお水をひと口忘れずに。",
+        plays: {
+          dog: ["ボール遊び", "引っ張りっこ", "におい散歩", "おやつかくれんぼ"],
+          cat: ["ねこじゃらし遊び", "箱かくれんぼ", "トンネルくぐり", "おやつ探し"],
+          other: ["おやつ探し", "お気に入りのおもちゃ転がし", "鏡の前のお散歩", "新しいおもちゃ探検"]
+        }
+      }
+    },
+    zh: {
+      card: ["毛孩合盤", "NT$30", "我和毛孩的緣分"],
+      cardAlt: "毛孩合盤插畫",
+      pageTitle: "毛孩合盤 · NT$30",
+      shareTitle: "星辰八字 · 毛孩合盤",
+      shareText: "我家{petName}和我，毛孩合盤 {score}分 — {headline}",
+      petHeading: "毛孩合盤 · 我和毛孩的緣分",
+      petMeta: "NT$30 商品預覽",
+      petUnit: "毛孩合盤指數",
+      petFormTitle: "毛孩資料",
+      petTypeLabel: "毛孩種類",
+      petTypeLabels: ["狗狗", "貓咪", "其他"],
+      petNameLabel: "名字（選填）",
+      petNamePlaceholder: "例如：巧克力",
+      petDateLabel: "生日・認養日（選填）",
+      petCalcBtn: "看毛孩合盤",
+      petSynergyTitle: "主人 × 毛孩五行和諧",
+      petSubTitle: "毛孩合盤 3 大重點",
+      petAdviceTitle: "毛孩專屬照護建議",
+      petLuckyColorLabel: "幸運色",
+      petLuckyPlayLabel: "幸運遊戲",
+      petToastSaved: "毛孩合盤已更新！",
+      pet: {
+        defaultName: "我家毛孩",
+        typeWords: ["狗狗", "貓咪", "毛孩"],
+        careMins: [30, 15, 20],
+        relWords: { gen: "相生", same: "同氣", ctrl: "調和" },
+        headlines: [
+          "天作之合的療癒好夥伴！",
+          "彼此是對方最棒的力量",
+          "慢慢靠近，感情會更親密",
+          "累積每個小日常，緣分更深厚"
+        ],
+        summary: "主人日主 {dm}（{dmEl}）× {petName}（{petType}）的{petEl}之氣 — {relWord}關係，彼此互相滋養。",
+        synergy: {
+          gen: "{dmEl}的主人帶動{petEl}之氣的{petName}，是相生的流動！在一起越久，心越暖、氣越順。",
+          same: "主人和{petName}同屬{dmEl}之氣，默契滿分！喜好和生活步調相近，不用多說也能心領神會。",
+          ctrl: "{dmEl}的主人與{petEl}之氣的{petName}互相提醒、彼此平衡。略不同的氣質正好補上對方的不足。"
+        },
+        subNames: ["愛意・親密度", "散步・遊戲合拍度", "溝通・觀察力"],
+        sub0States: [
+          "{petName}把主人的手和聲音當成最安心的依靠。對上眼、喊喊名字，感情就更深一層。",
+          "{petName}和你的感情正在慢慢累積。找到牠喜歡被摸的地方，就能再靠近一步。",
+          "{petName}還有一點點害羞。蹲下來和牠同高、靜靜等一會兒，牠會主動靠近你。"
+        ],
+        sub1States: [
+          "今天很適合活動筋骨的遊戲。和{petName}一起{play}，把活力好好釋放出來。",
+          "輕輕散步或玩個 10–15 分鐘，就能讓{petName}心情好上許多。",
+          "就算只有一下下，每天固定時間陪玩，{petName}會有期待的小確幸。"
+        ],
+        sub2States: [
+          "你很會觀察{petName}的動作和聲音，今天直覺特別準。記得多多大聲誇獎牠。",
+          "如果{petName}舉止和平常不同，先別忽略，看看原因。小訊號總是最先開口。",
+          "{petName}釋放訊息時，慢慢回應就好。溫柔地喊牠的名字，就能讓牠安心。"
+        ],
+        advice0: "{petName}是{petTypeWord} — 每天只要 {mins} 分鐘放下手機、好好對上眼，愛意與親密度會快速上升。",
+        advice1: {
+          dog: "散步時往{dir}方向多繞一點吧。留足時間讓{petName}聞聞氣味，壓力就能慢慢釋放。",
+          cat: "把{petName}喜歡的高處或小窩放在{dir}邊的窗邊，一整天都會更舒服。",
+          other: "把{petName}喜歡的玩具或零食藏在{dir}方向，來一場尋寶遊戲吧。"
+        },
+        advice2: "用{color}色的玩具玩「{play}」這個幸運遊戲，心情會更棒。玩完別忘了讓牠喝口水。",
+        plays: {
+          dog: ["撿球遊戲", "拔河遊戲", "聞香散步", "零食捉迷藏"],
+          cat: ["逗貓棒狩獵", "紙箱躲貓貓", "隧道鑽鑽樂", "零食藏藏找"],
+          other: ["零食尋寶", "滾最愛的玩具", "鏡前散步", "探索新玩具"]
+        }
+      }
+    }
+  };
+  Object.keys(PET_I18N).forEach(lang => {
+    const ex = PET_I18N[lang];
+    const base = I18N[lang];
+    if (!base) return;
+    base.cards = (base.cards || []).concat([ex.card]);
+    base.cardAlts = (base.cardAlts || []).concat([ex.cardAlt]);
+    base.pageTitles.pet = ex.pageTitle;
+    base.shareTitles.pet = ex.shareTitle;
+    base.shareTexts.pet = ex.shareText;
+    Object.keys(ex).forEach(k => {
+      if (["card", "cardAlt", "pageTitle", "shareTitle", "shareText"].includes(k)) return;
+      base[k] = ex[k];
+    });
+  });
+
   const fmt = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (vars && Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m));
   const T = () => I18N[curLang];
   const tg = (k) => (T().tenGods && T().tenGods[k]) || k;
@@ -4699,7 +5166,8 @@ body {
   const state = {
     todayScore: 0, todaySummary: "", y27Score: 0, y27Headline: "",
     loveScore: 0, loveHeadline: "", matchScore: 0, matchHeadline: "", dmTitle: "",
-    catScores: {}
+    catScores: {},
+    petScore: 0, petHeadline: "", petName: ""
   };
 
   /* ================= Renderers ================= */
@@ -5150,6 +5618,173 @@ body {
     CAT_KEYS.forEach(renderCategory);
   }
 
+  /* ---- 9th menu: 펫궁합 (pet) — guardian × pet five-element bond ---- */
+  const PET_TYPES = ["dog", "cat", "other"];
+  function petSanitizeName(s) {
+    return String(s == null ? "" : s).replace(/[<>&{}"]/g, "").trim().slice(0, 14);
+  }
+  function petNameHash(name) {
+    let h = 2166136261;
+    for (let i = 0; i < name.length; i++) {
+      h ^= name.charCodeAt(i) & 0xffff;
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h >>> 0);
+  }
+  function loadPetSaved() {
+    let obj = null;
+    try { obj = JSON.parse(localStorage.getItem("bbsaju_pet") || "null"); } catch { obj = null; }
+    if (!obj || typeof obj !== "object") obj = {};
+    return {
+      type: PET_TYPES.includes(obj.type) ? obj.type : "dog",
+      name: petSanitizeName(obj.name),
+      date: typeof obj.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(obj.date) ? obj.date : ""
+    };
+  }
+  function savePetSaved(obj) {
+    setVal("bbsaju_pet", JSON.stringify(obj));
+  }
+  function fillPetTypeSelect(el) {
+    if (!el) return;
+    const t = T();
+    const prev = el.value || loadPetSaved().type || "dog";
+    el.innerHTML = "";
+    PET_TYPES.forEach((v, i) => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = (t.petTypeLabels && t.petTypeLabels[i]) || v;
+      el.appendChild(opt);
+    });
+    el.value = PET_TYPES.includes(prev) ? prev : "dog";
+  }
+  function readPetForm() {
+    const typeEl = document.getElementById("petType");
+    const nameEl = document.getElementById("petName");
+    const dateEl = document.getElementById("petDate");
+    const type = typeEl && PET_TYPES.includes(typeEl.value) ? typeEl.value : "dog";
+    const name = petSanitizeName(nameEl ? nameEl.value : "");
+    const dateRaw = dateEl ? String(dateEl.value || "") : "";
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(dateRaw) ? dateRaw : "";
+    return { type, name, date };
+  }
+  function syncPetForm() {
+    const saved = loadPetSaved();
+    const typeEl = document.getElementById("petType");
+    const nameEl = document.getElementById("petName");
+    const dateEl = document.getElementById("petDate");
+    if (typeEl) { fillPetTypeSelect(typeEl); typeEl.value = saved.type; }
+    if (nameEl) nameEl.value = saved.name;
+    if (dateEl) dateEl.value = saved.date;
+    return saved;
+  }
+  function renderPet() {
+    const t = T();
+    const p = t.pet;
+    if (!p) return;
+    const saved = syncPetForm();
+    const type = saved.type;
+    const typeIdx = type === "dog" ? 0 : type === "cat" ? 1 : 2;
+    const petName = saved.name || p.defaultName;
+    const petType = t.petTypeLabels[typeIdx];
+    const petTypeWord = p.typeWords[typeIdx];
+    const b = catBaseData();
+    const chart = b.chart;
+    const dmEl = stemEl(chart.day.stem);
+
+    let petEl, petBranch;
+    const hasDate = !!saved.date;
+    if (hasDate) {
+      const pc = computeChart(saved.date, "", false, chart.city.key);
+      petEl = stemEl(pc.day.stem);
+      petBranch = pc.day.branch;
+    } else {
+      const ph = petNameHash(type + "|" + petName);
+      petEl = ELEMENTS[ph % 5];
+      petBranch = (ph >> 3) % 12;
+    }
+    const rel = elRelation(dmEl, petEl);
+    const relKey = rel === 2 ? "gen" : rel === 1 ? "same" : "ctrl";
+    const nameSeed = petNameHash(type + "|" + petName);
+    const dateSeed = hasDate ? petNameHash(saved.date) : 0;
+    const seedAll = seedHash(b.todayEpoch, b.birthEpoch, 700 + (nameSeed % 997) + (dateSeed % 991));
+    let base = 68 + (seedAll % 19);
+    base += rel === 2 ? 5 : rel === 1 ? 3 : 1;
+    if (branchHarmony(chart.day.branch, petBranch)) base += 4;
+    if (branchClash(chart.day.branch, petBranch)) base -= 3;
+    if (hasDate) base += 2;
+    const todayRel = elRelation(dmEl, stemEl(b.todayP.stem));
+    if (todayRel === 2) base += 2;
+    const score = Math.max(65, Math.min(99, base));
+    const tier = score >= 90 ? 0 : score >= 82 ? 1 : score >= 74 ? 2 : 3;
+    const sub0 = Math.max(65, Math.min(99, score - 2 + (seedHash(seedAll, 21) % 9)));
+    const sub1 = Math.max(65, Math.min(99, 70 + (seedHash(seedAll, 22) % 20) + (typeIdx === 0 ? 4 : typeIdx === 1 ? 1 : 2) + (rel === 2 ? 3 : rel === -2 ? -2 : 1)));
+    const sub2 = Math.max(65, Math.min(99, 68 + (seedHash(seedAll, 23) % 24) + (rel === 1 ? 4 : rel === 2 ? 2 : 0)));
+    const subTier = (s) => (s >= 90 ? 0 : s >= 78 ? 1 : 2);
+
+    const favs = CAT_FAVOR_COLORS[petEl] || [0, 1];
+    const color = t.luckyColors[favs[seedHash(seedAll, 31) % favs.length]];
+    const playList = (p.plays && (p.plays[type] || p.plays.other)) || [p.defaultName];
+    const play = playList[seedHash(seedAll, 37) % playList.length];
+
+    const vars = {
+      petName,
+      petType,
+      petTypeWord,
+      dm: t.stems[chart.day.stem],
+      dmEl: t.elNames[dmEl],
+      petEl: t.elNames[petEl],
+      relWord: p.relWords[relKey],
+      color,
+      dir: t.luckyDirs[seedHash(seedAll, 41) % t.luckyDirs.length],
+      play,
+      mins: p.careMins[typeIdx]
+    };
+
+    const headline = p.headlines[tier];
+    const summary = fmt(p.summary, vars);
+    const synergy = fmt(p.synergy[relKey], vars);
+    const rows = [
+      [p.subNames[0], `${sub0}${t.pointSuffix}`, fmt(p.sub0States[subTier(sub0)], vars)],
+      [p.subNames[1], `${sub1}${t.pointSuffix}`, fmt(p.sub1States[subTier(sub1)], vars)],
+      [p.subNames[2], `${sub2}${t.pointSuffix}`, fmt(p.sub2States[subTier(sub2)], vars)]
+    ];
+    const advice = [
+      fmt(p.advice0, vars),
+      fmt(p.advice1[type] || p.advice1.other, vars),
+      fmt(p.advice2, vars)
+    ];
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set("petScore", score);
+    set("petHeadline", headline);
+    set("petSummary", summary);
+    set("petSynergy", synergy);
+    set("petLuckyColor", color);
+    set("petLuckyPlay", play);
+    const catsEl = document.getElementById("petCats");
+    if (catsEl) catsEl.innerHTML = rows.map(([n, v, desc]) =>
+      `<div class="cat-row"><div class="cat-top"><span class="cat-name">${n}</span><span class="cat-score">${v}</span></div><div class="cat-desc">${desc}</div></div>`
+    ).join("");
+    const advEl = document.getElementById("petAdvice");
+    if (advEl) advEl.innerHTML = advice.map(x => `<li>${x}</li>`).join("");
+
+    state.petScore = score;
+    state.petHeadline = headline;
+    state.petName = petName;
+  }
+
+  document.getElementById("petCalcBtn")?.addEventListener("click", () => {
+    const data = readPetForm();
+    savePetSaved(data);
+    renderPet();
+    showToast(T().petToastSaved);
+  });
+  ["petType", "petName", "petDate"].forEach(id => {
+    document.getElementById(id)?.addEventListener("change", () => {
+      savePetSaved(readPetForm());
+    });
+  });
+
   function goPage(name) {
     const t = T();
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
@@ -5164,6 +5799,7 @@ body {
       if (badge) badge.textContent = t.pageTitles[name] || t.brand;
       if (name === "love") renderLove();
       else if (CAT_INDEX[name] !== undefined) renderCategory(name);
+      else if (name === "pet") renderPet();
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -5206,6 +5842,7 @@ body {
     renderAll();
     renderLove();
     renderCategories();
+    renderPet();
     const mrc = document.getElementById("matchResultCard");
     if (mrc && mrc.style.display !== "none") renderMatch();
     showToast(t.toastSaved);
@@ -5260,6 +5897,13 @@ body {
       match: fmt(t.shareTexts.match, { score: state.matchScore, headline: state.matchHeadline }),
       saju: fmt(t.shareTexts.saju, { dm: state.dmTitle })
     };
+    if (kind === "pet" && state.petScore) {
+      return {
+        title: t.shareTitles.pet || t.brand,
+        text: fmt(t.shareTexts.pet, { score: state.petScore, headline: state.petHeadline, petName: state.petName }),
+        url: "https://bbsaju.com"
+      };
+    }
     const cat = state.catScores && state.catScores[kind];
     if (cat) {
       return {
@@ -5684,6 +6328,7 @@ body {
     renderAll();
     renderLove();
     renderCategories();
+    renderPet();
     const mrc = document.getElementById("matchResultCard");
     if (mrc && mrc.style.display !== "none") renderMatch();
     refreshTicketUI();
