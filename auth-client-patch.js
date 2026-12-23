@@ -87,7 +87,8 @@
       welcomeBack: "환영해요, {name}님!",
       loginNote: "Google · 카카오 계정으로 안전하게 로그인할 수 있어요. 이메일은 로그인 링크로 전송돼요.",
       ticketLoginRequired: "로그인 후 확인",
-      ticketNoteLive: "로그인한 계정에 초대 기록과 990원 티켓이 안전하게 저장돼요. 친구가 내 링크로 가입하면 서로 1장씩 적립! (내 계정당 1회 등록)",
+      ticketNoteLive: "로그인한 계정에 초대 기록과 990원 티켓이 안전하게 저장돼요. 친구가 내 링크로 가입하면 서로 1장씩 적립! 초대 적립은 최대 5장까지예요. (내 계정당 1회 등록)",
+      ticketNoteCapped: "초대 적립 5장을 모두 채웠어요! 내 링크로 새로 가입한 친구는 여전히 990원 티켓 1장을 받아요.",
       ticketLinkSignedOut: "로그인 후 내 초대 링크가 만들어져요",
       loginRequired: "로그인 후 이용할 수 있어요",
       naverSoon: "네이버 로그인은 준비 중이에요. 카카오나 Google로 로그인해 주세요.",
@@ -125,7 +126,8 @@
       welcomeBack: "Welcome, {name}!",
       loginNote: "Sign in safely with Google or Kakao. Email sign-in sends a login link to your inbox.",
       ticketLoginRequired: "Log in to view",
-      ticketNoteLive: "Your invites and $0.99 tickets are saved securely to your account. When a friend joins with your link, you both get 1 ticket! (One claim per account.)",
+      ticketNoteLive: "Your invites and $0.99 tickets are saved securely to your account. When a friend joins with your link, you both get 1 ticket! Referral tickets are capped at 5 per account. (One claim per account.)",
+      ticketNoteCapped: "You've reached the 5-ticket referral cap! Friends who join with your link still receive 1 free $0.99 ticket.",
       ticketLinkSignedOut: "Your invite link appears after you log in",
       loginRequired: "Please log in first",
       naverSoon: "Naver login is coming soon. Please use Kakao or Google.",
@@ -163,7 +165,8 @@
       welcomeBack: "ようこそ、{name}さん！",
       loginNote: "Google・Kakaoアカウントで安全にログインできます。メールはログインリンクで送信されます。",
       ticketLoginRequired: "ログイン後に確認",
-      ticketNoteLive: "ログインしたアカウントに招待履歴と¥100チケットが安全に保存されます。友だちがあなたのリンクで登録すると、お互いに1枚ずつもらえます！（1アカウント1回まで）",
+      ticketNoteLive: "ログインしたアカウントに招待履歴と¥100チケットが安全に保存されます。友だちがあなたのリンクで登録すると、お互いに1枚ずつもらえます！招待での獲得は最大5枚までです。（1アカウント1回まで）",
+      ticketNoteCapped: "招待ボーナスは上限の5枚に達しました！リンクから新しく登録した友だちは、今も無料チケットを1枚受け取れます。",
       ticketLinkSignedOut: "ログイン後に招待リンクが表示されます",
       loginRequired: "ログインしてからご利用ください",
       naverSoon: "NAVERログインは準備中です。KakaoかGoogleでログインしてください。",
@@ -201,7 +204,8 @@
       welcomeBack: "歡迎，{name}！",
       loginNote: "可用 Google・Kakao 帳號安全登入。Email 會以登入連結寄送。",
       ticketLoginRequired: "登入後查看",
-      ticketNoteLive: "邀請紀錄與免費體驗券會安全儲存在你的帳號中。朋友用你的連結加入，雙方各得 1 張！（每個帳號限領一次）",
+      ticketNoteLive: "邀請紀錄與免費體驗券會安全儲存在你的帳號中。朋友用你的連結加入，雙方各得 1 張！邀請獎勵最多 5 張。（每個帳號限領一次）",
+      ticketNoteCapped: "已達到 5 張邀請獎勵上限！用你的連結新加入的朋友仍可獲得 1 張免費體驗券。",
       ticketLinkSignedOut: "登入後就會產生你的邀請連結",
       loginRequired: "請先登入",
       naverSoon: "Naver 登入準備中，請使用 Kakao 或 Google。",
@@ -257,6 +261,7 @@
    * 3. Small helpers
    * ──────────────────────────────────────────────────────────────────────── */
   var REF_CODE_RE = /^BB[A-HJ-NP-Z2-9]{4}$/;   // same alphabet as public.generate_ref_code()
+  var REFERRAL_TICKET_CAP = 5;                 // referrer earns at most 5 referral tickets lifetime (same as SQL claim_referral)
 
   function normalizeRefCode(raw) {
     return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -505,10 +510,12 @@
     if (naverBtn) naverBtn.style.display = "none";
 
     // Ticket modal: replace the old "preview" note with the live DB note.
+    // A signed-in referrer who already has 5 referrals sees the cap-reached note.
     var ticketNote = document.querySelector("#shareTicketSheet .ticket-note");
     if (ticketNote) {
+      var capped = isSignedIn() && (Number(joinedCount) || 0) >= REFERRAL_TICKET_CAP;
       ticketNote.removeAttribute("data-i18n");
-      ticketNote.textContent = tt("ticketNoteLive");
+      ticketNote.textContent = capped ? tt("ticketNoteCapped") : tt("ticketNoteLive");
     }
 
     // The home CTA used to say "미리보기". Use a DB-mode i18n key that the
@@ -1251,6 +1258,7 @@
   }
 
   // Small public surface for debugging / automated checks.
+  api.REFERRAL_TICKET_CAP = REFERRAL_TICKET_CAP;
   api.normalizeRefCode = normalizeRefCode;
   api.isValidRefCode = isValidRefCode;
   api.siteUrl = siteUrl;

@@ -1698,7 +1698,7 @@ body {
           <span class="ref-title" data-i18n="refTitle">990원 티켓 나눠주기</span>
           <span class="ref-pill" id="ticketCountPill">보유 0장</span>
         </span>
-        <span class="ref-sub" data-i18n="refSub">친구에게 링크 보내면 서로 990원 무료 티켓 1장!</span>
+        <span class="ref-sub" data-i18n="refSub">친구에게 링크 보내면 서로 990원 무료 티켓 1장! (최대 5장)</span>
       </span>
       <span class="ref-arrow" aria-hidden="true">→</span>
     </button>
@@ -2067,7 +2067,7 @@ body {
       <div class="ticket-stats">
         <div class="ticket-stat"><div class="ticket-stat-num" id="refSentCount">0</div><div class="ticket-stat-label" data-i18n="refStatSent">보낸 초대</div></div>
         <div class="ticket-stat"><div class="ticket-stat-num" id="refJoinedCount">0</div><div class="ticket-stat-label" data-i18n="refStatJoined">들어온 친구</div></div>
-        <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 990원 티켓</div></div>
+        <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 990원 티켓 · 적립 상한 5장</div></div>
       </div>
       <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요.</p>
       <div class="ticket-section-label" data-i18n="refRedeemLabel">초대 코드 직접 입력</div>
@@ -2283,7 +2283,7 @@ body {
       tarotSub: "78장 무료 리딩",
       tarotAria: "별별타로 — 78장 무료 리딩 (새 창에서 열기)",
       refTitle: "990원 티켓 나눠주기",
-      refSub: "친구에게 링크 보내면 서로 990원 무료 티켓 1장!",
+      refSub: "친구에게 링크 보내면 서로 990원 무료 티켓 1장! (최대 5장)",
       refPillFmt: "보유 {n}장",
       refPillOne: "보유 1장",
       refSheetTitle: "990원 티켓 나눠주기",
@@ -2293,8 +2293,8 @@ body {
       refShareBtn: "카톡·SNS로 티켓 보내기",
       refStatSent: "보낸 초대",
       refStatJoined: "들어온 친구",
-      refStatTickets: "내 990원 티켓",
-      refPreviewNote: "출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요.",
+      refStatTickets: "내 990원 티켓 · 적립 상한 5장",
+      refPreviewNote: "출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 적립 최대 5장)",
       refRedeemLabel: "초대 코드 직접 입력",
       refCodePlaceholder: "예: BB7K2Q",
       refRedeemBtn: "등록",
@@ -2305,6 +2305,7 @@ body {
       refToastLinkFail: "링크를 복사하지 못했어요",
       refToastShareCopied: "초대 링크를 복사했어요! 친구에게 붙여넣어 보내 주세요.",
       refToastRedeemed: "초대 코드 확인 완료! 990원 티켓 1장을 받았어요 🎁",
+      refToastCapReached: "초대 적립은 최대 5장까지예요. 친구는 무료 티켓 1장을 받았어요!",
       refToastSelfCode: "내 초대 코드는 입력할 수 없어요",
       refToastAlreadyRedeemed: "이미 초대 코드를 사용했어요",
       refToastInvalidCode: "초대 코드를 정확히 입력해 주세요",
@@ -2588,7 +2589,7 @@ body {
       tarotSub: "Free 78-card reading",
       tarotAria: "Star Tarot — Free 78-card reading (opens in a new tab)",
       refTitle: "Share $0.99 Ticket",
-      refSub: "Send your link to a friend — you both get 1 free $0.99 ticket!",
+      refSub: "Send your link to a friend — you both get 1 free $0.99 ticket! (up to 5 tickets)",
       refPillFmt: "{n} tickets",
       refPillOne: "1 ticket",
       refSheetTitle: "Share a $0.99 Ticket",
@@ -2598,8 +2599,8 @@ body {
       refShareBtn: "Send ticket via Kakao · SNS",
       refStatSent: "Invites sent",
       refStatJoined: "Friends joined",
-      refStatTickets: "My $0.99 tickets",
-      refPreviewNote: "Pre-launch preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch.",
+      refStatTickets: "My $0.99 tickets (cap 5)",
+      refPreviewNote: "Pre-launch preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch. (Referral rewards capped at 5 tickets.)",
       refRedeemLabel: "Enter an invite code",
       refCodePlaceholder: "e.g. BB7K2Q",
       refRedeemBtn: "Redeem",
@@ -2610,6 +2611,7 @@ body {
       refToastLinkFail: "Couldn't copy the link",
       refToastShareCopied: "Invite link copied! Paste it to a friend.",
       refToastRedeemed: "Invite code confirmed! You received 1 $0.99 ticket 🎁",
+      refToastCapReached: "Referral rewards are capped at 5 tickets. Your friend still received 1 free ticket!",
       refToastSelfCode: "You can't enter your own invite code",
       refToastAlreadyRedeemed: "An invite code has already been redeemed",
       refToastInvalidCode: "Enter the invite code exactly",
@@ -2893,7 +2895,7 @@ body {
       tarotSub: "78枚無料リーディング",
       tarotAria: "星々タロット — 78枚無料リーディング（新しいタブで開く）",
       refTitle: "¥100チケットをシェア",
-      refSub: "友だちにリンクを送ると、二人とも ¥100 無料チケットが1枚もらえます！",
+      refSub: "友だちにリンクを送ると、二人とも ¥100 無料チケットが1枚もらえます！(最大5枚)",
       refPillFmt: "保有 {n}枚",
       refPillOne: "保有 1枚",
       refSheetTitle: "¥100チケットをシェア",
@@ -2903,8 +2905,8 @@ body {
       refShareBtn: "Kakao・SNSでチケットを送る",
       refStatSent: "送った招待",
       refStatJoined: "参加した友だち",
-      refStatTickets: "私の無料チケット",
-      refPreviewNote: "リリース前のプレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。",
+      refStatTickets: "私の無料チケット（上限5枚）",
+      refPreviewNote: "リリース前のプレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。（招待での獲得は最大5枚）",
       refRedeemLabel: "招待コードを直接入力",
       refCodePlaceholder: "例：BB7K2Q",
       refRedeemBtn: "登録",
@@ -2915,6 +2917,7 @@ body {
       refToastLinkFail: "リンクをコピーできませんでした",
       refToastShareCopied: "招待リンクをコピーしました！友だちに貼り付けて送ってください。",
       refToastRedeemed: "招待コードを確認しました！無料チケットを1枚受け取りました 🎁",
+      refToastCapReached: "招待ボーナスは最大5枚までです。友だちには無料チケットが1枚届きました！",
       refToastSelfCode: "自分の招待コードは入力できません",
       refToastAlreadyRedeemed: "すでに招待コードを使っています",
       refToastInvalidCode: "招待コードを正しく入力してください",
@@ -3198,7 +3201,7 @@ body {
       tarotSub: "78張免費解讀",
       tarotAria: "星辰塔羅 — 78張免費解讀（新分頁開啟）",
       refTitle: "分享免費體驗券",
-      refSub: "把連結傳給朋友，雙方各獲得 1 張 NT$30 免費體驗券！",
+      refSub: "把連結傳給朋友，雙方各獲得 1 張 NT$30 免費體驗券！(上限5張)",
       refPillFmt: "持有 {n} 張",
       refPillOne: "持有 1 張",
       refSheetTitle: "分享免費體驗券",
@@ -3208,8 +3211,8 @@ body {
       refShareBtn: "用 Kakao・SNS 傳送體驗券",
       refStatSent: "已送出的邀請",
       refStatJoined: "加入的朋友",
-      refStatTickets: "我的體驗券",
-      refPreviewNote: "上市前預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。",
+      refStatTickets: "我的體驗券（上限5張）",
+      refPreviewNote: "上市前預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。（邀請獎勵上限 5 張）",
       refRedeemLabel: "直接輸入邀請碼",
       refCodePlaceholder: "例：BB7K2Q",
       refRedeemBtn: "兌換",
@@ -3220,6 +3223,7 @@ body {
       refToastLinkFail: "無法複製連結",
       refToastShareCopied: "已複製邀請連結！請貼給朋友傳送。",
       refToastRedeemed: "邀請碼確認完成！已獲得 1 張免費體驗券 🎁",
+      refToastCapReached: "邀請獎勵上限為 5 張。朋友仍可獲得 1 張免費體驗券！",
       refToastSelfCode: "不能輸入自己的邀請碼",
       refToastAlreadyRedeemed: "已經使用過邀請碼了",
       refToastInvalidCode: "請正確輸入邀請碼",
@@ -4023,6 +4027,7 @@ body {
 
   /* ---- 🎁 990원 티켓 나눠주기 (referral) ---- */
   const REF_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // avoid confusing 0/O/1/I
+  const REFERRER_TICKET_CAP = 5; // referrer earns at most 5 referral tickets lifetime (same as SQL claim_referral)
   function getRefCode() {
     let code = "";
     try { code = localStorage.getItem("bbsaju_ref_code") || ""; } catch {}
@@ -4191,11 +4196,16 @@ body {
       if (!silent) showToast(t.refToastAlreadyRedeemed);
       return false;
     }
-    addTickets(1);
+    // Local preview mirrors the DB rule: a referrer earns +1 per joined friend,
+    // capped at 5 referral tickets lifetime. Once the cap is reached, a new
+    // referral is still recorded (joined count) but no more tickets are added.
+    const joinedBefore = getRefCount("bbsaju_ref_received");
+    const referrerCapped = joinedBefore >= REFERRER_TICKET_CAP;
+    if (!referrerCapped) addTickets(1);
     setVal("bbsaju_redeemed_ref", code);
     bumpRefCount("bbsaju_ref_received");
     refreshTicketUI();
-    if (!silent) showToast(t.refToastRedeemed);
+    if (!silent) showToast(referrerCapped ? t.refToastCapReached : t.refToastRedeemed);
     return true;
   }
 
@@ -4205,9 +4215,10 @@ body {
     try { refParam = new URLSearchParams(window.location.search).get("ref") || ""; } catch (e) {}
     const code = normalizeRefCode(refParam);
     if (code && !getRedeemedRef() && /^[A-Z0-9]{4,12}$/.test(code) && code !== getRefCode()) {
+      const joinedBefore = getRefCount("bbsaju_ref_received");
       const granted = redeemRefCode(code, { silent: true });
       const banner = document.getElementById("refWelcomeBanner");
-      if (granted && banner) banner.classList.add("show");
+      if (granted && joinedBefore < REFERRER_TICKET_CAP && banner) banner.classList.add("show");
     }
     refreshTicketUI();
   }
