@@ -1194,6 +1194,68 @@ input.date-text[aria-invalid="true"] {
 }
 #chemPoints .cat-desc { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: #5C4450; }
 
+/* ===== 🌶️ 빨간맛 팩폭 진찰 — 상황 4탭 + 스코어카드 + 레드플래그 ===== */
+.spicy-sit-wrap { margin: 0 0 12px; }
+.spicy-sit-title { margin: 0 0 6px 2px; font-size: 12px; font-weight: 800; color: #8A4058; letter-spacing: -0.01em; }
+.spicy-sit-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.spicy-sit-tab {
+  min-width: 0; min-height: 52px; padding: 5px 3px; border-radius: 16px;
+  border: 1.5px solid rgba(194, 37, 92, 0.20); background: #FFF7FA; color: #7A1D3C;
+  font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1.2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  text-align: center; word-break: keep-all; overflow-wrap: anywhere; cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.spicy-sit-tab .sst-ico { font-size: 14px; line-height: 1; }
+.spicy-sit-tab .sst-t { display: block; max-width: 100%; }
+.spicy-sit-tab:active { transform: scale(0.96); }
+.spicy-sit-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, #C2255C 0%, #E0457B 100%); color: #FFFFFF;
+  border-color: transparent; box-shadow: 0 5px 14px rgba(194, 37, 92, 0.30);
+}
+@media (max-width: 370px) {
+  .spicy-sit-tabs { gap: 5px; }
+  .spicy-sit-tab { font-size: 10px; min-height: 50px; padding: 4px 2px; border-radius: 14px; }
+}
+
+.spicy-score {
+  margin: 0 0 12px; padding: 12px 12px 12px; border-radius: 22px;
+  border: 1px solid rgba(212, 155, 71, 0.46);
+  background: linear-gradient(135deg, #FFF1F5 0%, #FFE4EC 52%, #FFF3DC 100%);
+  box-shadow: 0 6px 16px rgba(160, 40, 80, 0.14);
+}
+.spicy-score .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.spicy-score .sc-kick { font-family: Jua, Pretendard, sans-serif; font-size: 14.5px; color: #7A1D3C; line-height: 1.25; }
+.spicy-score .sc-sit { font-size: 10.5px; font-weight: 800; color: #B21E52; background: rgba(255,255,255,0.88); border: 1px solid rgba(194, 37, 92, 0.22); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.spicy-score .sc-row { background: rgba(255, 255, 255, 0.80); border: 1px solid rgba(194, 37, 92, 0.14); border-radius: 14px; padding: 8px 10px 9px; margin-top: 6px; }
+.spicy-score .sc-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.spicy-score .sc-k { font-size: 12px; font-weight: 800; color: #7A1D3C; line-height: 1.25; }
+.spicy-score .sc-v { margin-left: auto; font-family: Jua, Pretendard, sans-serif; font-size: 13px; color: #B21E52; line-height: 1.25; white-space: nowrap; }
+.spicy-score .sc-badge { font-size: 9.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; white-space: nowrap; line-height: 1.3; }
+.spicy-score .flag-green .sc-badge { background: #E7F7EE; color: #26784E; border: 1px solid rgba(38, 120, 78, 0.22); }
+.spicy-score .flag-yellow .sc-badge { background: #FFF3CF; color: #8A6415; border: 1px solid rgba(138, 100, 21, 0.22); }
+.spicy-score .flag-red .sc-badge { background: #FFE1E4; color: #B21E38; border: 1px solid rgba(178, 30, 56, 0.24); }
+.spicy-score .sc-bar { height: 10px; border-radius: 999px; background: rgba(194, 37, 92, 0.12); overflow: hidden; margin-top: 6px; }
+.spicy-score .sc-bar > span { display: block; height: 100%; border-radius: 999px; }
+.spicy-score .sc-temp .sc-bar > span { background: linear-gradient(90deg, #FFC65C 0%, #F0653A 55%, #C2255C 100%); }
+.spicy-score .sc-bait .sc-bar > span { background: linear-gradient(90deg, #F7B267 0%, #E0457B 60%, #B21E52 100%); }
+.spicy-score .sc-flag .sc-bar > span { background: linear-gradient(90deg, #5BC98B 0%, #F2C14E 52%, #D62839 100%); }
+.spicy-score .sc-dual { display: flex; height: 11px; border-radius: 999px; overflow: hidden; margin-top: 6px; background: rgba(194, 37, 92, 0.10); }
+.spicy-score .sc-dual .me { background: linear-gradient(90deg, #C2255C 0%, #E0457B 100%); }
+.spicy-score .sc-dual .them { background: linear-gradient(90deg, #E9B949 0%, #F3D28A 100%); }
+.spicy-score .sc-legend { display: flex; justify-content: space-between; gap: 4px; margin-top: 4px; font-size: 10px; font-weight: 700; color: #8A4058; line-height: 1.3; }
+.spicy-score .sc-verdict { margin-top: 10px; padding: 11px 12px 11px; border-radius: 16px; background: linear-gradient(135deg, #7A1D3C 0%, #B21E52 58%, #C2255C 100%); color: #FFFFFF; box-shadow: 0 5px 14px rgba(122, 29, 60, 0.24); }
+.spicy-score .sc-verdict-tag { display: inline-block; margin-bottom: 5px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; }
+.spicy-score .sc-verdict-text { margin: 0; font-size: 14px; line-height: 1.5; font-weight: 800; word-break: keep-all; overflow-wrap: anywhere; }
+.spicy-flag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.spicy-flag-list li { padding: 8px 10px 8px 28px; border-radius: 13px; background: #FFF6F8; border: 1px solid rgba(194, 37, 92, 0.16); font-size: 13px; line-height: 1.5; color: #4A2A36; word-break: keep-all; overflow-wrap: anywhere; }
+.spicy-flag-list li::before { content: "🚩"; float: left; margin-left: -19px; font-size: 12px; line-height: 1.5; }
+.spicy-script { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: #FFF3DC; border: 1px solid rgba(212, 155, 71, 0.42); }
+.spicy-script-label { font-size: 11px; font-weight: 800; color: #8A5A18; margin-bottom: 4px; }
+.spicy-script-text { margin: 0; font-size: 14px; line-height: 1.5; font-weight: 800; color: #5A2A1A; word-break: keep-all; overflow-wrap: anywhere; }
+.spicy-advice-line { margin: 0 0 9px; padding: 8px 10px; border-radius: 12px; background: #FFF9EE; border: 1px dashed rgba(212, 155, 71, 0.55); font-size: 13px; line-height: 1.55; color: #6B4520; word-break: keep-all; overflow-wrap: anywhere; }
+
 
 .quick-links {
   display: grid;
@@ -2766,7 +2828,7 @@ input.date-text[aria-invalid="true"] {
     <button class="spicy-banner" id="spicyChemBanner" type="button">
       <span class="sb-copy">
         <span class="sb-title" data-i18n="spicyChemTitle">🌶️ 빨간맛 케미 궁합</span>
-        <span class="sb-sub" data-i18n="spicyChemSub">끌림 온도 · 주도권 · 밀당 텐션까지 직설로</span>
+        <span class="sb-sub" data-i18n="spicyChemSub">직설 팩폭 진찰 · 레드플래그 · 온도·주도권 그래프 · 상황 4탭</span>
       </span>
       <span class="sb-tag" data-i18n="spicyChemTag">HOT · 15금 심리</span>
       <span class="sb-arrow" aria-hidden="true">→</span>
@@ -3084,6 +3146,11 @@ input.date-text[aria-invalid="true"] {
         <span data-i18n="chemHeading">🌶️ 빨간맛 케미 궁합 · 우리 사이 온도는?</span>
         <span class="meta" data-i18n="chemMeta">⭐ 별 1개 상품 미리보기</span>
       </h2>
+
+      <div class="spicy-sit-wrap" id="spicySitWrap">
+        <div class="spicy-sit-title" id="spicySitTitle">지금 우리 상황</div>
+        <div class="spicy-sit-tabs" id="spicySitTabs" role="tablist" aria-label="상황 선택"></div>
+      </div>
       <div class="preview-note" style="margin:0 0 12px;" data-i18n="previewBadge">⭐ 별 1개 출시 전 무료 미리보기</div>
 
       <div class="pet-form chem-form">
@@ -3115,27 +3182,32 @@ input.date-text[aria-invalid="true"] {
       </div>
 
       <h2 class="card-title" style="margin-top:16px;"><span data-i18n="chemResultTitle">케미 궁합 풀이</span><span class="meta" id="chemPairTag"></span></h2>
-      <div class="score-box">
+      <div class="score-box" id="chemScoreBox">
         <div class="score-ring">
           <div class="score-num" id="chemScore">-</div>
           <div class="score-unit" data-i18n="chemScoreUnit">케미 지수</div>
         </div>
         <div>
-          <p class="reading-head" id="chemHeadline" style="font-size:18px;margin-bottom:4px;"></p>
           <p class="reading-body" id="chemSummary" style="font-size:14px;"></p>
         </div>
       </div>
 
-      <div class="spicy-meter" id="chemMeter" role="group" aria-label="케미 심리 지표" data-i18n-aria="chemMeterAria">
-        <div class="sp-pill"><span class="sp-ico" aria-hidden="true">🌡️</span><span class="sp-k" data-i18n="chemTempLabel">끌림 온도</span><span class="sp-v" id="chemTemp">-</span></div>
-        <div class="sp-pill"><span class="sp-ico" aria-hidden="true">⚡</span><span class="sp-k" data-i18n="chemPowerLabel">주도권 밸런스</span><span class="sp-v" id="chemPower">-</span></div>
-        <div class="sp-pill"><span class="sp-ico" aria-hidden="true">🔥</span><span class="sp-k" data-i18n="chemTensionLabel">밀당 텐션</span><span class="sp-v" id="chemTension">-</span></div>
-      </div>
+      <div class="spicy-score" id="chemScoreCard" role="group" aria-label="빨간맛 팩폭 진찰 스코어카드" data-i18n-aria="spicyScoreAria" hidden></div>
     </div>
     <div class="card">
       <h2 class="card-title"><span data-i18n="chemPointsTitle">케미 3가지 포인트</span></h2>
       <div class="cat-list" id="chemPoints"></div>
       <div class="preview-note" data-i18n="previewNote">출시 전 무료 미리보기 · 정식 오픈 시 별 1·2개로 간편 사용 (별별사주 · 별별타로 공용!)</div>
+    </div>
+    <div class="card" id="chemFactCard" hidden>
+      <h2 class="card-title"><span data-i18n="spicyRedTitle">🚩 놓치면 후회할 위험 신호</span></h2>
+      <div class="spicy-script-label" data-i18n="spicyAdviceTitle" style="margin:0 0 4px 2px;">🧾 직설 팩폭 조언</div>
+      <p class="spicy-advice-line" id="chemAdvice"></p>
+      <ul class="spicy-flag-list" id="chemFlags"></ul>
+      <div class="spicy-script">
+        <div class="spicy-script-label" data-i18n="spicyScriptTitle">💬 지금 바로 써먹는 한마디</div>
+        <p class="spicy-script-text" id="chemScript"></p>
+      </div>
     </div>
     <div class="share-row">
       <button class="share-btn" type="button" data-share="spicychem" id="shareBtn-spicychem">
@@ -3536,7 +3608,7 @@ input.date-text[aria-invalid="true"] {
     <div class="spicy-notice-inner">
       <span class="spicy-notice-badge" id="spicyNoticeBadge" data-i18n="spicyNoticeBadge">만 19세 이상 권장</span>
       <h2 class="spicy-notice-title" id="spicyNoticeTitle" data-i18n="spicyNoticeTitle">🌶️ 빨간맛 케미 궁합 안내</h2>
-      <p class="spicy-notice-body" id="spicyNoticeBody" data-i18n="spicyNoticeBody">직설적인 연애 심리(끌림·밀당·집착도)를 담은 콘텐츠로, 만 19세 이상 이용을 권장해요. 노골적인 성인·선정적 내용은 포함되지 않습니다.</p>
+      <p class="spicy-notice-body" id="spicyNoticeBody" data-i18n="spicyNoticeBody">직설 팩폭 · 레드플래그 진찰 · 현실 직설 진찰을 담은 연애 심리 콘텐츠로, 만 19세 이상 이용을 권장해요. 노골적인 성인·선정적 내용은 포함되지 않습니다.</p>
       <div class="spicy-notice-actions">
         <button class="spicy-notice-btn ghost" id="spicyNoticeCancel" type="button" data-i18n="spicyNoticeCancel">돌아가기</button>
         <button class="spicy-notice-btn ok" id="spicyNoticeOk" type="button" data-i18n="spicyNoticeOk">확인하고 계속 보기</button>
@@ -6361,7 +6433,7 @@ input.date-text[aria-invalid="true"] {
   });
 
   /* ================= 🌶️ 빨간맛 케미 궁합 (spicychem) i18n ================= */
-  const CHEM_I18N = {"ko": {"spicyChemTitle": "🌶️ 빨간맛 케미 궁합", "spicyChemSub": "끌림 온도 · 주도권 · 밀당 텐션까지 직설로", "spicyChemTag": "HOT · 15금 심리", "chemHeading": "🌶️ 빨간맛 케미 궁합 · 우리 사이 온도는?", "chemMeta": "⭐ 별 1개 상품 미리보기", "chemMeTitle": "내 정보", "chemPartnerTitle": "상대 정보", "chemBirthLabel": "생년월일 (양력)", "chemHourLabel": "태어난 시간", "chemCalcBtn": "케미 궁합 보기", "chemResultTitle": "케미 궁합 풀이", "chemScoreUnit": "케미 지수", "chemMeterAria": "케미 심리 지표", "chemTempLabel": "끌림 온도", "chemPowerLabel": "주도권 밸런스", "chemTensionLabel": "밀당 텐션", "chemPointsTitle": "케미 3가지 포인트", "chemToastPick": "두 사람의 생년월일을 먼저 입력해 주세요", "chemToastSaved": "케미 궁합을 새로 봤어요!", "pageTitle": "빨간맛 케미 궁합 · ⭐ 별 1개", "shareTitle": "별별사주 · 빨간맛 케미 궁합", "shareText": "우리 케미 {score}점 — {headline}", "datePlaceholder": "YYYY-MM-DD (예: 1990-05-15)", "dateErrInvalid": "날짜를 정확히 입력해 주세요 (예: 1990-05-15 · 1900~2035년)", "footerGuide": "사주 가이드", "spicyNoticeBadge": "만 19세 이상 권장", "spicyNoticeTitle": "🌶️ 빨간맛 케미 궁합 안내", "spicyNoticeBody": "직설적인 연애 심리(끌림·밀당·집착도)를 담은 콘텐츠로, 만 19세 이상 이용을 권장해요. 노골적인 성인·선정적 내용은 포함되지 않습니다.", "spicyNoticeCancel": "돌아가기", "spicyNoticeOk": "확인하고 계속 보기", "chem": {"relWords": {"gen": "상생", "same": "같은 기운", "ctrl": "긴장감 있는 조화", "neut": "느긋한 균형"}, "headlines": ["둘 사이 온도가 확 올라가는 케미!", "끌림이 서로를 자꾸 부르는 사이", "천천히 데우면 더 뜨거워지는 케미", "알수록 새로운 매력이 보이는 사이"], "summary": "내 일간 {dmA}({elA}) × 상대 일간 {dmB}({elB}) — {relWord}로 만나 케미 지수 {score}점이에요.", "tempFmt": "{lo}°C ~ {hi}°C", "powerFmt": "상대 {p}% · 나 {m}%", "pctFmt": "{n}%", "emptyHeadline": "두 사람의 케미가 궁금한가요?", "emptyHint": "내 생년월일과 상대 생년월일을 입력하면 끌림 온도·주도권·밀당 텐션까지 한눈에 볼 수 있어요.", "pointNames": ["끌림의 결", "주도권의 흐름", "밀당의 텐션"], "tempDescs": ["끌림 온도가 거의 끓어오르는 구간이에요. 눈이 마주치는 것만으로 공기가 데워지는 케미!", "뜨거운 관심이 오가요. 한 번 더 밀어붙이면 관계의 온도가 한층 올라가요.", "잔불 같은 끌림이 천천히 번지는 중이에요. 서두르지 않을수록 더 오래 타올라요."], "powerDescs": {"partner": "상대가 한 발 앞서 리드하는 구도예요. 반응을 살짝 늦추면 주도권이 내 쪽으로 넘어와요.", "me": "내가 판을 움직이는 구도예요. 너무 앞서가지 않고 한 박자 쉬어 주면 상대가 더 다가와요.", "even": "50 대 50, 팽팽한 기 싸움 구간이에요. 먼저 웃어 주는 쪽이 분위기를 가져가요."}, "tensionDescs": ["밀당 텐션이 최고조예요. 답장 타이밍 한 번이 관계의 방향을 바꿔요.", "적당히 팽팽한 긴장감이 흐르는 중이에요. 밀고 당기는 리듬이 지금 딱 재미있어요.", "편안하고 느긋한 텐션이에요. 장난스러운 한마디로 온도를 살짝 올려 보세요."]}}, "en": {"spicyChemTitle": "🌶️ Spicy Chemistry Match", "spicyChemSub": "Attraction, power balance & tension", "spicyChemTag": "HOT", "chemHeading": "🌶️ Spicy Chemistry Match · What's our temperature?", "chemMeta": "⭐ 1 Star reading preview", "chemMeTitle": "About me", "chemPartnerTitle": "About them", "chemBirthLabel": "Birth date (solar)", "chemHourLabel": "Birth time", "chemCalcBtn": "See chemistry match", "chemResultTitle": "Chemistry match reading", "chemScoreUnit": "Chemistry score", "chemMeterAria": "Chemistry meter", "chemTempLabel": "Attraction temp", "chemPowerLabel": "Power balance", "chemTensionLabel": "Push-pull tension", "chemPointsTitle": "Three chemistry points", "chemToastPick": "Please enter both birth dates first", "chemToastSaved": "Chemistry match updated!", "pageTitle": "Spicy Chemistry Match · ⭐ 1 Star", "shareTitle": "StarSaju · Spicy Chemistry Match", "shareText": "Our chemistry {score} — {headline}", "datePlaceholder": "YYYY-MM-DD (e.g. 1990-05-15)", "dateErrInvalid": "Please enter a valid date (e.g. 1990-05-15 · 1900–2035)", "footerGuide": "Saju Guide", "spicyNoticeBadge": "Recommended 19+", "spicyNoticeTitle": "🌶️ Spicy Chemistry Match Notice", "spicyNoticeBody": "This reading covers bold romance psychology (chemistry, push-pull & hidden tension) and is recommended for adults 19+. No explicit or NSFW content is included.", "spicyNoticeCancel": "Go back", "spicyNoticeOk": "Continue", "chem": {"relWords": {"gen": "generating", "same": "like-minded", "ctrl": "sparking balance", "neut": "easy balance"}, "headlines": ["Sparks flying — your temperature is rising!", "A pull that keeps calling you both back", "Warm it slowly and it burns hotter", "The more you know, the more there is to like"], "summary": "My Day Master {dmA} ({elA}) × their Day Master {dmB} ({elB}) — a {relWord} match, chemistry score {score}.", "tempFmt": "{lo}°C ~ {hi}°C", "powerFmt": "Them {p}% · Me {m}%", "pctFmt": "{n}%", "emptyHeadline": "Curious about your chemistry?", "emptyHint": "Enter both birth dates to see attraction temperature, power balance and push-pull tension at a glance.", "pointNames": ["Spark quality", "Who leads", "Push-pull tension"], "tempDescs": ["The attraction is nearly boiling. One glance and the air between you heats up!", "Warm interest is flowing both ways. Push once more and the temperature climbs higher.", "A slow ember is spreading. The less you rush, the longer it burns."], "powerDescs": {"partner": "They are leading by a step. Delay your reply just a little and the lead slides to you.", "me": "You are the one steering the board. Hold back a beat and they lean in closer.", "even": "A 50-50 standoff. Whoever smiles first takes the mood."}, "tensionDescs": ["Push-pull tension is at its peak. One well-timed reply can flip the whole direction.", "A pleasantly taut thread runs between you. The give-and-take is fun right now.", "Relaxed, easy tension. A playful line will turn the heat up a notch."]}}, "ja": {"spicyChemTitle": "🌶️ 辛口・相性ケミ", "spicyChemSub": "惹かれ度・主導権・駆け引きテンポをズバリ", "spicyChemTag": "HOT", "chemHeading": "🌶️ 辛口・相性ケミ · 二人の温度は？", "chemMeta": "⭐ 星1個 商品プレビュー", "chemMeTitle": "自分の情報", "chemPartnerTitle": "お相手の情報", "chemBirthLabel": "生年月日（陽暦）", "chemHourLabel": "出生時刻", "chemCalcBtn": "ケミ相性を見る", "chemResultTitle": "ケミ相性の読み解き", "chemScoreUnit": "ケミ指数", "chemMeterAria": "ケミ心理メーター", "chemTempLabel": "惹かれ温度", "chemPowerLabel": "主導権バランス", "chemTensionLabel": "駆け引きテンション", "chemPointsTitle": "ケミの3つのポイント", "chemToastPick": "まず二人の生年月日を入力してください", "chemToastSaved": "ケミ相性を新しく見ました！", "pageTitle": "辛口・相性ケミ · ⭐ 星1個", "shareTitle": "星々四柱 · 辛口・相性ケミ", "shareText": "二人のケミ{score}点 — {headline}", "datePlaceholder": "YYYY-MM-DD（例：1990-05-15）", "dateErrInvalid": "日付を正しく入力してください（例：1990-05-15・1900〜2035年）", "footerGuide": "四柱ガイド", "spicyNoticeBadge": "19歳以上おすすめ", "spicyNoticeTitle": "🌶️ 辛口・相性ケミのご案内", "spicyNoticeBody": "ストレートな恋愛心理（惹かれ度・駆け引き・執着度）を扱うため、19歳以上のご利用をおすすめしています。露骨な成人向け表現は含まれません。", "spicyNoticeCancel": "戻る", "spicyNoticeOk": "確認して続ける", "chem": {"relWords": {"gen": "相生", "same": "同じ気", "ctrl": "張りのある調和", "neut": "ゆるやかな均衡"}, "headlines": ["二人の温度がぐっと上がるケミ！", "惹かれ合いが互いを呼び戻す仲", "ゆっくり温めるほど熱くなるケミ", "知るほど新しい魅力が見えてくる仲"], "summary": "あなたの日干 {dmA}（{elA}）× 相手の日干 {dmB}（{elB}）——{relWord}で巡り合い、ケミ指数は{score}点です。", "tempFmt": "{lo}°C〜{hi}°C", "powerFmt": "相手 {p}%・わたし {m}%", "pctFmt": "{n}%", "emptyHeadline": "二人のケミが気になりますか？", "emptyHint": "自分の生年月日と相手の生年月日を入力すると、惹かれ温度・主導権・駆け引きテンションまで一目でわかります。", "pointNames": ["惹かれの質", "主導権の流れ", "駆け引きテンション"], "tempDescs": ["惹かれ温度がほとんど沸騰寸前。目が合うだけで空気が熱くなるケミです！", "熱い関心が行き来しています。もう一押しすれば関係の温度が一段上がります。", "炭火のような惹かれがゆっくり広がり中。急がないほど長く燃え続けます。"], "powerDescs": {"partner": "相手が一歩先にリードしている構図です。返信を少し遅らせると主導権がこちらへ傾きます。", "me": "あなたが盤面を動かしている構図です。先走らず一呼吸置くと相手がもっと近づいてきます。", "even": "50対50の張り合う局面です。先に笑ったほうが雰囲気を手にします。"}, "tensionDescs": ["駆け引きテンションが最高潮。返信のタイミング一つで関係の向きが変わります。", "ほどよく張り詰めた緊張感が流れています。押して引くリズムが今いちばん楽しい時です。", "穏やかでゆったりしたテンションです。冗談めいたひと言で温度を少し上げてみましょう。"]}}, "zh": {"spicyChemTitle": "🌶️ 辛辣曖昧合盤", "spicyChemSub": "吸引力・主導權・拉鋸張力直白解析", "spicyChemTag": "HOT", "chemHeading": "🌶️ 辛辣曖昧合盤 · 我們的溫度是多少？", "chemMeta": "⭐ 1顆星 商品預覽", "chemMeTitle": "我的資料", "chemPartnerTitle": "對方資料", "chemBirthLabel": "出生日期（陽曆）", "chemHourLabel": "出生時間", "chemCalcBtn": "看曖昧合盤", "chemResultTitle": "合盤解析", "chemScoreUnit": "曖昧指數", "chemMeterAria": "曖昧心理指標", "chemTempLabel": "吸引力溫度", "chemPowerLabel": "主導權平衡", "chemTensionLabel": "拉鋸張力", "chemPointsTitle": "曖昧合盤 3 大重點", "chemToastPick": "請先輸入雙方的出生日期", "chemToastSaved": "曖昧合盤已更新！", "pageTitle": "辛辣曖昧合盤 · ⭐ 1顆星", "shareTitle": "星辰八字 · 辛辣曖昧合盤", "shareText": "我們的曖昧指數 {score} 分 — {headline}", "datePlaceholder": "YYYY-MM-DD（例：1990-05-15）", "dateErrInvalid": "請輸入正確日期（例：1990-05-15 · 1900～2035 年）", "footerGuide": "八字指南", "spicyNoticeBadge": "建議年滿 19 歲", "spicyNoticeTitle": "🌶️ 辛辣曖昧合盤提醒", "spicyNoticeBody": "本單元以直白的戀愛心理（吸引力・拉鋸戰・佔有慾）為主，建議年滿 19 歲閱讀。不含露骨或成人內容。", "spicyNoticeCancel": "返回", "spicyNoticeOk": "確認並繼續", "chem": {"relWords": {"gen": "相生", "same": "同氣", "ctrl": "帶張力的調和", "neut": "輕鬆的平衡"}, "headlines": ["你們的溫度正快速升溫！", "這股吸引力總是互相呼喚", "慢慢加熱會更燙的曖昧", "越了解越發現新魅力的關係"], "summary": "我的日主 {dmA}（{elA}）× 對方的日主 {dmB}（{elB}）——以{relWord}相遇，曖昧指數 {score} 分。", "tempFmt": "{lo}°C～{hi}°C", "powerFmt": "對方 {p}% · 我 {m}%", "pctFmt": "{n}%", "emptyHeadline": "想知道你們的曖昧指數嗎？", "emptyHint": "輸入雙方出生日期，就能一眼看見吸引力溫度、主導權平衡與拉鋸張力。", "pointNames": ["吸引力的質地", "主導權流向", "拉鋸張力"], "tempDescs": ["吸引力溫度幾乎快要沸騰。光是對上眼，空氣就整個熱起來！", "熱切的關注正在你來我往。再推一把，關係溫度就會更高。", "像炭火般的吸引力正慢慢擴散。越不著急，燒得越久。"], "powerDescs": {"partner": "對方領先一步主導局勢。回應稍微慢半拍，主導權就會滑向你這邊。", "me": "是你正在帶動局面。別衝太快，留一拍給對方，對方反而更靠近。", "even": "五五波的拉鋸局面。先笑的人就能掌握氣氛。"}, "tensionDescs": ["拉鋸張力來到最高點。一次回應的時機就能改變關係方向。", "恰到好處的緊張感正在流動。一推一拉的節奏現在正有趣。", "氣氛輕鬆舒展。用一句俏皮話把溫度稍微調高看看吧。"]}}};
+  const CHEM_I18N = {"ko": {"spicyChemTitle": "🌶️ 빨간맛 케미 궁합", "spicyChemSub": "직설 팩폭 진찰 · 레드플래그 · 온도·주도권 그래프 · 상황 4탭", "spicyChemTag": "HOT · 15금 심리", "chemHeading": "🌶️ 빨간맛 케미 궁합 · 우리 사이 온도는?", "chemMeta": "⭐ 별 1개 상품 미리보기", "chemMeTitle": "내 정보", "chemPartnerTitle": "상대 정보", "chemBirthLabel": "생년월일 (양력)", "chemHourLabel": "태어난 시간", "chemCalcBtn": "케미 궁합 보기", "chemResultTitle": "케미 궁합 풀이", "chemScoreUnit": "케미 지수", "chemMeterAria": "케미 심리 지표", "chemTempLabel": "끌림 온도", "chemPowerLabel": "주도권 밸런스", "chemTensionLabel": "밀당 텐션", "chemPointsTitle": "케미 3가지 포인트", "chemToastPick": "두 사람의 생년월일을 먼저 입력해 주세요", "chemToastSaved": "케미 궁합을 새로 봤어요!", "pageTitle": "빨간맛 케미 궁합 · ⭐ 별 1개", "shareTitle": "별별사주 · 빨간맛 케미 궁합", "shareText": "우리 케미 {score}점 — {headline}", "datePlaceholder": "YYYY-MM-DD (예: 1990-05-15)", "dateErrInvalid": "날짜를 정확히 입력해 주세요 (예: 1990-05-15 · 1900~2035년)", "footerGuide": "사주 가이드", "spicyNoticeBadge": "만 19세 이상 권장", "spicyNoticeTitle": "🌶️ 빨간맛 케미 궁합 안내", "spicyNoticeBody": "직설 팩폭 · 레드플래그 진찰 · 현실 직설 진찰을 담은 연애 심리 콘텐츠로, 만 19세 이상 이용을 권장해요. 노골적인 성인·선정적 내용은 포함되지 않습니다.", "spicyNoticeCancel": "돌아가기", "spicyNoticeOk": "확인하고 계속 보기", "chem": {"relWords": {"gen": "상생", "same": "같은 기운", "ctrl": "긴장감 있는 조화", "neut": "느긋한 균형"}, "headlines": ["둘 사이 온도가 확 올라가는 케미!", "끌림이 서로를 자꾸 부르는 사이", "천천히 데우면 더 뜨거워지는 케미", "알수록 새로운 매력이 보이는 사이"], "summary": "내 일간 {dmA}({elA}) × 상대 일간 {dmB}({elB}) — {relWord}로 만나 케미 지수 {score}점이에요.", "tempFmt": "{lo}°C ~ {hi}°C", "powerFmt": "상대 {p}% · 나 {m}%", "pctFmt": "{n}%", "emptyHeadline": "두 사람의 케미가 궁금한가요?", "emptyHint": "내 생년월일과 상대 생년월일을 입력하면 끌림 온도·주도권·밀당 텐션까지 한눈에 볼 수 있어요.", "pointNames": ["설렘 온도의 결", "주도권의 흐름", "밀당·어장의 흐름"], "tempDescs": ["끌림 온도가 거의 끓어오르는 구간이에요. 눈이 마주치는 것만으로 공기가 데워지는 케미!", "뜨거운 관심이 오가요. 한 번 더 밀어붙이면 관계의 온도가 한층 올라가요.", "잔불 같은 끌림이 천천히 번지는 중이에요. 서두르지 않을수록 더 오래 타올라요."], "powerDescs": {"partner": "상대가 한 발 앞서 리드하는 구도예요. 반응을 살짝 늦추면 주도권이 내 쪽으로 넘어와요.", "me": "내가 판을 움직이는 구도예요. 너무 앞서가지 않고 한 박자 쉬어 주면 상대가 더 다가와요.", "even": "50 대 50, 팽팽한 기 싸움 구간이에요. 먼저 웃어 주는 쪽이 분위기를 가져가요."}, "tensionDescs": ["밀당 텐션이 최고조예요. 답장 타이밍 한 번이 관계의 방향을 바꿔요.", "적당히 팽팽한 긴장감이 흐르는 중이에요. 밀고 당기는 리듬이 지금 딱 재미있어요.", "편안하고 느긋한 텐션이에요. 장난스러운 한마디로 온도를 살짝 올려 보세요."]}, "spicySitTitle": "지금 우리 상황", "spicySitAria": "상황 선택", "spicySit": {"situationship": {"short": "썸·어장관리", "full": "썸 · 어장관리", "ico": "🎣"}, "pushpull": {"short": "밀당·권태기", "full": "밀당 · 권태기", "ico": "🔄"}, "latenight": {"short": "밤 연락·미련", "full": "밤 연락 · 미련", "ico": "🌙"}, "danger": {"short": "위험한 끌림", "full": "위험한 끌림", "ico": "⚡"}}, "spicyScoreAria": "빨간맛 팩폭 진찰 스코어카드", "spicyScoreHeading": "🌶️ 팩폭 진찰 스코어카드", "spicyScoreSitPrefix": "상황", "spicyTempLabel": "🔥 설렘 온도", "spicyPowerLabel": "👑 주도권 밸런스", "spicyBaitLabel": "🎣 밀당 · 어장 지수", "spicyFlagLabel": "🚩 위험 신호 (Red Flag)", "spicyPowerMe": "내가 리드", "spicyPowerThem": "상대가 리드", "spicyPowerFmt": "내가 리드 {m}% : {t}% 상대가 리드", "spicyTempFmt": "{lo}°C ~ {hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "안심 GREEN", "spicyFlagYellow": "주의 YELLOW", "spicyFlagRed": "위험 RED", "spicyVerdictTag": "팩폭 판정", "spicyRedTitle": "🚩 놓치면 후회할 위험 신호", "spicyScriptTitle": "💬 지금 바로 써먹는 한마디", "spicyAdviceTitle": "🧾 직설 팩폭 조언", "spicyReality": {"situationship": {"verdicts": ["솔직히 말할게요 — 지금 상대는 나보다 '편한 케미'에 더 기대고 있어요.", "이 케미, 상대에겐 여유이고 나에겐 숙제예요. 오행이 말하는 어장의 깊이는 얕아요.", "상대의 사주는 '가까운 사이'까지만 열려 있어요. 그다음 칸은 아직 비워 뒀어요."], "flags": ["상대 일간의 온기가 내 쪽으로 오지 않고 공기 중에 떠 있어요 — 반응은 빠른데 약속은 늘 다음이에요.", "내 일간이 상대를 받쳐 주는 관계 — 내가 챙겨 줄수록 상대는 편해지기만 해요.", "두 사람 사이에 '확신'의 기운이 비어 있어요 — 좋다는 말은 쉽지만 이름 붙이기는 어려워해요."], "scripts": ["나 이거 가볍게 넘길 사이는 아닌데, 너는 어디까지 생각해?", "주말에 시간 돼? 우리 진지하게 얘기하고 싶어."], "lens": "썸의 눈으로 다시 보면, 상대 사주의 기운은 '확신'보다 '구경'에 가까워요. 온기는 있지만 그 온기를 내 쪽으로 옮길 생각은 아직 없어 보여요.", "advice": "상대의 애매한 호감을 해석하느라 내 시간을 다 쓰지 마세요. 결론을 요구하기 전에, 내가 원하는 관계의 이름부터 정해 두세요."}, "pushpull": {"verdicts": ["밀고 당기는 게 재미인 건 상대이고, 애타는 건 나뿐이에요.", "권태기의 온도는 식은 게 아니라 '익숙함'이 오행을 잠깐 누른 거예요.", "답장 속도가 아니라 태도가 답이에요. 지금 상대는 편한 쪽을 고르고 있어요."], "flags": ["상대 일간이 편한 자리에만 머물러요 — 내가 다가가야만 움직이는 케미는 이미 한쪽으로 기울었어요.", "내 오행이 쏟아붓는 만큼 상대 오행은 가만히 있어요 — 기운의 기울기가 너무 한쪽이에요.", "불만을 말하면 '또 그 얘기야' — 피곤해하는 건 케미가 아니라 대화예요."], "scripts": ["요즘 우리 예전 같지 않은데, 나는 솔직하게 얘기하는 게 낫더라.", "밀당 지겹다. 나는 좋으면 좋다고 말하는 사람이야."], "lens": "권태기의 눈으로 다시 보면, 사주는 '끝'이 아니라 '정비'를 말해요. 다만 정비는 혼자 하는 게 아니라 둘이 같이 해야 하는 거예요.", "advice": "밀당의 리듬을 내가 맞추려 하지 마세요. 한 번은 솔직하게, 한 번은 조용히 거리를 두고 상대가 뭘 하는지 보세요."}, "latenight": {"verdicts": ["그 밤 연락, 그리움 반 · 심심함 반이에요.", "새벽의 '자니?'는 마음이 아니라 시간대가 만든 용기예요.", "그 사람이 찾는 건 나일 수도 있지만, 지금은 '혼자인 밤'일 가능성이 더 커요."], "flags": ["상대의 물기운은 밤에만 차올라요 — 낮에 보면 기운이 확 빠지는 케미는 진심이 아니에요.", "지나간 인연의 기억만 꺼내요 — 과거로만 연결되는 사주는 미래가 없어요.", "낮에 연락하면 묘하게 느린 답장 — 그 속도가 상대의 진심이에요."], "scripts": ["그 질문엔 낮에 답할게. 잠은 자고 얘기하자.", "새벽에 연락하는 건 반가운데, 낮에도 그랬으면 좋겠어."], "lens": "밤의 눈으로 다시 보면, 두 사주엔 '그리움'과 '익숙함'이 반씩 섞여 있어요. 그리움이 진짜라면 낮에도 나타나야 해요.", "advice": "새벽 두 시의 진심은 아침 여덟 시에 다시 물어보세요. 그때도 같은 말을 하면 진심, 사라지면 그냥 밤이에요."}, "danger": {"verdicts": ["이 끌림, 설레서가 아니라 위험해서 더 세게 당기는 거예요.", "상대의 매력은 진짜지만, 지금 내가 빠져 있는 건 '속도'예요.", "위험한 끌림일수록 첫 경고음은 늘 작게 울려요 — 지금 그 소리를 지나쳤어요."], "flags": ["같이 있을 때보다 떨어져 있을 때 더 불안하다면, 그건 사랑이 아니라 중독이에요.", "상대의 일정·관계를 알수록 내 사생활이 조금씩 줄어들고 있어요.", "충(沖)의 기운이 강하게 걸려요 — 확인·의심·달래기로 한 주가 다 지나가요."], "scripts": ["나 이 관계 천천히 가고 싶어. 속도는 내가 정할게.", "나를 불안하게 만드는 연락은 답장을 조금 늦게 할게."], "lens": "'위험'의 눈으로 다시 보면, 두 사주의 충(沖) 기운이 '멈추라'는 신호를 보내고 있어요. 지금 필요한 건 더 큰 설렘이 아니라 안전한 거리예요.", "advice": "끌림이 강할수록 내 하루가 건강해지는지부터 보세요. 불안·확인·달래기가 반복되면 그 관계는 쉼표가 필요해요."}}}, "en": {"spicyChemTitle": "🌶️ Spicy Chemistry Match", "spicyChemSub": "Blunt reality check · red flags · temp & power graph · 4 situations", "spicyChemTag": "HOT", "chemHeading": "🌶️ Spicy Chemistry Match · What's our temperature?", "chemMeta": "⭐ 1 Star reading preview", "chemMeTitle": "About me", "chemPartnerTitle": "About them", "chemBirthLabel": "Birth date (solar)", "chemHourLabel": "Birth time", "chemCalcBtn": "See chemistry match", "chemResultTitle": "Chemistry match reading", "chemScoreUnit": "Chemistry score", "chemMeterAria": "Chemistry meter", "chemTempLabel": "Attraction temp", "chemPowerLabel": "Power balance", "chemTensionLabel": "Push-pull tension", "chemPointsTitle": "Three chemistry points", "chemToastPick": "Please enter both birth dates first", "chemToastSaved": "Chemistry match updated!", "pageTitle": "Spicy Chemistry Match · ⭐ 1 Star", "shareTitle": "StarSaju · Spicy Chemistry Match", "shareText": "Our chemistry {score} — {headline}", "datePlaceholder": "YYYY-MM-DD (e.g. 1990-05-15)", "dateErrInvalid": "Please enter a valid date (e.g. 1990-05-15 · 1900–2035)", "footerGuide": "Saju Guide", "spicyNoticeBadge": "Recommended 19+", "spicyNoticeTitle": "🌶️ Spicy Chemistry Match Notice", "spicyNoticeBody": "This content offers blunt talk, red-flag checks and a straight reality check on romance psychology, and is recommended for adults 19+. No explicit or NSFW content is included.", "spicyNoticeCancel": "Go back", "spicyNoticeOk": "Continue", "chem": {"relWords": {"gen": "generating", "same": "like-minded", "ctrl": "sparking balance", "neut": "easy balance"}, "headlines": ["Sparks flying — your temperature is rising!", "A pull that keeps calling you both back", "Warm it slowly and it burns hotter", "The more you know, the more there is to like"], "summary": "My Day Master {dmA} ({elA}) × their Day Master {dmB} ({elB}) — a {relWord} match, chemistry score {score}.", "tempFmt": "{lo}°C ~ {hi}°C", "powerFmt": "Them {p}% · Me {m}%", "pctFmt": "{n}%", "emptyHeadline": "Curious about your chemistry?", "emptyHint": "Enter both birth dates to see attraction temperature, power balance and push-pull tension at a glance.", "pointNames": ["Spark temperature", "Who leads", "Push-pull & bait"], "tempDescs": ["The attraction is nearly boiling. One glance and the air between you heats up!", "Warm interest is flowing both ways. Push once more and the temperature climbs higher.", "A slow ember is spreading. The less you rush, the longer it burns."], "powerDescs": {"partner": "They are leading by a step. Delay your reply just a little and the lead slides to you.", "me": "You are the one steering the board. Hold back a beat and they lean in closer.", "even": "A 50-50 standoff. Whoever smiles first takes the mood."}, "tensionDescs": ["Push-pull tension is at its peak. One well-timed reply can flip the whole direction.", "A pleasantly taut thread runs between you. The give-and-take is fun right now.", "Relaxed, easy tension. A playful line will turn the heat up a notch."]}, "spicySitTitle": "What's your situation?", "spicySitAria": "Choose a situation", "spicySit": {"situationship": {"short": "Breadcrumbing", "full": "Situationship · Breadcrumbing", "ico": "🎣"}, "pushpull": {"short": "Push-Pull", "full": "Push-Pull · Cooling Off", "ico": "🔄"}, "latenight": {"short": "Late-Night", "full": "Late-Night Text · Lingering", "ico": "🌙"}, "danger": {"short": "Dangerous", "full": "Dangerous Chemistry", "ico": "⚡"}}, "spicyScoreAria": "Spicy reality-check scorecard", "spicyScoreHeading": "🌶️ Reality-Check Scorecard", "spicyScoreSitPrefix": "Situation", "spicyTempLabel": "🔥 Spark Temp", "spicyPowerLabel": "👑 Power Balance", "spicyBaitLabel": "🎣 Push-Pull · Bait Index", "spicyFlagLabel": "🚩 Red Flag", "spicyPowerMe": "I lead", "spicyPowerThem": "They lead", "spicyPowerFmt": "I lead {m}% : {t}% They lead", "spicyTempFmt": "{lo}°C ~ {hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "SAFE GREEN", "spicyFlagYellow": "CAUTION YELLOW", "spicyFlagRed": "DANGER RED", "spicyVerdictTag": "BLUNT VERDICT", "spicyRedTitle": "🚩 Red Flags You'll Regret Missing", "spicyScriptTitle": "💬 A Line You Can Use Right Now", "spicyAdviceTitle": "🧾 Blunt Reality-Check Advice", "spicyReality": {"situationship": {"verdicts": ["Honestly — right now they're leaning on 'easy chemistry' more than feelings for you.", "This chemistry is a breeze for them and homework for you. The five-element water isn't that deep.", "Their chart only opens as far as 'close'. The next slot is still empty."], "flags": ["Their warmth floats in the air, not toward you — fast replies, plans always 'next time'.", "Your day master keeps feeding theirs — the more you give, the more comfortable they get.", "The element of 'certainty' is missing between you — saying 'like' is easy, naming it isn't."], "scripts": ["I'm not treating this as casual. How far are you actually thinking?", "Are you free this weekend? I'd like to talk about us properly."], "lens": "Read through the situationship lens, their chart leans closer to 'browsing' than 'certain'. There's warmth, but no sign they plan to move it in your direction.", "advice": "Stop spending your time decoding their vague affection. Before you ask for a label, decide what kind of relationship you want first."}, "pushpull": {"verdicts": ["The push-pull is fun for them — the one left on edge is you.", "The cooling-off isn't that the fire died — it's 'comfort' pressing down on the elements.", "It's not their texting speed, it's their attitude. Right now they're choosing the easy side."], "flags": ["Their day master stays in its comfort spot — chemistry that only moves when you move is already one-sided.", "Your element pours in while theirs sits still — the energy balance leans way too far to one side.", "Bring up a complaint and it's 'this again' — they're tired of the talk, not the relationship."], "scripts": ["We haven't felt like us lately, and I'd rather talk about it honestly.", "I'm tired of games. I'm someone who says it when I like someone."], "lens": "Through the cooling-off lens, the chart doesn't say 'over' — it says 'tune-up'. But a tune-up takes two, not one.", "advice": "Stop trying to control the push-pull rhythm. Be honest once, then quietly step back once and watch what they do."}, "latenight": {"verdicts": ["That late-night text? Half missing you, half bored.", "A 2 a.m. 'you up?' isn't feelings — it's courage made by the hour.", "They might be looking for you — but right now 'a lonely night' is more likely."], "flags": ["Their water element only rises at night — chemistry that fades by daylight isn't sincere.", "They bring up memories, never plans — a chart linked only to your past has no future.", "Text them in daylight and the reply goes weirdly slow — that speed is their real feeling."], "scripts": ["I'll answer that in the daytime. Let's talk after some sleep.", "I like hearing from you at night — I'd like it in daylight too."], "lens": "Through the late-night lens, the two charts mix 'missing you' and 'habit' at fifty-fifty. If the missing is real, it shows up in daylight too.", "advice": "Ask their 2 a.m. sincerity again at 8 a.m. If the words are the same, it's real; if it vanishes, it was just the night."}, "danger": {"verdicts": ["This pull isn't racing because it's exciting — it's racing because it's risky.", "Their charm is real, but what you're hooked on right now is the speed.", "The more dangerous the pull, the quieter the first alarm — and you just walked past it."], "flags": ["If you're more anxious apart than together, that's not love — that's withdrawal.", "The more you know about their schedule and people, the smaller your own life gets.", "A strong clash (冲) sits between your charts — checking, doubting and soothing eat up the whole week."], "scripts": ["I want to take this slowly. I decide the pace.", "I'll answer messages that make me anxious a little later."], "lens": "Through the 'danger' lens, the clash (冲) between your charts is waving a stop sign. What you need isn't a bigger thrill — it's a safer distance.", "advice": "The stronger the pull, the more you should check whether your days are getting healthier. If anxiety, checking and soothing repeat, the relationship needs a pause."}}}, "ja": {"spicyChemTitle": "🌶️ 辛口・相性ケミ", "spicyChemSub": "直球ファクトチェック・レッドフラッグ・温度と主導権グラフ・4つの状況", "spicyChemTag": "HOT", "chemHeading": "🌶️ 辛口・相性ケミ · 二人の温度は？", "chemMeta": "⭐ 星1個 商品プレビュー", "chemMeTitle": "自分の情報", "chemPartnerTitle": "お相手の情報", "chemBirthLabel": "生年月日（陽暦）", "chemHourLabel": "出生時刻", "chemCalcBtn": "ケミ相性を見る", "chemResultTitle": "ケミ相性の読み解き", "chemScoreUnit": "ケミ指数", "chemMeterAria": "ケミ心理メーター", "chemTempLabel": "惹かれ温度", "chemPowerLabel": "主導権バランス", "chemTensionLabel": "駆け引きテンション", "chemPointsTitle": "ケミの3つのポイント", "chemToastPick": "まず二人の生年月日を入力してください", "chemToastSaved": "ケミ相性を新しく見ました！", "pageTitle": "辛口・相性ケミ · ⭐ 星1個", "shareTitle": "星々四柱 · 辛口・相性ケミ", "shareText": "二人のケミ{score}点 — {headline}", "datePlaceholder": "YYYY-MM-DD（例：1990-05-15）", "dateErrInvalid": "日付を正しく入力してください（例：1990-05-15・1900〜2035年）", "footerGuide": "四柱ガイド", "spicyNoticeBadge": "19歳以上おすすめ", "spicyNoticeTitle": "🌶️ 辛口・相性ケミのご案内", "spicyNoticeBody": "直球のファクトチェック・レッドフラッグ診断・現実直球のチェックを扱う恋愛心理コンテンツです。19歳以上のご利用をおすすめします。露骨な成人向け表現は含まれません。", "spicyNoticeCancel": "戻る", "spicyNoticeOk": "確認して続ける", "chem": {"relWords": {"gen": "相生", "same": "同じ気", "ctrl": "張りのある調和", "neut": "ゆるやかな均衡"}, "headlines": ["二人の温度がぐっと上がるケミ！", "惹かれ合いが互いを呼び戻す仲", "ゆっくり温めるほど熱くなるケミ", "知るほど新しい魅力が見えてくる仲"], "summary": "あなたの日干 {dmA}（{elA}）× 相手の日干 {dmB}（{elB}）——{relWord}で巡り合い、ケミ指数は{score}点です。", "tempFmt": "{lo}°C〜{hi}°C", "powerFmt": "相手 {p}%・わたし {m}%", "pctFmt": "{n}%", "emptyHeadline": "二人のケミが気になりますか？", "emptyHint": "自分の生年月日と相手の生年月日を入力すると、惹かれ温度・主導権・駆け引きテンションまで一目でわかります。", "pointNames": ["ときめき温度の質", "主導権の流れ", "駆け引き・キープの流れ"], "tempDescs": ["惹かれ温度がほとんど沸騰寸前。目が合うだけで空気が熱くなるケミです！", "熱い関心が行き来しています。もう一押しすれば関係の温度が一段上がります。", "炭火のような惹かれがゆっくり広がり中。急がないほど長く燃え続けます。"], "powerDescs": {"partner": "相手が一歩先にリードしている構図です。返信を少し遅らせると主導権がこちらへ傾きます。", "me": "あなたが盤面を動かしている構図です。先走らず一呼吸置くと相手がもっと近づいてきます。", "even": "50対50の張り合う局面です。先に笑ったほうが雰囲気を手にします。"}, "tensionDescs": ["駆け引きテンションが最高潮。返信のタイミング一つで関係の向きが変わります。", "ほどよく張り詰めた緊張感が流れています。押して引くリズムが今いちばん楽しい時です。", "穏やかでゆったりしたテンションです。冗談めいたひと言で温度を少し上げてみましょう。"]}, "spicySitTitle": "今の二人の状況", "spicySitAria": "状況を選択", "spicySit": {"situationship": {"short": "曖昧・キープ", "full": "曖昧 · キープ", "ico": "🎣"}, "pushpull": {"short": "押し引き・倦怠期", "full": "押し引き · 倦怠期", "ico": "🔄"}, "latenight": {"short": "深夜連絡・未練", "full": "深夜連絡 · 未練", "ico": "🌙"}, "danger": {"short": "危険な惹かれ", "full": "危険な惹かれ", "ico": "⚡"}}, "spicyScoreAria": "辛口・現実診断スコアカード", "spicyScoreHeading": "🌶️ 辛口・現実診断スコアカード", "spicyScoreSitPrefix": "状況", "spicyTempLabel": "🔥 ときめき温度", "spicyPowerLabel": "👑 主導権バランス", "spicyBaitLabel": "🎣 駆け引き・キープ指数", "spicyFlagLabel": "🚩 危険信号（Red Flag）", "spicyPowerMe": "私がリード", "spicyPowerThem": "相手がリード", "spicyPowerFmt": "私がリード {m}% : {t}% 相手がリード", "spicyTempFmt": "{lo}°C〜{hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "安心 GREEN", "spicyFlagYellow": "注意 YELLOW", "spicyFlagRed": "危険 RED", "spicyVerdictTag": "辛口判定", "spicyRedTitle": "🚩 見逃すと後悔する危険信号", "spicyScriptTitle": "💬 今すぐ使えるひと言", "spicyAdviceTitle": "🧾 直球ファクトチェック", "spicyReality": {"situationship": {"verdicts": ["正直に言うと——今の相手は気持ちより『楽なケミ』に寄りかかってます。", "このケミ、相手には余裕で、あなたには宿題。五行が語るキープの水は浅いです。", "相手の四柱は『近い関係』までしか開いていません。その次の枠はまだ空いたままです。"], "flags": ["相手の温かさが宙に浮いています——返信は早いのに約束はいつも『また今度』。", "あなたの日干が相手を支える関係——尽くすほど相手は楽になるだけです。", "二人の間に『確信』の気が空いています——好きとは言いやすいのに、名前を付けるのは苦手なようです。"], "scripts": ["私はこれを軽く流せる関係だとは思ってない。あなたはどこまで考えてる？", "週末空いてる？ちゃんと話がしたい。"], "lens": "曖昧のレンズで見直すと、相手の四柱は『確信』より『物色』に近いです。温かさはあるけれど、それをあなたのほうへ動かす気配はまだありません。", "advice": "相手の曖昧な好意を読み解くのに時間を使いすぎないで。結論を求める前に、自分が望む関係の名前を先に決めておきましょう。"}, "pushpull": {"verdicts": ["押して引くのが楽しいのは相手で、ヤキモキしてるのはあなただけです。", "倦怠期の温度は冷めたのではなく、『慣れ』が五行を少し押さえただけです。", "返信速度ではなく態度が答え。今の相手は楽なほうを選んでいます。"], "flags": ["相手の日干は楽な位置にだけ留まっています——あなたが動かなければ動かないケミはすでに片側通行です。", "あなたの五行が注ぐだけ、相手の五行はじっとしています——気の傾きが一方に寄りすぎです。", "不満を言うと『またその話』——疲れているのはケミではなく会話のほうです。"], "scripts": ["最近の私たち、前みたいじゃない。私は正直に話すほうがいい。", "駆け引きはもういい。私は好きなら好きって言う人だから。"], "lens": "倦怠期のレンズで見直すと、四柱は『終わり』ではなく『調整』を指しています。ただし調整は一人でやるものではなく、二人でやるものです。", "advice": "駆け引きのリズムを自分で作ろうとしないで。一度は正直に、一度は静かに距離を置いて、相手がどう動くか見てみましょう。"}, "latenight": {"verdicts": ["その深夜の連絡、未練が半分で退屈が半分です。", "深夜の『寝てる？』は気持ちではなく、時間帯が作った勇気です。", "相手が探しているのがあなたかもしれない。でも今は『ひとりの夜』の可能性のほうが大きいです。"], "flags": ["相手の水の気は夜にだけ満ちます——昼に見ると急にしぼむケミは本気ではありません。", "過去の思い出ばかり持ち出す——過去だけでつながる四柱に未来はありません。", "昼に送ると妙に遅い返信——その速さが相手の本音です。"], "scripts": ["その質問は昼に答えるね。寝てから話そう。", "深夜の連絡は嬉しいけど、昼間にもしてほしいな。"], "lens": "夜のレンズで見直すと、二人の四柱には『未練』と『慣れ』が半分ずつ混ざっています。未練が本物なら、昼にも現れるはずです。", "advice": "深夜二時の本音は、朝八時にもう一度聞いてみて。それでも同じ言葉なら本音、消えるならただの夜です。"}, "danger": {"verdicts": ["この惹かれ、ときめきではなく危ないからこそ強く引っ張るんです。", "相手の魅力は本物。でも今あなたがハマっているのは『速さ』のほうです。", "危険な惹かれほど最初の警告音は小さく鳴る——今、その音を越えてしまいました。"], "flags": ["一緒にいるより離れているときのほうが不安なら、それは愛ではなく依存です。", "相手の予定や人間関係を知るほど、あなたの私生活が少しずつ縮んでいます。", "二人の四柱に強い沖の気がかかっています——確認・疑い・なだめで一週間が終わります。"], "scripts": ["この関係、ゆっくり進めたい。ペースは私が決める。", "不安にさせる連絡には、返信を少し遅らせるね。"], "lens": "『危険』のレンズで見直すと、二人の四柱の沖の気が『止まれ』のサインを出しています。今必要なのはもっと大きなときめきではなく、安全な距離です。", "advice": "惹かれが強いほど、自分の毎日が健康になっていくかを見て。不安・確認・なだめが繰り返されるなら、その関係には一旦休符が必要です。"}}}, "zh": {"spicyChemTitle": "🌶️ 辛辣曖昧合盤", "spicyChemSub": "直球現實診斷・紅旗警訊・溫度與主導權圖表・4 種狀況", "spicyChemTag": "HOT", "chemHeading": "🌶️ 辛辣曖昧合盤 · 我們的溫度是多少？", "chemMeta": "⭐ 1顆星 商品預覽", "chemMeTitle": "我的資料", "chemPartnerTitle": "對方資料", "chemBirthLabel": "出生日期（陽曆）", "chemHourLabel": "出生時間", "chemCalcBtn": "看曖昧合盤", "chemResultTitle": "合盤解析", "chemScoreUnit": "曖昧指數", "chemMeterAria": "曖昧心理指標", "chemTempLabel": "吸引力溫度", "chemPowerLabel": "主導權平衡", "chemTensionLabel": "拉鋸張力", "chemPointsTitle": "曖昧合盤 3 大重點", "chemToastPick": "請先輸入雙方的出生日期", "chemToastSaved": "曖昧合盤已更新！", "pageTitle": "辛辣曖昧合盤 · ⭐ 1顆星", "shareTitle": "星辰八字 · 辛辣曖昧合盤", "shareText": "我們的曖昧指數 {score} 分 — {headline}", "datePlaceholder": "YYYY-MM-DD（例：1990-05-15）", "dateErrInvalid": "請輸入正確日期（例：1990-05-15 · 1900～2035 年）", "footerGuide": "八字指南", "spicyNoticeBadge": "建議年滿 19 歲", "spicyNoticeTitle": "🌶️ 辛辣曖昧合盤提醒", "spicyNoticeBody": "本內容以直球實話、紅旗警訊與現實直球診斷解析戀愛心理，建議年滿 19 歲閱讀。不含露骨或成人內容。", "spicyNoticeCancel": "返回", "spicyNoticeOk": "確認並繼續", "chem": {"relWords": {"gen": "相生", "same": "同氣", "ctrl": "帶張力的調和", "neut": "輕鬆的平衡"}, "headlines": ["你們的溫度正快速升溫！", "這股吸引力總是互相呼喚", "慢慢加熱會更燙的曖昧", "越了解越發現新魅力的關係"], "summary": "我的日主 {dmA}（{elA}）× 對方的日主 {dmB}（{elB}）——以{relWord}相遇，曖昧指數 {score} 分。", "tempFmt": "{lo}°C～{hi}°C", "powerFmt": "對方 {p}% · 我 {m}%", "pctFmt": "{n}%", "emptyHeadline": "想知道你們的曖昧指數嗎？", "emptyHint": "輸入雙方出生日期，就能一眼看見吸引力溫度、主導權平衡與拉鋸張力。", "pointNames": ["心動溫度的質地", "主導權流向", "拉扯・備胎的流向"], "tempDescs": ["吸引力溫度幾乎快要沸騰。光是對上眼，空氣就整個熱起來！", "熱切的關注正在你來我往。再推一把，關係溫度就會更高。", "像炭火般的吸引力正慢慢擴散。越不著急，燒得越久。"], "powerDescs": {"partner": "對方領先一步主導局勢。回應稍微慢半拍，主導權就會滑向你這邊。", "me": "是你正在帶動局面。別衝太快，留一拍給對方，對方反而更靠近。", "even": "五五波的拉鋸局面。先笑的人就能掌握氣氛。"}, "tensionDescs": ["拉鋸張力來到最高點。一次回應的時機就能改變關係方向。", "恰到好處的緊張感正在流動。一推一拉的節奏現在正有趣。", "氣氛輕鬆舒展。用一句俏皮話把溫度稍微調高看看吧。"]}, "spicySitTitle": "現在的我們是什麼狀況？", "spicySitAria": "選擇狀況", "spicySit": {"situationship": {"short": "曖昧・備胎", "full": "曖昧 · 備胎", "ico": "🎣"}, "pushpull": {"short": "拉扯・冷淡期", "full": "拉扯 · 冷淡期", "ico": "🔄"}, "latenight": {"short": "深夜訊息・餘情", "full": "深夜訊息 · 餘情", "ico": "🌙"}, "danger": {"short": "危險的吸引", "full": "危險的吸引", "ico": "⚡"}}, "spicyScoreAria": "辛辣現實診斷評分卡", "spicyScoreHeading": "🌶️ 辛辣現實診斷評分卡", "spicyScoreSitPrefix": "狀況", "spicyTempLabel": "🔥 心動溫度", "spicyPowerLabel": "👑 主導權平衡", "spicyBaitLabel": "🎣 拉扯・備胎指數", "spicyFlagLabel": "🚩 危險信號（Red Flag）", "spicyPowerMe": "我主導", "spicyPowerThem": "對方主導", "spicyPowerFmt": "我主導 {m}% : {t}% 對方主導", "spicyTempFmt": "{lo}°C～{hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "安心 GREEN", "spicyFlagYellow": "注意 YELLOW", "spicyFlagRed": "危險 RED", "spicyVerdictTag": "辛辣判定", "spicyRedTitle": "🚩 錯過會後悔的危險信號", "spicyScriptTitle": "💬 現在就能派上用場的一句話", "spicyAdviceTitle": "🧾 直球現實建議", "spicyReality": {"situationship": {"verdicts": ["老實說——現在對方靠的是『輕鬆的默契』，比對你的心意還多一點。", "這段曖昧對對方是輕鬆，對你是功課。五行說的備胎水很淺。", "對方的八字只開到『很靠近的關係』，下一格還空著。"], "flags": ["對方的溫度飄在空中，沒有朝你過來——回得快，約會卻總是『下次』。", "你的日主一直在生扶對方——你越照顧，對方越只是舒服。", "兩人之間少了『確定』的氣——說喜歡很容易，給名字卻很難。"], "scripts": ["我沒有把這段當隨便。你到底想到哪一步？", "這週末有空嗎？我想好好談談我們。"], "lens": "用曖昧的視角再看，對方的八字更接近『觀望』而不是『確定』。有溫度，但沒有把溫度移向你這邊的打算。", "advice": "別再花時間解讀對方模糊的好感。在要求一個名分之前，先決定你自己想要什麼樣的關係。"}, "pushpull": {"verdicts": ["推拉好玩的是對方，懸著心的只有你。", "冷淡期的降溫不是熄滅，只是『習慣』暫時壓住五行。", "答案不是回訊息的速度，而是態度。現在對方挑了輕鬆的那邊。"], "flags": ["對方的日主只停在舒服的位置——你不動就不動的默契，早就只剩單向。", "你的五行一直往外灌，對方的五行卻靜止不動——能量歪得太過頭。", "說出委屈就變成『又來了』——累的不是曖昧，是對話。"], "scripts": ["最近我們不太像以前了，我覺得坦白說比較好。", "拉扯很累。我是喜歡就會直接說的人。"], "lens": "用冷淡期的視角再看，八字說的不是『結束』而是『調整』。但調整需要兩個人一起做，不是一個人。", "advice": "別急著自己主導推拉的節奏。先誠實一次，再安靜退一步，看看對方怎麼做。"}, "latenight": {"verdicts": ["那通深夜訊息，一半是想你，一半是無聊。", "半夜的『睡了嗎』不是心意，是時間給的勇氣。", "對方找的可能是你，但現在更可能是『一個人的夜』。"], "flags": ["對方的水氣只在夜裡漲潮——白天一看就退潮的曖昧不是真心。", "只提回憶、不提約見——只跟過去連著的八字沒有未來。", "白天回得莫名很慢——那個速度就是對方的真心。"], "scripts": ["那個問題我白天再回你。睡一覺再聊。", "你深夜找我很開心，白天也這樣就好了。"], "lens": "用深夜的視角再看，兩個八字裡『想你』和『習慣』各佔一半。想念如果是真的，白天也會出現。", "advice": "凌晨兩點的真話，早上八點再問一次。答案一樣就是真心，消失的就只是夜色。"}, "danger": {"verdicts": ["這股吸引不是因為心動才拉扯，是因為危險才拉得更緊。", "對方的魅力是真的，但你現在上頭的是『速度』。", "越危險的吸引，第一聲警報越輕——而你剛剛走過去了。"], "flags": ["分開時比在一起時更不安，那不是愛，是成癮。", "越了解對方的行程和人際，你自己的生活就越來越小。", "兩個人的八字沖氣很重——確認、懷疑、安撫佔滿一整週。"], "scripts": ["這段關係我想慢慢來。速度我來定。", "會讓我焦慮的訊息，我會晚一點再回。"], "lens": "用『危險』的視角再看，兩個八字的沖氣正舉起『停』的牌子。現在需要的不是更大的心動，而是安全的距離。", "advice": "吸引越強，越要先看你的日子有沒有變得更健康。如果不安、確認、安撫一直重複，這段關係需要一個休止符。"}}}};
   Object.keys(CHEM_I18N).forEach(lang => {
     const ex = CHEM_I18N[lang];
     const base = I18N[lang];
@@ -7288,6 +7360,67 @@ input.date-text[aria-invalid="true"] {
     const mx = Math.max.apply(null, ELEMENTS.map(e => chart.counts[e]));
     return n + mx;
   }
+  const SPICY_SITS = ["situationship", "pushpull", "latenight", "danger"];
+  let spicySituation = "situationship";
+  const SPICY_BIAS = {
+    situationship: { temp: 0, them: 8, bait: 16, flag: 6 },
+    pushpull: { temp: 2, them: 4, bait: 14, flag: 9 },
+    latenight: { temp: 7, them: 6, bait: 6, flag: 10 },
+    danger: { temp: 11, them: 10, bait: 3, flag: 24 }
+  };
+  function spicySitValid(s) { return SPICY_SITS.indexOf(s) !== -1 ? s : "situationship"; }
+  function renderSpicySitTabs() {
+    const t = T();
+    const box = document.getElementById("spicySitTabs");
+    if (!box) return;
+    const sits = t.spicySit || {};
+    const cur = spicySitValid(spicySituation);
+    const title = document.getElementById("spicySitTitle");
+    if (title) title.textContent = t.spicySitTitle || "";
+    box.setAttribute("aria-label", t.spicySitAria || "");
+    box.innerHTML = SPICY_SITS.map(function (s) {
+      const it = sits[s] || { short: s, ico: "" };
+      const on = s === cur;
+      return '<button class="spicy-sit-tab" type="button" role="tab" data-sit="' + s + '" aria-selected="' + (on ? "true" : "false") + '" tabindex="' + (on ? "0" : "-1") + '"><span class="sst-ico" aria-hidden="true">' + (it.ico || "") + '</span><span class="sst-t">' + vaultEsc(it.short || s) + '</span></button>';
+    }).join("");
+  }
+  function chemReality(r) {
+    const sit = spicySitValid(spicySituation);
+    const b = SPICY_BIAS[sit] || SPICY_BIAS.situationship;
+    const h = seedHash(r.seedA, r.seedB, 913);
+    const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+    const lo = clamp(r.lo + b.temp, 36, 90);
+    const hi = clamp(r.hi + b.temp, lo + 6, 99);
+    const pShare = clamp(r.pShare + b.them, 20, 80);
+    const mShare = 100 - pShare;
+    const bait = clamp(Math.round(r.tension * 0.72) + b.bait + ((h >> 3) % 9) - 4, 0, 99);
+    const flag = clamp(Math.round((99 - r.score) * 1.15) + b.flag + ((h >> 2) % 9) - 4, 0, 99);
+    const flagTier = flag >= 70 ? "red" : flag >= 45 ? "yellow" : "green";
+    const tr = ((T().spicyReality || {})[sit]) || { verdicts: [""], flags: [], scripts: [""], lens: "", advice: "" };
+    const vIdx = (h + r.tier + (flagTier === "red" ? 1 : flagTier === "green" ? 2 : 0)) % tr.verdicts.length;
+    const verdict = tr.verdicts[vIdx] || "";
+    const flags = (tr.flags || []).slice(0, flagTier === "green" ? 2 : 3);
+    const scripts = tr.scripts || [""];
+    const script = scripts[h % scripts.length] || "";
+    return { sit: sit, lo: lo, hi: hi, pShare: pShare, mShare: mShare, bait: bait, flag: flag, flagTier: flagTier, verdict: verdict, flags: flags, script: script, lens: tr.lens || "", advice: tr.advice || "" };
+  }
+  function chemScoreCardHTML(v) {
+    const t = T();
+    const sitInfo = (t.spicySit || {})[v.sit] || {};
+    const flagLabel = v.flagTier === "red" ? t.spicyFlagRed : v.flagTier === "yellow" ? t.spicyFlagYellow : t.spicyFlagGreen;
+    const tempStr = fmt(t.spicyTempFmt, { lo: v.lo, hi: v.hi });
+    const powerStr = fmt(t.spicyPowerFmt, { m: v.mShare, t: v.pShare });
+    const baitStr = fmt(t.spicyPctFmt, { n: v.bait });
+    const flagStr = fmt(t.spicyPctFmt, { n: v.flag });
+    const tempPct = Math.max(4, Math.min(100, Math.round(((v.hi - 36) / 63) * 100)));
+    const sitTxt = (t.spicyScoreSitPrefix || "") + " · " + (sitInfo.full || "");
+    return '<div class="sc-head"><span class="sc-kick">' + vaultEsc(t.spicyScoreHeading) + '</span><span class="sc-sit">' + vaultEsc(sitTxt) + '</span></div>' +
+      '<div class="sc-row sc-temp"><div class="sc-top"><span class="sc-k">' + vaultEsc(t.spicyTempLabel) + '</span><span class="sc-v" id="chemTemp" data-hi="' + v.hi + '">' + vaultEsc(tempStr) + '</span></div><div class="sc-bar"><span style="width:' + tempPct + '%"></span></div></div>' +
+      '<div class="sc-row sc-power"><div class="sc-top"><span class="sc-k">' + vaultEsc(t.spicyPowerLabel) + '</span><span class="sc-v" id="chemPower">' + vaultEsc(powerStr) + '</span></div><div class="sc-dual" role="img" aria-label="' + vaultEsc(powerStr) + '"><span class="me" style="width:' + v.mShare + '%"></span><span class="them" style="width:' + v.pShare + '%"></span></div><div class="sc-legend"><span>👑 ' + vaultEsc(t.spicyPowerMe) + ' ' + v.mShare + '%</span><span>' + vaultEsc(t.spicyPowerThem) + ' ' + v.pShare + '%</span></div></div>' +
+      '<div class="sc-row sc-bait"><div class="sc-top"><span class="sc-k">' + vaultEsc(t.spicyBaitLabel) + '</span><span class="sc-v" id="chemBait">' + vaultEsc(baitStr) + '</span></div><div class="sc-bar"><span style="width:' + v.bait + '%"></span></div></div>' +
+      '<div class="sc-row sc-flag flag-' + v.flagTier + '"><div class="sc-top"><span class="sc-k">' + vaultEsc(t.spicyFlagLabel) + '</span><span class="sc-v" id="chemFlag" data-tier="' + v.flagTier + '">' + vaultEsc(flagStr) + '</span><span class="sc-badge">' + vaultEsc(flagLabel) + '</span></div><div class="sc-bar"><span style="width:' + v.flag + '%"></span></div></div>' +
+      '<div class="sc-verdict"><span class="sc-verdict-tag">' + vaultEsc(t.spicyVerdictTag) + '</span><p class="sc-verdict-text" id="chemHeadline">' + vaultEsc(v.verdict) + '</p></div>';
+  }
   function chemCompute(myDate, myHour, pDate, pHour) {
     const city = getVal("saju_city");
     const useTst = getVal("saju_use_tst") !== "0";
@@ -7351,6 +7484,7 @@ input.date-text[aria-invalid="true"] {
   function renderChem() {
     const t = T();
     const c = t.chem;
+    renderSpicySitTabs();
     syncChemForm(false);
     const dEl = document.getElementById("chemMyDate");
     const hEl = document.getElementById("chemMyHour");
@@ -7361,55 +7495,70 @@ input.date-text[aria-invalid="true"] {
     const myDate = parseDateText(dEl ? dEl.value : "");
     const pDate = parseDateText(pdEl ? pdEl.value : "");
     const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    const headEl = document.getElementById("chemHeadline");
     const sumEl = document.getElementById("chemSummary");
     const ptsEl = document.getElementById("chemPoints");
     const pairEl = document.getElementById("chemPairTag");
+    const cardEl = document.getElementById("chemScoreCard");
+    const factEl = document.getElementById("chemFactCard");
 
     if (!myDate || !pDate) {
       setText("chemScore", "-");
-      setText("chemTemp", "-");
-      setText("chemPower", "-");
-      setText("chemTension", "-");
       if (pairEl) pairEl.textContent = "";
-      if (headEl) headEl.textContent = c.emptyHeadline;
       if (sumEl) sumEl.textContent = c.emptyHint;
       if (ptsEl) ptsEl.innerHTML = "";
+      if (cardEl) { cardEl.hidden = true; cardEl.innerHTML = ""; }
+      if (factEl) factEl.hidden = true;
       state.chemScore = 0;
       state.chemHeadline = "";
+      state.chemReality = null;
       return;
     }
 
     const r = chemCompute(myDate, hEl ? hEl.value : "", pDate, phEl ? phEl.value : "");
-    const tempStr = fmt(c.tempFmt, { lo: r.lo, hi: r.hi });
-    const powerStr = fmt(c.powerFmt, { p: r.pShare, m: r.mShare });
-    const tensionStr = fmt(c.pctFmt, { n: r.tension });
-    const headline = c.headlines[r.tier];
+    const sr = chemReality(r);
+    const tempStr = fmt(c.tempFmt, { lo: sr.lo, hi: sr.hi });
+    const powerStr = fmt(c.powerFmt, { p: sr.pShare, m: sr.mShare });
+    const baitStr = fmt(c.pctFmt, { n: sr.bait });
     const summary = fmt(c.summary, {
       dmA: t.stems[r.a.day.stem], elA: t.elNames[r.elA],
       dmB: t.stems[r.b.day.stem], elB: t.elNames[r.elB],
       relWord: c.relWords[r.relKey] || c.relWords.neut,
       score: r.score
-    });
+    }) + (sr.lens ? " " + sr.lens : "");
     setText("chemScore", String(r.score));
-    if (headEl) headEl.textContent = headline;
     if (sumEl) sumEl.textContent = summary;
     if (pairEl) pairEl.textContent = zodiacTag(r.a.year.branch) + " × " + zodiacTag(r.b.year.branch);
-    setText("chemTemp", tempStr);
-    setText("chemPower", powerStr);
-    setText("chemTension", tensionStr);
+    if (cardEl) {
+      cardEl.innerHTML = chemScoreCardHTML(sr);
+      cardEl.setAttribute("data-sit", sr.sit);
+      cardEl.setAttribute("data-tier", sr.flagTier);
+      cardEl.hidden = false;
+    }
+    if (factEl) {
+      factEl.hidden = false;
+      const advEl = document.getElementById("chemAdvice");
+      if (advEl) advEl.textContent = sr.advice;
+      const flEl = document.getElementById("chemFlags");
+      if (flEl) flEl.innerHTML = sr.flags.map((x) => `<li>${vaultEsc(x)}</li>`).join("");
+      const scEl = document.getElementById("chemScript");
+      if (scEl) scEl.textContent = "“" + sr.script + "”";
+    }
     if (ptsEl) {
+      const tempTier = sr.hi >= 84 ? 0 : sr.hi >= 72 ? 1 : 2;
+      const tensionTier = sr.bait >= 75 ? 0 : sr.bait >= 50 ? 1 : 2;
+      const powerKey = sr.pShare >= 53 ? "partner" : sr.pShare <= 47 ? "me" : "even";
       const rows = [
-        [c.pointNames[0], tempStr, c.tempDescs[r.tempTier]],
-        [c.pointNames[1], powerStr, c.powerDescs[r.powerKey]],
-        [c.pointNames[2], tensionStr, c.tensionDescs[r.tensionTier]]
+        [c.pointNames[0], tempStr, c.tempDescs[tempTier]],
+        [c.pointNames[1], powerStr, c.powerDescs[powerKey]],
+        [c.pointNames[2], baitStr, c.tensionDescs[tensionTier]]
       ];
       ptsEl.innerHTML = rows.map(([n, v, desc]) =>
         `<div class="cat-row"><div class="cat-top"><span class="cat-name">${n}</span><span class="cat-score">${v}</span></div><div class="cat-desc">${desc}</div></div>`
       ).join("");
     }
     state.chemScore = r.score;
-    state.chemHeadline = headline;
+    state.chemHeadline = sr.verdict;
+    state.chemReality = { sit: sr.sit, lo: sr.lo, hi: sr.hi, mShare: sr.mShare, pShare: sr.pShare, bait: sr.bait, flag: sr.flag, flagTier: sr.flagTier };
     try {
       const _cx = r.a.counts;
       const _mx = ELEMENTS.reduce((x, e) => (_cx[e] > _cx[x] ? e : x), ELEMENTS[0]);
@@ -7423,6 +7572,16 @@ input.date-text[aria-invalid="true"] {
       } });
     } catch (e) {}
     renderUpsellCorners();
+  }
+  const spicySitTabsEl = document.getElementById("spicySitTabs");
+  if (spicySitTabsEl) {
+    spicySitTabsEl.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest(".spicy-sit-tab") : null;
+      if (!b) return;
+      spicySituation = spicySitValid(b.getAttribute("data-sit"));
+      renderSpicySitTabs();
+      if (activePageName() === "spicychem") renderChem();
+    });
   }
   document.getElementById("chemCalcBtn")?.addEventListener("click", () => {
     const t = T();
@@ -8620,6 +8779,17 @@ function renderUpsellCorners() {
           }
           if (pName || petObj.element) data.pet = petObj;
         } catch (e) {}
+      }
+      if (topic === "spicychem") {
+        const sit = spicySitValid(spicySituation);
+        const sitInfo = (T().spicySit && T().spicySit[sit]) || {};
+        data.spicySituation = sit;
+        data.spicySituationLabel = sitInfo.full || sit;
+        if (state.chemHeadline) data.spicyVerdict = state.chemHeadline;
+        if (state.chemReality) {
+          const cr = state.chemReality;
+          data.spicyMetrics = { temp: cr.lo + "°C ~ " + cr.hi + "°C", meShare: cr.mShare, themShare: cr.pShare, bait: cr.bait, redFlag: cr.flag, redFlagLevel: cr.flagTier };
+        }
       }
       return data;
     } catch (e) { return null; }
