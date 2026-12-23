@@ -2655,6 +2655,32 @@ input.date-text[aria-invalid="true"] {
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
 
+/* ===== ✨ 맞춤 AI 풀이 (Gemini Edge Function) — 1,900원 심층 분석 시트 ===== */
+.up-ai-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 2px 0 4px; padding: 6px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #F3ECFF, #FFF3E6);
+  border: 1px solid rgba(138, 102, 194, 0.24);
+  font-size: 12px; font-weight: 800; color: #6B47A6;
+  animation: upAiPulse 1.4s ease-in-out infinite;
+}
+@keyframes upAiPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .up-ai-chip { animation: none; } }
+.up-ai-sec {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF6FF 100%);
+  border-color: rgba(138, 102, 194, 0.26);
+}
+.up-ai-badge {
+  display: inline-block; margin-left: 2px; padding: 2px 8px; border-radius: 999px;
+  background: #F1EAFF; color: #6B47A6; font-size: 10.5px; font-weight: 800; vertical-align: middle; white-space: nowrap;
+}
+.up-ai-body { margin: 6px 0 0; font-size: 13px; line-height: 1.72; color: var(--up-ink); white-space: pre-line; word-break: keep-all; }
+.up-ai-advice-title { margin: 11px 0 6px; font-size: 12px; font-weight: 800; color: #6B47A6; }
+.up-ai-advice { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.up-ai-advice li { position: relative; padding-left: 20px; font-size: 13px; line-height: 1.6; color: var(--up-ink); word-break: keep-all; }
+.up-ai-advice li::before { content: "✦"; position: absolute; left: 2px; top: 0; color: #A77BD6; font-size: 11px; }
+.up-ai-closing { margin: 0 0 14px; padding: 0 4px; font-size: 13px; line-height: 1.68; color: #5A4C70; font-weight: 700; word-break: keep-all; }
+
 /* saju panel snapshots sit on the warm pastel paper surface */
 .vault-snap.is-panel { background: #FFF8F2; border: 1px solid rgba(145, 110, 82, 0.10); }
 </style>
@@ -4085,6 +4111,7 @@ input.date-text[aria-invalid="true"] {
         <p>현재 별도의 광고 쿠키나 이용자 추적 도구는 사용하지 않습니다.</p>
         <h3>5. 제3자 제공 및 위탁</h3>
         <p>현재 외부 서버 전송이나 제3자 제공은 없습니다. 향후 SNS 간편 로그인이나 유료 결제(990원 등)가 도입될 때에는, 그 전에 필요한 개인정보 처리 내용과 제공 범위를 이 페이지와 본 방침에 먼저 안내하고 동의를 받습니다.</p>
+        <p><strong>AI 맞춤 문장 생성(처리위탁·국외이전)</strong>: 심층 풀이의 맞춤 문장을 만들기 위해 생년월일·출생시간·성별·도시, 뽑은 타로 카드, 입력한 질문을 Google LLC의 Gemini API로 HTTPS 전송합니다(이전 국가: 미국 등 Google 데이터센터 소재 국가, 목적: 맞춤 문장 생성). 회사는 전송 값을 별도로 보관하지 않으며, Google API 약관에 따라 처리됩니다. AI 맞춤 문장 기능을 쓰지 않거나 전송에 실패하면 해당 정보는 전송되지 않고 기본 풀이가 제공됩니다.</p>
         <h3>6. 문의처</h3>
         <p>개인정보 관련 문의는 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>으로 받습니다.</p>
         <h3>7. 변경 고지</h3>
@@ -4414,6 +4441,7 @@ input.date-text[aria-invalid="true"] {
         <p>We currently use no advertising cookies and no user tracking tools.</p>
         <h3>5. Third-party sharing</h3>
         <p>No data is currently sent to external servers or shared with third parties. If social sign-in or paid payments (e.g. $0.99) are introduced later, we will first describe the personal information involved and its scope on this page and in this policy, and obtain your consent beforehand.</p>
+        <p><strong>AI-personalized text (processing entrustment · overseas transfer)</strong>: To generate personalized deep-reading text, we send your birth date, birth time, gender, city, drawn tarot cards and any question you typed to Google LLC's Gemini API over HTTPS (destination: Google data centers in the US and other countries; purpose: generating personalized text). We do not store the transmitted values separately; they are processed under Google's API terms. If you do not use the AI feature, or the request fails, nothing is sent and the standard reading is shown.</p>
         <h3>6. Contact</h3>
         <p>For privacy questions, email <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>.</p>
         <h3>7. Changes</h3>
@@ -4743,6 +4771,7 @@ input.date-text[aria-invalid="true"] {
         <p>現在、広告クッキーや利用者追跡ツールは使用していません。</p>
         <h3>5. 第三者提供</h3>
         <p>現在、外部サーバーへの送信や第三者提供はありません。今後SNSログインや有料決済（100円など）を導入する際は、その前に必要な個人情報の取り扱いと提供範囲を本ページおよび本ポリシーでお知らせし、同意を得ます。</p>
+        <p><strong>AI個別文章の生成（業務委託・国外移転）</strong>：深層リーディングの個別文章を生成するため、生年月日・出生時刻・性別・都市、引いたタロットカード、入力した質問を Google LLC の Gemini API へ HTTPS で送信します（移転先：米国など Google のデータセンター所在国、目的：個別文章の生成）。当社は送信値を別途保管せず、Google の API 規約に従って処理されます。AI機能を使わない場合や送信に失敗した場合は送信されず、通常の読み解きが表示されます。</p>
         <h3>6. お問い合わせ</h3>
         <p>個人情報に関するお問い合わせは <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> までお寄せください。</p>
         <h3>7. 変更の告知</h3>
@@ -5072,6 +5101,7 @@ input.date-text[aria-invalid="true"] {
         <p>目前未使用任何廣告 Cookie 或使用者追蹤工具。</p>
         <h3>5. 第三方提供</h3>
         <p>目前沒有外部伺服器傳輸或第三方提供。日後若導入社群快速登入或付費付款（如 NT$30），將在導入前先於本頁面與本政策說明所需的個人資料處理內容與提供範圍，並取得您的同意。</p>
+        <p><strong>AI 專屬文章生成（委託處理・跨境傳輸）</strong>：為生成深度解讀的專屬文章，會將出生日期・出生時間・性別・城市、抽出的塔羅牌與您輸入的問題，透過 HTTPS 傳送至 Google LLC 的 Gemini API（傳輸地區：美國等 Google 資料中心所在國家；目的：生成專屬文章）。本公司不另行保存傳送內容，並依 Google API 條款處理。若不使用 AI 功能或傳送失敗，該資訊不會被傳送，將顯示一般解讀。</p>
         <h3>6. 聯絡方式</h3>
         <p>個人資料相關問題請寄 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>。</p>
         <h3>7. 政策變更</h3>
@@ -8295,6 +8325,7 @@ function upSheetHTML(topicKey, tier, seed, score, ctx) {
       upChipsHTML(ctx.basis) +
       '<p class="up-why-text">' + c.whyText + '</p>' +
     '</section>';
+    h += '<div class="up-ai-mount" id="upsellAiMount"></div>';
 
     h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">⏳</span>' + u.secPeriods + '</h3>' +
       c.periods.map((x, i) =>
@@ -8463,6 +8494,151 @@ function renderUpsellCorners() {
   });
 }
 
+/* ===== ✨ 맞춤 AI 풀이 (Gemini Edge Function) — 실패·오프라인·타임아웃이면 조용히 기본 풀이 유지 ===== */
+  const AI_UI = {
+    ko: { loading: "맞춤 AI 풀이 다듬는 중...", badge: "맞춤 AI", advice: "바로 해볼 수 있는 3가지" },
+    en: { loading: "Refining your personalized AI reading...", badge: "AI personalized", advice: "3 things you can do right now" },
+    ja: { loading: "あなた専用のAI鑑定を整えています...", badge: "AI個別鑑定", advice: "今すぐできる3つのこと" },
+    zh: { loading: "正在為您潤飾專屬 AI 解讀...", badge: "專屬 AI", advice: "現在就能做的 3 件事" }
+  };
+  function upAiT() { return AI_UI[curLang] || AI_UI.ko; }
+  function upAiEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function upAiParagraphs(text) {
+    return String(text || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  let upsAiSeq = 0;
+
+  function upsAiSajuData(topic, info) {
+    try {
+      const b = catBaseData();
+      const chart = b.chart;
+      const t = T();
+      const cityKey = (chart.city && chart.city.key) || getVal("saju_city") || "seoul";
+      const cityObj = chart.city || CITIES.find(function (c) { return c.key === cityKey; }) || CITIES[0];
+      const useTst = getVal("saju_use_tst") !== "0";
+      const hourVal = getVal("saju_birth_hour");
+      const mk = function (p) { return { stem: p.stem, branch: p.branch }; };
+      const data = {
+        birthDate: b.birthDate,
+        birthHour: (hourVal === null || hourVal === undefined) ? "" : String(hourVal),
+        gender: getVal("saju_gender") || "",
+        city: {
+          key: cityKey,
+          label: (t.cities && t.cities[cityKey] && (t.cities[cityKey].short || t.cities[cityKey].label)) || cityKey,
+          longitude: cityObj.lon,
+          trueSolarTime: !!useTst
+        },
+        pillars: { year: mk(chart.year), month: mk(chart.month), day: mk(chart.day) },
+        dayMaster: { stem: chart.day.stem, element: stemEl(chart.day.stem) },
+        elements: { WOOD: chart.counts.WOOD, FIRE: chart.counts.FIRE, EARTH: chart.counts.EARTH, METAL: chart.counts.METAL, WATER: chart.counts.WATER },
+        score: info && info.score ? info.score : 0
+      };
+      if (chart.hour) data.pillars.hour = mk(chart.hour);
+      if (chart.adj && Number.isFinite(Number(chart.adj.offsetMin))) data.city.offsetMin = Number(chart.adj.offsetMin);
+      if (topic === "match" || topic === "spicychem") {
+        let pDate = "", pHour = "";
+        if (topic === "spicychem") {
+          const cs = loadChemSaved();
+          pDate = cs.pDate || ""; pHour = cs.pHour || "";
+        } else {
+          pDate = getVal("saju_partner_date") || DEFAULTS.saju_partner_date;
+          pHour = getVal("saju_partner_hour") || "";
+        }
+        if (pDate) {
+          const pc = computeChart(pDate, pHour, useTst, cityKey);
+          data.partner = {
+            birthDate: pDate,
+            pillars: { year: mk(pc.year), month: mk(pc.month), day: mk(pc.day) },
+            dayMaster: { stem: pc.day.stem, element: stemEl(pc.day.stem) },
+            elements: { WOOD: pc.counts.WOOD, FIRE: pc.counts.FIRE, EARTH: pc.counts.EARTH, METAL: pc.counts.METAL, WATER: pc.counts.WATER }
+          };
+          if (pc.hour) data.partner.pillars.hour = mk(pc.hour);
+        }
+      }
+      if (topic === "pet") {
+        try {
+          const saved = loadPetSaved();
+          const pName = (saved && saved.name) || state.petName || "";
+          const petObj = { name: pName, type: (saved && saved.type) || "dog" };
+          if (saved && saved.date) {
+            const pc = computeChart(saved.date, "", false, cityKey);
+            petObj.element = stemEl(pc.day.stem);
+          }
+          if (pName || petObj.element) data.pet = petObj;
+        } catch (e) {}
+      }
+      return data;
+    } catch (e) { return null; }
+  }
+
+  function upsAiApply(reading, mount) {
+    const secs = (reading && Array.isArray(reading.sections)) ? reading.sections : [];
+    const ui = upAiT();
+    const find = function (id) { for (let i = 0; i < secs.length; i++) { if (secs[i] && secs[i].id === id) return secs[i]; } return null; };
+    const why = find("why");
+    const whyTextEl = document.querySelector("#upsellBody .up-why-text");
+    if (why && why.body && whyTextEl) {
+      whyTextEl.textContent = why.body;
+      const whyTitle = document.querySelector("#upsellBody .up-why-title");
+      if (whyTitle && !whyTitle.querySelector(".up-ai-badge")) {
+        const badge = document.createElement("span");
+        badge.className = "up-ai-badge";
+        badge.textContent = ui.badge;
+        whyTitle.appendChild(badge);
+      }
+    }
+    let html = "";
+    ["deep", "plan"].forEach(function (id) {
+      const s = find(id);
+      if (!s || !s.body) return;
+      const icon = id === "deep" ? "🔎" : "🧭";
+      const adviceHtml = (id === "plan" && Array.isArray(reading.advice) && reading.advice.length)
+        ? '<div class="up-ai-advice-title">' + upAiEsc(ui.advice) + '</div><ul class="up-ai-advice">' +
+          reading.advice.slice(0, 3).map(function (x) { return '<li>' + upAiEsc(x) + '</li>'; }).join("") + '</ul>'
+        : "";
+      html += '<section class="up-sec up-ai-sec" data-ai-sec="' + id + '">' +
+        '<h3 class="up-sec-title"><span class="up-ico" aria-hidden="true">' + icon + '</span><span>' + upAiEsc(s.title || "") + '</span></h3>' +
+        upAiParagraphs(s.body).map(function (p) { return '<p class="up-ai-body">' + upAiEsc(p) + '</p>'; }).join("") +
+        adviceHtml +
+      '</section>';
+    });
+    if (reading && reading.closing) html += '<p class="up-ai-closing">' + upAiEsc(reading.closing) + '</p>';
+    mount.innerHTML = html;
+  }
+
+  function upsAiEnhance(topic, info) {
+    const mount = document.getElementById("upsellAiMount");
+    if (!mount) return;
+    const seq = ++upsAiSeq;
+    mount.innerHTML = "";
+    const AI = (typeof window !== "undefined") ? window.BBSajuAI : null;
+    if (!AI || typeof AI.generate !== "function") return;
+    const data = upsAiSajuData(topic, info);
+    if (!data) return;
+    let payload;
+    try { payload = { app: "saju", tier: 2, lang: curLang, mode: topic, data: data }; } catch (e) { return; }
+    let cached = null;
+    try { if (typeof AI.getCached === "function") cached = AI.getCached(payload); } catch (e) { cached = null; }
+    if (cached && cached.ok && cached.reading) { upsAiApply(cached.reading, mount); return; }
+    const ui = upAiT();
+    mount.innerHTML = '<div class="up-ai-chip" role="status" aria-live="polite"><span aria-hidden="true">✨</span><span>' + upAiEsc(ui.loading) + '</span></div>';
+    Promise.resolve(AI.generate(payload)).then(function (res) {
+      if (seq !== upsAiSeq) return;
+      const m = document.getElementById("upsellAiMount");
+      if (!m) return;
+      if (!res || !res.ok || !res.reading) { m.innerHTML = ""; return; }
+      upsAiApply(res.reading, m);
+    }).catch(function () {
+      if (seq !== upsAiSeq) return;
+      const m = document.getElementById("upsellAiMount");
+      if (m) m.innerHTML = "";
+    });
+  }
+
 function upsOpenSheet(tier, topic, opts) {
   opts = opts || {};
   topic = UPS_TOPICS.indexOf(topic) !== -1 ? topic : "love";
@@ -8479,6 +8655,7 @@ function upsOpenSheet(tier, topic, opts) {
   if (body) body.innerHTML = upSheetHTML(topic, tier, info.seed, info.score, {
     headline: info.headline, extra: info.extra, brand: T().brand, domain: "bbsaju.com", basis: info.basis
   });
+  try { upsAiEnhance(topic, info); } catch (e) {}
   upsOpen = { tier: tier, topic: topic };
   sheetEl.classList.add("open");
   try { vaultOnUpsellShown(tier, topic, info); } catch (e) {}
@@ -8493,6 +8670,7 @@ function upsOpenSheet(tier, topic, opts) {
   }
 }
 function upsCloseSheet() {
+  upsAiSeq++;
   const sheetEl = upsSheetEl();
   if (sheetEl) sheetEl.classList.remove("open");
   upsOpen = { tier: 0, topic: "" };
@@ -9175,6 +9353,9 @@ renderUpsellCorners();
      Graceful fallback: if keys are placeholders OR the CDN is unreachable
      (e.g. offline Pickle mini-app), nothing changes and the preview UI stays. -->
 <script src="auth-client-patch.js"></script>
+
+<!-- ✨ Gemini AI 맞춤 문장 (Supabase Edge Function generate-reading) — 실패 시 조용히 기본 풀이로 폴백 -->
+<script src="ai-client-patch.js"></script>
 
 </body>
 </html>
