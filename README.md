@@ -17,3 +17,4 @@
 - 정적 파일 구성(`index.html`, `og-image.png`, `favicon.png`, `CNAME`, `img/`)이라 GitHub Pages 등에 그대로 올려 링크 하나로 배포 가능
 - 개인정보: 입력한 생년월일·시간 등은 브라우저 `localStorage`에만 저장되며 외부 서버로 전송하지 않음(개인정보처리방침 모달에 명시)
 - 실제 990원 결제·SNS 로그인 연동 시 포트원(PortOne)·토스페이먼츠 + 간단한 서버리스 검증 함수 연결 권장 (도입 전 약관·방침 공지 및 동의 필요)
+- **📚 사주 가이드 (`guide/`)** — SEO·AdSense 대비 정적 가이드/사전: `guide/index.html`(허브·별별사주 소개·FAQ), `guide/saju-basics.html`(사주팔자 기초), `guide/five-elements.html`(오행 상생·상극·균형), `guide/zodiac-2027.html`(2027 정미년 12띠별 운세), `guide/privacy.html`·`guide/terms.html`(정적 정책 페이지) + 루트 `sitemap.xml`·`robots.txt`. 메인 홈의 UI·동작은 그대로 두고 푸터에 `사주 가이드` 링크 하나만 추가. 광고 스크립트(ca-pub)는 아직 넣지 않음.
