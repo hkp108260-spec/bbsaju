@@ -1384,6 +1384,203 @@ body {
   .tarot-sub { font-size: 11.5px; }
   .footer-link { font-size: 11.5px; }
 }
+/* === 🎁 990원 티켓 나눠주기 (referral) === */
+.ref-welcome {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 12px 10px 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #FFF0C9 0%, #FFE3C7 55%, #FFD9E4 100%);
+  border: 1.5px solid rgba(214, 140, 60, 0.30);
+  box-shadow: 0 8px 18px rgba(200, 130, 60, 0.14);
+  color: #4A3326;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ref-welcome.show { display: flex; }
+.ref-welcome > span { flex: 1; min-width: 0; }
+.ref-welcome-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.65);
+  color: #6B4A2E;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ref-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(214, 140, 60, 0.34);
+  background: linear-gradient(135deg, #FFE9BD 0%, #FFD9B8 52%, #FFE0CC 100%);
+  box-shadow: 0 8px 20px rgba(214, 140, 60, 0.18);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.14s ease;
+}
+.ref-card:active { transform: scale(0.985); }
+.ref-card::after {
+  content: "✦";
+  position: absolute;
+  right: 44px;
+  top: -10px;
+  font-size: 56px;
+  color: rgba(200, 135, 55, 0.16);
+  pointer-events: none;
+}
+.ref-ico {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(200, 130, 60, 0.16);
+}
+.ref-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ref-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ref-title { font-family: Jua, Pretendard, sans-serif; font-size: 17px; color: #6B3E14; line-height: 1.2; }
+.ref-sub { font-size: 12.5px; font-weight: 600; color: #7A5330; line-height: 1.35; }
+.ref-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #B4531B;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(120, 88, 60, 0.10);
+}
+.ref-arrow { font-size: 20px; font-weight: 800; color: #C9702E; flex: 0 0 auto; }
+
+.ticket-modal .legal-body { display: flex; flex-direction: column; gap: 12px; }
+.ticket-code-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFF6E6;
+  border: 1.5px dashed rgba(200, 130, 60, 0.45);
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+.ticket-code-label { font-size: 11.5px; font-weight: 700; color: #8C6A4C; }
+.ticket-code-val {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #6B3E14;
+  line-height: 1.25;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ticket-link-row { display: flex; gap: 8px; align-items: stretch; }
+.ticket-link-text {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 1.5px solid rgba(145, 110, 82, 0.22);
+  border-radius: 12px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #2C2320;
+  background: #FFFFFF;
+}
+.ticket-copy-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(200, 130, 60, 0.35);
+  background: #FFF4DC;
+  color: #8A4E18;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ticket-copy-btn:active, .ticket-redeem-btn:active, .ticket-share-btn:active { transform: scale(0.98); }
+.ticket-share-btn {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #FFB347 0%, #FF8F5E 100%);
+  color: #3D2413;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(230, 130, 60, 0.30);
+  padding: 0 14px;
+}
+.ticket-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ticket-stat {
+  background: #FFF6EA;
+  border: 1.5px solid rgba(145, 110, 82, 0.14);
+  border-radius: 16px;
+  padding: 10px 4px 9px;
+  text-align: center;
+  min-width: 0;
+}
+.ticket-stat-num { font-family: Jua, Pretendard, sans-serif; font-size: 22px; color: #B4531B; line-height: 1.1; }
+.ticket-stat-label { font-size: 11.5px; font-weight: 700; color: #6E5C53; margin-top: 2px; line-height: 1.3; }
+.ticket-note { font-size: 11.5px; color: #8C7A71; line-height: 1.5; margin: 0; }
+.ticket-section-label { font-size: 12.5px; font-weight: 800; color: #54453E; margin: 2px 0 -4px; }
+.ticket-redeem-row { display: flex; gap: 8px; }
+.ticket-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 1.5px solid rgba(145, 110, 82, 0.22);
+  border-radius: 12px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #2C2320;
+  background: #FFFFFF;
+}
+.ticket-input::placeholder { letter-spacing: 0.5px; text-transform: none; color: #A8968C; }
+.ticket-redeem-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 0;
+  background: #FFCF56;
+  color: #2C2320;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#shareModal { z-index: 78; }
+@media (max-width: 360px) {
+  .ref-sub { font-size: 11.5px; }
+  .ticket-stat-label { font-size: 10.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -1488,6 +1685,23 @@ body {
         <div class="mc-sub">우리 사이는 몇 점?</div>
       </button>
     </div>
+
+    <div class="ref-welcome" id="refWelcomeBanner" role="status" aria-live="polite">
+      <span data-i18n="refWelcome">🎉 친구의 990원 티켓 선물이 도착했어요! (+1장 지급)</span>
+      <button class="ref-welcome-close" id="refWelcomeClose" type="button" aria-label="닫기" data-i18n-aria="closeLabel">×</button>
+    </div>
+
+    <button class="ref-card" id="openShareTicketBtn" type="button" aria-haspopup="dialog" aria-controls="shareTicketSheet">
+      <span class="ref-ico" aria-hidden="true">🎁</span>
+      <span class="ref-copy">
+        <span class="ref-title-row">
+          <span class="ref-title" data-i18n="refTitle">990원 티켓 나눠주기</span>
+          <span class="ref-pill" id="ticketCountPill">보유 0장</span>
+        </span>
+        <span class="ref-sub" data-i18n="refSub">친구에게 링크 보내면 서로 990원 무료 티켓 1장!</span>
+      </span>
+      <span class="ref-arrow" aria-hidden="true">→</span>
+    </button>
 
     <a class="tarot-banner" id="tarotBanner" href="https://tarot.bbsaju.com" target="_blank" rel="noopener">
       <span class="tarot-ico" aria-hidden="true">
@@ -1830,6 +2044,41 @@ body {
   </div>
 </div>
 
+<!-- 🎁 990원 티켓 나눠주기 (referral) modal — kept above the script so handlers bind safely -->
+<div class="legal-backdrop" id="shareTicketSheet" role="dialog" aria-modal="true" aria-labelledby="shareTicketTitle">
+  <div class="legal-modal ticket-modal">
+    <div class="legal-head">
+      <h2 id="shareTicketTitle" data-i18n="refSheetTitle">990원 티켓 나눠주기</h2>
+      <button class="icon-close legal-close" type="button" data-close-legal="shareTicketSheet" aria-label="닫기" data-i18n-aria="closeLabel">×</button>
+    </div>
+    <div class="legal-body">
+      <div class="ticket-code-row">
+        <div style="flex:1;min-width:0;">
+          <div class="ticket-code-label" data-i18n="refCodeLabel">내 초대 코드</div>
+          <div class="ticket-code-val" id="refCodeText">BB7K2Q</div>
+        </div>
+        <span class="ref-ico" aria-hidden="true" style="width:38px;height:38px;flex:0 0 38px;font-size:20px;">🎁</span>
+      </div>
+      <div class="ticket-link-row">
+        <input class="ticket-link-text" id="refLinkText" type="text" readonly value="https://bbsaju.com/?ref=BB7K2Q" aria-label="내 초대 링크" data-i18n-aria="refLinkAria" />
+        <button class="ticket-copy-btn" id="copyRefLinkBtn" type="button" data-i18n="refCopyLink">링크 복사</button>
+      </div>
+      <button class="ticket-share-btn" id="shareTicketBtn" type="button" data-i18n="refShareBtn">카톡·SNS로 티켓 보내기</button>
+      <div class="ticket-stats">
+        <div class="ticket-stat"><div class="ticket-stat-num" id="refSentCount">0</div><div class="ticket-stat-label" data-i18n="refStatSent">보낸 초대</div></div>
+        <div class="ticket-stat"><div class="ticket-stat-num" id="refJoinedCount">0</div><div class="ticket-stat-label" data-i18n="refStatJoined">들어온 친구</div></div>
+        <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 990원 티켓</div></div>
+      </div>
+      <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요.</p>
+      <div class="ticket-section-label" data-i18n="refRedeemLabel">초대 코드 직접 입력</div>
+      <div class="ticket-redeem-row">
+        <input class="ticket-input" id="refCodeInput" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: BB7K2Q" data-i18n-placeholder="refCodePlaceholder" aria-label="초대 코드 직접 입력" data-i18n-aria="refRedeemLabel" />
+        <button class="ticket-redeem-btn" id="redeemRefBtn" type="button" data-i18n="refRedeemBtn">등록</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   /* ================= Base constants (language-neutral) ================= */
@@ -2033,6 +2282,32 @@ body {
       tarotTitle: "별별타로",
       tarotSub: "78장 무료 리딩",
       tarotAria: "별별타로 — 78장 무료 리딩 (새 창에서 열기)",
+      refTitle: "990원 티켓 나눠주기",
+      refSub: "친구에게 링크 보내면 서로 990원 무료 티켓 1장!",
+      refPillFmt: "보유 {n}장",
+      refPillOne: "보유 1장",
+      refSheetTitle: "990원 티켓 나눠주기",
+      refCodeLabel: "내 초대 코드",
+      refLinkAria: "내 초대 링크",
+      refCopyLink: "링크 복사",
+      refShareBtn: "카톡·SNS로 티켓 보내기",
+      refStatSent: "보낸 초대",
+      refStatJoined: "들어온 친구",
+      refStatTickets: "내 990원 티켓",
+      refPreviewNote: "출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요.",
+      refRedeemLabel: "초대 코드 직접 입력",
+      refCodePlaceholder: "예: BB7K2Q",
+      refRedeemBtn: "등록",
+      refWelcome: "🎉 친구의 990원 티켓 선물이 도착했어요! (+1장 지급)",
+      refShareTitle: "별별사주 · 990원 무료 티켓 선물",
+      refShareText: "별별사주 990원 무료 티켓 선물했어요! 🎁 아래 링크로 들어오면 2027 신년운세·연애운·궁합을 무료로 볼 수 있어요.",
+      refToastLinkCopied: "링크가 복사됐어요!",
+      refToastLinkFail: "링크를 복사하지 못했어요",
+      refToastShareCopied: "초대 링크를 복사했어요! 친구에게 붙여넣어 보내 주세요.",
+      refToastRedeemed: "초대 코드 확인 완료! 990원 티켓 1장을 받았어요 🎁",
+      refToastSelfCode: "내 초대 코드는 입력할 수 없어요",
+      refToastAlreadyRedeemed: "이미 초대 코드를 사용했어요",
+      refToastInvalidCode: "초대 코드를 정확히 입력해 주세요",
       privacyBtn: "개인정보처리방침",
       termsBtn: "이용약관",
       contact: "문의 hkp108260@gmail.com",
@@ -2312,6 +2587,32 @@ body {
       tarotTitle: "Star Tarot",
       tarotSub: "Free 78-card reading",
       tarotAria: "Star Tarot — Free 78-card reading (opens in a new tab)",
+      refTitle: "Share $0.99 Ticket",
+      refSub: "Send your link to a friend — you both get 1 free $0.99 ticket!",
+      refPillFmt: "{n} tickets",
+      refPillOne: "1 ticket",
+      refSheetTitle: "Share a $0.99 Ticket",
+      refCodeLabel: "My invite code",
+      refLinkAria: "My invite link",
+      refCopyLink: "Copy link",
+      refShareBtn: "Send ticket via Kakao · SNS",
+      refStatSent: "Invites sent",
+      refStatJoined: "Friends joined",
+      refStatTickets: "My $0.99 tickets",
+      refPreviewNote: "Pre-launch preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch.",
+      refRedeemLabel: "Enter an invite code",
+      refCodePlaceholder: "e.g. BB7K2Q",
+      refRedeemBtn: "Redeem",
+      refWelcome: "🎉 A friend's $0.99 ticket gift has arrived! (+1 ticket added)",
+      refShareTitle: "StarSaju · Free $0.99 Ticket Gift",
+      refShareText: "I'm gifting you a free $0.99 ticket on StarSaju! 🎁 Open the link to view your 2027 New Year fortune, love fortune and compatibility for free.",
+      refToastLinkCopied: "Link copied!",
+      refToastLinkFail: "Couldn't copy the link",
+      refToastShareCopied: "Invite link copied! Paste it to a friend.",
+      refToastRedeemed: "Invite code confirmed! You received 1 $0.99 ticket 🎁",
+      refToastSelfCode: "You can't enter your own invite code",
+      refToastAlreadyRedeemed: "An invite code has already been redeemed",
+      refToastInvalidCode: "Enter the invite code exactly",
       privacyBtn: "Privacy Policy",
       termsBtn: "Terms of Service",
       contact: "Contact hkp108260@gmail.com",
@@ -2591,6 +2892,32 @@ body {
       tarotTitle: "星々タロット",
       tarotSub: "78枚無料リーディング",
       tarotAria: "星々タロット — 78枚無料リーディング（新しいタブで開く）",
+      refTitle: "¥100チケットをシェア",
+      refSub: "友だちにリンクを送ると、二人とも ¥100 無料チケットが1枚もらえます！",
+      refPillFmt: "保有 {n}枚",
+      refPillOne: "保有 1枚",
+      refSheetTitle: "¥100チケットをシェア",
+      refCodeLabel: "私の招待コード",
+      refLinkAria: "私の招待リンク",
+      refCopyLink: "リンクをコピー",
+      refShareBtn: "Kakao・SNSでチケットを送る",
+      refStatSent: "送った招待",
+      refStatJoined: "参加した友だち",
+      refStatTickets: "私の無料チケット",
+      refPreviewNote: "リリース前のプレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。",
+      refRedeemLabel: "招待コードを直接入力",
+      refCodePlaceholder: "例：BB7K2Q",
+      refRedeemBtn: "登録",
+      refWelcome: "🎉 友だちからの¥100チケットのプレゼントが届きました！(+1枚付与)",
+      refShareTitle: "星々四柱 · ¥100 無料チケットのプレゼント",
+      refShareText: "星々四柱の無料チケット（¥100相当）をプレゼント！🎁 下のリンクから、2027年の新年運勢・恋愛運・相性を無料で見られます。",
+      refToastLinkCopied: "リンクをコピーしました！",
+      refToastLinkFail: "リンクをコピーできませんでした",
+      refToastShareCopied: "招待リンクをコピーしました！友だちに貼り付けて送ってください。",
+      refToastRedeemed: "招待コードを確認しました！無料チケットを1枚受け取りました 🎁",
+      refToastSelfCode: "自分の招待コードは入力できません",
+      refToastAlreadyRedeemed: "すでに招待コードを使っています",
+      refToastInvalidCode: "招待コードを正しく入力してください",
       privacyBtn: "プライバシーポリシー",
       termsBtn: "利用規約",
       contact: "お問い合わせ hkp108260@gmail.com",
@@ -2870,6 +3197,32 @@ body {
       tarotTitle: "星辰塔羅",
       tarotSub: "78張免費解讀",
       tarotAria: "星辰塔羅 — 78張免費解讀（新分頁開啟）",
+      refTitle: "分享免費體驗券",
+      refSub: "把連結傳給朋友，雙方各獲得 1 張 NT$30 免費體驗券！",
+      refPillFmt: "持有 {n} 張",
+      refPillOne: "持有 1 張",
+      refSheetTitle: "分享免費體驗券",
+      refCodeLabel: "我的邀請碼",
+      refLinkAria: "我的邀請連結",
+      refCopyLink: "複製連結",
+      refShareBtn: "用 Kakao・SNS 傳送體驗券",
+      refStatSent: "已送出的邀請",
+      refStatJoined: "加入的朋友",
+      refStatTickets: "我的體驗券",
+      refPreviewNote: "上市前預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。",
+      refRedeemLabel: "直接輸入邀請碼",
+      refCodePlaceholder: "例：BB7K2Q",
+      refRedeemBtn: "兌換",
+      refWelcome: "🎉 朋友的免費體驗券禮物已送達！(+1 張已發送)",
+      refShareTitle: "星辰八字 · 免費體驗券禮物",
+      refShareText: "送你一張星辰八字 NT$30 免費體驗券！🎁 點開下方連結，就能免費查看 2027 新年運勢、戀愛運與八字合盤。",
+      refToastLinkCopied: "已複製連結！",
+      refToastLinkFail: "無法複製連結",
+      refToastShareCopied: "已複製邀請連結！請貼給朋友傳送。",
+      refToastRedeemed: "邀請碼確認完成！已獲得 1 張免費體驗券 🎁",
+      refToastSelfCode: "不能輸入自己的邀請碼",
+      refToastAlreadyRedeemed: "已經使用過邀請碼了",
+      refToastInvalidCode: "請正確輸入邀請碼",
       privacyBtn: "隱私權政策",
       termsBtn: "服務條款",
       contact: "聯絡 hkp108260@gmail.com",
@@ -3637,7 +3990,7 @@ body {
 
   /* ---- Legal modals (privacy / terms) ---- */
   function closeLegalModals() {
-    ["privacyModal", "termsModal", "shareModal"].forEach(id => {
+    ["privacyModal", "termsModal", "shareModal", "shareTicketSheet"].forEach(id => {
       const m = document.getElementById(id);
       if (m) m.classList.remove("open");
     });
@@ -3656,7 +4009,7 @@ body {
       if (m) m.classList.remove("open");
     });
   });
-  ["privacyModal", "termsModal", "shareModal"].forEach(id => {
+  ["privacyModal", "termsModal", "shareModal", "shareTicketSheet"].forEach(id => {
     const m = document.getElementById(id);
     if (m) m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
   });
@@ -3666,6 +4019,220 @@ body {
       if (sheet) sheet.classList.remove("open");
       if (loginSheet) loginSheet.classList.remove("open");
     }
+  });
+
+  /* ---- 🎁 990원 티켓 나눠주기 (referral) ---- */
+  const REF_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // avoid confusing 0/O/1/I
+  function getRefCode() {
+    let code = "";
+    try { code = localStorage.getItem("bbsaju_ref_code") || ""; } catch {}
+    if (/^[A-Z0-9]{6}$/.test(code)) return code;
+    let out = "BB";
+    try {
+      if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+        const arr = new Uint32Array(4);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < 4; i++) out += REF_CODE_CHARS[arr[i] % REF_CODE_CHARS.length];
+      } else {
+        for (let i = 0; i < 4; i++) out += REF_CODE_CHARS[Math.floor(Math.random() * REF_CODE_CHARS.length)];
+      }
+    } catch (e) {
+      for (let i = 0; i < 4; i++) out += REF_CODE_CHARS[Math.floor(Math.random() * REF_CODE_CHARS.length)];
+    }
+    setVal("bbsaju_ref_code", out);
+    return out;
+  }
+
+  function getTicketCount() {
+    const n = parseInt(getVal("bbsaju_tickets") || "0", 10);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  function addTickets(delta) {
+    const next = Math.max(0, getTicketCount() + delta);
+    setVal("bbsaju_tickets", next);
+    return next;
+  }
+  function getRefCount(key) {
+    const n = parseInt(getVal(key) || "0", 10);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  function bumpRefCount(key) {
+    const next = getRefCount(key) + 1;
+    setVal(key, next);
+    return next;
+  }
+  function refLinkFor(code) {
+    return "https://bbsaju.com/?ref=" + encodeURIComponent(code);
+  }
+  function normalizeRefCode(raw) {
+    return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+  function getRedeemedRef() {
+    try { return localStorage.getItem("bbsaju_redeemed_ref") || ""; } catch { return ""; }
+  }
+
+  function refreshTicketUI() {
+    const t = T();
+    const code = getRefCode();
+    const tickets = getTicketCount();
+    const pill = document.getElementById("ticketCountPill");
+    if (pill) pill.textContent = tickets === 1 ? (t.refPillOne || fmt(t.refPillFmt, { n: tickets })) : fmt(t.refPillFmt, { n: tickets });
+    const codeEl = document.getElementById("refCodeText");
+    if (codeEl) codeEl.textContent = code;
+    const linkEl = document.getElementById("refLinkText");
+    if (linkEl) linkEl.value = refLinkFor(code);
+    const sc = document.getElementById("refSentCount");
+    if (sc) sc.textContent = String(getRefCount("bbsaju_invites_sent"));
+    const jc = document.getElementById("refJoinedCount");
+    if (jc) jc.textContent = String(getRefCount("bbsaju_ref_received"));
+    const tc = document.getElementById("refTicketCount");
+    if (tc) tc.textContent = String(tickets);
+  }
+
+  async function copyTextToClipboard(text) {
+    let copied = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (e) {}
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.left = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { copied = false; }
+    }
+    return copied;
+  }
+
+  function showShareFallback(text) {
+    const sm = document.getElementById("shareModal");
+    const sft = document.getElementById("shareFallbackText");
+    if (sm && sft) {
+      sft.value = text;
+      sm.classList.add("open");
+      setTimeout(() => { try { sft.focus(); sft.select(); } catch (e) {} }, 80);
+    }
+  }
+
+  function buildRefShare() {
+    const t = T();
+    return {
+      title: t.refShareTitle,
+      text: t.refShareText,
+      url: refLinkFor(getRefCode())
+    };
+  }
+
+  async function copyRefLink() {
+    const t = T();
+    const url = refLinkFor(getRefCode());
+    const copied = await copyTextToClipboard(url);
+    if (copied) {
+      bumpRefCount("bbsaju_invites_sent");
+      refreshTicketUI();
+      showToast(t.refToastLinkCopied);
+    } else {
+      showShareFallback(url);
+      showToast(t.refToastLinkFail);
+    }
+  }
+
+  async function shareRefTicket() {
+    const t = T();
+    const payload = buildRefShare();
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: payload.title, text: payload.text, url: payload.url });
+        bumpRefCount("bbsaju_invites_sent");
+        refreshTicketUI();
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    const full = payload.text + "\n" + payload.url;
+    const copied = await copyTextToClipboard(full);
+    if (copied) {
+      bumpRefCount("bbsaju_invites_sent");
+      refreshTicketUI();
+      showToast(t.refToastShareCopied);
+      return;
+    }
+    showShareFallback(full);
+    showToast(t.toastCopyFail);
+  }
+
+  function redeemRefCode(raw, opts) {
+    const t = T();
+    const silent = !!(opts && opts.silent);
+    const code = normalizeRefCode(raw);
+    if (!/^[A-Z0-9]{4,12}$/.test(code)) {
+      if (!silent) showToast(t.refToastInvalidCode);
+      return false;
+    }
+    if (code === getRefCode()) {
+      if (!silent) showToast(t.refToastSelfCode);
+      return false;
+    }
+    if (getRedeemedRef()) {
+      if (!silent) showToast(t.refToastAlreadyRedeemed);
+      return false;
+    }
+    addTickets(1);
+    setVal("bbsaju_redeemed_ref", code);
+    bumpRefCount("bbsaju_ref_received");
+    refreshTicketUI();
+    if (!silent) showToast(t.refToastRedeemed);
+    return true;
+  }
+
+  function initReferral() {
+    getRefCode();
+    let refParam = "";
+    try { refParam = new URLSearchParams(window.location.search).get("ref") || ""; } catch (e) {}
+    const code = normalizeRefCode(refParam);
+    if (code && !getRedeemedRef() && /^[A-Z0-9]{4,12}$/.test(code) && code !== getRefCode()) {
+      const granted = redeemRefCode(code, { silent: true });
+      const banner = document.getElementById("refWelcomeBanner");
+      if (granted && banner) banner.classList.add("show");
+    }
+    refreshTicketUI();
+  }
+
+  const ticketSheet = document.getElementById("shareTicketSheet");
+  document.getElementById("openShareTicketBtn")?.addEventListener("click", () => {
+    refreshTicketUI();
+    if (ticketSheet) ticketSheet.classList.add("open");
+  });
+  document.getElementById("copyRefLinkBtn")?.addEventListener("click", () => { copyRefLink(); });
+  document.getElementById("shareTicketBtn")?.addEventListener("click", () => { shareRefTicket(); });
+  document.getElementById("redeemRefBtn")?.addEventListener("click", () => {
+    const inp = document.getElementById("refCodeInput");
+    if (!inp) return;
+    if (redeemRefCode(inp.value)) inp.value = "";
+  });
+  document.getElementById("refCodeInput")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const btn = document.getElementById("redeemRefBtn");
+      if (btn) btn.click();
+    }
+  });
+  document.getElementById("refWelcomeClose")?.addEventListener("click", () => {
+    document.getElementById("refWelcomeBanner")?.classList.remove("show");
   });
 
   /* ---- Language switcher ---- */
@@ -3711,6 +4278,10 @@ body {
     document.querySelectorAll("[data-i18n-aria]").forEach(el => {
       const v = t[el.getAttribute("data-i18n-aria")];
       if (typeof v === "string") el.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const v = t[el.getAttribute("data-i18n-placeholder")];
+      if (typeof v === "string") el.setAttribute("placeholder", v);
     });
 
     // Home 2x2 cards
@@ -3768,6 +4339,7 @@ body {
     renderLove();
     const mrc = document.getElementById("matchResultCard");
     if (mrc && mrc.style.display !== "none") renderMatch();
+    refreshTicketUI();
   }
 
   document.querySelectorAll(".lang-option").forEach(btn => {
@@ -3775,6 +4347,7 @@ body {
   });
 
   applyLang(curLang);
+  initReferral();
 })();
 </script>
 
