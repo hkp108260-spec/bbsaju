@@ -2187,6 +2187,206 @@ body {
   font-size: 12px; line-height: 1.55; color: #7A4A10;
 }
 
+
+/* ===== 📚 내 보관함 (saved paid readings vault) ===== */
+.vault-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(138, 102, 194, 0.28);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F6F1FF 100%);
+  box-shadow: 0 6px 16px rgba(100, 80, 140, 0.10);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  position: relative;
+  transition: transform 0.14s ease;
+}
+.vault-card:active { transform: scale(0.985); }
+.vault-card-ico {
+  width: 38px; height: 38px; flex: 0 0 38px;
+  border-radius: 12px;
+  background: #F1EAFF;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 20px; line-height: 1;
+}
+.vault-card-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.vault-card-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.vault-card-title { font-family: Jua, Pretendard, sans-serif; font-size: 16.5px; color: #3D2E5C; line-height: 1.2; }
+.vault-card-pill {
+  font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: #F1EAFF; color: #6B47A6; white-space: nowrap;
+}
+.vault-card-sub { font-size: 12px; font-weight: 600; color: #6E6278; line-height: 1.35; }
+.vault-card-arrow { font-size: 19px; font-weight: 800; color: #8A66C2; flex: 0 0 auto; }
+
+.vault-save-row { display: flex; justify-content: center; margin: 10px 0 2px; }
+.vault-save-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(138, 102, 194, 0.35);
+  background: #FFFFFF; color: #4B3A63;
+  font-family: inherit; font-size: 13.5px; font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.vault-save-btn:active { transform: scale(0.97); }
+.vault-save-btn.is-saved, .vault-save-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #EFE7FF 0%, #FFEFF5 100%);
+  border-color: rgba(138, 102, 194, 0.55);
+  color: #5B3E8E;
+}
+
+.vault-backdrop {
+  position: fixed; inset: 0; z-index: 74;
+  display: none; align-items: stretch; justify-content: center;
+  background: rgba(32, 22, 16, 0.5);
+}
+.vault-backdrop.open { display: flex; }
+.vault-sheet {
+  width: 100%; max-width: 520px;
+  margin: 0 auto;
+  background: #FFFBF5;
+  display: flex; flex-direction: column;
+  height: 100%; max-height: 100%;
+  overflow: hidden;
+  color: #2C2532;
+  animation: vaultSheetIn 0.22s ease;
+}
+@keyframes vaultSheetIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (min-width: 560px) {
+  .vault-backdrop { padding: 20px 12px; align-items: center; }
+  .vault-sheet { height: min(88vh, 800px); border-radius: 24px; box-shadow: 0 18px 46px rgba(30, 20, 10, 0.28); }
+}
+.vault-head {
+  flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 14px 16px 10px;
+  padding-top: calc(14px + env(safe-area-inset-top));
+  background: #FFFBF5;
+  border-bottom: 1px solid rgba(160, 120, 90, 0.16);
+}
+.vault-head-copy { min-width: 0; }
+.vault-head h2 { margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 20px; line-height: 1.25; color: #2C2532; }
+.vault-head-sub { margin: 3px 0 0; font-size: 12px; line-height: 1.4; color: #6E6278; }
+.vault-close {
+  flex: 0 0 auto; width: 44px; height: 44px; min-height: 44px;
+  border-radius: 999px; border: 1.5px solid rgba(160, 120, 90, 0.2);
+  background: #FFFFFF; color: #4A3B52; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.vault-scroll {
+  flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 12px 14px calc(26px + env(safe-area-inset-bottom));
+}
+.vault-list { display: flex; flex-direction: column; gap: 10px; }
+.vault-item {
+  border: 1.5px solid rgba(160, 120, 90, 0.18);
+  border-radius: 18px;
+  background: #FFFFFF;
+  padding: 12px 13px 13px;
+  box-shadow: 0 6px 16px rgba(120, 88, 60, 0.08);
+}
+.vault-item-top { display: flex; align-items: flex-start; gap: 10px; }
+.vault-item-ico {
+  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 13px;
+  background: #F6F1FF; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 21px; line-height: 1;
+}
+.vault-item-main { flex: 1; min-width: 0; }
+.vault-item-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.vault-item-title { margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 16.5px; line-height: 1.25; color: #2C2532; }
+.vault-item-tier {
+  font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: #F1EAFF; color: #6B47A6; white-space: nowrap;
+}
+.vault-item-tier.tier-2 { background: #E9E0FF; color: #5B3E8E; }
+.vault-item-tier.tier-3 { background: linear-gradient(135deg, #FBE6C2, #F9D6E2); color: #8A4E0E; }
+.vault-item-date { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: #8A7F96; }
+.vault-del-btn {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+  min-height: 44px; padding: 0 10px; border-radius: 12px;
+  border: 1.5px solid rgba(160, 120, 90, 0.18); background: #FFFCF7; color: #8A7F96;
+  font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.vault-del-btn:active { transform: scale(0.96); }
+.vault-item-summary {
+  margin: 8px 1px 0; font-size: 13px; line-height: 1.5; color: #4E4358; font-weight: 600;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.vault-item-actions { margin-top: 10px; display: flex; }
+.vault-open-btn {
+  flex: 1; min-height: 44px; border: 0; border-radius: 12px;
+  background: linear-gradient(135deg, #9B7BD0, #7C5BB8);
+  color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+}
+.vault-open-btn:active { transform: scale(0.98); }
+.vault-empty { text-align: center; padding: 38px 14px 26px; }
+.vault-empty-ico { font-size: 40px; line-height: 1; }
+.vault-empty-title { margin: 12px 0 4px; font-family: Jua, Pretendard, sans-serif; font-size: 17px; color: #3D2E5C; }
+.vault-empty-desc { margin: 0; font-size: 13px; line-height: 1.5; color: #6E6278; }
+.vault-note {
+  margin: 16px 2px 0; padding: 10px 12px; border-radius: 14px;
+  background: rgba(138, 102, 194, 0.07);
+  font-size: 11.5px; line-height: 1.55; color: #7A6F88; text-align: center;
+}
+.vault-topbar {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  padding-top: calc(10px + env(safe-area-inset-top));
+  background: #FFFBF5;
+  border-bottom: 1px solid rgba(160, 120, 90, 0.16);
+}
+.vault-back-btn {
+  min-height: 44px; padding: 0 13px;
+  border-radius: 999px; border: 1.5px solid rgba(160, 120, 90, 0.2);
+  background: #FFFFFF; color: #2C2532;
+  font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+}
+.vault-back-btn:active { transform: scale(0.97); }
+.vault-topbar-title {
+  flex: 1 1 auto; min-width: 0; text-align: center;
+  font-family: Jua, Pretendard, sans-serif; font-size: 15.5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vault-topbar-tier {
+  flex: 0 0 auto; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+  background: #F1EAFF; color: #6B47A6; white-space: nowrap;
+}
+.vault-topbar-tier.tier-3 { background: linear-gradient(135deg, #FBE6C2, #F9D6E2); color: #8A4E0E; }
+.vault-reader-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin: 0 2px 10px; font-size: 12px; font-weight: 700; color: #6E6278;
+}
+.vault-snap.is-panel { border-radius: 18px; padding: 12px 12px 2px; }
+.vault-snap.is-panel .card:last-child { margin-bottom: 0; }
+.vault-reader-actions { display: flex; gap: 8px; margin-top: 12px; }
+.vault-reader-actions .vault-save-btn { flex: 1; }
+.vault-share-btn {
+  flex: 1; min-height: 44px; padding: 0 12px; border-radius: 999px;
+  border: 1.5px solid rgba(138, 102, 194, 0.35); background: #FFFFFF; color: #4B3A63;
+  font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.vault-share-btn:active { transform: scale(0.97); }
+.upsell-save-row {
+  flex: 0 0 auto; display: flex;
+  padding: 8px 14px 6px;
+  background: #FFFBF5;
+  border-bottom: 1px solid var(--up-line);
+}
+.upsell-save-row .vault-save-btn { flex: 1; }
+#vaultAcctBtn.bbs-vault-btn {
+  width: 100%; margin-top: 10px; min-height: 44px; border-radius: 12px;
+  border: 1.5px solid rgba(138, 102, 194, 0.32); background: #F7F2FF; color: #4B3A63;
+  font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* saju panel snapshots sit on the warm pastel paper surface */
+.vault-snap.is-panel { background: #FFF8F2; border: 1px solid rgba(145, 110, 82, 0.10); }
 </style>
 </head>
 <body>
@@ -2372,6 +2572,18 @@ body {
         <span class="ref-sub" data-i18n="refSub">친구 1명당 둘 다 티켓 1장! · 최대 5장</span>
       </span>
       <span class="ref-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <button class="vault-card" id="openVaultBtn" type="button" aria-haspopup="dialog" aria-controls="vaultSheet">
+      <span class="vault-card-ico" aria-hidden="true">📚</span>
+      <span class="vault-card-copy">
+        <span class="vault-card-title-row">
+          <span class="vault-card-title" data-i18n="vaultTitle">내 보관함</span>
+          <span class="vault-card-pill" id="vaultCountPill">0개</span>
+        </span>
+        <span class="vault-card-sub" data-i18n="vaultHomeSub">저장한 사주 풀이, 언제든 다시 보기</span>
+      </span>
+      <span class="vault-card-arrow" aria-hidden="true">→</span>
     </button>
 
     <div class="quick-links">
@@ -2943,8 +3155,53 @@ body {
       <span class="up-topbar-title" id="upsellSheetTier"></span>
       <span class="up-topbar-price" id="upsellSheetPrice"></span>
     </div>
+    <div class="upsell-save-row">
+      <button class="vault-save-btn" id="upsellSaveBtn" type="button" data-vault-save="upsell" aria-pressed="false"><span class="vsb-text">📚 보관함에 저장</span></button>
+    </div>
     <div class="up-scroll" id="upsellScroll">
       <div id="upsellBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 📚 내 보관함 (저장한 유료 풀이 다시 보기 · localStorage) -->
+<div class="vault-backdrop" id="vaultSheet" role="dialog" aria-modal="true" aria-labelledby="vaultSheetTitle">
+  <div class="vault-sheet">
+    <div class="vault-head">
+      <div class="vault-head-copy">
+        <h2 id="vaultSheetTitle" data-i18n="vaultTitle">내 보관함</h2>
+        <p class="vault-head-sub" data-i18n="vaultSub">저장한 사주 풀이를 다시 볼 수 있어요</p>
+      </div>
+      <button class="vault-close" id="vaultCloseBtn" type="button" aria-label="닫기" data-i18n-aria="closeLabel">×</button>
+    </div>
+    <div class="vault-scroll" id="vaultScroll">
+      <div class="vault-empty" id="vaultEmpty">
+        <div class="vault-empty-ico" aria-hidden="true">📚</div>
+        <p class="vault-empty-title" data-i18n="vaultEmptyTitle">아직 저장된 풀이가 없어요</p>
+        <p class="vault-empty-desc" data-i18n="vaultEmptyDesc">사주/타로를 열어 보시면 이곳에 차곡차곡 저장돼요!</p>
+      </div>
+      <div class="vault-list" id="vaultList"></div>
+      <p class="vault-note" data-i18n="vaultStorageNote">현재는 이 기기에 안전하게 자동 저장됩니다 · 정식 결제 오픈 시 계정 DB에 영구 보관되어 기기를 바꿔도 다시 볼 수 있어요!</p>
+    </div>
+  </div>
+</div>
+
+<!-- 📖 저장한 풀이 다시 보기 (vault reader) -->
+<div class="vault-backdrop" id="vaultReader" role="dialog" aria-modal="true" aria-labelledby="vaultReaderTitle">
+  <div class="vault-sheet">
+    <div class="vault-topbar">
+      <button class="vault-back-btn" id="vaultReaderBackBtn" type="button">← 뒤로</button>
+      <span class="vault-topbar-title" id="vaultReaderTitle"></span>
+      <span class="vault-topbar-tier" id="vaultReaderTier"></span>
+    </div>
+    <div class="vault-scroll" id="vaultReaderScroll">
+      <div class="vault-reader-meta" id="vaultReaderMeta"></div>
+      <div class="vault-snap" id="vaultReaderBody"></div>
+      <div class="vault-reader-actions">
+        <button class="vault-save-btn" id="vaultReaderSaveBtn" type="button" aria-pressed="false"><span class="vsb-text">📚 보관함에 저장</span></button>
+        <button class="vault-share-btn" id="vaultReaderShareBtn" type="button">친구에게 공유하기</button>
+      </div>
+      <p class="vault-note" data-i18n="vaultStorageNote">현재는 이 기기에 안전하게 자동 저장됩니다 · 정식 결제 오픈 시 계정 DB에 영구 보관되어 기기를 바꿔도 다시 볼 수 있어요!</p>
     </div>
   </div>
 </div>
@@ -2975,7 +3232,7 @@ body {
         <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 티켓 · 적립 상한 5장</div></div>
       </div>
       <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요.</p>
-      <p class="ticket-pack-note" data-i18n="refPackNote">🎟 티켓 충전팩 오픈 예정: 3장 2,900원 · 5장 4,500원 · 10+1장 7,900원 (10장 구매 시 1장 서비스 · 총 11장!)</p>
+      <p class="ticket-pack-note" data-i18n="refPackNote">🎟 티켓 충전팩 오픈 예정: 3장 2,900원 · 5장 4,500원 · 10+1장 9,900원 (10장 구매 시 1장 서비스 · 총 11장!)</p>
       <div class="ticket-section-label" data-i18n="refRedeemLabel">초대 코드 직접 입력</div>
       <div class="ticket-redeem-row">
         <input class="ticket-input" id="refCodeInput" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: BB7K2Q" data-i18n-placeholder="refCodePlaceholder" aria-label="초대 코드 직접 입력" data-i18n-aria="refRedeemLabel" />
@@ -3203,7 +3460,7 @@ body {
       refStatJoined: "들어온 친구",
       refStatTickets: "내 티켓 · 적립 상한 5장",
       refPreviewNote: "출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 적립 최대 5장)",
-      refPackNote: "🎟 티켓 충전팩 오픈 예정: 3장 2,900원 · 5장 4,500원 · 10+1장 7,900원 (10장 구매 시 1장 서비스 · 총 11장!)",
+      refPackNote: "🎟 티켓 충전팩 오픈 예정: 3장 2,900원 · 5장 4,500원 · 10+1장 9,900원 (10장 구매 시 1장 서비스 · 총 11장!)",
       refRedeemLabel: "초대 코드 직접 입력",
       refCodePlaceholder: "예: BB7K2Q",
       refRedeemBtn: "등록",
@@ -3224,6 +3481,23 @@ body {
       copyright: "© 2026 별별사주 (bbsaju.com)",
       privacyTitle: "개인정보처리방침",
       termsTitle: "이용약관",
+      vaultTitle: "내 보관함",
+      vaultHomeSub: "저장한 사주 풀이, 언제든 다시 보기",
+      vaultSub: "저장한 사주 풀이를 다시 볼 수 있어요",
+      vaultCountFmt: "{n}개",
+      vaultSave: "📚 보관함에 저장",
+      vaultSaved: "✓ 보관함에 저장됨",
+      vaultToastSaved: "📚 보관함에 저장했어요! 나중에 다시 볼 수 있어요",
+      vaultToastRemoved: "보관함에서 삭제했어요",
+      vaultToastAutoSaved: "🎟 티켓 {tier}장 풀이를 보관함에 자동 저장했어요",
+      vaultEmptyTitle: "아직 저장된 풀이가 없어요",
+      vaultEmptyDesc: "사주/타로를 열어 보시면 이곳에 차곡차곡 저장돼요!",
+      vaultStorageNote: "현재는 이 기기에 안전하게 자동 저장됩니다 · 정식 결제 오픈 시 계정 DB에 영구 보관되어 기기를 바꿔도 다시 볼 수 있어요!",
+      vaultDelete: "삭제",
+      vaultDelAriaFmt: "{title} 삭제",
+      vaultReopen: "다시 보기 →",
+      vaultReopenAriaFmt: "{title} 다시 보기",
+      vaultBack: "← 뒤로",
       closeLabel: "닫기",
       shareLabel: "친구에게 공유하기",
       toastCopied: "복사됐어요!",
@@ -3515,7 +3789,7 @@ body {
       refStatJoined: "Friends joined",
       refStatTickets: "My tickets (cap 5)",
       refPreviewNote: "Pre-launch preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch. (Referral rewards capped at 5 tickets.)",
-      refPackNote: "🎟 Ticket packs coming soon: 3 tickets ₩2,900 · 5 tickets ₩4,500 · 10+1 tickets ₩7,900 (buy 10, get 1 free · 11 total!)",
+      refPackNote: "🎟 Ticket packs coming soon: 3 tickets $2.90 · 5 tickets $4.50 · 10+1 Tickets $9.90 (Buy 10, get 1 free · 11 total!)",
       refRedeemLabel: "Enter an invite code",
       refCodePlaceholder: "e.g. BB7K2Q",
       refRedeemBtn: "Redeem",
@@ -3536,6 +3810,23 @@ body {
       copyright: "© 2026 StarSaju (bbsaju.com)",
       privacyTitle: "Privacy Policy",
       termsTitle: "Terms of Service",
+      vaultTitle: "My Vault",
+      vaultHomeSub: "Re-read your saved saju readings anytime",
+      vaultSub: "Open the saju readings you saved",
+      vaultCountFmt: "{n} saved",
+      vaultSave: "📚 Save to Vault",
+      vaultSaved: "✓ Saved to Vault",
+      vaultToastSaved: "📚 Saved to your vault! You can re-read it anytime",
+      vaultToastRemoved: "Removed from your vault",
+      vaultToastAutoSaved: "🎟 Ticket {tier} reading auto-saved to your vault",
+      vaultEmptyTitle: "No saved readings yet",
+      vaultEmptyDesc: "Open a saju/tarot reading and it will be saved here one by one!",
+      vaultStorageNote: "For now, readings are safely auto-saved on this device · When full payments launch, they'll be stored permanently in your account DB so you can re-read them even on a new device!",
+      vaultDelete: "Delete",
+      vaultDelAriaFmt: "Delete {title}",
+      vaultReopen: "View again →",
+      vaultReopenAriaFmt: "View {title} again",
+      vaultBack: "← Back",
       closeLabel: "Close",
       shareLabel: "Share with a friend",
       toastCopied: "Copied!",
@@ -3827,7 +4118,7 @@ body {
       refStatJoined: "参加した友だち",
       refStatTickets: "私のチケット（上限5枚）",
       refPreviewNote: "リリース前のプレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。（招待での獲得は最大5枚）",
-      refPackNote: "🎟 チケット追加パック オープン予定：3枚 2,900ウォン・5枚 4,500ウォン・10+1枚 7,900ウォン（10枚購入で1枚サービス・合計11枚！）",
+      refPackNote: "🎟 チケット追加パック オープン予定：3枚 ¥300・5枚 ¥450・10+1枚 ¥1,000（10枚購入で1枚サービス・合計11枚！）",
       refRedeemLabel: "招待コードを直接入力",
       refCodePlaceholder: "例：BB7K2Q",
       refRedeemBtn: "登録",
@@ -3848,6 +4139,23 @@ body {
       copyright: "© 2026 星々四柱 (bbsaju.com)",
       privacyTitle: "プライバシーポリシー",
       termsTitle: "利用規約",
+      vaultTitle: "保存ボックス",
+      vaultHomeSub: "保存した四柱推命の鑑定をいつでも読み返す",
+      vaultSub: "保存した四柱推命の鑑定をもう一度開けます",
+      vaultCountFmt: "{n}件",
+      vaultSave: "📚 保存ボックスへ保存",
+      vaultSaved: "✓ 保存ボックスに保存済み",
+      vaultToastSaved: "📚 保存ボックスに保存しました！いつでも読み返せます",
+      vaultToastRemoved: "保存ボックスから削除しました",
+      vaultToastAutoSaved: "🎟 チケット{tier}枚の鑑定を保存ボックスに自動保存しました",
+      vaultEmptyTitle: "保存された鑑定はまだありません",
+      vaultEmptyDesc: "四柱推命・タロットを開くと、ここにどんどん保存されます！",
+      vaultStorageNote: "現在はこの端末に安全に自動保存されます · 正式決済オープン後はアカウントDBに永久保存され、端末を変えても読み返せます！",
+      vaultDelete: "削除",
+      vaultDelAriaFmt: "{title}を削除",
+      vaultReopen: "もう一度見る →",
+      vaultReopenAriaFmt: "{title}をもう一度見る",
+      vaultBack: "← 戻る",
       closeLabel: "閉じる",
       shareLabel: "友だちにシェア",
       toastCopied: "コピーしました！",
@@ -4139,7 +4447,7 @@ body {
       refStatJoined: "加入的朋友",
       refStatTickets: "我的體驗券（上限5張）",
       refPreviewNote: "上市前預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。（邀請獎勵上限 5 張）",
-      refPackNote: "🎟 加值票券包 即將開放：3張 2,900韓元・5張 4,500韓元・10+1張 7,900韓元（買10張送1張服務・共11張！）",
+      refPackNote: "🎟 加值票券包 即將開放：3張 NT$90・5張 NT$140・10+1張 NT$300（買10送1・共11張！）",
       refRedeemLabel: "直接輸入邀請碼",
       refCodePlaceholder: "例：BB7K2Q",
       refRedeemBtn: "兌換",
@@ -4160,6 +4468,23 @@ body {
       copyright: "© 2026 星辰八字 (bbsaju.com)",
       privacyTitle: "隱私權政策",
       termsTitle: "服務條款",
+      vaultTitle: "我的收藏庫",
+      vaultHomeSub: "隨時重看已儲存的四柱命理解讀",
+      vaultSub: "重新打開已儲存的四柱命理解讀",
+      vaultCountFmt: "{n}篇",
+      vaultSave: "📚 存入收藏庫",
+      vaultSaved: "✓ 已存入收藏庫",
+      vaultToastSaved: "📚 已存入收藏庫！隨時可以重新查看",
+      vaultToastRemoved: "已從收藏庫移除",
+      vaultToastAutoSaved: "🎟 已自動將 {tier} 張券解讀存入收藏庫",
+      vaultEmptyTitle: "還沒有儲存的解讀",
+      vaultEmptyDesc: "打開四柱或塔羅解讀，就會一份份存到這裡！",
+      vaultStorageNote: "目前會安全地自動儲存在這台裝置 · 正式付款上線後將永久保存在帳號資料庫，換裝置也能重新查看！",
+      vaultDelete: "刪除",
+      vaultDelAriaFmt: "刪除{title}",
+      vaultReopen: "重新查看 →",
+      vaultReopenAriaFmt: "重新查看{title}",
+      vaultBack: "← 返回",
       closeLabel: "關閉",
       shareLabel: "分享給朋友",
       toastCopied: "已複製！",
@@ -6465,11 +6790,14 @@ body {
   }
 
   function onHistoryPop(e) {
+    const popSt = (e && e.state) ? e.state : histState();
     // 0) upsell sub-view open → handle its back first (close, or step 2900 → 1900)
     if (upsSheetEl() && upsSheetEl().classList.contains("open")) {
-      const ust = (e && e.state) ? e.state : histState();
-      if (ust && ust.view === "upsell") {
-        upsOpenSheet(ust.tier, upsOpen.topic, { history: false });
+      if (popSt && popSt.view === "upsell") {
+        upsOpenSheet(popSt.tier, upsOpen.topic, { history: false });
+      } else if (popSt && popSt.view === "saved") {
+        upsCloseSheet();
+        vaultOpenReader(popSt.id, { history: false });
       } else {
         upsCloseSheet();
       }
@@ -6477,12 +6805,28 @@ body {
     }
     // 1) any modal/sheet open → close it first and stay on the current view
     if (closeOpenOverlays()) {
-      const cur = activePageName();
-      if (cur !== "home") histPush({ view: "page", page: cur }, "#" + cur);
-      else histReplace({ view: "home" }, baseUrl());
+      if (vaultOpen.view === "reader" && vaultReaderItem) {
+        histPush({ view: "saved", id: vaultReaderItem.id, page: vaultPageKey() }, vaultUrlFor(vaultPageKey()));
+      } else if (vaultOpen.view === "list") {
+        histPush({ view: "vault", page: vaultPageKey() }, vaultUrlFor(vaultPageKey()));
+      } else {
+        const cur = activePageName();
+        if (cur !== "home") histPush({ view: "page", page: cur }, "#" + cur);
+        else histReplace({ view: "home" }, baseUrl());
+      }
       return;
     }
-    const st = (e && e.state) ? e.state : histState();
+    // 2) vault list / saved reading reader states (Back: reader → list → home)
+    if (popSt && popSt.view === "saved") {
+      vaultOpenReader(popSt.id, { history: false });
+      return;
+    }
+    if (popSt && popSt.view === "vault") {
+      vaultShowListOnly();
+      return;
+    }
+    vaultCloseAll();
+    const st = popSt;
     const hash = pageFromHash();
     let target = "home";
     if (st && st.view === "page" && isPageName(st.page)) target = st.page;
@@ -6709,6 +7053,8 @@ body {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (upsSheetEl() && upsSheetEl().classList.contains("open")) { upsBack(); return; }
+      if (vaultReaderEl() && vaultReaderEl().classList.contains("open")) { vaultReaderBack(); return; }
+      if (vaultSheetEl() && vaultSheetEl().classList.contains("open")) { vaultListClose(); return; }
       closeLegalModals();
       if (sheet) sheet.classList.remove("open");
       if (loginSheet) loginSheet.classList.remove("open");
@@ -7472,6 +7818,7 @@ function upsOpenSheet(tier, topic, opts) {
   });
   upsOpen = { tier: tier, topic: topic };
   sheetEl.classList.add("open");
+  try { vaultOnUpsellShown(tier, topic, info); } catch (e) {}
   const sc = document.getElementById("upsellScroll");
   if (sc) sc.scrollTop = 0;
   if (opts.history !== false) {
@@ -7531,6 +7878,480 @@ upsSheetEl()?.addEventListener("click", function (e) { if (e.target === upsSheet
 upsMountCorners();
 core990Mount();
 renderUpsellCorners();
+
+  /* ================= 📚 내 보관함 (saved paid readings vault) ================= */
+  const VAULT_KEY = "bbsaju_saved_readings";
+  const VAULT_MAX = 50;
+  const VAULT_SITE = "https://bbsaju.com";
+  const VAULT_TOPIC_ICONS = { year2027: "✨", love: "💕", match: "💞", wealth: "💰", exam: "📚", career: "💼", health: "🍀", pet: "🐶" };
+  let vaultOpen = { view: "none", id: "" };
+  let vaultReaderItem = null;
+
+  function vaultSheetEl() { return document.getElementById("vaultSheet"); }
+  function vaultReaderEl() { return document.getElementById("vaultReader"); }
+  function vaultNewId() { return "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function vaultToday() {
+    const d = new Date(); const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function vaultFmtDate(ts) {
+    const d = new Date(Number(ts) || Date.now()); const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function vaultEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function vaultPageKey() { return activePageName(); }
+  function vaultUrlFor(page) { return (page && page !== "home") ? "#" + page : baseUrl(); }
+  function vaultTopicInfo(topic) {
+    const tp = (upT().topics && upT().topics[topic]) || {};
+    return { icon: VAULT_TOPIC_ICONS[topic] || "🔮", title: tp.label || topic };
+  }
+  function vaultTierLabel(n) { const pr = upPr(); return n === 3 ? pr.t3 : n === 2 ? pr.t2 : pr.t1; }
+
+  function vaultLoad() {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(VAULT_KEY) || "[]"); } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list = list.filter((it) => it && typeof it === "object" && it.id && it.topic && typeof it.html === "string");
+    list.sort((a, b) => (Number(b.savedAt) || 0) - (Number(a.savedAt) || 0));
+    return list;
+  }
+  function vaultWrite(list) {
+    let arr = list.slice().sort((a, b) => (Number(b.savedAt) || 0) - (Number(a.savedAt) || 0)).slice(0, VAULT_MAX);
+    for (let tries = 0; tries < 12; tries++) {
+      try { localStorage.setItem(VAULT_KEY, JSON.stringify(arr)); return arr; }
+      catch (e) {
+        if (arr.length <= 1) { try { localStorage.removeItem(VAULT_KEY); } catch (_) {} return arr; }
+        arr = arr.slice(0, arr.length - 1);
+      }
+    }
+    return arr;
+  }
+  function vaultUpsert(item, opts) {
+    opts = opts || {};
+    const list = vaultLoad();
+    const idx = list.findIndex((x) => x.dedupe && x.dedupe === item.dedupe);
+    if (idx >= 0) {
+      const prev = list[idx];
+      const merged = Object.assign({}, prev, item, { id: prev.id, savedAt: opts.touch ? item.savedAt : prev.savedAt });
+      list.splice(idx, 1);
+      if (opts.touch) list.unshift(merged); else list.splice(Math.min(idx, list.length), 0, merged);
+      vaultWrite(list);
+      return { item: merged, existed: true };
+    }
+    list.unshift(item);
+    vaultWrite(list);
+    return { item: item, existed: false };
+  }
+  function vaultRemove(id) {
+    const list = vaultLoad().filter((x) => x.id !== id);
+    vaultWrite(list);
+    return list;
+  }
+  function vaultIsSavedById(id) { return vaultLoad().some((x) => x.id === id); }
+  function vaultIsSavedByDedupe(dedupe) { return !!(dedupe && vaultLoad().some((x) => x.dedupe === dedupe)); }
+  function vaultFindByDedupe(dedupe) { return vaultLoad().find((x) => x.dedupe === dedupe) || null; }
+
+  function vaultProfileSig(key) {
+    const pet = key === "pet" ? loadPetSaved() : null;
+    const pDateEl = document.getElementById("partnerDate");
+    const pHourEl = document.getElementById("partnerHour");
+    const pDate = (pDateEl && pDateEl.value) || getVal("saju_partner_date");
+    const pHour = (pHourEl && pHourEl.value) || getVal("saju_partner_hour");
+    const parts = [getVal("saju_birth_date"), getVal("saju_birth_hour"), getVal("saju_gender"), getVal("saju_city"), getVal("saju_use_tst")];
+    if (key === "match") parts.push(pDate, pHour);
+    if (pet) parts.push(pet.type, pet.name, pet.date);
+    return parts.join("|");
+  }
+  function vaultTier1Summary(key) {
+    if (key === "love") return state.loveHeadline || "";
+    if (key === "match") return state.matchHeadline || "";
+    if (key === "year2027") return state.y27Headline || "";
+    if (key === "pet") return state.petHeadline || "";
+    const cs = (state.catScores && state.catScores[key]) || {};
+    return cs.headline || "";
+  }
+  function vaultCleanUpsellHTML(html) {
+    const box = document.createElement("div");
+    box.innerHTML = html;
+    box.querySelectorAll(".up-foot-links, .up-more-link, [data-upsell], [data-up-ticket], [data-up-share]").forEach((el) => el.remove());
+    box.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    return box.innerHTML;
+  }
+  function vaultBuildSajuTier1Item(key) {
+    const t = T();
+    const info = vaultTopicInfo(key);
+    const src = key === "match" ? document.getElementById("matchResultCard") : document.getElementById("panel-" + key);
+    if (!src) return null;
+    const box = document.createElement("div");
+    box.innerHTML = src.innerHTML;
+    box.querySelectorAll(".share-row, .upsell-corner, .pet-form, .vault-save-row").forEach((el) => el.remove());
+    box.querySelectorAll("button, input, select, textarea").forEach((el) => el.remove());
+    box.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    ["data-i18n", "data-i18n-html", "data-i18n-aria", "data-i18n-placeholder", "data-share"].forEach((a) => {
+      box.querySelectorAll("[" + a + "]").forEach((el) => el.removeAttribute(a));
+    });
+    let sh = { title: "", text: "", url: VAULT_SITE };
+    try { sh = buildShare(key); } catch (e) {}
+    return {
+      id: vaultNewId(),
+      dedupe: "t1|" + key + "|" + vaultToday() + "|" + vaultProfileSig(key),
+      topic: key,
+      tier: 1,
+      savedAt: Date.now(),
+      summary: vaultTier1Summary(key) || info.title,
+      html: box.innerHTML,
+      shareTitle: sh.title || (t.brand + " · " + info.title),
+      shareText: sh.text || "",
+      shareUrl: sh.url || VAULT_SITE
+    };
+  }
+  function vaultBuildUpsellItem(tier, topic, info) {
+    const t = T();
+    const tierN = tier === 2900 ? 3 : 2;
+    const tp = vaultTopicInfo(topic);
+    const head = (info && info.headline) || "";
+    const sum = head || (tp.title + " · " + ((info && info.score) || 0) + (t.pointSuffix || ""));
+    const bodyEl = document.getElementById("upsellBody");
+    return {
+      id: vaultNewId(),
+      dedupe: "t" + tierN + "|" + topic + "|" + vaultToday() + "|" + vaultProfileSig(topic),
+      topic: topic,
+      tier: tierN,
+      savedAt: Date.now(),
+      summary: sum,
+      html: bodyEl ? vaultCleanUpsellHTML(bodyEl.innerHTML) : "",
+      shareTitle: t.brand + " · " + tp.title,
+      shareText: vaultTierLabel(tierN) + " · " + tp.title + (head ? "\n" + head : "") + "\n" + t.brand,
+      shareUrl: VAULT_SITE
+    };
+  }
+  function vaultOnUpsellShown(tier, topic, info) {
+    if (tier !== 1900 && tier !== 2900) return;
+    const item = vaultBuildUpsellItem(tier, topic, info);
+    if (!item || !item.html) return;
+    const res = vaultUpsert(item, { touch: false });
+    upsOpen.savedId = res.item.id;
+    vaultRefreshSaveButtons();
+    vaultUpdateHomePill();
+    if (!res.existed) { try { showToast(upFill(T().vaultToastAutoSaved, { tier: item.tier })); } catch (e) {} }
+  }
+
+  function vaultSetSaveBtn(btn, saved) {
+    if (!btn) return;
+    const t = T();
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    btn.classList.toggle("is-saved", !!saved);
+    const txt = btn.querySelector(".vsb-text");
+    if (txt) txt.textContent = saved ? t.vaultSaved : t.vaultSave;
+  }
+  function vaultUpdateHomePill() {
+    const pill = document.getElementById("vaultCountPill");
+    if (pill) pill.textContent = fmt(T().vaultCountFmt, { n: vaultLoad().length });
+  }
+  function vaultItemHTML(item) {
+    const t = T();
+    const info = vaultTopicInfo(item.topic);
+    const tierN = item.tier === 3 ? 3 : item.tier === 2 ? 2 : 1;
+    const title = info.title;
+    return '<article class="vault-item" data-vault-id="' + vaultEsc(item.id) + '">' +
+      '<div class="vault-item-top">' +
+        '<span class="vault-item-ico" aria-hidden="true">' + info.icon + '</span>' +
+        '<div class="vault-item-main">' +
+          '<div class="vault-item-title-row">' +
+            '<h3 class="vault-item-title">' + vaultEsc(title) + '</h3>' +
+            '<span class="vault-item-tier tier-' + tierN + '">' + vaultEsc(vaultTierLabel(tierN)) + '</span>' +
+          '</div>' +
+          '<div class="vault-item-date">' + vaultEsc(vaultFmtDate(item.savedAt)) + '</div>' +
+        '</div>' +
+        '<button class="vault-del-btn" type="button" data-vault-del="' + vaultEsc(item.id) + '" aria-label="' + vaultEsc(fmt(t.vaultDelAriaFmt, { title: title })) + '" title="' + vaultEsc(t.vaultDelete) + '"><span aria-hidden="true">×</span><span>' + vaultEsc(t.vaultDelete) + '</span></button>' +
+      '</div>' +
+      '<p class="vault-item-summary">' + vaultEsc(item.summary || "") + '</p>' +
+      '<div class="vault-item-actions">' +
+        '<button class="vault-open-btn" type="button" data-vault-open="' + vaultEsc(item.id) + '" aria-label="' + vaultEsc(fmt(t.vaultReopenAriaFmt, { title: title })) + '">' + vaultEsc(t.vaultReopen) + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+  function vaultRenderList() {
+    const list = vaultLoad();
+    const listEl = document.getElementById("vaultList");
+    const emptyEl = document.getElementById("vaultEmpty");
+    if (emptyEl) emptyEl.style.display = list.length ? "none" : "block";
+    if (listEl) listEl.innerHTML = list.map(vaultItemHTML).join("");
+  }
+  function vaultShowListOnly() {
+    vaultReaderEl()?.classList.remove("open");
+    vaultReaderItem = null;
+    vaultRenderList();
+    vaultSheetEl()?.classList.add("open");
+    vaultOpen = { view: "list", id: "" };
+  }
+  function vaultOpenList(opts) {
+    opts = opts || {};
+    vaultReaderEl()?.classList.remove("open");
+    vaultReaderItem = null;
+    vaultRenderList();
+    vaultSheetEl()?.classList.add("open");
+    const sc = document.getElementById("vaultScroll"); if (sc) sc.scrollTop = 0;
+    vaultOpen = { view: "list", id: "" };
+    if (opts.history !== false) {
+      const page = vaultPageKey();
+      const st = histState();
+      if (!(st && st.view === "vault")) histPush({ view: "vault", page: page }, vaultUrlFor(page));
+    }
+  }
+  function vaultCloseAll() {
+    vaultSheetEl()?.classList.remove("open");
+    vaultReaderEl()?.classList.remove("open");
+    vaultReaderItem = null;
+    vaultOpen = { view: "none", id: "" };
+  }
+  function vaultListClose() {
+    const st = histState();
+    if (st && (st.view === "vault" || st.view === "saved")) { try { window.history.back(); return; } catch (e) {} }
+    vaultCloseAll();
+  }
+  function vaultFillReader(item) {
+    const t = T();
+    const info = vaultTopicInfo(item.topic);
+    const tierN = item.tier === 3 ? 3 : item.tier === 2 ? 2 : 1;
+    const titleEl = document.getElementById("vaultReaderTitle");
+    const tierEl = document.getElementById("vaultReaderTier");
+    const metaEl = document.getElementById("vaultReaderMeta");
+    const bodyEl = document.getElementById("vaultReaderBody");
+    const backEl = document.getElementById("vaultReaderBackBtn");
+    const shareEl = document.getElementById("vaultReaderShareBtn");
+    if (titleEl) titleEl.textContent = info.icon + " " + info.title;
+    if (tierEl) { tierEl.textContent = vaultTierLabel(tierN); tierEl.className = "vault-topbar-tier tier-" + tierN; }
+    if (metaEl) metaEl.innerHTML = '<span class="vault-meta-date">📅 ' + vaultEsc(vaultFmtDate(item.savedAt)) + '</span>';
+    if (bodyEl) { bodyEl.className = "vault-snap " + (tierN >= 2 ? "is-upsell" : "is-panel"); bodyEl.innerHTML = item.html || ""; }
+    if (backEl) backEl.textContent = t.vaultBack;
+    if (shareEl) shareEl.textContent = t.shareLabel;
+    const saveBtn = document.getElementById("vaultReaderSaveBtn");
+    if (saveBtn) vaultSetSaveBtn(saveBtn, vaultIsSavedById(item.id) || vaultIsSavedByDedupe(item.dedupe));
+  }
+  function vaultOpenReader(id, opts) {
+    opts = opts || {};
+    const item = vaultLoad().find((x) => x.id === id);
+    if (!item) { vaultCloseAll(); return; }
+    vaultReaderItem = item;
+    vaultFillReader(item);
+    vaultSheetEl()?.classList.remove("open");
+    vaultReaderEl()?.classList.add("open");
+    const sc = document.getElementById("vaultReaderScroll"); if (sc) sc.scrollTop = 0;
+    vaultOpen = { view: "reader", id: item.id };
+    if (opts.history !== false) {
+      const page = vaultPageKey();
+      const st = histState();
+      if (!(st && st.view === "saved" && st.id === item.id)) histPush({ view: "saved", id: item.id, page: page }, vaultUrlFor(page));
+    }
+  }
+  function vaultReaderBack() {
+    const st = histState();
+    if (st && st.view === "saved") { try { window.history.back(); return; } catch (e) {} }
+    vaultShowListOnly();
+  }
+  function vaultDeleteItem(id) {
+    vaultRemove(id);
+    if (vaultReaderItem && vaultReaderItem.id === id) vaultFillReader(vaultReaderItem);
+    vaultRenderList();
+    vaultRefreshSaveButtons();
+    vaultUpdateHomePill();
+    showToast(T().vaultToastRemoved);
+  }
+  function vaultToggleTier1(key) {
+    const t = T();
+    const dedupe = "t1|" + key + "|" + vaultToday() + "|" + vaultProfileSig(key);
+    const existing = vaultFindByDedupe(dedupe);
+    if (existing) {
+      vaultRemove(existing.id);
+      showToast(t.vaultToastRemoved);
+    } else {
+      const item = vaultBuildSajuTier1Item(key);
+      if (!item) return;
+      vaultUpsert(item, { touch: true });
+      showToast(t.vaultToastSaved);
+    }
+    vaultRefreshSaveButtons();
+    vaultRenderList();
+    vaultUpdateHomePill();
+  }
+  function vaultToggleUpsell() {
+    if (!upsOpen || (upsOpen.tier !== 1900 && upsOpen.tier !== 2900) || !upsOpen.topic) return;
+    const t = T();
+    const tierN = upsOpen.tier === 2900 ? 3 : 2;
+    const dedupe = "t" + tierN + "|" + upsOpen.topic + "|" + vaultToday() + "|" + vaultProfileSig(upsOpen.topic);
+    const existing = vaultFindByDedupe(dedupe);
+    if (existing) {
+      vaultRemove(existing.id);
+      showToast(t.vaultToastRemoved);
+    } else {
+      const info = upsTopicInfo(upsOpen.topic);
+      const item = vaultBuildUpsellItem(upsOpen.tier, upsOpen.topic, info);
+      if (item && item.html) { vaultUpsert(item, { touch: true }); showToast(t.vaultToastSaved); }
+    }
+    vaultRefreshSaveButtons();
+    vaultRenderList();
+    vaultUpdateHomePill();
+  }
+  function vaultToggleReaderSave() {
+    if (!vaultReaderItem) return;
+    const t = T();
+    const it = vaultReaderItem;
+    const saved = vaultIsSavedById(it.id) || vaultIsSavedByDedupe(it.dedupe);
+    if (saved) {
+      vaultWrite(vaultLoad().filter((x) => !(x.id === it.id || (it.dedupe && x.dedupe === it.dedupe))));
+      showToast(t.vaultToastRemoved);
+    } else {
+      const item = Object.assign({}, it, { id: vaultNewId(), savedAt: Date.now() });
+      vaultUpsert(item, { touch: true });
+      const found = vaultLoad().find((x) => x.dedupe === item.dedupe);
+      if (found) { vaultReaderItem = found; vaultOpen.id = found.id; }
+      showToast(t.vaultToastSaved);
+    }
+    const st = histState();
+    if (st && st.view === "saved" && vaultReaderItem) histReplace({ view: "saved", id: vaultReaderItem.id, page: vaultPageKey() }, vaultUrlFor(vaultPageKey()));
+    vaultFillReader(vaultReaderItem);
+    vaultRenderList();
+    vaultRefreshSaveButtons();
+    vaultUpdateHomePill();
+  }
+  async function vaultShare(item) {
+    if (!item) return;
+    const t = T();
+    const info = vaultTopicInfo(item.topic);
+    const title = item.shareTitle || (t.brand + " · " + info.title);
+    const text = item.shareText || (info.title + (item.summary ? " — " + item.summary : ""));
+    const url = item.shareUrl || VAULT_SITE;
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try { await navigator.share({ title: title, text: text, url: url }); return; }
+      catch (err) { if (err && err.name === "AbortError") return; }
+    }
+    const full = text + "\n" + url;
+    let copied = false;
+    try { if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") { await navigator.clipboard.writeText(full); copied = true; } } catch (e) {}
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = full; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, full.length);
+        copied = document.execCommand("copy"); document.body.removeChild(ta);
+      } catch (e) { copied = false; }
+    }
+    if (copied) { showToast(t.toastCopied); return; }
+    const sm = document.getElementById("shareModal"); const sft = document.getElementById("shareFallbackText");
+    if (sm && sft) { sft.value = full; sm.classList.add("open"); setTimeout(() => { try { sft.focus(); sft.select(); } catch (e) {} }, 80); }
+    showToast(t.toastCopyFail);
+  }
+  function vaultRefreshSaveButtons() {
+    UPS_TOPICS.forEach((key) => {
+      const btn = document.querySelector('[data-vault-save="' + key + '"]');
+      if (!btn) return;
+      const dedupe = "t1|" + key + "|" + vaultToday() + "|" + vaultProfileSig(key);
+      vaultSetSaveBtn(btn, vaultIsSavedByDedupe(dedupe));
+    });
+    const upBtn = document.getElementById("upsellSaveBtn");
+    if (upBtn) {
+      let saved = false;
+      if (upsOpen && (upsOpen.tier === 1900 || upsOpen.tier === 2900) && upsOpen.topic) {
+        const tierN = upsOpen.tier === 2900 ? 3 : 2;
+        const dedupe = "t" + tierN + "|" + upsOpen.topic + "|" + vaultToday() + "|" + vaultProfileSig(upsOpen.topic);
+        saved = vaultIsSavedByDedupe(dedupe);
+      }
+      vaultSetSaveBtn(upBtn, saved);
+    }
+    const rBtn = document.getElementById("vaultReaderSaveBtn");
+    if (rBtn && vaultReaderItem) vaultSetSaveBtn(rBtn, vaultIsSavedById(vaultReaderItem.id) || vaultIsSavedByDedupe(vaultReaderItem.dedupe));
+    vaultUpdateHomePill();
+  }
+  function vaultMountPanelButtons() {
+    UPS_TOPICS.forEach((key) => {
+      if (document.getElementById("vaultSaveRow-" + key)) return;
+      const host = key === "match" ? document.getElementById("matchResultCard") : document.getElementById("panel-" + key);
+      if (!host) return;
+      const shareRow = host.querySelector(".share-row");
+      if (!shareRow || !shareRow.parentNode) return;
+      const row = document.createElement("div");
+      row.className = "vault-save-row";
+      row.id = "vaultSaveRow-" + key;
+      row.innerHTML = '<button class="vault-save-btn" type="button" data-vault-save="' + key + '" aria-pressed="false"><span class="vsb-text"></span></button>';
+      shareRow.parentNode.insertBefore(row, shareRow);
+    });
+  }
+  function vaultInstallAccountBtn() {
+    let mo = null;
+    const add = () => {
+      const menu = document.getElementById("bbsAccountMenu");
+      if (!menu) return;
+      if (document.getElementById("vaultAcctBtn")) { if (mo) { try { mo.disconnect(); } catch (e) {} } return; }
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.id = "vaultAcctBtn"; btn.className = "bbs-vault-btn";
+      btn.setAttribute("role", "menuitem");
+      btn.innerHTML = '<span aria-hidden="true">📚</span> <span id="vaultAcctBtnText"></span>';
+      const txt = btn.querySelector("#vaultAcctBtnText");
+      if (txt) txt.textContent = T().vaultTitle;
+      const signOut = document.getElementById("bbsSignOutBtn");
+      if (signOut && signOut.parentNode === menu) menu.insertBefore(btn, signOut); else menu.appendChild(btn);
+      if (mo) { try { mo.disconnect(); } catch (e) {} }
+    };
+    add();
+    try {
+      if (typeof MutationObserver === "function") {
+        mo = new MutationObserver(() => { add(); });
+        mo.observe(document.body, { childList: true, subtree: true });
+      }
+    } catch (e) {}
+    document.addEventListener("click", (e) => {
+      if (!e.target || !e.target.closest) return;
+      if (e.target.closest("#vaultAcctBtn")) {
+        e.preventDefault(); e.stopPropagation();
+        const m = document.getElementById("bbsAccountMenu"); if (m) m.classList.remove("open");
+        const tb = document.getElementById("topLoginBtn"); if (tb) tb.setAttribute("aria-expanded", "false");
+        vaultOpenList();
+      }
+    }, true);
+  }
+  function vaultOnLangChange() {
+    const t = T();
+    vaultRenderList();
+    vaultUpdateHomePill();
+    vaultRefreshSaveButtons();
+    const rb = document.getElementById("vaultReaderBackBtn"); if (rb) rb.textContent = t.vaultBack;
+    const rs = document.getElementById("vaultReaderShareBtn"); if (rs) rs.textContent = t.shareLabel;
+    const rsave = document.getElementById("vaultReaderSaveBtn"); if (rsave && !vaultReaderItem) vaultSetSaveBtn(rsave, false);
+    if (vaultReaderItem) vaultFillReader(vaultReaderItem);
+    const acctTxt = document.getElementById("vaultAcctBtnText");
+    if (acctTxt) acctTxt.textContent = t.vaultTitle;
+  }
+  function vaultInit() {
+    vaultMountPanelButtons();
+    vaultRefreshSaveButtons();
+    vaultUpdateHomePill();
+    vaultRenderList();
+    document.getElementById("openVaultBtn")?.addEventListener("click", () => vaultOpenList());
+    document.getElementById("vaultCloseBtn")?.addEventListener("click", vaultListClose);
+    document.getElementById("vaultReaderBackBtn")?.addEventListener("click", vaultReaderBack);
+    document.getElementById("vaultReaderSaveBtn")?.addEventListener("click", vaultToggleReaderSave);
+    document.getElementById("vaultReaderShareBtn")?.addEventListener("click", () => { if (vaultReaderItem) vaultShare(vaultReaderItem); });
+    vaultSheetEl()?.addEventListener("click", (e) => { if (e.target === vaultSheetEl()) vaultListClose(); });
+    vaultReaderEl()?.addEventListener("click", (e) => { if (e.target === vaultReaderEl()) vaultReaderBack(); });
+    document.addEventListener("click", (e) => {
+      if (!e.target || !e.target.closest) return;
+      const op = e.target.closest("[data-vault-open]");
+      if (op) { e.preventDefault(); vaultOpenReader(op.getAttribute("data-vault-open")); return; }
+      const del = e.target.closest("[data-vault-del]");
+      if (del) { e.preventDefault(); vaultDeleteItem(del.getAttribute("data-vault-del")); return; }
+      const sv = e.target.closest("[data-vault-save]");
+      if (sv) {
+        e.preventDefault();
+        const kind = sv.getAttribute("data-vault-save");
+        if (kind === "upsell") vaultToggleUpsell(); else vaultToggleTier1(kind);
+        return;
+      }
+    });
+    vaultInstallAccountBtn();
+  }
 
   /* ---- Language switcher ---- */
   const LANG_LABELS = { ko: "한국어", en: "English", ja: "日本語", zh: "繁體中文" };
@@ -7641,12 +8462,14 @@ renderUpsellCorners();
     if (upBack) upBack.textContent = upT().ui.back;
     renderUpsellCorners();
     if (upsSheetEl() && upsSheetEl().classList.contains("open")) upsOpenSheet(upsOpen.tier, upsOpen.topic, { history: false });
+    try { vaultOnLangChange(); } catch (e) {}
   }
 
   document.querySelectorAll(".lang-option").forEach(btn => {
     btn.addEventListener("click", (e) => { e.stopPropagation(); applyLang(btn.dataset.lang); });
   });
 
+  vaultInit();
   initPageHistory();
   applyLang(curLang);
   initReferral();
