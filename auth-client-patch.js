@@ -102,7 +102,7 @@
       shareCopied: "초대 링크를 복사했어요! 친구에게 붙여넣어 보내 주세요.",
       copyFail: "복사하지 못했어요. 아래 문구를 길게 눌러 복사해 주세요.",
       shareTitle: "별별사주 · 990원 무료 별 선물",
-      shareText: "별별사주 990원 무료 별 선물했어요! 🎁 아래 링크로 들어오면 2027 신년운세·연애운·궁합을 무료로 볼 수 있어요.",
+      shareText: "별별사주 990원 무료 별 선물했어요! 🎁 아래 링크로 들어오면 {nyYear} 신년운세·연애운·궁합을 무료로 볼 수 있어요.",
       otpPlaceholder: "이메일 주소",
       otpSend: "로그인 링크 받기",
       otpSending: "보내는 중…",
@@ -141,7 +141,7 @@
       shareCopied: "Invite link copied! Paste it to a friend.",
       copyFail: "Couldn't copy. Long-press the text below to copy it.",
       shareTitle: "StarSaju · Free Star Gift",
-      shareText: "I'm gifting you a free Star on StarSaju! 🎁 Open the link to view your 2027 New Year fortune, love fortune and compatibility for free.",
+      shareText: "I'm gifting you a free Star on StarSaju! 🎁 Open the link to view your {nyYear} New Year fortune, love fortune and compatibility for free.",
       otpPlaceholder: "Email address",
       otpSend: "Send login link",
       otpSending: "Sending…",
@@ -180,7 +180,7 @@
       shareCopied: "招待リンクをコピーしました！友だちに貼り付けて送ってください。",
       copyFail: "コピーできませんでした。下の文を長押ししてコピーしてください。",
       shareTitle: "星々四柱 · 星のプレゼント",
-      shareText: "星々四柱の星をプレゼント！🎁 下のリンクから、2027年の新年運勢・恋愛運・相性を無料で見られます。",
+      shareText: "星々四柱の星をプレゼント！🎁 下のリンクから、{nyYear}年の新年運勢・恋愛運・相性を無料で見られます。",
       otpPlaceholder: "メールアドレス",
       otpSend: "ログインリンクを受け取る",
       otpSending: "送信中…",
@@ -219,7 +219,7 @@
       shareCopied: "已複製邀請連結！請貼給朋友傳送。",
       copyFail: "無法複製。請長按下方文字複製。",
       shareTitle: "星辰八字 · 星星禮物",
-      shareText: "送你一顆星辰八字星星！🎁 點開下方連結，就能免費查看 2027 新年運勢、戀愛運與八字合盤。",
+      shareText: "送你一顆星辰八字星星！🎁 點開下方連結，就能免費查看 {nyYear} 新年運勢、戀愛運與八字合盤。",
       otpPlaceholder: "Email 地址",
       otpSend: "寄送登入連結",
       otpSending: "寄送中…",
@@ -246,11 +246,18 @@
     return lang;
   }
 
+  /* 신년운세 시즌: 11월 1일부터 다음 해가 대상 연도 (본문 앱과 같은 규칙) */
+  function getTargetNewYear() {
+    var d = new Date();
+    return d.getMonth() >= 10 ? d.getFullYear() + 1 : d.getFullYear();
+  }
+
   function tt(key, vars) {
     var table = I18N[currentLang()] || I18N.ko;
     var s = table[key];
     if (typeof s !== "string") s = I18N.ko[key];
     if (typeof s !== "string") return key;
+    if (s.indexOf("{nyYear}") !== -1) s = s.replace(/\{nyYear\}/g, String(getTargetNewYear()));
     if (!vars) return s;
     return s.replace(/\{(\w+)\}/g, function (m, k) {
       return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m;
