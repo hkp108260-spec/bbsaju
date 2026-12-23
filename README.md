@@ -7,6 +7,7 @@
 - 다국어(한국어 · English · 日本語 · 繁體中文) 지원: 상단 지구본에서 언어를 바꾸면 홈부터 모든 풀이·약관까지 번역됨
 - 상단 브랜드 전환 탭(`별별사주` 활성 탭 | `별별타로` → `https://tarot.bbsaju.com`) · 결과 공유 버튼(Web Share API → 클립보드 복사 폴백)
 - 하단 `별별타로` 배너는 상단 전환 탭으로 일원화해 제거(990원 티켓 나눠주기 배너·바로가기는 유지)
+- **뒤로가기(Android Back)** — 홈→운세/사주 하위 화면 진입 시 `history.pushState({ view:'page', page:<name> }, '', '#<name>')`, `popstate`에서 모달/시트가 열려 있으면 먼저 닫고(현재 화면 유지), 아니면 첫 화면(홈)으로 복귀합니다. `← 홈`은 `history.back()`을 사용하며, 로드 시 `replaceState({ view:'home' })`·`#page` 딥링크를 처리합니다(샌드박스 iframe에서도 try/catch로 안전).
 - 990원 티켓 나눠주기(초대 링크·코드, 초대하는 사람 1인당 최대 5장 상한) · Supabase 간편 로그인(`auth-client-patch.js`)
 - 하단 푸터: 개인정보처리방침 · 이용약관(모달) · 문의 `hkp108260@gmail.com` · `© 2026 별별사주 (bbsaju.com)`
 - SNS·검색 미리보기용 `og-image.png`(1200×630) · `favicon.png`(192×192) · GitHub Pages 커스텀 도메인용 `CNAME` 포함
