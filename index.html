@@ -1825,6 +1825,250 @@ body {
   .my-saju-edit { padding: 0 11px; }
 }
 
+
+
+/* ===== 💎 990 → 1,900 → 2,900 심층 업셀 (deep upsell corner + sheet) ===== */
+.upsell-corner, .upsell-backdrop {
+  --up-ink: #2C2532;
+  --up-muted: #6E6278;
+  --up-subtle: #988CA6;
+  --up-line: rgba(160, 120, 90, 0.18);
+  --up-card: #FFFFFF;
+  --up-cream: #FFF7EC;
+  --up-rose: #E87FA5;
+  --up-rose-soft: #FFEFF5;
+  --up-gold: #D98632;
+  --up-gold-soft: #FFF0DC;
+  --up-lav: #8A66C2;
+  --up-lav-soft: #F1EAFF;
+  --up-shadow: 0 10px 24px rgba(120, 88, 60, 0.10);
+}
+.upsell-corner {
+  margin: 14px 0 2px;
+  padding: 14px 13px 13px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, #FFFBF4 0%, #FFF4F8 100%);
+  border: 1.5px solid rgba(217, 134, 50, 0.26);
+  box-shadow: 0 8px 20px rgba(120, 88, 60, 0.08);
+}
+.up-corner-head { margin-bottom: 2px; }
+.up-corner-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--up-ink);
+  letter-spacing: -0.01em;
+}
+.up-corner-sub { margin-top: 3px; font-size: 12px; line-height: 1.45; color: var(--up-muted); }
+.up-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 16px;
+  padding: 13px 13px 12px;
+  margin-top: 10px;
+  min-height: 44px;
+  border: 1.5px solid var(--up-line);
+  background: var(--up-card);
+  color: var(--up-ink);
+  box-shadow: 0 6px 16px rgba(120, 88, 60, 0.07);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.up-card:active { transform: scale(0.985); }
+.up-card-2 { border-color: rgba(138, 102, 194, 0.30); background: linear-gradient(160deg, #FFFFFF 0%, #FBF7FF 100%); }
+.up-card-3 { border-color: rgba(217, 134, 50, 0.44); background: linear-gradient(160deg, #FFFDF8 0%, #FFF1E2 100%); box-shadow: 0 8px 20px rgba(217, 134, 50, 0.16); }
+.up-best {
+  position: absolute; top: -9px; right: 12px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 3px 9px; border-radius: 999px;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #E8913D, #E06A9A);
+  box-shadow: 0 3px 8px rgba(224, 106, 154, 0.35);
+}
+.up-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.up-name { font-family: Jua, Pretendard, sans-serif; font-size: 16.5px; line-height: 1.25; }
+.up-price {
+  flex: 0 0 auto; font-size: 13px; font-weight: 800;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--up-gold-soft); color: #A35D12;
+}
+.up-card-2 .up-price { background: var(--up-lav-soft); color: #6B47A6; }
+.up-list {
+  list-style: none; margin: 8px 0 10px; padding: 0;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.up-list li {
+  position: relative; padding-left: 14px;
+  font-size: 12.5px; line-height: 1.45; color: var(--up-muted);
+}
+.up-list li::before {
+  content: ""; position: absolute; left: 2px; top: 7px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--up-lav);
+}
+.up-card-3 .up-list li::before { background: var(--up-gold); }
+.up-btn {
+  display: block; text-align: center;
+  font-size: 13.5px; font-weight: 800; line-height: 1.2;
+  padding: 10px 10px; border-radius: 12px;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #9B7BD0, #7C5BB8);
+}
+.up-card-3 .up-btn { background: linear-gradient(135deg, #E8983F, #E06A9A); }
+
+/* --- full sub-view sheet --- */
+.upsell-backdrop {
+  position: fixed; inset: 0; z-index: 72;
+  display: none; align-items: stretch; justify-content: center;
+  background: rgba(32, 22, 16, 0.5);
+}
+.upsell-backdrop.open { display: flex; }
+.upsell-sheet {
+  width: 100%; max-width: 520px;
+  margin: 0 auto;
+  background: #FFFBF5;
+  display: flex; flex-direction: column;
+  height: 100%; max-height: 100%;
+  overflow: hidden;
+  color: var(--up-ink);
+  animation: upSheetIn 0.22s ease;
+}
+@keyframes upSheetIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (min-width: 560px) {
+  .upsell-backdrop { padding: 20px 12px; align-items: center; }
+  .upsell-sheet { height: min(88vh, 800px); border-radius: 24px; box-shadow: 0 18px 46px rgba(30, 20, 10, 0.28); }
+}
+.up-topbar {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  padding-top: calc(10px + env(safe-area-inset-top));
+  background: #FFFBF5;
+  border-bottom: 1px solid var(--up-line);
+}
+.up-back-btn {
+  min-height: 44px; padding: 0 13px;
+  border-radius: 999px; border: 1.5px solid var(--up-line);
+  background: #FFFFFF; color: var(--up-ink);
+  font-family: inherit; font-size: 13.5px; font-weight: 800;
+  cursor: pointer;
+}
+.up-back-btn:active { transform: scale(0.97); }
+.up-topbar-title { flex: 1 1 auto; min-width: 0; text-align: center; font-family: Jua, Pretendard, sans-serif; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-topbar-price { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: #A35D12; background: var(--up-gold-soft); padding: 4px 9px; border-radius: 999px; }
+.up-scroll { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px calc(26px + env(safe-area-inset-bottom)); }
+.up-sheet-head { padding: 2px 2px 12px; }
+.up-sheet-badge {
+  display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--up-lav-soft); color: #6B47A6;
+}
+.up-sheet-badge.best { background: linear-gradient(135deg, #E8913D, #E06A9A); color: #FFFFFF; }
+.up-sheet-title { margin: 6px 0 4px; font-family: Jua, Pretendard, sans-serif; font-size: 22px; line-height: 1.25; color: var(--up-ink); }
+.up-sheet-price-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.up-sheet-price-row .up-price { font-size: 14px; padding: 4px 12px; }
+.up-sheet-topic { font-size: 12.5px; font-weight: 700; color: var(--up-muted); }
+.up-preview-badge {
+  display: inline-block; margin-top: 8px;
+  font-size: 11px; font-weight: 800; color: #8A4E0E;
+  background: #FFF3D6; border: 1px solid rgba(217, 134, 50, 0.35);
+  padding: 3px 9px; border-radius: 999px;
+}
+.up-sec {
+  margin-bottom: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--up-line);
+  border-radius: 18px;
+  padding: 13px 12px;
+  box-shadow: 0 6px 14px rgba(120, 88, 60, 0.06);
+}
+.up-sec-title {
+  display: flex; align-items: center; gap: 6px;
+  margin: 0 0 9px;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 16px; line-height: 1.3; color: var(--up-ink);
+}
+.up-sec-title .up-ico { font-size: 15px; }
+.up-period { background: #FFFBF6; border: 1px solid var(--up-line); border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; }
+.up-period:last-child { margin-bottom: 0; }
+.up-period-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.up-rank { font-size: 10.5px; font-weight: 800; color: #FFFFFF; background: linear-gradient(135deg, #E8983F, #E06A9A); padding: 2px 8px; border-radius: 999px; }
+.up-pmonth { font-family: Jua, Pretendard, sans-serif; font-size: 15px; }
+.up-ppct { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--up-gold); }
+.up-ptitle { font-size: 13.5px; font-weight: 800; color: var(--up-ink); line-height: 1.4; }
+.up-pdesc { font-size: 12.5px; line-height: 1.5; color: var(--up-muted); margin-top: 2px; }
+.up-check { list-style: none; margin: 0 0 11px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.up-check:last-child { margin-bottom: 0; }
+.up-check li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--up-ink); background: #FFFBF6; border: 1px solid var(--up-line); border-radius: 12px; padding: 9px 11px; }
+.up-check .up-ico { flex: 0 0 auto; line-height: 1.5; font-weight: 800; }
+.up-check.strong .up-ico { color: #2E9B63; }
+.up-check.caution .up-ico { color: #D1604F; }
+.up-subhead { font-size: 12px; font-weight: 800; color: var(--up-muted); margin: 4px 0 6px; }
+.up-week { display: flex; gap: 9px; align-items: flex-start; padding: 9px 0; border-bottom: 1px dashed var(--up-line); }
+.up-week:last-child { border-bottom: none; padding-bottom: 0; }
+.up-week-label { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #6B47A6; background: var(--up-lav-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.up-week-text { font-size: 13px; line-height: 1.5; color: var(--up-ink); }
+.up-kit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.up-kit-cell { background: #FFFBF6; border: 1px solid var(--up-line); border-radius: 14px; padding: 10px 11px; min-width: 0; }
+.up-kit-cell.wide { grid-column: span 2; }
+.up-kit-cell .k { font-size: 11px; font-weight: 700; color: var(--up-subtle); }
+.up-kit-cell .v { font-size: 14px; font-weight: 800; margin-top: 2px; color: var(--up-ink); line-height: 1.4; }
+.up-chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 5px; padding: 10px 5px 6px; background: #FFFBF6; border: 1px solid var(--up-line); border-radius: 14px; }
+.up-q { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.up-q-bars { display: flex; align-items: flex-end; gap: 2px; height: 126px; }
+.up-bar-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; }
+.up-bar-val { font-size: 8.5px; color: var(--up-subtle); font-weight: 700; line-height: 1; }
+.up-bar-track { width: 100%; flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: center; }
+.up-bar { width: 78%; border-radius: 5px 5px 3px 3px; background: linear-gradient(180deg, #F0B45E, #E88F5C); min-height: 6px; }
+.up-bar.hi { background: linear-gradient(180deg, #EE8FB2, #D86A9A); }
+.up-bar.lo { background: linear-gradient(180deg, #B9A7E6, #9A85D0); }
+.up-bar-m { font-size: 9px; color: var(--up-muted); line-height: 1; white-space: nowrap; }
+.up-q-label { text-align: center; font-size: 10px; font-weight: 800; color: var(--up-subtle); border-top: 1px dashed var(--up-line); padding-top: 4px; }
+.up-chart-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--up-muted); }
+.up-cal-row { display: flex; align-items: center; gap: 10px; background: #FFFBF6; border: 1px solid var(--up-line); border-radius: 14px; padding: 9px 11px; margin-bottom: 6px; }
+.up-cal-row:last-child { margin-bottom: 0; }
+.up-cal-m { font-family: Jua, Pretendard, sans-serif; font-size: 15px; min-width: 42px; }
+.up-cal-l { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 700; color: var(--up-ink); line-height: 1.4; }
+.up-cal-v { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--up-lav); }
+.up-synth { background: #FFFBF6; border: 1px solid var(--up-line); border-radius: 14px; padding: 10px 12px; margin-bottom: 7px; }
+.up-synth:last-child { margin-bottom: 0; }
+.up-synth-k { font-size: 11px; font-weight: 800; color: #6B47A6; letter-spacing: 0.02em; }
+.up-synth-v { font-size: 13px; line-height: 1.55; color: var(--up-ink); margin-top: 3px; }
+.up-extra-line { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--up-muted); background: var(--up-lav-soft); border-radius: 12px; padding: 9px 11px; }
+.up-mem-card {
+  border: 1.5px dashed rgba(217, 134, 50, 0.45);
+  border-radius: 18px;
+  padding: 15px 14px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFF4E4 100%);
+}
+.up-mem-brand { font-size: 10.5px; font-weight: 800; color: var(--up-gold); letter-spacing: 0.04em; }
+.up-mem-topic { margin-top: 4px; font-family: Jua, Pretendard, sans-serif; font-size: 20px; color: var(--up-ink); line-height: 1.3; }
+.up-mem-head { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--up-muted); line-height: 1.45; }
+.up-mem-lines { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.up-mem-lines li { font-size: 12.5px; line-height: 1.45; color: var(--up-ink); padding-left: 14px; position: relative; }
+.up-mem-lines li::before { content: "✦"; position: absolute; left: 0; color: var(--up-gold); font-size: 10px; top: 2px; }
+.up-mem-foot { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(217, 134, 50, 0.35); font-size: 10.5px; color: var(--up-subtle); text-align: right; }
+.up-more-link {
+  display: block; width: 100%; margin-top: 12px; padding: 12px 10px;
+  border-radius: 14px; border: 1.5px dashed rgba(217, 134, 50, 0.55);
+  background: #FFF7EC; color: #A35D12;
+  font-family: inherit; font-weight: 800; font-size: 13px; line-height: 1.35;
+  cursor: pointer; text-align: center; min-height: 44px;
+}
+.up-more-link:active { transform: scale(0.985); }
+.up-foot-links { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.up-foot-btn {
+  min-height: 46px; padding: 8px 12px; border-radius: 14px;
+  border: 1.5px solid var(--up-line); background: #FFFFFF;
+  font-family: inherit; font-weight: 800; font-size: 13.5px; color: var(--up-ink);
+  cursor: pointer;
+}
+.up-foot-btn.ticket { border-color: rgba(217, 134, 50, 0.42); background: var(--up-gold-soft); color: #8A4E0E; }
+.up-foot-btn:active { transform: scale(0.985); }
+.up-note { font-size: 11.5px; color: var(--up-subtle); text-align: center; margin: 10px 0 0; line-height: 1.5; }
+
 </style>
 </head>
 <body>
@@ -2569,6 +2813,20 @@ body {
     <div class="legal-body">
       <p data-i18n="shareFallbackHint">아래 문구를 길게 눌러 복사한 뒤 친구에게 붙여넣어 보내 보세요.</p>
       <textarea id="shareFallbackText" class="share-fallback-text" readonly rows="4"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- 💎 990 → 1,900 → 2,900 심층 업셀 sub-view (← 뒤로 + history.pushState/popstate) -->
+<div class="upsell-backdrop" id="upsellSheet" role="dialog" aria-modal="true" aria-labelledby="upsellSheetTitle">
+  <div class="upsell-sheet">
+    <div class="up-topbar">
+      <button class="up-back-btn" id="upsellBackBtn" type="button">← 뒤로</button>
+      <span class="up-topbar-title" id="upsellSheetTier"></span>
+      <span class="up-topbar-price" id="upsellSheetPrice"></span>
+    </div>
+    <div class="up-scroll" id="upsellScroll">
+      <div id="upsellBody"></div>
     </div>
   </div>
 </div>
@@ -5509,6 +5767,7 @@ body {
     // Partner inputs sync
     document.getElementById("partnerDate").value = getVal("saju_partner_date");
     document.getElementById("partnerHour").value = getVal("saju_partner_hour");
+    renderUpsellCorners();
   }
 
   function renderMatch() {
@@ -5589,6 +5848,7 @@ body {
     document.getElementById("matchResultCard").style.display = "block";
     state.matchScore = score;
     state.matchHeadline = headline;
+    renderUpsellCorners();
   }
 
   function renderLove() {
@@ -5613,6 +5873,7 @@ body {
     ).join("");
     state.loveScore = score;
     state.loveHeadline = headline;
+    renderUpsellCorners();
   }
 
   /* ---- 4 new fortune menus: dynamic saju / day-master / five-element readings ---- */
@@ -5771,6 +6032,7 @@ body {
     const advEl = document.getElementById(key + "Advice");
     if (advEl) advEl.innerHTML = advice.map(x => `<li>${x}</li>`).join("");
     state.catScores[key] = { score, headline };
+    renderUpsellCorners();
   }
 
   function renderCategories() {
@@ -5930,6 +6192,7 @@ body {
     state.petScore = score;
     state.petHeadline = headline;
     state.petName = petName;
+    renderUpsellCorners();
   }
 
   document.getElementById("petCalcBtn")?.addEventListener("click", () => {
@@ -6023,6 +6286,16 @@ body {
   }
 
   function onHistoryPop(e) {
+    // 0) upsell sub-view open → handle its back first (close, or step 2900 → 1900)
+    if (upsSheetEl() && upsSheetEl().classList.contains("open")) {
+      const ust = (e && e.state) ? e.state : histState();
+      if (ust && ust.view === "upsell") {
+        upsOpenSheet(ust.tier, upsOpen.topic, { history: false });
+      } else {
+        upsCloseSheet();
+      }
+      return;
+    }
     // 1) any modal/sheet open → close it first and stay on the current view
     if (closeOpenOverlays()) {
       const cur = activePageName();
@@ -6249,6 +6522,7 @@ body {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (upsSheetEl() && upsSheetEl().classList.contains("open")) { upsBack(); return; }
       closeLegalModals();
       if (sheet) sheet.classList.remove("open");
       if (loginSheet) loginSheet.classList.remove("open");
@@ -6476,6 +6750,344 @@ body {
     document.getElementById("refWelcomeBanner")?.classList.remove("show");
   });
 
+  const UPSELL = {"ko": {"ui": {"title": "✨ 더 자세히 보기", "sub": "990원 결과 너머, 더 깊은 분석과 종합 리포트", "tier2Badge": "심층 분석", "tier2Name": "심층 분석", "tier2Btn": "1,900원 심층 보기 →", "best": "BEST", "tier3Name": "프리미엄 종합 리포트", "tier3Btn": "2,900원 종합 보기 →", "b3": ["{topic} 12개월 흐름 총정리", "핵심 전환점 달력", "맞춤 개운법·행운 키트", "저장용 종합 카드"], "back": "← 뒤로", "previewBadge": "출시 전 무료 미리보기", "previewNote": "출시 전 무료 미리보기 · 정식 출시 시 {price} 결제 연동 예정", "moreLine": "+{diff}만 더하면 {p3} 종합 리포트 →", "scoreFmt": "{score}점", "secPeriods": "핵심 전환 시기 TOP 3", "secStrength": "강점 체크리스트", "secCaution": "주의 체크리스트", "secWeeks": "4주 실천 플랜", "secTiming": "맞춤 길운 타이밍", "timingDay": "행운 요일", "timingHour": "황금 시간대", "timingAct": "추천 행동", "secChart": "12개월 에너지 흐름", "chartNote": "{hi1}·{hi2}에 기운이 가장 높고, {lo}에는 한 박자 쉬어가는 게 좋아요.", "chartAria": "12개월 에너지 막대 그래프", "secCalendar": "핵심 전환점 달력", "secSynth": "삶 · 관계 · 재물 종합 분석", "synthLife": "삶의 흐름", "synthLove": "관계", "synthWealth": "재물", "secKit": "맞춤 개운 키트", "kitColor": "행운 색", "kitDir": "행운 방향", "kitNum": "행운 숫자", "kitRitual": "개운 의식", "secCard": "저장용 종합 카드", "memFoot": "{brand} · {domain}", "memTop": "전환 시기: {month} — {title}", "memKit": "행운: {color} · {dir} · {num}", "ticketLink": "🎁 990원 티켓 나눠주기", "shareLink": "친구에게 공유하기", "topFmt": "TOP {n}", "qAvgFmt": "평균 {v}", "weeks": ["1주차", "2주차", "3주차", "4주차"], "quarters": ["1분기", "2분기", "3분기", "4분기"], "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"]}, "pools": {"periods": [["흐름이 열리는 달", "{topic}에서 미뤄 둔 결정을 밀어붙이면 좋은 달이에요."], ["귀인이 다가오는 달", "{topic}에 도움을 주는 사람이나 기회가 가까이 와요. 작은 제안도 반갑게 받아 보세요."], ["점검과 정비의 달", "{topic}의 작은 구멍부터 정리하기 좋은 달이에요. 서두르지 말고 차분히."], ["전환점이 오는 달", "{topic}의 분위기가 좋은 쪽으로 바뀌어요. 흐름을 놓치지 말고 잡아 보세요."], ["균형을 맞추는 달", "에너지가 고르게 퍼지는 달이에요. {topic}에서도 무리 없는 한 걸음이 잘 통해요."], ["결실이 보이는 달", "쌓아 둔 노력이 {topic}에서 눈에 보이는 결과로 나타나기 시작해요."]], "strong": ["{topic} 운이 가장 힘을 받아요. 순풍이 부는 동안 밀어붙이면 좋아요.", "{topic}에 대한 직감이 예리해요. 첫인상을 믿어 보세요.", "길게 끌기보다 짧고 집중된 한 번의 승부가 잘 통해요.", "원하는 걸 솔직하게 말할수록 {topic} 결과가 좋아져요.", "매일 반복하는 작은 루틴이 {topic} 점수를 조용히 올려 줘요.", "화려한 길보다 검증된 길을 고르면 안전하게 이겨요."], "caution": ["서두르는 아침의 큰 결정은 피하고, 하룻밤 재고 결정하세요.", "걱정을 혼자 다 안지 마세요. 도움을 요청하는 것도 {topic} 운을 키우는 방법이에요.", "충동 소비나 감정적인 연락은 후회로 이어져요. 한 시간만 참아 보세요.", "그 자리에서 한 약속은 디테일을 꼭 적어 두세요.", "지나친 자신감이 함정이에요. 작은 디테일을 한 번 더 확인하세요.", "남의 속도와 비교하지 마세요. 내 리듬이 가장 안전해요."], "weeksAct": ["{topic}에서 하고 싶은 목표 딱 하나만 골라 한 줄로 적어 보세요.", "그 목표의 숫자와 사실을 확인해요. 추측은 금지!", "그것에 대해 솔직한 대화 한 번, 또는 메시지 한 통을 보내 보세요.", "잘된 점을 돌아보고, 다음 달을 위해 딱 한 가지만 고쳐 보세요."], "actions": ["정오 전에 {topic} 한 줄 계획을 적어 보세요.", "먼저 손을 내미세요. 가벼운 인사 한마디가 문을 열어요.", "가장 작은 첫 단계부터 해 보세요. 탄력이 붙어요.", "{topic}과 관련된 미뤄 둔 일 하나만 정리하세요.", "돌려 말하지 말고 한 문장으로 분명하게 말해 보세요.", "10분 산책 후에 결정해 보세요."], "turning": ["순풍 정점", "관계의 변곡점", "재물 신호", "속도 조절 달", "기회 도착", "수확의 달"], "rituals": ["자기 전에 감사 한 줄과 {topic} 소원 한 줄을 적어 보세요.", "아침에 창문을 5분 열고 깊게 세 번 숨을 쉬어 보세요.", "책상이나 가방을 정리하세요. 공간이 정리되면 마음도 맑아져요.", "매일 같은 시간에 따뜻한 차 한 잔을 천천히 마셔 보세요.", "아침마다 목표를 소리 내어 한 번 말해 보세요.", "행운 숫자를 적은 메모를 눈에 보이는 곳에 붙여 두세요."], "colors": ["복숭아빛", "연보라", "하늘색", "연두색", "크림색", "살구색", "연분홍", "민트색"], "dirs": ["동쪽", "서쪽", "남쪽", "북쪽", "남동쪽", "북서쪽"], "days": ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"], "times": ["오전 7–9시", "오전 10–12시", "오후 1–3시", "오후 5–7시", "밤 9–11시"], "synthLife": "전체 {topic} 흐름은 {score}점 전후예요. 서두르기보다 한 달 단위로 리듬을 타면 좋은 흐름이 더 오래가요.", "synthLove": "주변 사람들은 당신의 {topic} 기운을 먼저 느껴요. 기다리기보다 한 걸음 먼저 다가가면 더 따뜻한 반응이 와요.", "synthWealth": "자원의 흐름도 {topic}과 같은 결이에요. 큰 결정은 여유 있는 주에, 작은 지출은 미리 상한을 정해 두면 새는 돈을 막아요.", "cardsLine": "뽑은 카드: {cards}. 이 카드들이 {topic} 흐름의 속도를 정해요.", "elementLine": "사주에서 가장 강한 오행은 {strong}, 가장 가벼운 오행은 {weak} — {weak}의 기운을 곁들이면 {topic}이 더 매끄럽게 흘러요."}, "topics": {"year2027": {"label": "2027 신년", "b2": ["월별 흐름·핵심 전환 시기", "2027년 재물·관계 변수", "피해야 할 행동 체크리스트"]}, "love": {"label": "연애운", "b2": ["썸·연애·결혼·재회 시기별 타이밍", "관계를 흔드는 변수", "피해야 할 행동 체크리스트"]}, "match": {"label": "궁합운", "b2": ["두 사람 사이 시기별 흐름", "관계 변수·주의 포인트", "싸우지 않는 소통 체크리스트"]}, "wealth": {"label": "재물운", "b2": ["돈이 모이는 달 타이밍", "수입·지출·투자 변수", "새는 돈 막는 체크리스트"]}, "exam": {"label": "합격운", "b2": ["합격운 오르는 달 타이밍", "시험·면접 변수", "감점 피하는 행동 체크리스트"]}, "career": {"label": "직장/이직운", "b2": ["승진·이직 시기별 타이밍", "직장·협업 변수", "피해야 할 행동 체크리스트"]}, "health": {"label": "건강운", "b2": ["컨디션 오르면 내리는 시기", "오행 균형·생활 변수", "지켜야 할 건강 체크리스트"]}, "pet": {"label": "펫궁합", "b2": ["우리 아이와 나 사이 시기 흐름", "교감·산책 변수", "주의할 행동 체크리스트"]}, "worry": {"label": "고민 해결", "b2": ["고민이 풀리는 시기별 타이밍", "선택지별 변수", "피해야 할 행동 체크리스트"]}, "reunion": {"label": "재회운", "b2": ["재회 가능성 시기별 타이밍", "상대 마음·관계 변수", "피해야 할 행동 체크리스트"]}, "money": {"label": "금전운", "b2": ["돈이 들어오는 달 타이밍", "지출·투자 변수", "새는 돈 막는 체크리스트"]}}}, "en": {"ui": {"title": "✨ Go Deeper", "sub": "Beyond the $0.99 reading — deeper analysis and a full report", "tier2Badge": "DEEP ANALYSIS", "tier2Name": "Deep Analysis", "tier2Btn": "View $1.99 Deep →", "best": "BEST", "tier3Name": "Premium Full Report", "tier3Btn": "View $2.99 Full Report →", "b3": ["12-month {topic} flow overview", "Key turning-point calendar", "Custom lucky ritual kit", "Save-ready summary card"], "back": "← Back", "previewBadge": "Free pre-launch preview", "previewNote": "Free pre-launch preview · {price} payment connects at official launch", "moreLine": "Just {diff} more for the {p3} Full Report →", "scoreFmt": "{score} pts", "secPeriods": "Top 3 Turning Points", "secStrength": "Strength Checklist", "secCaution": "Caution Checklist", "secWeeks": "4-Week Action Plan", "secTiming": "Your Lucky Timing", "timingDay": "Lucky day", "timingHour": "Golden hours", "timingAct": "Best move", "secChart": "12-Month Energy Flow", "chartNote": "{hi1} and {hi2} run highest; ease off a notch in {lo}.", "chartAria": "12-month energy bar chart", "secCalendar": "Key Turning-Point Calendar", "secSynth": "Life · Relationships · Wealth Synthesis", "synthLife": "Life flow", "synthLove": "Relationships", "synthWealth": "Wealth", "secKit": "Personal Lucky Kit", "kitColor": "Lucky color", "kitDir": "Lucky direction", "kitNum": "Lucky number", "kitRitual": "Lucky ritual", "secCard": "Save-Ready Summary Card", "memFoot": "{brand} · {domain}", "memTop": "Turning point: {month} — {title}", "memKit": "Lucky: {color} · {dir} · #{num}", "ticketLink": "🎁 Share a $0.99 Ticket", "shareLink": "Share with a friend", "topFmt": "TOP {n}", "qAvgFmt": "avg {v}", "weeks": ["Week 1", "Week 2", "Week 3", "Week 4"], "quarters": ["Q1", "Q2", "Q3", "Q4"], "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}, "pools": {"periods": [["Momentum opens", "Decisions you've postponed in {topic} move forward well this month."], ["A helper approaches", "A helpful person or chance comes close around {topic} — welcome even small offers."], ["Check and tidy", "A good month to fix small holes in {topic} first. Slow and steady wins."], ["Turning point", "The mood around {topic} shifts in a good direction — catch the flow."], ["Balance month", "Energy spreads evenly; a measured step works best for {topic}."], ["Harvest in sight", "Effort you've stacked starts to show visible results in {topic}."]], "strong": ["Your {topic} luck is strongest — push while the tailwind blows.", "Your intuition about {topic} is sharp; trust the first impression.", "One short, focused push beats a long, drawn-out effort.", "Saying what you want plainly makes {topic} results better.", "Small daily routines quietly lift your {topic} score.", "Choosing the proven path over a flashy one keeps you safe."], "caution": ["Avoid big decisions on a rushed morning — sleep on it one night.", "Don't carry every worry alone; asking for help is part of {topic} strategy.", "Impulse buys or emotional messages lead to regret — wait one hour.", "Write down the details of any promise made on the spot.", "Overconfidence is the trap — check the small details once more.", "Don't compare your pace with others; your own rhythm is safest."], "weeksAct": ["Pick just one {topic} goal and write it in a single line.", "Check the numbers and facts behind it — no guessing.", "Have one honest conversation, or send one message, about it.", "Review what worked and fix just one thing for next month."], "actions": ["Write a one-line {topic} plan before noon.", "Reach out first — a light hello opens the door.", "Do the smallest first step; momentum follows.", "Clear one pending task related to {topic}.", "Say it in one clear sentence instead of hinting.", "Take a 10-minute walk, then decide."], "turning": ["Tailwind peak", "Relationship turn", "Wealth signal", "Slow-down month", "Chance arrives", "Harvest month"], "rituals": ["Before bed, write one line of thanks and one {topic} wish.", "Open the window for five minutes in the morning and breathe deeply three times.", "Tidy your desk or bag — a clear space clears the mind.", "Drink a warm cup of tea slowly at the same time each day.", "Say your goal out loud once every morning.", "Stick a note with your lucky number where you can see it."], "colors": ["peach", "lavender", "sky blue", "leaf green", "cream", "apricot", "soft pink", "mint"], "dirs": ["east", "west", "south", "north", "southeast", "northwest"], "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "times": ["7–9 AM", "10 AM–12 PM", "1–3 PM", "5–7 PM", "9–11 PM"], "synthLife": "Your overall {topic} flow sits around {score} points. Keep a monthly rhythm instead of rushing and the good stretch lasts longer.", "synthLove": "People around you feel your {topic} energy first — reaching out one step earlier brings warmer replies.", "synthWealth": "Your resources follow the same flow as {topic}: make big decisions in easy weeks and cap small spending in advance to stop leaks.", "cardsLine": "Cards drawn: {cards}. These cards set the pace of your {topic} flow.", "elementLine": "Strongest element in your chart: {strong} · lightest: {weak} — leaning on {weak} energy helps {topic} move more smoothly."}, "topics": {"year2027": {"label": "2027 New Year", "b2": ["Month-by-month timing & key turns", "Wealth & relationship variables for 2027", "Checklist of moves to avoid"]}, "love": {"label": "Love Fortune", "b2": ["Timing for crush · dating · marriage · reunion", "Variables that sway the relationship", "Checklist of moves to avoid"]}, "match": {"label": "Compatibility", "b2": ["How the two of you flow month by month", "Relationship variables & caution points", "Checklist for talking without clashing"]}, "wealth": {"label": "Wealth Fortune", "b2": ["Months when money gathers", "Income · spending · investing variables", "Checklist to stop money leaks"]}, "exam": {"label": "Exam Fortune", "b2": ["Months when exam luck rises", "Exam · interview variables", "Checklist to avoid point losses"]}, "career": {"label": "Career Fortune", "b2": ["Promotion · job-change timing", "Workplace & teamwork variables", "Checklist of moves to avoid"]}, "health": {"label": "Health Fortune", "b2": ["When condition rises and dips", "Element balance & lifestyle variables", "Health checklist to keep"]}, "pet": {"label": "Pet Bond", "b2": ["Your pet's timing rhythm with you", "Bond & walk variables", "Checklist of moves to be careful with"]}, "worry": {"label": "Solve a Worry", "b2": ["When the worry eases — monthly timing", "Variables for each option", "Checklist of moves to avoid"]}, "reunion": {"label": "Reunion", "b2": ["Timing and chances for reunion", "Their feelings & relationship variables", "Checklist of moves to avoid"]}, "money": {"label": "Money Tarot", "b2": ["Months when money comes in", "Spending & investing variables", "Checklist to stop money leaks"]}}}, "ja": {"ui": {"title": "✨ もっと詳しく", "sub": "¥100の結果より深い分析と総合レポート", "tier2Badge": "深層分析", "tier2Name": "深層分析", "tier2Btn": "¥200 深層を見る →", "best": "BEST", "tier3Name": "プレミアム総合レポート", "tier3Btn": "¥300 総合を見る →", "b3": ["{topic} 12か月の流れ総まとめ", "重要転換点カレンダー", "オーダーメイド開運キット", "保存用総合カード"], "back": "← 戻る", "previewBadge": "リリース前 無料プレビュー", "previewNote": "リリース前の無料プレビュー · 正式リリース時に {price} の決済を連携予定", "moreLine": "あと{diff}で{p3}総合レポート →", "scoreFmt": "{score}点", "secPeriods": "転換期 TOP 3", "secStrength": "強みチェックリスト", "secCaution": "注意チェックリスト", "secWeeks": "4週間実践プラン", "secTiming": "あなたの開運タイミング", "timingDay": "ラッキーデー", "timingHour": "ゴールデンタイム", "timingAct": "おすすめ行動", "secChart": "12か月のエネルギーの流れ", "chartNote": "{hi1}・{hi2}が最も高く、{lo}は少しペースを落とすのが吉。", "chartAria": "12か月のエネルギー棒グラフ", "secCalendar": "重要転換点カレンダー", "secSynth": "人生・人間関係・金運の総合分析", "synthLife": "人生の流れ", "synthLove": "人間関係", "synthWealth": "金運", "secKit": "オーダーメイド開運キット", "kitColor": "ラッキーカラー", "kitDir": "ラッキー方位", "kitNum": "ラッキーナンバー", "kitRitual": "開運アクション", "secCard": "保存用 総合カード", "memFoot": "{brand} · {domain}", "memTop": "転換期: {month} — {title}", "memKit": "開運: {color} · {dir} · {num}", "ticketLink": "🎁 ¥100チケットを配る", "shareLink": "友だちにシェアする", "topFmt": "TOP {n}", "qAvgFmt": "平均 {v}", "weeks": ["1週目", "2週目", "3週目", "4週目"], "quarters": ["1〜3月", "4〜6月", "7〜9月", "10〜12月"], "months": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]}, "pools": {"periods": [["流れが開く月", "{topic}で後回しにしていた決断を押し出すとよい月です。"], ["助っ人が近づく月", "{topic}で助けてくれる人やチャンスが近づいてきます。小さな提案も嬉しく受け取って。"], ["点検と整備の月", "{topic}の小さなほころびから整えるのに向いた月。焦らず落ち着いて。"], ["転換点が来る月", "{topic}の空気がよい方向へ変わります。流れを逃さずつかんで。"], ["バランスを整える月", "エネルギーが均等に広がる月。{topic}でも無理のない一歩がよく効きます。"], ["実りが見える月", "積み上げた努力が{topic}で目に見える結果になり始めます。"]], "strong": ["{topic}運が最も強く働きます。追い風のうちに押し切りましょう。", "{topic}への直感が鋭いとき。第一印象を信じてみて。", "長引かせるより、短く集中した一度の勝負がよく通ります。", "望みを素直に言葉にすると{topic}の結果がよくなります。", "毎日の小さなルーティンが{topic}の点数を静かに引き上げます。", "華やかな道より実績ある道を選ぶと安心して勝てます。"], "caution": ["慌ただしい朝の大きな決断は避けて、一晩寝かせてから。", "心配を一人で抱え込まないで。助けを求めることも{topic}運を育てる方法です。", "衝動買いや感情的な連絡は後悔のもと。一時間だけ我慢してみて。", "その場でした約束は、細部まで書き留めておきましょう。", "過信が落とし穴。小さなディテールをもう一度確認。", "人のペースと比べないで。自分のリズムが一番安全です。"], "weeksAct": ["{topic}でやりたい目標を一つだけ選び、一行で書いてみましょう。", "その目標の数字と事実を確認します。推測は禁物。", "それについて本音の会話を一度、またはメッセージを一通送ってみて。", "うまくいった点を振り返り、来月のために一つだけ直してみましょう。"], "actions": ["昼までに{topic}の一行計画を書いてみましょう。", "自分から一歩先に声をかけて。軽い挨拶が扉を開きます。", "いちばん小さな第一歩から。弾みがつきます。", "{topic}関連で後回しにしたことを一つだけ片付けましょう。", "遠回しに言わず、一文ではっきり伝えてみて。", "10分の散歩のあとに決めてみましょう。"], "turning": ["追い風のピーク", "関係の変曲点", "金運のサイン", "ペースを落とす月", "チャンス到着", "収穫の月"], "rituals": ["寝る前に感謝を一行、{topic}の願いを一行書いてみましょう。", "朝、窓を5分開けて深く三回呼吸してみましょう。", "机やカバンを片付けましょう。空間が整うと心も晴れます。", "毎日同じ時間に温かいお茶をゆっくり一杯。", "毎朝、目標を一度声に出してみましょう。", "ラッキーナンバーを書いたメモを目に見える場所に貼っておきましょう。"], "colors": ["ピーチ", "ラベンダー", "スカイブルー", "リーフグリーン", "クリーム", "アプリコット", "ソフトピンク", "ミント"], "dirs": ["東", "西", "南", "北", "南東", "北西"], "days": ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"], "times": ["7〜9時", "10〜12時", "13〜15時", "17〜19時", "21〜23時"], "synthLife": "全体の{topic}の流れは{score}点前後。焦らず一か月単位のリズムを保つと、よい時期が長く続きます。", "synthLove": "周りの人はあなたの{topic}のエネルギーを一番先に感じます。待つより一歩先に声をかけると温かい返事が返ってきます。", "synthWealth": "お金の流れも{topic}と同じです。大きな決断は余裕のある週に、小さな出費はあらかじめ上限を決めて漏れを防ぎましょう。", "cardsLine": "引いたカード：{cards}。このカードが{topic}の流れのペースを決めます。", "elementLine": "命式で最も強い五行：{strong}・最も軽い五行：{weak}。{weak}の気を取り入れると{topic}がさらになめらかに進みます。"}, "topics": {"year2027": {"label": "2027年 新年", "b2": ["月ごとの流れ・重要転換期", "2027年の金運・人間関係の変数", "避けたい行動チェックリスト"]}, "love": {"label": "恋愛運", "b2": ["ときめき・交際・結婚・復縁の時期", "関係を揺らす変数", "避けたい行動チェックリスト"]}, "match": {"label": "相性", "b2": ["二人の月ごとの流れ", "関係の変数・注意ポイント", "喧嘩しない会話チェックリスト"]}, "wealth": {"label": "金運", "b2": ["お金が集まる月のタイミング", "収入・支出・投資の変数", "漏れを防ぐチェックリスト"]}, "exam": {"label": "合格運", "b2": ["合格運が上がる月のタイミング", "試験・面接の変数", "減点を防ぐ行動チェックリスト"]}, "career": {"label": "仕事・転職運", "b2": ["昇進・転職の時期", "職場・協働の変数", "避けたい行動チェックリスト"]}, "health": {"label": "健康運", "b2": ["体調が上がる・下がる時期", "五行バランス・生活の変数", "守りたい健康チェックリスト"]}, "pet": {"label": "ペット相性", "b2": ["うちの子と私の時期の流れ", "絆・散歩の変数", "気をつけたい行動チェックリスト"]}, "worry": {"label": "悩み解決", "b2": ["悩みが解ける時期のタイミング", "選択肢ごとの変数", "避けたい行動チェックリスト"]}, "reunion": {"label": "復縁", "b2": ["復縁の可能性と時期", "相手の気持ち・関係の変数", "避けたい行動チェックリスト"]}, "money": {"label": "金運タロット", "b2": ["お金が入る月のタイミング", "支出・投資の変数", "漏れを防ぐチェックリスト"]}}}, "zh": {"ui": {"title": "✨ 看更詳細", "sub": "超越 NT$30 結果的深度分析與綜合報告", "tier2Badge": "深度分析", "tier2Name": "深度分析", "tier2Btn": "查看 NT$60 深度解析 →", "best": "BEST", "tier3Name": "尊榮綜合報告", "tier3Btn": "查看 NT$90 綜合報告 →", "b3": ["{topic} 12 個月走勢總整理", "關鍵轉折日曆", "專屬開運組合", "收藏用綜合卡"], "back": "← 返回", "previewBadge": "上市前 免費預覽", "previewNote": "上市前免費預覽 · 正式上市後將串接 {price} 付款", "moreLine": "再加 {diff} 即可升級 {p3} 綜合報告 →", "scoreFmt": "{score} 分", "secPeriods": "關鍵轉折時機 TOP 3", "secStrength": "優勢檢查清單", "secCaution": "注意檢查清單", "secWeeks": "4 週行動計畫", "secTiming": "專屬幸運時機", "timingDay": "幸運日", "timingHour": "黃金時段", "timingAct": "推薦行動", "secChart": "12 個月能量走勢", "chartNote": "{hi1}、{hi2} 能量最高，{lo} 建議放慢節奏。", "chartAria": "12 個月能量長條圖", "secCalendar": "關鍵轉折日曆", "secSynth": "人生 · 關係 · 財運綜合分析", "synthLife": "人生流勢", "synthLove": "人際關係", "synthWealth": "財運", "secKit": "專屬開運組合", "kitColor": "幸運色", "kitDir": "幸運方位", "kitNum": "幸運數字", "kitRitual": "開運儀式", "secCard": "收藏用綜合卡", "memFoot": "{brand} · {domain}", "memTop": "轉折時機：{month} — {title}", "memKit": "幸運：{color} · {dir} · {num}", "ticketLink": "🎁 分享 NT$30 體驗券", "shareLink": "分享給朋友", "topFmt": "TOP {n}", "qAvgFmt": "平均 {v}", "weeks": ["第1週", "第2週", "第3週", "第4週"], "quarters": ["1–3月", "4–6月", "7–9月", "10–12月"], "months": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]}, "pools": {"periods": [["局勢打開的月份", "{topic} 中延宕的決定，這個月適合推進。"], ["貴人靠近的月份", "{topic} 的助力或機會正走近，小小的邀約也請欣然接受。"], ["檢查與整理的月份", "適合先修補 {topic} 的小漏洞，別著急，穩穩來。"], ["轉折點來臨的月份", "{topic} 的氛圍朝好的方向轉變，別錯過訊號。"], ["調整平衡的月份", "能量分布平穩，{topic} 上不勉強的一步最有效。"], ["看見成果的月份", "累積的努力在 {topic} 開始化為看得見的成果。"]], "strong": ["{topic} 運勢最強，趁順風時積極推進。", "對 {topic} 的直覺特別敏銳，相信第一印象。", "短而集中的一次衝刺，比長期拉鋸更有效。", "把想要的事說得越坦白，{topic} 的結果越好。", "每天重複的小習慣，會默默拉高 {topic} 分數。", "選穩妥驗證過的路，比選華麗的路更安全得勝。"], "caution": ["匆促的早晨別做重大決定，睡一晚再決定。", "別一個人扛下所有擔心，開口求助也是經營 {topic} 運的方法。", "衝動消費或情緒性訊息容易後悔，先忍一小時。", "當場許下的承諾，細節一定要記下來。", "過度自信是陷阱，小細節再確認一次。", "別拿別人的速度比較，自己的節奏最安全。"], "weeksAct": ["只挑一個 {topic} 目標，用一行寫下來。", "確認目標背後的數字與事實，不要靠猜。", "針對它進行一次誠實的對話，或發一則訊息。", "回顧做得好的地方，為下個月只改一件事。"], "actions": ["中午前寫下 {topic} 的一行計畫。", "先主動伸手，一句輕鬆的問候就能開門。", "從最小的第一步開始，動力會跟上來。", "清掉一件與 {topic} 相關的待辦事項。", "別繞圈子，用一句話清楚說出來。", "散步 10 分鐘後再決定。"], "turning": ["順風高峰", "關係轉折點", "財運訊號", "放慢步伐的月份", "機會報到", "收成之月"], "rituals": ["睡前寫下一行感謝與一行 {topic} 的願望。", "早晨開窗五分鐘，深呼吸三次。", "整理書桌或包包，空間清爽心也清朗。", "每天同一時間慢慢喝一杯溫茶。", "每天早上把目標說出口一次。", "把寫著幸運數字的便條貼在看得見的地方。"], "colors": ["蜜桃色", "薰衣草紫", "天空藍", "嫩葉綠", "奶油色", "杏色", "柔粉色", "薄荷綠"], "dirs": ["東方", "西方", "南方", "北方", "東南方", "西北方"], "days": ["週一", "週二", "週三", "週四", "週五", "週六", "週日"], "times": ["上午 7–9 點", "上午 10–12 點", "下午 1–3 點", "下午 5–7 點", "晚上 9–11 點"], "synthLife": "{topic} 的整體流勢約在 {score} 分。不急，以月為單位保持節奏，好時光會更長。", "synthLove": "身邊的人最先感受到你的 {topic} 能量。比等待先主動一步，會換來更溫暖的回應。", "synthWealth": "資源流向與 {topic} 同步：大決定放在從容的週次，小支出先設上限，就能止住漏財。", "cardsLine": "抽到的牌：{cards}。這三張牌決定 {topic} 流勢的節奏。", "elementLine": "命盤中最旺的五行：{strong} · 最弱的五行：{weak} — 補一點 {weak} 能量，{topic} 會走得更順。"}, "topics": {"year2027": {"label": "2027 新年", "b2": ["逐月流勢與關鍵轉折", "2027 財運與關係變數", "該避免的行動清單"]}, "love": {"label": "戀愛運勢", "b2": ["曖昧・交往・婚姻・復合的時機", "影響關係的變數", "該避免的行動清單"]}, "match": {"label": "八字合盤", "b2": ["兩人的逐月流勢", "關係變數與注意重點", "不吵架的溝通清單"]}, "wealth": {"label": "財運", "b2": ["錢財聚集的月份時機", "收入・支出・投資變數", "堵住漏財的清單"]}, "exam": {"label": "考試運", "b2": ["考試運上升的月份時機", "考試・面試變數", "避免失分的行動清單"]}, "career": {"label": "事業・轉職運", "b2": ["升遷・轉職的時機", "職場與協作變數", "該避免的行動清單"]}, "health": {"label": "健康運", "b2": ["體力上升與下滑的時期", "五行平衡與生活變數", "該守住的健康清單"]}, "pet": {"label": "寵物合盤", "b2": ["毛孩與我的時期流勢", "感情・散步變數", "該留意的行動清單"]}, "worry": {"label": "解決煩惱", "b2": ["煩惱解開的時機", "各選項的變數", "該避免的行動清單"]}, "reunion": {"label": "復合", "b2": ["復合機會與時機", "對方心情與關係變數", "該避免的行動清單"]}, "money": {"label": "金錢塔羅", "b2": ["錢財進帳的月份時機", "支出・投資變數", "堵住漏財的清單"]}}}};
+  const UP_PRICES = {"ko": {"p1": "990원", "p2": "1,900원", "p3": "2,900원", "diff": "1,000원"}, "en": {"p1": "$0.99", "p2": "$1.99", "p3": "$2.99", "diff": "$1.00"}, "ja": {"p1": "¥100", "p2": "¥200", "p3": "¥300", "diff": "¥100"}, "zh": {"p1": "NT$30", "p2": "NT$60", "p3": "NT$90", "diff": "NT$30"}};
+/* ================= 💎 990 → 1,900 → 2,900 심층 업셀 (shared core) ================= */
+function upHash() {
+  let h = 2166136261;
+  for (let i = 0; i < arguments.length; i++) {
+    h ^= (Number(arguments[i]) | 0) & 0xffffffff;
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h >>> 0);
+}
+function upT() { return UPSELL[curLang] || UPSELL.ko; }
+function upPr() { return UP_PRICES[curLang] || UP_PRICES.ko; }
+function upFill(s, vars) {
+  return String(s).replace(/\{(\w+)\}/g, (m, k) => (vars && Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m));
+}
+function upPick(arr, seed, salt) { return arr[upHash(seed, salt) % arr.length]; }
+function upPickN(arr, n, seed, salt) {
+  const out = [], used = {};
+  let k = 0;
+  while (out.length < n && k < 80) {
+    const idx = upHash(seed, salt, k) % arr.length;
+    if (!used[idx]) { used[idx] = 1; out.push(arr[idx]); }
+    k++;
+  }
+  for (let j = 0; j < arr.length && out.length < n; j++) { if (!used[j]) { used[j] = 1; out.push(arr[j]); } }
+  return out;
+}
+function upMonths(n, seed, salt) {
+  const nums = [], used = {};
+  let k = 0;
+  while (nums.length < n && k < 200) {
+    const m = 1 + (upHash(seed, salt, k) % 12);
+    if (!used[m]) { used[m] = 1; nums.push(m); }
+    k++;
+  }
+  nums.sort((a, b) => a - b);
+  return nums;
+}
+function upMonthVals(seed, score) {
+  const out = [];
+  const phase = upHash(seed, 5) % 12;
+  for (let i = 0; i < 12; i++) {
+    const wave = Math.sin(((i + phase) / 12) * Math.PI * 2) * 11;
+    const v = score * 0.74 + 18 + wave + (upHash(seed, 201 + i) % 11) - 5;
+    out.push(Math.max(32, Math.min(98, Math.round(v))));
+  }
+  return out;
+}
+function upContent(seed, score, topicLabel) {
+  const t = upT();
+  const p = t.pools;
+  const fill = (s) => upFill(s, { topic: topicLabel });
+  const m3 = upMonths(3, seed, 11);
+  const periods = m3.map((m, i) => {
+    const pr = p.periods[upHash(seed, 20 + i) % p.periods.length];
+    const pct = Math.max(42, Math.min(98, Math.round(score + 16 - i * 5 + (upHash(seed, 30 + i) % 9) - 4)));
+    return { month: m, title: pr[0], desc: fill(pr[1]), pct };
+  });
+  const strengths = upPickN(p.strong, 3, seed, 41).map(fill);
+  const cautions = upPickN(p.caution, 3, seed, 43).map(fill);
+  const weeks = t.ui.weeks.map((lbl, i) => ({ label: lbl, text: fill(p.weeksAct[i]) }));
+  const timing = {
+    day: p.days[upHash(seed, 51) % p.days.length],
+    time: p.times[upHash(seed, 52) % p.times.length],
+    act: fill(p.actions[upHash(seed, 53) % p.actions.length])
+  };
+  const chart = upMonthVals(seed, score);
+  const calMonths = upMonths(4, seed, 61);
+  const calendar = calMonths.map((m, i) => ({
+    month: m,
+    label: fill(p.turning[upHash(seed, 70 + i) % p.turning.length]),
+    pct: chart[m - 1]
+  }));
+  const lucky = {
+    color: p.colors[upHash(seed, 81) % p.colors.length],
+    dir: p.dirs[upHash(seed, 82) % p.dirs.length],
+    num: 1 + (upHash(seed, 83) % 45),
+    ritual: fill(p.rituals[upHash(seed, 84) % p.rituals.length])
+  };
+  let hi = 0, lo = 0;
+  for (let i = 1; i < 12; i++) {
+    if (chart[i] > chart[hi]) hi = i;
+    if (chart[i] < chart[lo]) lo = i;
+  }
+  let hi2 = (hi + 1) % 12;
+  for (let i = 0; i < 12; i++) { if (i !== hi && chart[i] > chart[hi2]) hi2 = i; }
+  return { periods, strengths, cautions, weeks, timing, chart, calendar, lucky, hi, hi2, lo };
+}
+function upCornerHTML(topicKey) {
+  const t = upT(), u = t.ui, tp = t.topics[topicKey];
+  if (!tp) return "";
+  const pr = upPr();
+  const fill = (s) => upFill(s, { topic: tp.label });
+  return '<div class="up-corner-head">' +
+      '<div class="up-corner-title">' + u.title + '</div>' +
+      '<div class="up-corner-sub">' + u.sub + '</div>' +
+    '</div>' +
+    '<button class="up-card up-card-2" type="button" data-upsell="1900" data-topic="' + topicKey + '">' +
+      '<span class="up-card-top"><span class="up-name">' + u.tier2Name + '</span><span class="up-price">' + pr.p2 + '</span></span>' +
+      '<ul class="up-list">' + tp.b2.map(x => '<li>' + fill(x) + '</li>').join('') + '</ul>' +
+      '<span class="up-btn">' + u.tier2Btn + '</span>' +
+    '</button>' +
+    '<button class="up-card up-card-3" type="button" data-upsell="2900" data-topic="' + topicKey + '">' +
+      '<span class="up-best">' + u.best + '</span>' +
+      '<span class="up-card-top"><span class="up-name">' + u.tier3Name + '</span><span class="up-price">' + pr.p3 + '</span></span>' +
+      '<ul class="up-list">' + u.b3.map(x => '<li>' + fill(x) + '</li>').join('') + '</ul>' +
+      '<span class="up-btn">' + u.tier3Btn + '</span>' +
+    '</button>';
+}
+function upSheetHTML(topicKey, tier, seed, score, ctx) {
+  ctx = ctx || {};
+  const t = upT(), u = t.ui, tp = t.topics[topicKey] || t.topics.love;
+  const pr = upPr();
+  const is3 = tier === 2900;
+  const c = upContent(seed, score, tp.label);
+  const months = u.months;
+  const vars = { topic: tp.label, score: score };
+  let h = '';
+  h += '<div class="up-sheet-head">' +
+    '<span class="up-sheet-badge' + (is3 ? ' best' : '') + '">' + (is3 ? u.best : (pr.p1 + ' → ' + pr.p2)) + '</span>' +
+    '<h2 class="up-sheet-title" id="upsellSheetTitle">' + (is3 ? u.tier3Name : u.tier2Name) + '</h2>' +
+    '<div class="up-sheet-price-row"><span class="up-price">' + (is3 ? pr.p3 : pr.p2) + '</span>' +
+      '<span class="up-sheet-topic">' + tp.label + ' · ' + upFill(u.scoreFmt, { score }) + '</span></div>' +
+    '<div class="up-preview-badge">' + u.previewBadge + '</div>' +
+  '</div>';
+
+  if (!is3) {
+    h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">⏳</span>' + u.secPeriods + '</h3>' +
+      c.periods.map((x, i) =>
+        '<div class="up-period"><div class="up-period-top"><span class="up-rank">' + upFill(u.topFmt, { n: i + 1 }) + '</span>' +
+        '<span class="up-pmonth">' + months[x.month - 1] + '</span><span class="up-ppct">' + upFill(u.scoreFmt, { score: x.pct }) + '</span></div>' +
+        '<div class="up-ptitle">' + x.title + '</div><div class="up-pdesc">' + x.desc + '</div></div>').join('') +
+      '</section>';
+    h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">💪</span>' + u.secStrength + '</h3>' +
+      '<ul class="up-check strong">' + c.strengths.map(x => '<li><span class="up-ico">✓</span><span>' + x + '</span></li>').join('') + '</ul>' +
+      '<h3 class="up-sec-title" style="margin-top:12px;"><span class="up-ico">⚠️</span>' + u.secCaution + '</h3>' +
+      '<ul class="up-check caution">' + c.cautions.map(x => '<li><span class="up-ico">!</span><span>' + x + '</span></li>').join('') + '</ul>' +
+      '</section>';
+    h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">📅</span>' + u.secWeeks + '</h3>' +
+      c.weeks.map(w => '<div class="up-week"><span class="up-week-label">' + w.label + '</span><span class="up-week-text">' + w.text + '</span></div>').join('') +
+      '</section>';
+    h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">🍀</span>' + u.secTiming + '</h3>' +
+      '<div class="up-kit">' +
+        '<div class="up-kit-cell"><div class="k">' + u.timingDay + '</div><div class="v">' + c.timing.day + '</div></div>' +
+        '<div class="up-kit-cell"><div class="k">' + u.timingHour + '</div><div class="v">' + c.timing.time + '</div></div>' +
+        '<div class="up-kit-cell wide"><div class="k">' + u.timingAct + '</div><div class="v">' + c.timing.act + '</div></div>' +
+      '</div></section>';
+    h += '<button class="up-more-link" type="button" data-upsell="2900" data-topic="' + topicKey + '">' + upFill(u.moreLine, { diff: pr.diff, p3: pr.p3 }) + '</button>';
+    h += '<p class="up-note">' + upFill(u.previewNote, { price: pr.p2 }) + '</p>';
+    return h;
+  }
+
+  h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">📊</span>' + u.secChart + '</h3>' +
+    '<div class="up-chart" role="img" aria-label="' + u.chartAria + '">' +
+    [0, 1, 2, 3].map(q => {
+      let bars = '';
+      const mx = Math.max.apply(null, c.chart);
+      for (let i = q * 3; i < q * 3 + 3; i++) {
+        const v = c.chart[i];
+        const cls = v >= mx * 0.94 ? ' hi' : v <= mx * 0.78 ? ' lo' : '';
+        bars += '<div class="up-bar-col"><span class="up-bar-val">' + v + '</span><div class="up-bar-track"><div class="up-bar' + cls + '" style="height:' + Math.max(10, Math.round(v / mx * 92)) + 'px;"></div></div><span class="up-bar-m">' + months[i] + '</span></div>';
+      }
+      const avg = Math.round((c.chart[q * 3] + c.chart[q * 3 + 1] + c.chart[q * 3 + 2]) / 3);
+      return '<div class="up-q"><div class="up-q-bars">' + bars + '</div><div class="up-q-label">' + u.quarters[q] + ' · ' + upFill(u.qAvgFmt, { v: avg }) + '</div></div>';
+    }).join('') +
+    '</div><p class="up-chart-note">' + upFill(u.chartNote, { hi1: months[c.hi], hi2: months[c.hi2], lo: months[c.lo] }) + '</p></section>';
+
+  h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">🗓️</span>' + u.secCalendar + '</h3>' +
+    c.calendar.map(x => '<div class="up-cal-row"><span class="up-cal-m">' + months[x.month - 1] + '</span><span class="up-cal-l">' + x.label + '</span><span class="up-cal-v">' + x.pct + '</span></div>').join('') +
+    '</section>';
+
+  h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">🔮</span>' + u.secSynth + '</h3>' +
+    '<div class="up-synth"><div class="up-synth-k">' + u.synthLife + '</div><div class="up-synth-v">' + upFill(t.pools.synthLife, vars) + '</div></div>' +
+    '<div class="up-synth"><div class="up-synth-k">' + u.synthLove + '</div><div class="up-synth-v">' + upFill(t.pools.synthLove, vars) + '</div></div>' +
+    '<div class="up-synth"><div class="up-synth-k">' + u.synthWealth + '</div><div class="up-synth-v">' + upFill(t.pools.synthWealth, vars) + '</div></div>' +
+    (ctx.extra ? '<div class="up-extra-line">' + ctx.extra + '</div>' : '') +
+    '</section>';
+
+  h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">🎁</span>' + u.secKit + '</h3>' +
+    '<div class="up-kit">' +
+      '<div class="up-kit-cell"><div class="k">' + u.kitColor + '</div><div class="v">' + c.lucky.color + '</div></div>' +
+      '<div class="up-kit-cell"><div class="k">' + u.kitDir + '</div><div class="v">' + c.lucky.dir + '</div></div>' +
+      '<div class="up-kit-cell"><div class="k">' + u.kitNum + '</div><div class="v">' + c.lucky.num + '</div></div>' +
+      '<div class="up-kit-cell"><div class="k">' + u.kitRitual + '</div><div class="v" style="font-size:13px;font-weight:700;">' + c.lucky.ritual + '</div></div>' +
+    '</div></section>';
+
+  h += '<section class="up-sec"><h3 class="up-sec-title"><span class="up-ico">💾</span>' + u.secCard + '</h3>' +
+    '<div class="up-mem-card">' +
+      '<div class="up-mem-brand">' + u.tier3Name + '</div>' +
+      '<div class="up-mem-topic">' + tp.label + ' · ' + upFill(u.scoreFmt, { score }) + '</div>' +
+      '<div class="up-mem-head">' + (ctx.headline || '') + '</div>' +
+      '<ul class="up-mem-lines">' +
+        '<li>' + upFill(u.memTop, { month: months[c.periods[0].month - 1], title: c.periods[0].title }) + '</li>' +
+        '<li>' + upFill(u.memKit, { color: c.lucky.color, dir: c.lucky.dir, num: c.lucky.num }) + '</li>' +
+        '<li>' + c.cautions[0] + '</li>' +
+      '</ul>' +
+      '<div class="up-mem-foot">' + upFill(u.memFoot, { brand: ctx.brand || '', domain: ctx.domain || '' }) + '</div>' +
+    '</div></section>';
+
+  h += '<div class="up-foot-links">' +
+    '<button class="up-foot-btn ticket" type="button" data-up-ticket="1">' + u.ticketLink + '</button>' +
+    '<button class="up-foot-btn" type="button" data-up-share="1">' + u.shareLink + '</button>' +
+  '</div>';
+  h += '<p class="up-note">' + upFill(u.previewNote, { price: pr.p3 }) + '</p>';
+  return h;
+}
+
+/* ---- saju adapter: 990 → 1,900 → 2,900 upsell ---- */
+const UPS_TOPICS = ["year2027", "love", "match", "wealth", "exam", "career", "health", "pet"];
+let upsOpen = { tier: 0, topic: "" };
+function upsSheetEl() { return document.getElementById("upsellSheet"); }
+
+function upsTopicInfo(key) {
+  const birthDate = getVal("saju_birth_date") || DEFAULTS.saju_birth_date;
+  const parts = String(birthDate).split("-").map(Number);
+  const birthEpoch = epochDay(parts[0], parts[1], parts[2]);
+  const idx = Math.max(0, UPS_TOPICS.indexOf(key));
+  let score = 68, headline = "";
+  if (key === "year2027") { score = state.y27Score || 72; headline = state.y27Headline || ""; }
+  else if (key === "love") { score = state.loveScore || 74; headline = state.loveHeadline || ""; }
+  else if (key === "match") { score = state.matchScore || 72; headline = state.matchHeadline || ""; }
+  else if (key === "pet") { score = state.petScore || 72; headline = state.petHeadline || ""; }
+  else { const cs = state.catScores[key] || {}; score = cs.score || 66; headline = cs.headline || ""; }
+  if (!score) score = 68;
+  let extra = "";
+  try {
+    const b = catBaseData();
+    const counts = b.chart.counts;
+    const maxEl = ELEMENTS.reduce((a, e) => (counts[e] > counts[a] ? e : a), ELEMENTS[0]);
+    const minEl = ELEMENTS.reduce((a, e) => (counts[e] < counts[a] ? e : a), ELEMENTS[0]);
+    extra = fmt(upT().pools.elementLine, {
+      strong: elLabel(maxEl),
+      weak: elLabel(minEl),
+      topic: (upT().topics[key] || {}).label || ""
+    });
+  } catch (e) { extra = ""; }
+  const seed = seedHash(birthEpoch, 700 + idx);
+  return { seed: seed, score: score, headline: headline, extra: extra };
+}
+
+function upsMountCorners() {
+  UPS_TOPICS.forEach((key) => {
+    if (document.getElementById("upsellCorner-" + key)) return;
+    const panel = document.getElementById("panel-" + key);
+    if (!panel) return;
+    const shareRow = panel.querySelector(".share-row");
+    if (!shareRow || !shareRow.parentNode) return;
+    const div = document.createElement("div");
+    div.className = "upsell-corner";
+    div.id = "upsellCorner-" + key;
+    div.setAttribute("data-topic", key);
+    shareRow.parentNode.insertBefore(div, shareRow);
+  });
+}
+function renderUpsellCorners() {
+  UPS_TOPICS.forEach((key) => {
+    const el = document.getElementById("upsellCorner-" + key);
+    if (el) el.innerHTML = upCornerHTML(key);
+  });
+}
+
+function upsOpenSheet(tier, topic, opts) {
+  opts = opts || {};
+  topic = UPS_TOPICS.indexOf(topic) !== -1 ? topic : "love";
+  const sheetEl = upsSheetEl();
+  if (!sheetEl) return;
+  const info = upsTopicInfo(topic);
+  const u = upT().ui;
+  const body = document.getElementById("upsellBody");
+  const tierEl = document.getElementById("upsellSheetTier");
+  const priceEl = document.getElementById("upsellSheetPrice");
+  if (tierEl) tierEl.textContent = (tier === 2900) ? u.tier3Name : u.tier2Name;
+  if (priceEl) priceEl.textContent = (tier === 2900) ? upPr().p3 : upPr().p2;
+  if (body) body.innerHTML = upSheetHTML(topic, tier, info.seed, info.score, {
+    headline: info.headline, extra: info.extra, brand: T().brand, domain: "bbsaju.com"
+  });
+  upsOpen = { tier: tier, topic: topic };
+  sheetEl.classList.add("open");
+  const sc = document.getElementById("upsellScroll");
+  if (sc) sc.scrollTop = 0;
+  if (opts.history !== false) {
+    const st = histState();
+    const page = activePageName();
+    if (!(st && st.view === "upsell" && st.tier === tier)) {
+      histPush({ view: "upsell", tier: tier, page: page }, "#" + page);
+    }
+  }
+}
+function upsCloseSheet() {
+  const sheetEl = upsSheetEl();
+  if (sheetEl) sheetEl.classList.remove("open");
+  upsOpen = { tier: 0, topic: "" };
+}
+function upsBack() {
+  const st = histState();
+  if (st && st.view === "upsell") {
+    try { window.history.back(); return; } catch (e) {}
+  }
+  upsCloseSheet();
+}
+function upsDropUpsellHistory() {
+  const st = histState();
+  if (st && st.view === "upsell") {
+    const page = activePageName();
+    histReplace({ view: "page", page: page }, "#" + page);
+  }
+}
+function upsOpenTicket() {
+  upsCloseSheet();
+  upsDropUpsellHistory();
+  const ts = document.getElementById("shareTicketSheet");
+  try { if (typeof refreshTicketUI === "function") refreshTicketUI(); } catch (e) {}
+  if (ts) ts.classList.add("open");
+}
+function upsShareTopic() {
+  const topic = upsOpen.topic || activePageName() || "love";
+  upsCloseSheet();
+  upsDropUpsellHistory();
+  try { if (typeof sharePage === "function") sharePage(topic); } catch (e) {}
+}
+
+document.addEventListener("click", function (e) {
+  if (!e.target || !e.target.closest) return;
+  const el = e.target.closest("[data-upsell]");
+  if (el) {
+    e.preventDefault();
+    upsOpenSheet(Number(el.getAttribute("data-upsell")), el.getAttribute("data-topic") || upsOpen.topic || activePageName());
+    return;
+  }
+  if (e.target.closest("[data-up-ticket]")) { e.preventDefault(); upsOpenTicket(); return; }
+  if (e.target.closest("[data-up-share]")) { e.preventDefault(); upsShareTopic(); return; }
+});
+document.getElementById("upsellBackBtn")?.addEventListener("click", upsBack);
+upsSheetEl()?.addEventListener("click", function (e) { if (e.target === upsSheetEl()) upsBack(); });
+upsMountCorners();
+renderUpsellCorners();
+
   /* ---- Language switcher ---- */
   const LANG_LABELS = { ko: "한국어", en: "English", ja: "日本語", zh: "繁體中文" };
   const langTrigger = document.getElementById("langTrigger");
@@ -6581,6 +7193,10 @@ body {
     const mrc = document.getElementById("matchResultCard");
     if (mrc && mrc.style.display !== "none") renderMatch();
     refreshTicketUI();
+    const upBack = document.getElementById("upsellBackBtn");
+    if (upBack) upBack.textContent = upT().ui.back;
+    renderUpsellCorners();
+    if (upsSheetEl() && upsSheetEl().classList.contains("open")) upsOpenSheet(upsOpen.tier, upsOpen.topic, { history: false });
   }
 
   document.querySelectorAll(".lang-option").forEach(btn => {
