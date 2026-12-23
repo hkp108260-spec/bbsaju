@@ -637,6 +637,16 @@
       var banner = document.getElementById("refWelcomeBanner");
       if (banner) banner.classList.remove("show");
     }
+    notifyMySajuBar();
+  }
+
+  // Tell the page's slim 'my saju' row whether the visitor is signed in or out.
+  function notifyMySajuBar() {
+    try {
+      if (typeof window !== "undefined" && typeof window.BBSajuUpdateMySajuBar === "function") {
+        window.BBSajuUpdateMySajuBar();
+      }
+    } catch (e) {}
   }
 
   /* ────────────────────────────────────────────────────────────────────────
@@ -1241,7 +1251,7 @@
         client = c;
         api.client = client;
         api.sdkLoaded = true;
-        return activate().then(function () { api.activated = true; });
+        return activate().then(function () { api.activated = true; notifyMySajuBar(); });
       })
       .catch(function (err) {
         console.warn("[bbsaju-auth] Supabase is unavailable — the preview fallback stays active:", err);

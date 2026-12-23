@@ -1732,6 +1732,106 @@ body {
   .ticket-stat-label { font-size: 10.5px; }
 }
 
+/* === Compact one-row header + slim 'my saju' bar (2026-12-23) === */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 8px;
+  flex-wrap: nowrap;
+}
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
+.moon-mark { width: 32px; height: 32px; flex: 0 0 32px; }
+.brand h1 {
+  font-family: Jua, Pretendard, sans-serif !important;
+  font-size: clamp(18px, 5.2vw, 21px) !important;
+  line-height: 1.1;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+.hero .top-util { margin-bottom: 0; gap: 6px; flex: 0 0 auto; }
+.hero .lang-trigger { min-height: 34px; padding: 0 10px; font-size: 12px; gap: 5px; }
+.hero .lang-trigger svg { width: 14px; height: 14px; }
+.hero .lang-menu { top: 40px; }
+.hero .top-login-btn { min-height: 34px; padding: 0 12px; font-size: 12.5px; white-space: nowrap; }
+
+.my-saju-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; min-height: 36px; }
+.my-saju-btn, .my-saju-info, .my-saju-edit {
+  min-height: 36px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.my-saju-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1.5px solid rgba(224, 142, 59, 0.30);
+  background: #FFF9EE;
+  color: #7A4A12;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(120, 88, 60, 0.06);
+  text-align: left;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.my-saju-btn:active { transform: scale(0.985); background: #FFF3DC; }
+.my-saju-ico { flex: 0 0 auto; font-size: 13px; line-height: 1; }
+.my-saju-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.my-saju-arrow { flex: 0 0 auto; color: #C96A22; font-weight: 800; }
+.my-saju-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1.5px solid rgba(145, 110, 82, 0.16);
+  background: #FFFFFF;
+  color: #6E5C53;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 10px rgba(120, 88, 60, 0.06);
+}
+.my-saju-edit {
+  flex: 0 0 auto;
+  padding: 0 13px;
+  border: 1.5px solid rgba(145, 110, 82, 0.18);
+  background: #FFFFFF;
+  color: #2C2320;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(120, 88, 60, 0.08);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.my-saju-edit:active { transform: scale(0.97); background: #FFF9F0; }
+.my-saju-bar[data-state="guest"] .my-saju-info,
+.my-saju-bar[data-state="guest"] .my-saju-edit,
+.my-saju-bar[data-state="new"] .my-saju-info,
+.my-saju-bar[data-state="new"] .my-saju-edit,
+.my-saju-bar[data-state="saved"] .my-saju-btn { display: none; }
+
+@media (max-width: 380px) {
+  .hero { gap: 6px; }
+  .brand { gap: 6px; }
+  .moon-mark { width: 28px; height: 28px; flex-basis: 28px; }
+  .hero .top-util { gap: 5px; }
+  .hero .lang-trigger { padding: 0 8px; min-height: 32px; }
+  .hero .top-login-btn { padding: 0 10px; min-height: 32px; font-size: 12px; }
+  .my-saju-btn, .my-saju-info, .my-saju-edit { min-height: 34px; font-size: 12px; }
+  .my-saju-edit { padding: 0 11px; }
+}
+@media (max-width: 430px) {
+  .hero .top-login-btn.bbs-signed-in { max-width: 112px; padding: 0 8px 0 4px; }
+  .hero .top-login-btn .bbs-top-name { max-width: 62px; }
+  .hero .top-login-btn .bbs-avatar { width: 22px; height: 22px; font-size: 11px; }
+}
+
 </style>
 </head>
 <body>
@@ -1745,21 +1845,6 @@ body {
 </svg>
 
 <div class="wrap">
-  <div class="top-util">
-    <div class="lang-wrap">
-      <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="true" aria-expanded="false">
-        <span id="langLabel">한국어</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-      </button>
-      <div class="lang-menu" id="langMenu" role="menu">
-        <button class="lang-option active" data-lang="ko" type="button"><span>한국어</span><span class="lang-check">✓</span></button>
-        <button class="lang-option" data-lang="en" type="button"><span>English</span><span class="lang-check">✓</span></button>
-        <button class="lang-option" data-lang="ja" type="button"><span>日本語</span><span class="lang-check">✓</span></button>
-        <button class="lang-option" data-lang="zh" type="button"><span>繁體中文</span><span class="lang-check">✓</span></button>
-      </div>
-    </div>
-    <button class="top-login-btn" id="topLoginBtn" type="button" data-i18n="loginBtn">로그인</button>
-  </div>
   <header class="hero">
     <div class="brand">
       <svg class="moon-mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -1773,13 +1858,35 @@ body {
         <path d="M36 14a18 18 0 1 0 12 31.3A14.5 14.5 0 1 1 36 14Z" fill="#F4DC94"/>
         <polygon points="44,18 45.7,22.3 50,23.2 46.7,26.1 47.4,30.5 44,28.2 40.6,30.5 41.3,26.1 38,23.2 42.3,22.3" fill="#FFF2BF"/>
       </svg>
-      <div>
-        <h1 data-i18n="brand">별별사주</h1>
-        <p class="sub" id="heroSub">1973.02.07 · 진태양시 보정 적용</p>
-      </div>
+      <h1 data-i18n="brand">별별사주</h1>
     </div>
-    <button class="profile-pill" id="openProfileBtn" type="button" data-i18n="editInfo">정보 수정</button>
+    <div class="top-util">
+      <div class="lang-wrap">
+        <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="true" aria-expanded="false">
+          <span id="langLabel">한국어</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <button class="lang-option active" data-lang="ko" type="button"><span>한국어</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" data-lang="en" type="button"><span>English</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" data-lang="ja" type="button"><span>日本語</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" data-lang="zh" type="button"><span>繁體中文</span><span class="lang-check">✓</span></button>
+        </div>
+      </div>
+      <button class="top-login-btn" id="topLoginBtn" type="button" data-i18n="loginBtn">로그인</button>
+    </div>
   </header>
+
+  <!-- Slim "my saju" row: guest → login prompt / signed-in → own birth info + edit -->
+  <div class="my-saju-bar" id="mySajuBar" data-state="guest">
+    <button class="my-saju-btn" id="mySajuBtn" type="button">
+      <span class="my-saju-ico" aria-hidden="true">✨</span>
+      <span class="my-saju-text" id="mySajuText">로그인 후 내 사주 입력하기</span>
+      <span class="my-saju-arrow" aria-hidden="true">→</span>
+    </button>
+    <span class="my-saju-info" id="heroSub"></span>
+    <button class="my-saju-edit" id="openProfileBtn" type="button" data-i18n="editInfo">정보 수정</button>
+  </div>
 
   <!-- Subpage Back Header -->
   <div class="sub-nav" id="subNav">
@@ -1920,7 +2027,7 @@ body {
       <span class="tarot-arrow" aria-hidden="true">→</span>
     </a>
 
-    <button class="login-open-btn" id="openLoginBtn" type="button" data-i18n="loginCta">카카오 · 네이버 · Google 간편 로그인 미리보기</button>
+    <!-- Reserved slot right under 별별타로: a sister-app banner can drop in here (sign-in lives in the top-right 로그인 button). -->
     <div class="quick-links">
       <button class="quick-btn" data-go="saju" type="button">
         <span data-i18n="quickSaju">내 사주팔자</span><span>→</span>
@@ -2849,6 +2956,9 @@ body {
       tstPrompt: "출생시간을 넣으면 시주까지 계산돼요",
       chartMetaFmt: "{animal}띠 · {stem}일간",
       heroSubFmt: "{date} · {gender} · {city}",
+      mySajuGuestCta: "로그인 후 내 사주 입력하기",
+      mySajuNewCta: "내 사주 입력하기",
+      birthDateUnset: "미입력",
       cities: {
         seoul: { label: "서울 / 인천 (-32분)", short: "서울" },
         daejeon: { label: "대전 / 충청 (-30분)", short: "대전" },
@@ -3155,6 +3265,9 @@ body {
       tstPrompt: "Add your birth time to calculate the hour pillar",
       chartMetaFmt: "{animal} · {stem} Day Master",
       heroSubFmt: "{date} · {gender} · {city}",
+      mySajuGuestCta: "Log in to enter your birth info",
+      mySajuNewCta: "Enter my birth info",
+      birthDateUnset: "(not set)",
       cities: {
         seoul: { label: "Seoul / Incheon (-32 min)", short: "Seoul" },
         daejeon: { label: "Daejeon / Chungcheong (-30 min)", short: "Daejeon" },
@@ -3461,6 +3574,9 @@ body {
       tstPrompt: "出生時刻を入れると時柱まで計算できます",
       chartMetaFmt: "{animal}年 · {stem}日主",
       heroSubFmt: "{date} · {gender} · {city}",
+      mySajuGuestCta: "ログインして生年月日を入力",
+      mySajuNewCta: "生年月日を入力",
+      birthDateUnset: "未入力",
       cities: {
         seoul: { label: "ソウル / 仁川 (-32分)", short: "ソウル" },
         daejeon: { label: "大田 / 忠清 (-30分)", short: "大田" },
@@ -3767,6 +3883,9 @@ body {
       tstPrompt: "填入出生時間即可計算時柱",
       chartMetaFmt: "{animal}年 · {stem}日主",
       heroSubFmt: "{date} · {gender} · {city}",
+      mySajuGuestCta: "登入後輸入我的生日資訊",
+      mySajuNewCta: "輸入我的生日資訊",
+      birthDateUnset: "未輸入",
       cities: {
         seoul: { label: "首爾 / 仁川 (-32分鐘)", short: "首爾" },
         daejeon: { label: "大田 / 忠清 (-30分鐘)", short: "大田" },
@@ -5170,6 +5289,61 @@ body {
     petScore: 0, petHeadline: "", petName: ""
   };
 
+  /* ---- My Saju header bar (auth-aware, privacy-safe: guest never sees a birth date) ---- */
+  function hasSavedBirth() {
+    try { return !!(localStorage.getItem("saju_birth_date") || "").trim(); } catch { return false; }
+  }
+  function mySajuAuthMode() {
+    const A = (typeof window !== "undefined") ? window.BBSajuAuth : null;
+    if (A && A.activated) {
+      let s = null;
+      try { s = A.getSession ? A.getSession() : null; } catch {}
+      return (s && s.user) ? "signed" : "guest";
+    }
+    return "local"; // offline mini-app / preview fallback: no account system
+  }
+  function mySajuState() {
+    if (mySajuAuthMode() === "guest") return "guest";
+    return hasSavedBirth() ? "saved" : "new";
+  }
+  function birthDateDisplay() {
+    return hasSavedBirth() ? getVal("saju_birth_date").replaceAll("-", ".") : T().birthDateUnset;
+  }
+  function renderMySajuBar() {
+    const bar = document.getElementById("mySajuBar");
+    if (!bar) return;
+    const t = T();
+    const mode = mySajuState();
+    bar.setAttribute("data-state", mode);
+    const btn = document.getElementById("mySajuBtn");
+    const txt = document.getElementById("mySajuText");
+    const info = document.getElementById("heroSub");
+    const edit = document.getElementById("openProfileBtn");
+    if (mode === "guest") {
+      if (txt) txt.textContent = t.mySajuGuestCta;
+      if (btn) btn.setAttribute("aria-label", t.mySajuGuestCta);
+      if (info) info.textContent = "";
+    } else if (mode === "new") {
+      if (txt) txt.textContent = t.mySajuNewCta;
+      if (btn) btn.setAttribute("aria-label", t.mySajuNewCta);
+      if (info) info.textContent = "";
+    } else {
+      const birthDate = getVal("saju_birth_date");
+      const gender = getVal("saju_gender");
+      const city = getVal("saju_city");
+      const useTst = getVal("saju_use_tst") !== "0";
+      const cityObj = CITIES.find(c => c.key === city) || CITIES[0];
+      const cityI18n = t.cities[cityObj.key] || { label: cityObj.key, short: cityObj.key };
+      if (info) info.textContent = fmt(t.heroSubFmt, {
+        date: birthDate.replaceAll("-", "."),
+        gender: gender === "F" ? t.female : t.male,
+        city: useTst ? cityI18n.short + t.adjSuffix : t.stdTime
+      });
+      if (edit) edit.textContent = t.editInfo;
+    }
+  }
+  if (typeof window !== "undefined") window.BBSajuUpdateMySajuBar = renderMySajuBar;
+
   /* ================= Renderers ================= */
   function renderAll() {
     const t = T();
@@ -5180,14 +5354,7 @@ body {
     const useTst = getVal("saju_use_tst") !== "0";
 
     const chart = computeChart(birthDate, birthHour, useTst, city);
-    const cityObj = chart.city;
-    const cityI18n = t.cities[cityObj.key] || { label: cityObj.key, short: cityObj.key };
-
-    document.getElementById("heroSub").textContent = fmt(t.heroSubFmt, {
-      date: birthDate.replaceAll("-", "."),
-      gender: gender === "F" ? t.female : t.male,
-      city: useTst ? cityI18n.short + t.adjSuffix : t.stdTime
-    });
+    renderMySajuBar();
 
     // Pillars
     document.getElementById("chartMeta").textContent = fmt(t.chartMetaFmt, {
@@ -5441,7 +5608,7 @@ body {
     const headline = t.loveHeadlines[seed % t.loveHeadlines.length];
     document.getElementById("loveScore").textContent = score;
     document.getElementById("loveHeadline").textContent = headline;
-    document.getElementById("loveSummary").textContent = fmt(t.loveSummary, { date: dStr });
+    document.getElementById("loveSummary").textContent = fmt(t.loveSummary, { date: hasSavedBirth() ? dStr : T().birthDateUnset });
     const ps = t.pointSuffix;
     const cats = [
       [t.loveCatNames[0], `${70 + (seed % 26)}${ps}`, t.loveCatDescs[0]],
@@ -5493,7 +5660,7 @@ body {
     const tierOf = (s) => (s >= 76 ? 0 : s >= 60 ? 1 : 2);
 
     const vars = {
-      date: b.birthDate,
+      date: birthDateDisplay(),
       dm: t.stems[chart.day.stem],
       dmEl: dmPlain,
       color: "",
@@ -5814,14 +5981,20 @@ body {
     if (m) m.classList.toggle("active", draftGender === "M");
   }
 
-  document.getElementById("openProfileBtn")?.addEventListener("click", () => {
-    document.getElementById("inputDate").value = getVal("saju_birth_date");
-    document.getElementById("inputHour").value = getVal("saju_birth_hour");
-    document.getElementById("inputCity").value = getVal("saju_city");
-    document.getElementById("inputUseTst").checked = getVal("saju_use_tst") !== "0";
-    draftGender = getVal("saju_gender");
+  function openProfileSheet() {
+    const saved = hasSavedBirth();
+    document.getElementById("inputDate").value = saved ? getVal("saju_birth_date") : "";
+    document.getElementById("inputHour").value = saved ? getVal("saju_birth_hour") : "";
+    document.getElementById("inputCity").value = saved ? getVal("saju_city") : "seoul";
+    document.getElementById("inputUseTst").checked = saved ? getVal("saju_use_tst") !== "0" : true;
+    draftGender = saved ? getVal("saju_gender") : "F";
     syncGenderBtns();
     if (sheet) sheet.classList.add("open");
+  }
+  document.getElementById("openProfileBtn")?.addEventListener("click", openProfileSheet);
+  document.getElementById("mySajuBtn")?.addEventListener("click", () => {
+    if (mySajuState() === "guest") openLogin(T().loginSpeechSave);
+    else openProfileSheet();
   });
 
   document.getElementById("closeProfileBtn")?.addEventListener("click", () => sheet && sheet.classList.remove("open"));
@@ -5884,7 +6057,6 @@ body {
       showToast(fmt(t.toastSns, { sns: t.snsNames[idx] || btn.dataset.sns }));
     });
   });
-  document.getElementById("openLoginBtn")?.addEventListener("click", () => openLogin(T().loginSpeechSave));
   document.getElementById("topLoginBtn")?.addEventListener("click", () => openLogin(T().loginSpeech));
 
   /* ---- Share ---- */
