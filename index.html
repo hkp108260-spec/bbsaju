@@ -865,7 +865,30 @@ body {
 }
 
 
-/* === 9th card: 펫궁합 (3×3 symmetrical grid) === */
+/* === Merged home tiles: in-panel sub-tab switcher (연애·궁합 / 재물·직장) === */
+.subtab-wrap { margin: 0 0 12px; }
+.subtab-wrap[hidden] { display: none; }
+.subtab-bar {
+  display: flex; gap: 6px; padding: 4px; border-radius: 999px;
+  border: 1.5px solid rgba(160, 120, 90, 0.16);
+  background: #FFF7EE;
+}
+.subtab-bar[hidden] { display: none; }
+.subtab-bar[data-subgroup="love"] { background: linear-gradient(160deg, #FFF7FB 0%, #FFE4EF 100%); border-color: rgba(232, 110, 160, 0.22); }
+.subtab-bar[data-subgroup="money"] { background: linear-gradient(160deg, #FFFDF0 0%, #FFEFBE 100%); border-color: rgba(220, 178, 40, 0.24); }
+.subtab-btn {
+  flex: 1 1 0; min-width: 0; min-height: 40px; padding: 6px 8px; border: 0; border-radius: 999px;
+  background: transparent; color: #6E6278; font-family: inherit; font-size: 13px; font-weight: 800;
+  cursor: pointer; white-space: normal; word-break: keep-all; line-height: 1.25;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+.subtab-btn.active { background: #FFFFFF; color: #3D2E5C; box-shadow: 0 3px 10px rgba(120, 88, 60, 0.14); }
+.subtab-btn:focus-visible { outline: 2.5px solid rgba(200, 155, 71, 0.85); outline-offset: 2px; }
+@media (max-width: 380px) {
+  .subtab-btn { font-size: 12.5px; padding: 6px 5px; }
+}
+
+/* === 9th card: 펫궁합 (3×2 grid) === */
 .pet-form {
   background: #FFF7F1;
   border: 1px solid rgba(224, 142, 59, 0.20);
@@ -2697,6 +2720,35 @@ input.date-text[aria-invalid="true"] {
 .up-ai-advice li::before { content: "✦"; position: absolute; left: 2px; top: 0; color: #A77BD6; font-size: 11px; }
 .up-ai-closing { margin: 0 0 14px; padding: 0 4px; font-size: 13px; line-height: 1.68; color: #5A4C70; font-weight: 700; word-break: keep-all; }
 
+/* ✨ AI 로딩 스켈레톤 — 정적 템플릿을 먼저 그리지 않고 첫 프레임부터 이 상태를 보여 준다 */
+.up-ai-skel { display: flex; flex-direction: column; gap: 12px; padding: 2px 0 8px; }
+.up-ai-skel .up-ai-chip { align-self: flex-start; margin: 6px 0 2px; }
+.up-skel-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF6FF 100%);
+  border: 1px solid rgba(138, 102, 194, 0.20);
+  border-radius: 18px;
+  padding: 15px 14px 17px;
+  display: flex; flex-direction: column; gap: 9px;
+  box-shadow: 0 4px 12px rgba(98, 72, 138, 0.05);
+}
+.up-skel-line {
+  display: block; height: 12px; border-radius: 999px;
+  background: linear-gradient(90deg, rgba(214, 200, 236, 0.36) 0%, rgba(246, 238, 255, 0.95) 45%, rgba(214, 200, 236, 0.36) 100%);
+  background-size: 220% 100%;
+  animation: upSkelShimmer 1.35s ease-in-out infinite;
+}
+.up-skel-line.sk-title { height: 16px; width: 46%; margin-bottom: 3px; }
+.up-skel-line.w95 { width: 95%; }
+.up-skel-line.w88 { width: 88%; }
+.up-skel-line.w76 { width: 76%; }
+.up-skel-line.w60 { width: 60%; }
+@keyframes upSkelShimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .up-skel-line { animation: none; }
+  .up-ai-skel .up-ai-chip { animation: none; }
+}
+#upsellSaveBtn:disabled { opacity: 0.55; cursor: default; }
+
 /* saju panel snapshots sit on the warm pastel paper surface */
 .vault-snap.is-panel { background: #FFF8F2; border: 1px solid rgba(145, 110, 82, 0.10); }
 </style>
@@ -2765,7 +2817,20 @@ input.date-text[aria-invalid="true"] {
     <span style="width:68px;"></span>
   </div>
 
-  <!-- HOME: Pastel 3×3 Icon Menu (9 cards) — 별별타로 twin style -->
+  <!-- Merged tile sub-tabs (연애·궁합 / 재물·직장) — shown only on merged panels -->
+  <div class="subtab-wrap" id="subTabWrap" hidden>
+    <div class="subtab-bar" data-subgroup="love" role="tablist" aria-label="연애·궁합 세부 선택" data-i18n-aria="subTabAria" hidden>
+      <button class="subtab-btn" type="button" role="tab" data-subtab="love" data-i18n="subtabLove" aria-selected="false">연애운</button>
+      <button class="subtab-btn" type="button" role="tab" data-subtab="match" data-i18n="subtabMatch" aria-selected="false">궁합운</button>
+    </div>
+    <div class="subtab-bar" data-subgroup="money" role="tablist" aria-label="재물·직장 세부 선택" data-i18n-aria="subTabAria" hidden>
+      <button class="subtab-btn" type="button" role="tab" data-subtab="wealth" data-i18n="subtabWealth" aria-selected="false">재물운</button>
+      <button class="subtab-btn" type="button" role="tab" data-subtab="career" data-i18n="subtabCareer" aria-selected="false">직장·이직운</button>
+      <button class="subtab-btn" type="button" role="tab" data-subtab="exam" data-i18n="subtabExam" aria-selected="false">합격운</button>
+    </div>
+  </div>
+
+  <!-- HOME: Pastel 3×2 Icon Menu (6 cards) — 별별타로 twin 3×2 style, merged tiles open in-panel sub-tabs -->
   <section class="panel active" id="panel-home">
     <div class="menu-grid">
       <button class="menu-card c-cream" data-go="today" type="button">
@@ -2781,39 +2846,21 @@ input.date-text[aria-invalid="true"] {
         <span class="price-pill">⭐ 별 1개</span>
       </button>
 
+      <button class="menu-card c-rose" data-go="love" type="button">
+        <span class="mc-ico" aria-hidden="true">💞</span>
+        <span class="mc-title">연애·궁합</span>
+        <span class="price-pill">⭐ 별 1개</span>
+      </button>
+
       <button class="menu-card c-butter" data-go="wealth" type="button">
         <span class="mc-ico" aria-hidden="true">💰</span>
-        <span class="mc-title">재물운</span>
-        <span class="price-pill">⭐ 별 1개</span>
-      </button>
-
-      <button class="menu-card c-rose" data-go="love" type="button">
-        <span class="mc-ico" aria-hidden="true">💕</span>
-        <span class="mc-title">연애운</span>
-        <span class="price-pill">⭐ 별 1개</span>
-      </button>
-
-      <button class="menu-card c-lav" data-go="match" type="button">
-        <span class="mc-ico" aria-hidden="true">💑</span>
-        <span class="mc-title">궁합운</span>
+        <span class="mc-title">재물·직장</span>
         <span class="price-pill">⭐ 별 1개</span>
       </button>
 
       <button class="menu-card c-mint" data-go="health" type="button">
         <span class="mc-ico" aria-hidden="true">🍀</span>
         <span class="mc-title">건강운</span>
-        <span class="price-pill">⭐ 별 1개</span>
-      </button>
-
-      <button class="menu-card c-sky" data-go="exam" type="button">
-        <span class="mc-ico" aria-hidden="true">🎓</span>
-        <span class="mc-title">합격운</span>
-        <span class="price-pill">⭐ 별 1개</span>
-      </button>
-
-      <button class="menu-card c-peri" data-go="career" type="button">
-        <span class="mc-ico" aria-hidden="true">💼</span>
-        <span class="mc-title">직장/이직운</span>
         <span class="price-pill">⭐ 별 1개</span>
       </button>
 
@@ -3927,10 +3974,17 @@ input.date-text[aria-invalid="true"] {
       cards: [
         ["오늘의 운세", "무료", "오늘 나에게 오는 기운"],
         ["신년운세", "⭐ 별 1개", "{nyYear}년엔 대박난다"],
-        ["연애운", "⭐ 별 1개", "썸, 결혼운, 재회운까지"],
-        ["궁합운", "⭐ 별 1개", "우리 사이는 몇 점?"]
+        ["연애·궁합", "⭐ 별 1개", "연애운 · 궁합운"],
+        ["재물·직장", "⭐ 별 1개", "재물운 · 직장·이직운 · 합격운"],
+        ["건강운", "⭐ 별 1개", "컨디션·휴식·오행 균형"]
       ],
-      cardAlts: ["오늘의 운세 아이콘", "신년운세 아이콘", "연애운 아이콘", "궁합운 아이콘"],
+      cardAlts: ["오늘의 운세 아이콘", "신년운세 아이콘", "연애·궁합 아이콘", "재물·직장 아이콘", "건강운 아이콘"],
+      subTabAria: "세부 운세 선택",
+      subtabLove: "연애운",
+      subtabMatch: "궁합운",
+      subtabWealth: "재물운",
+      subtabCareer: "직장·이직운",
+      subtabExam: "합격운",
       quickSaju: "내 사주팔자",
       quickZodiac: "오늘의 띠별 운세",
       loginCta: "카카오 · 네이버 · Google 간편 로그인 미리보기",
@@ -4257,10 +4311,17 @@ input.date-text[aria-invalid="true"] {
       cards: [
         ["Today's Fortune", "Free", "Your daily energy & luck"],
         ["{nyYear} Outlook", "⭐ 1 Star", "Big luck for {nyYear}"],
-        ["Love Fortune", "⭐ 1 Star", "Crush, marriage & reunion"],
-        ["Compatibility", "⭐ 1 Star", "What's your match score?"]
+        ["Love · Match", "⭐ 1 Star", "Love fortune & compatibility"],
+        ["Wealth · Career", "⭐ 1 Star", "Wealth, career & exams"],
+        ["Health", "⭐ 1 Star", "Energy & five-element balance"]
       ],
-      cardAlts: ["Today's fortune icon", "{nyYear} outlook icon", "Love fortune icon", "Compatibility icon"],
+      cardAlts: ["Today's fortune icon", "{nyYear} outlook icon", "Love & match icon", "Wealth & career icon", "Health icon"],
+      subTabAria: "Choose a sub-reading",
+      subtabLove: "Love",
+      subtabMatch: "Compatibility",
+      subtabWealth: "Wealth",
+      subtabCareer: "Career",
+      subtabExam: "Exams",
       quickSaju: "My Four Pillars",
       quickZodiac: "Zodiac Today",
       loginCta: "Sign in with Kakao · Naver · Google (Preview)",
@@ -4587,10 +4648,17 @@ input.date-text[aria-invalid="true"] {
       cards: [
         ["今日の運勢", "無料", "今日のあなたの運気"],
         ["{nyYear}年運勢", "⭐ 星1個", "{nyYear}年の大開運"],
-        ["恋愛運", "⭐ 星1個", "片思い・結婚・復縁まで"],
-        ["相性占い", "⭐ 星1個", "二人の相性は何点？"]
+        ["恋愛・相性", "⭐ 星1個", "恋愛運・相性占い"],
+        ["金運・仕事", "⭐ 星1個", "金運・仕事・合格運"],
+        ["健康運", "⭐ 星1個", "体調と五行バランス"]
       ],
-      cardAlts: ["今日の運勢アイコン", "{nyYear}年運勢アイコン", "恋愛運アイコン", "相性占いアイコン"],
+      cardAlts: ["今日の運勢アイコン", "{nyYear}年運勢アイコン", "恋愛・相性アイコン", "金運・仕事アイコン", "健康運アイコン"],
+      subTabAria: "詳しい運勢を選ぶ",
+      subtabLove: "恋愛運",
+      subtabMatch: "相性占い",
+      subtabWealth: "金運",
+      subtabCareer: "仕事・転職運",
+      subtabExam: "合格運",
       quickSaju: "私の四柱命式",
       quickZodiac: "今日の干支占い",
       loginCta: "カカオ・NAVER・Google かんたんログイン (試作)",
@@ -4917,10 +4985,17 @@ input.date-text[aria-invalid="true"] {
       cards: [
         ["今日運勢", "免費", "今日專屬好運指南"],
         ["{nyYear}年運勢", "⭐ 1顆星", "{nyYear}年好運大開"],
-        ["戀愛運勢", "⭐ 1顆星", "曖昧、婚姻、復合"],
-        ["八字合盤", "⭐ 1顆星", "你們的契合度幾分？"]
+        ["戀愛・合盤", "⭐ 1顆星", "戀愛運勢・八字合盤"],
+        ["財運・職場", "⭐ 1顆星", "財運・職場・考運"],
+        ["健康運", "⭐ 1顆星", "活力與五行平衡"]
       ],
-      cardAlts: ["今日運勢圖示", "{nyYear}年運勢圖示", "戀愛運勢圖示", "八字合盤圖示"],
+      cardAlts: ["今日運勢圖示", "{nyYear}年運勢圖示", "戀愛・合盤圖示", "財運・職場圖示", "健康運圖示"],
+      subTabAria: "選擇細項運勢",
+      subtabLove: "戀愛運勢",
+      subtabMatch: "八字合盤",
+      subtabWealth: "財運",
+      subtabCareer: "職場・轉職",
+      subtabExam: "考運",
       quickSaju: "我的四柱八字",
       quickZodiac: "今日生肖運勢",
       loginCta: "Kakao · Naver · Google 快速登入 (預覽)",
@@ -5247,13 +5322,8 @@ input.date-text[aria-invalid="true"] {
   const CAT_FAVOR_COLORS = { WOOD: [0, 4], FIRE: [2, 6, 9], EARTH: [5, 8], METAL: [1, 3], WATER: [7, 1] };
   const EXTRA_I18N = {
     ko: {
-      cardsExtra: [
-        ["재물운", "⭐ 별 1개", "돈이 모이는 시기와 재테크"],
-        ["합격운", "⭐ 별 1개", "시험·자격증·면접 좋은 날"],
-        ["직장/이직운", "⭐ 별 1개", "승진·이직·협업 흐름"],
-        ["건강운", "⭐ 별 1개", "컨디션·휴식·오행 균형"]
-      ],
-      cardAltsExtra: ["재물운 아이콘", "합격운 아이콘", "직장/이직운 아이콘", "건강운 아이콘"],
+      cardsExtra: [],
+      cardAltsExtra: [],
       pageTitles: {
         wealth: "재물운 · ⭐ 별 1개",
         exam: "합격운 · ⭐ 별 1개",
@@ -5466,13 +5536,8 @@ input.date-text[aria-invalid="true"] {
       }
     },
     en: {
-      cardsExtra: [
-        ["Wealth", "⭐ 1 Star", "Money flow & timing"],
-        ["Exams", "⭐ 1 Star", "Tests, licenses & success"],
-        ["Career", "⭐ 1 Star", "Promotions & job moves"],
-        ["Health", "⭐ 1 Star", "Energy & five-element balance"]
-      ],
-      cardAltsExtra: ["Wealth icon", "Exams icon", "Career icon", "Health icon"],
+      cardsExtra: [],
+      cardAltsExtra: [],
       pageTitles: {
         wealth: "Wealth · ⭐ 1 Star",
         exam: "Exams · ⭐ 1 Star",
@@ -5685,13 +5750,8 @@ input.date-text[aria-invalid="true"] {
       }
     },
     ja: {
-      cardsExtra: [
-        ["金運", "⭐ 星1個", "お金の流れと貯め時"],
-        ["合格運", "⭐ 星1個", "試験・資格・面接の吉日"],
-        ["仕事・転職運", "⭐ 星1個", "昇進・転職のタイミング"],
-        ["健康運", "⭐ 星1個", "体調と五行バランス"]
-      ],
-      cardAltsExtra: ["金運アイコン", "合格運アイコン", "仕事・転職運アイコン", "健康運アイコン"],
+      cardsExtra: [],
+      cardAltsExtra: [],
       pageTitles: {
         wealth: "金運 · ⭐ 星1個",
         exam: "合格運 · ⭐ 星1個",
@@ -5904,13 +5964,8 @@ input.date-text[aria-invalid="true"] {
       }
     },
     zh: {
-      cardsExtra: [
-        ["財運", "⭐ 1顆星", "財運流向與理財時機"],
-        ["考運", "⭐ 1顆星", "考試・證照・面試好時機"],
-        ["職場・轉職", "⭐ 1顆星", "升遷・轉職與合作運勢"],
-        ["健康運", "⭐ 1顆星", "活力與五行平衡"]
-      ],
-      cardAltsExtra: ["財運圖示", "考運圖示", "職場轉職圖示", "健康運圖示"],
+      cardsExtra: [],
+      cardAltsExtra: [],
       pageTitles: {
         wealth: "財運 · ⭐ 1顆星",
         exam: "考運 · ⭐ 1顆星",
@@ -7656,12 +7711,32 @@ input.date-text[aria-invalid="true"] {
     return closed;
   }
 
+  /* Merged home tiles → in-panel sub-tabs (love·match | wealth·career·exam) */
+  const SUBTAB_GROUPS = { love: "love", match: "love", wealth: "money", career: "money", exam: "money" };
+  function syncSubTabs(name) {
+    const wrap = document.getElementById("subTabWrap");
+    if (!wrap) return;
+    const group = SUBTAB_GROUPS[name] || "";
+    wrap.hidden = !group;
+    wrap.querySelectorAll(".subtab-bar").forEach((bar) => {
+      const on = bar.getAttribute("data-subgroup") === group;
+      bar.hidden = !on;
+      bar.querySelectorAll("[data-subtab]").forEach((b) => {
+        const sel = on && b.getAttribute("data-subtab") === name;
+        b.classList.toggle("active", sel);
+        b.setAttribute("aria-selected", sel ? "true" : "false");
+        b.setAttribute("tabindex", sel ? "0" : "-1");
+      });
+    });
+  }
+
   function showPage(name, opts) {
     opts = opts || {};
     const t = T();
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
     const target = document.getElementById("panel-" + name);
     if (target) target.classList.add("active");
+    syncSubTabs(name);
     const subNav = document.getElementById("subNav");
     const badge = document.getElementById("subTitleBadge");
     if (name === "home") {
@@ -7860,6 +7935,12 @@ input.date-text[aria-invalid="true"] {
 
   document.querySelectorAll("[data-go]").forEach(btn => {
     btn.addEventListener("click", () => goPage(btn.dataset.go));
+  });
+  document.querySelectorAll("[data-subtab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-subtab");
+      if (target && isPageName(target)) goPage(target);
+    });
   });
   document.getElementById("spicyChemBanner")?.addEventListener("click", requestSpicyChem);
   document.getElementById("spicyNoticeOk")?.addEventListener("click", confirmSpicyNotice);
@@ -8795,15 +8876,16 @@ function renderUpsellCorners() {
     } catch (e) { return null; }
   }
 
-  function upsAiApply(reading, mount) {
+  function upsAiApply(reading, mount, root) {
+    const box = root || document.getElementById("upsellBody") || document;
     const secs = (reading && Array.isArray(reading.sections)) ? reading.sections : [];
     const ui = upAiT();
     const find = function (id) { for (let i = 0; i < secs.length; i++) { if (secs[i] && secs[i].id === id) return secs[i]; } return null; };
     const why = find("why");
-    const whyTextEl = document.querySelector("#upsellBody .up-why-text");
+    const whyTextEl = box.querySelector(".up-why-text");
     if (why && why.body && whyTextEl) {
       whyTextEl.textContent = why.body;
-      const whyTitle = document.querySelector("#upsellBody .up-why-title");
+      const whyTitle = box.querySelector(".up-why-title");
       if (whyTitle && !whyTitle.querySelector(".up-ai-badge")) {
         const badge = document.createElement("span");
         badge.className = "up-ai-badge";
@@ -8830,33 +8912,42 @@ function renderUpsellCorners() {
     mount.innerHTML = html;
   }
 
-  function upsAiEnhance(topic, info) {
-    const mount = document.getElementById("upsellAiMount");
-    if (!mount) return;
-    const seq = ++upsAiSeq;
-    mount.innerHTML = "";
+  /* AI 요청 전 상태 판정:
+     - cached  : 이미 받아 둔 AI 문장이 있음 → 첫 프레임부터 최종 화면(로딩 없음)
+     - pending : 실제로 요청이 나갈 예정 → 첫 프레임부터 스켈레톤(정적 템플릿을 먼저 그리지 않음)
+     - off     : AI 미사용 환경(오프라인·샌드박스·비활성·잘못된 페이로드) → 바로 기본 풀이
+     generate()가 즉시 null로 끝나는 조건을 미리 걸러 스켈레톤이 깜빡이는 일도 막는다. */
+  function upsAiPlan(topic, info) {
     const AI = (typeof window !== "undefined") ? window.BBSajuAI : null;
-    if (!AI || typeof AI.generate !== "function") return;
+    if (!AI || typeof AI.generate !== "function") return { state: "off" };
     const data = upsAiSajuData(topic, info);
-    if (!data) return;
+    if (!data) return { state: "off" };
     let payload;
-    try { payload = { app: "saju", tier: 2, lang: curLang, mode: topic, data: data }; } catch (e) { return; }
+    try { payload = { app: "saju", tier: 2, lang: curLang, mode: topic, data: data }; } catch (e) { return { state: "off" }; }
+    try { if (typeof AI.isValidPayloadShape === "function" && !AI.isValidPayloadShape(payload)) return { state: "off" }; } catch (e) {}
     let cached = null;
     try { if (typeof AI.getCached === "function") cached = AI.getCached(payload); } catch (e) { cached = null; }
-    if (cached && cached.ok && cached.reading) { upsAiApply(cached.reading, mount); return; }
+    if (cached && cached.ok && cached.reading) return { state: "cached", AI: AI, payload: payload, reading: cached.reading };
+    const cfg = (AI.config && typeof AI.config === "object") ? AI.config : {};
+    if (cfg.enabled === false) return { state: "off" };
+    try { if (typeof AI.isOnline === "function" && !AI.isOnline()) return { state: "off" }; } catch (e) {}
+    try { if (typeof AI.isSandbox === "function" && AI.isSandbox()) return { state: "off" }; } catch (e) {}
+    if (!cfg.endpoint || typeof fetch !== "function") return { state: "off" };
+    return { state: "pending", AI: AI, payload: payload };
+  }
+
+  function upsAiSkeletonHTML() {
     const ui = upAiT();
-    mount.innerHTML = '<div class="up-ai-chip" role="status" aria-live="polite"><span aria-hidden="true">✨</span><span>' + upAiEsc(ui.loading) + '</span></div>';
-    Promise.resolve(AI.generate(payload)).then(function (res) {
-      if (seq !== upsAiSeq) return;
-      const m = document.getElementById("upsellAiMount");
-      if (!m) return;
-      if (!res || !res.ok || !res.reading) { m.innerHTML = ""; return; }
-      upsAiApply(res.reading, m);
-    }).catch(function () {
-      if (seq !== upsAiSeq) return;
-      const m = document.getElementById("upsellAiMount");
-      if (m) m.innerHTML = "";
-    });
+    const card = function (lines) {
+      return '<div class="up-skel-card" aria-hidden="true"><span class="up-skel-line sk-title"></span>' +
+        lines.map(function (w) { return '<span class="up-skel-line ' + w + '"></span>'; }).join("") + '</div>';
+    };
+    return '<div class="up-ai-skel" role="status" aria-live="polite" aria-busy="true">' +
+      '<div class="up-ai-chip"><span aria-hidden="true">✨</span><span>' + upAiEsc(ui.loading) + '</span></div>' +
+      card(["w95", "w88", "w60"]) +
+      card(["w95", "w88", "w76", "w60"]) +
+      card(["w88", "w76", "w60"]) +
+    '</div>';
   }
 
 function upsOpenSheet(tier, topic, opts) {
@@ -8872,13 +8963,45 @@ function upsOpenSheet(tier, topic, opts) {
   tier = 1900;
   if (tierEl) tierEl.textContent = u.tier2Name;
   if (priceEl) priceEl.textContent = upPr().t2;
-  if (body) body.innerHTML = upSheetHTML(topic, tier, info.seed, info.score, {
-    headline: info.headline, extra: info.extra, brand: T().brand, domain: "bbsaju.com", basis: info.basis
-  });
-  try { upsAiEnhance(topic, info); } catch (e) {}
-  upsOpen = { tier: tier, topic: topic };
+  const ctx = { headline: info.headline, extra: info.extra, brand: T().brand, domain: "bbsaju.com", basis: info.basis };
+  let plan = { state: "off" };
+  try { plan = upsAiPlan(topic, info); } catch (e) { plan = { state: "off" }; }
+  const seq = ++upsAiSeq;
+  const paintFinal = function (reading) {
+    if (!body) return;
+    /* 최종 화면을 한 번에 조립해 교체한다 — 정적 템플릿이 먼저 그려진 뒤
+       AI 문장이 뒤늦게 덮어쓰며 내용이 밀려 내려가는 깜빡임이 생기지 않는다. */
+    const tmp = document.createElement("div");
+    tmp.innerHTML = upSheetHTML(topic, tier, info.seed, info.score, ctx);
+    if (reading) {
+      const m = tmp.querySelector("#upsellAiMount");
+      if (m) upsAiApply(reading, m, tmp);
+    }
+    body.innerHTML = tmp.innerHTML;
+  };
+  if (body) {
+    if (plan.state === "cached") paintFinal(plan.reading);
+    else if (plan.state === "pending") body.innerHTML = upsAiSkeletonHTML();
+    else paintFinal(null);
+  }
+  upsOpen = { tier: tier, topic: topic, pending: plan.state === "pending", savedId: 0 };
+  const saveBtn = document.getElementById("upsellSaveBtn");
+  if (saveBtn) saveBtn.disabled = upsOpen.pending;
   sheetEl.classList.add("open");
-  try { vaultOnUpsellShown(tier, topic, info); } catch (e) {}
+  const finish = function (res) {
+    if (seq !== upsAiSeq) return;
+    if (!upsOpen || upsOpen.tier !== tier || upsOpen.topic !== topic || !upsOpen.pending) return;
+    paintFinal((res && res.ok && res.reading) ? res.reading : null);
+    upsOpen.pending = false;
+    const sb = document.getElementById("upsellSaveBtn");
+    if (sb) sb.disabled = false;
+    try { vaultOnUpsellShown(tier, topic, info); } catch (e) {}
+  };
+  if (plan.state === "pending") {
+    Promise.resolve(plan.AI.generate(plan.payload)).then(finish).catch(function () { finish(null); });
+  } else {
+    try { vaultOnUpsellShown(tier, topic, info); } catch (e) {}
+  }
   const sc = document.getElementById("upsellScroll");
   if (sc) sc.scrollTop = 0;
   if (opts.history !== false) {
@@ -9265,7 +9388,7 @@ renderUpsellCorners();
     vaultUpdateHomePill();
   }
   function vaultToggleUpsell() {
-    if (!upsOpen || (upsOpen.tier !== 1900 && upsOpen.tier !== 2900) || !upsOpen.topic) return;
+    if (!upsOpen || upsOpen.pending || (upsOpen.tier !== 1900 && upsOpen.tier !== 2900) || !upsOpen.topic) return;
     const t = T();
     const tierN = upsOpen.tier === 2900 ? 3 : 2;
     const dedupe = "t" + tierN + "|" + upsOpen.topic + "|" + vaultToday() + "|" + vaultProfileSig(upsOpen.topic);
@@ -9490,8 +9613,8 @@ renderUpsellCorners();
       if (typeof v === "string") el.setAttribute("placeholder", v);
     });
 
-    // Home 3×3 cards (DOM order follows the user's menu order → map i18n entries by data-go)
-    const CARD_KEY_ORDER = ["today", "year2027", "love", "match", "wealth", "exam", "career", "health", "pet"];
+    // Home 3×2 cards (DOM order follows the user's menu order → map i18n entries by data-go)
+    const CARD_KEY_ORDER = ["today", "year2027", "love", "wealth", "health", "pet"];
     const cards = document.querySelectorAll(".menu-card");
     t.cards.forEach(([title, price, desc], i) => {
       const key = CARD_KEY_ORDER[i];
