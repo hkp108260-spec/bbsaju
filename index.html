@@ -6221,9 +6221,33 @@ body {
   function histState() {
     try { return (window.history && window.history.state) || null; } catch (e) { return null; }
   }
-  function histReplace(state, url) { try { window.history.replaceState(state, "", url); } catch (e) {} }
-  function histPush(state, url) { try { window.history.pushState(state, "", url); } catch (e) {} }
+  /* ---- OAuth / magic-link callback guard ----
+     Supabase returns the session in location.hash (#access_token=…&refresh_token=…&type=magiclink
+     or #error=…&error_description=…) or, for PKCE, in location.search (?code=… / ?token_hash=…).
+     auth-client-patch.js loads AFTER this inline script and supabase-js only reads the URL when
+     its client initialises — so this router must NEVER replaceState/pushState (which drops the
+     hash) while the URL still carries an auth callback. */
+  const AUTH_HASH_RE = /(?:^|&)(access_token|refresh_token|provider_token|provider_refresh_token|expires_in|expires_at|token_type|type|error|error_code|error_description)=/;
+  const AUTH_QUERY_RE = /(?:^|&)(code|token_hash|error|error_code|error_description)=/;
+  function isAuthCallbackUrl() {
+    try {
+      const h = (location.hash || "").replace(/^#\/?/, "");
+      const s = (location.search || "").replace(/^\?/, "");
+      return AUTH_HASH_RE.test(h) || AUTH_QUERY_RE.test(s);
+    } catch (e) { return false; }
+  }
+  function histReplace(state, url) { try { if (isAuthCallbackUrl()) return; window.history.replaceState(state, "", url); } catch (e) {} }
+  function histPush(state, url) { try { if (isAuthCallbackUrl()) return; window.history.pushState(state, "", url); } catch (e) {} }
   function baseUrl() { try { return location.pathname + location.search; } catch (e) { return ""; } }
+  /* Called by auth-client-patch.js AFTER supabase-js has consumed + cleaned the callback URL. */
+  function afterAuthUrlClean() {
+    try {
+      const cur = activePageName();
+      if (cur === "home") window.history.replaceState({ view: "home" }, "", baseUrl());
+      else window.history.replaceState({ view: "page", page: cur }, "", "#" + cur);
+    } catch (e) {}
+  }
+  if (typeof window !== "undefined") window.BBSajuAfterAuthUrlClean = afterAuthUrlClean;
   function closeOpenOverlays() {
     let closed = false;
     document.querySelectorAll(".sheet-backdrop.open, .login-backdrop.open, .legal-backdrop.open, #bbsAccountMenu.open, .lang-menu.open").forEach((m) => {
@@ -6320,6 +6344,13 @@ body {
   function initPageHistory() {
     const hash = pageFromHash();
     const start = isPageName(hash) ? hash : "home";
+    if (isAuthCallbackUrl()) {
+      // Login return (OAuth / magic link): leave the URL — and its #access_token / ?code= —
+      // for supabase-js to read first. auth-client-patch.js calls
+      // window.BBSajuAfterAuthUrlClean() once the callback has been consumed.
+      showPage(start, { noScroll: true });
+      return;
+    }
     histReplace({ view: "home" }, baseUrl());
     if (start !== "home") {
       histPush({ view: "page", page: start }, "#" + start);
