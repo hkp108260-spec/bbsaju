@@ -2919,6 +2919,71 @@ input.date-text[aria-invalid="true"] {
 
 /* saju panel snapshots sit on the warm pastel paper surface */
 .vault-snap.is-panel { background: #FFF8F2; border: 1px solid rgba(145, 110, 82, 0.10); }
+
+/* === 📸 결과 카드 공유 버튼 · 미리보기 모달 (2026-12-24) === */
+.share-row { flex-wrap: wrap; gap: 8px; }
+.share-card-btn {
+  border: 1.5px solid rgba(214, 120, 140, 0.34);
+  background: linear-gradient(135deg, #FFF2C4 0%, #FFE2EA 58%, #FFD8CE 100%);
+  color: #5A2B3A;
+  font-weight: 800;
+  padding: 0 18px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(214, 120, 140, 0.18);
+}
+.share-card-btn .scb-ico { font-size: 16px; line-height: 1; }
+.share-card-btn:active { transform: scale(0.97); }
+.share-card-btn.hot {
+  border-color: rgba(194, 37, 92, 0.30);
+  background: linear-gradient(135deg, #FFE7B8 0%, #FFD2E0 55%, #FFC6D0 100%);
+  box-shadow: 0 7px 18px rgba(194, 37, 92, 0.20);
+}
+.share-card-btn.hot-berry {
+  background: linear-gradient(135deg, #7A1D3C 0%, #B21E52 58%, #E0457B 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 7px 18px rgba(178, 30, 82, 0.28);
+}
+@media (max-width: 369px) {
+  .share-row { gap: 6px; }
+  .share-card-btn { padding: 0 14px; }
+}
+#shareCardModal { z-index: 82; }
+.share-card-modal { max-width: 430px; }
+.share-card-body { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; }
+.share-card-frame {
+  background: #FFF7EA;
+  border: 1px solid rgba(145, 110, 82, 0.16);
+  border-radius: 18px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+}
+.share-card-frame img { display: block; width: auto; height: auto; max-width: 100%; max-height: 52vh; border-radius: 12px; }
+.share-card-privacy { margin: 0; font-size: 12px; line-height: 1.45; color: #8C7A71; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.share-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.share-card-act {
+  min-height: 46px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid rgba(145, 110, 82, 0.20);
+  background: #FFFFFF;
+  color: #3D312C;
+  padding: 0 10px;
+}
+.share-card-act:active { transform: scale(0.97); }
+.share-card-act.save {
+  border-color: transparent;
+  background: linear-gradient(135deg, #F6C35E 0%, #F08FA6 100%);
+  color: #4A231D;
+  box-shadow: 0 6px 16px rgba(214, 120, 140, 0.24);
+}
+.share-card-act.share { border-color: rgba(194, 37, 92, 0.28); color: #8A2448; background: #FFF6F8; }
+.share-card-act.close { width: 100%; background: transparent; color: #6E5C53; border-color: rgba(145, 110, 82, 0.18); }
+
 </style>
 </head>
 <body>
@@ -3117,6 +3182,10 @@ input.date-text[aria-invalid="true"] {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
       </button>
+      <button class="share-btn share-card-btn" type="button" data-share-card="love">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
+      </button>
     </div>
   </section>
 
@@ -3159,6 +3228,10 @@ input.date-text[aria-invalid="true"] {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
       </button>
+      <button class="share-btn share-card-btn" type="button" data-share-card="wealth">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
+      </button>
     </div>
   </section>
 
@@ -3199,6 +3272,10 @@ input.date-text[aria-invalid="true"] {
       <button class="share-btn" type="button" data-share="exam" id="shareBtn-exam">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
+      </button>
+      <button class="share-btn share-card-btn" type="button" data-share-card="exam">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
       </button>
     </div>
   </section>
@@ -3241,6 +3318,10 @@ input.date-text[aria-invalid="true"] {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
       </button>
+      <button class="share-btn share-card-btn" type="button" data-share-card="career">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
+      </button>
     </div>
   </section>
 
@@ -3281,6 +3362,10 @@ input.date-text[aria-invalid="true"] {
       <button class="share-btn" type="button" data-share="health" id="shareBtn-health">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
+      </button>
+      <button class="share-btn share-card-btn" type="button" data-share-card="health">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
       </button>
     </div>
   </section>
@@ -3350,6 +3435,10 @@ input.date-text[aria-invalid="true"] {
       <button class="share-btn" type="button" data-share="pet" id="shareBtn-pet">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
+      </button>
+      <button class="share-btn share-card-btn hot" type="button" data-share-card="pet">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
       </button>
     </div>
   </section>
@@ -3429,6 +3518,10 @@ input.date-text[aria-invalid="true"] {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
       </button>
+      <button class="share-btn share-card-btn hot hot-berry" type="button" data-share-card="spicychem">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
+      </button>
     </div>
   </section>
 
@@ -3464,6 +3557,10 @@ input.date-text[aria-invalid="true"] {
       <button class="share-btn" type="button" data-share="saju" id="shareBtn-saju">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
+      </button>
+      <button class="share-btn share-card-btn" type="button" data-share-card="saju">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
       </button>
     </div>
   </section>
@@ -3501,6 +3598,10 @@ input.date-text[aria-invalid="true"] {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
       </button>
+      <button class="share-btn share-card-btn" type="button" data-share-card="today">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
+      </button>
     </div>
   </section>
 
@@ -3537,6 +3638,10 @@ input.date-text[aria-invalid="true"] {
       <button class="share-btn" type="button" data-share="year2027" id="shareBtn-year2027">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
         <span class="share-label">친구에게 공유하기</span>
+      </button>
+      <button class="share-btn share-card-btn hot" type="button" data-share-card="year2027">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
       </button>
     </div>
   </section>
@@ -3589,6 +3694,10 @@ input.date-text[aria-invalid="true"] {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 13v5.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></svg>
           <span class="share-label">친구에게 공유하기</span>
         </button>
+      <button class="share-btn share-card-btn" type="button" data-share-card="match">
+        <span class="scb-ico" aria-hidden="true">📸</span>
+        <span class="card-label">결과 카드</span>
+      </button>
       </div>
     </div>
   </section>
@@ -3855,6 +3964,25 @@ input.date-text[aria-invalid="true"] {
         <button class="spicy-notice-btn ghost" id="spicyNoticeCancel" type="button" data-i18n="spicyNoticeCancel">돌아가기</button>
         <button class="spicy-notice-btn ok" id="spicyNoticeOk" type="button" data-i18n="spicyNoticeOk">확인하고 계속 보기</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- 📸 결과 카드 미리보기 · PNG 저장 · 공유 -->
+<div class="legal-backdrop" id="shareCardModal" role="dialog" aria-modal="true" aria-labelledby="shareCardTitle">
+  <div class="legal-modal share-card-modal">
+    <div class="legal-head">
+      <h2 id="shareCardTitle">📸 결과 카드</h2>
+      <button class="icon-close legal-close" id="shareCardCloseX" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="legal-body share-card-body">
+      <div class="share-card-frame"><img id="shareCardImg" alt="별별사주 결과 카드 미리보기" /></div>
+      <p class="share-card-privacy" id="shareCardPrivacy">생년월일·태어난 시간 같은 개인정보 없이 결과만 담았어요.</p>
+      <div class="share-card-actions">
+        <button class="share-card-act save" id="shareCardSaveBtn" type="button">이미지 저장</button>
+        <button class="share-card-act share" id="shareCardShareBtn" type="button">공유하기</button>
+      </div>
+      <button class="share-card-act close" id="shareCardCloseBtn" type="button">닫기</button>
     </div>
   </div>
 </div>
@@ -8385,7 +8513,7 @@ input.date-text[aria-invalid="true"] {
 
   /* ---- Legal modals (privacy / terms) ---- */
   function closeLegalModals() {
-    ["privacyModal", "termsModal", "shareModal", "shareTicketSheet"].forEach(id => {
+    ["privacyModal", "termsModal", "shareModal", "shareTicketSheet", "shareCardModal"].forEach(id => {
       const m = document.getElementById(id);
       if (m) m.classList.remove("open");
     });
@@ -8404,7 +8532,7 @@ input.date-text[aria-invalid="true"] {
       if (m) m.classList.remove("open");
     });
   });
-  ["privacyModal", "termsModal", "shareModal", "shareTicketSheet"].forEach(id => {
+  ["privacyModal", "termsModal", "shareModal", "shareTicketSheet", "shareCardModal"].forEach(id => {
     const m = document.getElementById(id);
     if (m) m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
   });
@@ -10004,6 +10132,670 @@ renderUpsellCorners();
     vaultInstallAccountBtn();
   }
 
+  /* ============================================================
+     📸 결과 카드 (PNG 1080×1350) — 순수 Canvas 생성 · 미리보기 · 저장 · 공유
+     · 개인정보(생년월일·태어난 시간 등) 없이 결과 요약만 담는다.
+     · 서버·외부 라이브러리 없이 클라이언트에서만 생성 (CORS 0)
+     ============================================================ */
+  const SC_UI = {
+    ko: {
+      brand: "별별사주", domain: "bbsaju.com", btn: "결과 카드", cardTag: "결과 카드",
+      modalTitle: "📸 결과 카드", privacy: "생년월일·태어난 시간 같은 개인정보 없이 결과만 담았어요.",
+      save: "이미지 저장", share: "공유하기", close: "닫기", imgAlt: "별별사주 결과 카드 미리보기",
+      toastSaved: "이미지로 저장했어요!", toastFallback: "이 기기에서는 바로 공유가 어려워 이미지로 저장했어요. 카톡·인스타에 올려 보세요!",
+      toastFail: "카드를 만들지 못했어요. 잠시 후 다시 시도해 주세요",
+      topics: { today: "오늘의 운세", year2027: "신년운세", love: "연애운", match: "궁합운", spicychem: "빨간맛 케미 궁합", wealth: "재물운", exam: "합격운", career: "직장·이직운", health: "건강운", pet: "펫궁합", saju: "내 사주팔자" },
+      scoreUnits: { today: "오늘 점수", year2027: "연간 지수", love: "연애 지수", match: "궁합 점수", wealth: "재물운 지수", exam: "합격운 지수", career: "직장운 지수", health: "건강운 지수", pet: "펫궁합 지수", spicychem: "케미 지수" },
+      dayMasterUnit: "일간", takeawayLabel: "핵심 포인트 3가지", elementLabel: "오행 분포",
+      special: { temp: "끌림 온도", power: "주도권 밸런스", flag: "레드플래그" },
+      flagGreen: "안심 GREEN", flagYellow: "주의 YELLOW", flagRed: "위험 RED",
+      privacyFoot: "개인정보 없이 결과만 담은 공유 카드",
+      captionScore: "{brand} · {topic} {score}점 — {headline}",
+      caption: "{brand} · {topic} — {headline}"
+    },
+    en: {
+      brand: "StarSaju", domain: "bbsaju.com", btn: "Result card", cardTag: "Result Card",
+      modalTitle: "📸 Result Card", privacy: "Only your result — no birth date or birth time included.",
+      save: "Save image", share: "Share", close: "Close", imgAlt: "StarSaju result card preview",
+      toastSaved: "Saved as an image!", toastFallback: "Sharing isn't available here, so the image was saved instead. Post it on Stories or KakaoTalk!",
+      toastFail: "Couldn't create the card. Please try again in a moment",
+      topics: { today: "Today's Fortune", year2027: "New Year Outlook", love: "Love Fortune", match: "Compatibility", spicychem: "Spicy Chemistry", wealth: "Wealth", exam: "Exams", career: "Career", health: "Health", pet: "Pet Bond", saju: "My Four Pillars" },
+      scoreUnits: { today: "Today score", year2027: "Yearly index", love: "Love index", match: "Match score", wealth: "Wealth index", exam: "Exam index", career: "Career index", health: "Health index", pet: "Pet bond index", spicychem: "Chemistry score" },
+      dayMasterUnit: "Day Master", takeawayLabel: "3 Key Takeaways", elementLabel: "Five Elements",
+      special: { temp: "Spark Temp", power: "Power Balance", flag: "Red Flag" },
+      flagGreen: "SAFE GREEN", flagYellow: "CAUTION YELLOW", flagRed: "DANGER RED",
+      privacyFoot: "Result card — no personal info included",
+      captionScore: "{brand} · {topic} · {score} — {headline}",
+      caption: "{brand} · {topic} — {headline}"
+    },
+    ja: {
+      brand: "星々四柱", domain: "bbsaju.com", btn: "結果カード", cardTag: "結果カード",
+      modalTitle: "📸 結果カード", privacy: "生年月日・出生時刻などの個人情報は含まず、結果だけをまとめました。",
+      save: "画像を保存", share: "シェア", close: "閉じる", imgAlt: "星々四柱 結果カードのプレビュー",
+      toastSaved: "画像として保存しました！", toastFallback: "この端末では直接シェアできないため画像として保存しました。ストーリーズやLINEに載せてみてください！",
+      toastFail: "カードを作成できませんでした。少ししてからもう一度お試しください",
+      topics: { today: "今日の運勢", year2027: "新年運勢", love: "恋愛運", match: "相性占い", spicychem: "辛口・相性ケミ", wealth: "金運", exam: "合格運", career: "仕事・転職運", health: "健康運", pet: "ペット相性", saju: "私の四柱命式" },
+      scoreUnits: { today: "今日の点数", year2027: "年間指数", love: "恋愛指数", match: "相性点数", wealth: "金運指数", exam: "合格運指数", career: "仕事運指数", health: "健康運指数", pet: "ペット相性指数", spicychem: "ケミ指数" },
+      dayMasterUnit: "日主", takeawayLabel: "3つのポイント", elementLabel: "五行バランス",
+      special: { temp: "惹かれ温度", power: "主導権バランス", flag: "レッドフラッグ" },
+      flagGreen: "安心 GREEN", flagYellow: "注意 YELLOW", flagRed: "危険 RED",
+      privacyFoot: "個人情報なし・結果だけのシェアカード",
+      captionScore: "{brand} · {topic} {score}点 — {headline}",
+      caption: "{brand} · {topic} — {headline}"
+    },
+    zh: {
+      brand: "星辰八字", domain: "bbsaju.com", btn: "結果卡片", cardTag: "結果卡片",
+      modalTitle: "📸 結果卡片", privacy: "不包含出生日期、出生時間等個人資訊，只放入結果。",
+      save: "儲存圖片", share: "分享", close: "關閉", imgAlt: "星辰八字 結果卡片預覽",
+      toastSaved: "已儲存為圖片！", toastFallback: "此裝置無法直接分享，已改為儲存圖片。快發到限時動態或 LINE 吧！",
+      toastFail: "無法產生卡片，請稍後再試",
+      topics: { today: "今日運勢", year2027: "新年運勢", love: "戀愛運勢", match: "八字合盤", spicychem: "辛辣曖昧合盤", wealth: "財運", exam: "考運", career: "職場・轉職", health: "健康運", pet: "寵物合盤", saju: "我的四柱八字" },
+      scoreUnits: { today: "今日分數", year2027: "年度指數", love: "戀愛指數", match: "合盤分數", wealth: "財運指數", exam: "考運指數", career: "職場指數", health: "健康指數", pet: "寵物合盤指數", spicychem: "曖昧指數" },
+      dayMasterUnit: "日主", takeawayLabel: "3 大重點", elementLabel: "五行分布",
+      special: { temp: "吸引力溫度", power: "主導權平衡", flag: "紅旗警訊" },
+      flagGreen: "安心 GREEN", flagYellow: "注意 YELLOW", flagRed: "危險 RED",
+      privacyFoot: "不含個人資訊的結果分享卡片",
+      captionScore: "{brand} · {topic} {score} 分 — {headline}",
+      caption: "{brand} · {topic} — {headline}"
+    }
+  };
+  function scT() { return SC_UI[curLang] || SC_UI.ko; }
+
+  const SC_DISPLAY_FONT = 'Jua, Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  const SC_BODY_FONT = 'Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  const SC_EMOJI_FONT = '"Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+
+  function scSafe(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+  function scElText(id) { const el = document.getElementById(id); return el ? scSafe(el.textContent) : ""; }
+  function scDateStamp() {
+    const d = new Date();
+    return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  }
+  function scSetFont(ctx, size, weight, fam) {
+    const stack = fam === "display" ? SC_DISPLAY_FONT : fam === "emoji" ? SC_EMOJI_FONT : SC_BODY_FONT;
+    ctx.font = (weight || 700) + " " + Math.round(size) + "px " + stack;
+  }
+  function scRoundRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function scTruncate(ctx, text, maxW) {
+    const s = String(text == null ? "" : text);
+    if (ctx.measureText(s).width <= maxW) return s;
+    let lo = 1, hi = s.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (ctx.measureText(s.slice(0, mid) + "…").width <= maxW) lo = mid; else hi = mid - 1;
+    }
+    return s.slice(0, lo).trimEnd() + "…";
+  }
+  function scFitText(ctx, text, maxW, startSize, minSize, weight, fam) {
+    let size = startSize;
+    const t = String(text == null ? "" : text);
+    scSetFont(ctx, size, weight, fam);
+    while (size > minSize && ctx.measureText(t).width > maxW) { size -= 2; scSetFont(ctx, size, weight, fam); }
+    return { size: size, text: scTruncate(ctx, t, maxW) };
+  }
+  function scWrap(ctx, text, maxW, maxLines) {
+    const raw = String(text == null ? "" : text).replace(/\r/g, "").trim();
+    if (!raw) return [];
+    const paragraphs = raw.split(/\n+/);
+    const lines = [];
+    for (let p = 0; p < paragraphs.length; p++) {
+      const words = paragraphs[p].split(/\s+/).filter(Boolean);
+      let cur = "";
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        const test = cur ? cur + " " + w : w;
+        if (ctx.measureText(test).width <= maxW) { cur = test; continue; }
+        if (cur) { lines.push(cur); cur = ""; }
+        let piece = w;
+        while (piece && ctx.measureText(piece).width > maxW) {
+          let lo = 1, hi = piece.length;
+          while (lo < hi) {
+            const mid = Math.ceil((lo + hi) / 2);
+            if (ctx.measureText(piece.slice(0, mid)).width <= maxW) lo = mid; else hi = mid - 1;
+          }
+          lines.push(piece.slice(0, lo)); piece = piece.slice(lo);
+        }
+        cur = piece;
+      }
+      if (cur) lines.push(cur);
+    }
+    if (lines.length > maxLines) {
+      const out = lines.slice(0, maxLines);
+      let last = out[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+      out[maxLines - 1] = last.trimEnd() + "…";
+      return out;
+    }
+    return lines;
+  }
+  function scDrawLines(ctx, lines, x, y, lineH, align) {
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = align || "left";
+    for (let i = 0; i < lines.length; i++) ctx.fillText(lines[i], x, y + i * lineH);
+  }
+  function scPill(ctx, text, x, y, h, opts) {
+    opts = opts || {};
+    const padX = opts.padX != null ? opts.padX : 22;
+    const maxW = opts.maxW || 700;
+    const ft = scFitText(ctx, text, maxW - padX * 2, opts.size || 26, opts.minSize || 18, opts.weight || 700, opts.fam || "body");
+    const tw = ctx.measureText(ft.text).width;
+    const w = Math.min(maxW, tw + padX * 2);
+    scRoundRect(ctx, x, y, w, h, h / 2);
+    ctx.fillStyle = opts.bg || "#FFF3E4"; ctx.fill();
+    if (opts.border) { ctx.strokeStyle = opts.border; ctx.lineWidth = opts.lw || 2; ctx.stroke(); }
+    ctx.fillStyle = opts.color || "#7A4A32";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(ft.text, x + (w - tw) / 2, y + h / 2 + 1);
+    return w;
+  }
+  function scSpark(ctx, cx, cy, r, color, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha == null ? 0.7 : alpha; ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.PI / 4) * i;
+      const rad = i % 2 === 0 ? r : r * 0.32;
+      const px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function scBackground(ctx, W, H, stops, blobs, dotColor) {
+    const g = ctx.createLinearGradient(0, 0, W * 0.25, H);
+    stops.forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    blobs.forEach(function (b) {
+      const rg = ctx.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
+      rg.addColorStop(0, b[3]); rg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    });
+    if (dotColor) {
+      for (let i = 0; i < 46; i++) {
+        const px = (i * 197 + 83) % W, py = (i * 331 + 47) % H;
+        const r = 2 + (i % 3);
+        ctx.globalAlpha = 0.22 + ((i * 7) % 5) * 0.07;
+        ctx.fillStyle = dotColor;
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+  function scCanvasToBlob(canvas, cb) {
+    if (canvas.toBlob) { canvas.toBlob(cb, "image/png"); return; }
+    try {
+      const b64 = canvas.toDataURL("image/png").split(",")[1];
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], { type: "image/png" }));
+    } catch (e) { cb(null); }
+  }
+
+  /* ---- 데이터 수집 (DOM에서 현재 언어의 결과 요약만 읽는다 · 개인정보 없음) ---- */
+  function scCatRows(boxId, max) {
+    const box = document.getElementById(boxId);
+    if (!box) return [];
+    return Array.from(box.querySelectorAll(".cat-row")).slice(0, max || 3).map(function (row) {
+      const n = row.querySelector(".cat-name"), v = row.querySelector(".cat-score"), d = row.querySelector(".cat-desc");
+      return { title: scSafe(n && n.textContent), value: scSafe(v && v.textContent), text: scSafe(d && d.textContent) };
+    }).filter(function (x) { return x.title || x.text; });
+  }
+  function scListRows(boxId, max) {
+    const box = document.getElementById(boxId);
+    if (!box) return [];
+    return Array.from(box.querySelectorAll("li")).slice(0, max || 3).map(function (li) {
+      return { title: "", value: "", text: scSafe(li.textContent) };
+    }).filter(function (x) { return x.text; });
+  }
+  function scTodayCatRows(max) {
+    const box = document.getElementById("todayCats");
+    if (!box) return [];
+    return Array.from(box.querySelectorAll(".cat-item")).slice(0, max || 3).map(function (row) {
+      const n = row.querySelector(".cat-head span"), v = row.querySelector(".stars"), d = row.querySelector(".cat-text");
+      return { title: scSafe(n && n.textContent), value: scSafe(v && v.textContent), text: scSafe(d && d.textContent) };
+    }).filter(function (x) { return x.title || x.text; });
+  }
+  function scBuildSajuCardData(kind) {
+    const t = T();
+    const ui = scT();
+    const topic = ui.topics[kind] || kind;
+    const D = {
+      kind: kind, brand: ui.brand, domain: ui.domain, topic: topic,
+      badge: ui.brand + " · " + topic, cardTag: ui.cardTag,
+      score: null, scoreUnit: "", heroTag: "", headline: "", sub: "",
+      chips: [], elementSummary: "", takeaways: [], special: null, takeawayLabel: ui.takeawayLabel
+    };
+    const num = function (id) { const v = parseInt(scElText(id), 10); return Number.isFinite(v) ? v : null; };
+    const luckyChips = function (prefix, labels) {
+      const out = [];
+      const ids = prefix === "today" ? ["luckyColor", "luckyNum", "luckyDir"] : [prefix + "LuckyColor", prefix + "LuckyNum", prefix + "LuckyDir"];
+      ids.forEach(function (id, i) {
+        const v = scElText(id);
+        if (v && v !== "-") out.push({ label: labels[i] || "", value: v });
+      });
+      return out;
+    };
+    if (kind === "today") {
+      D.score = num("todayScore"); D.scoreUnit = ui.scoreUnits.today;
+      D.headline = scSafe(state.todaySummary) || scElText("todaySummary");
+      D.takeaways = scTodayCatRows(3);
+      D.chips = luckyChips("today", [t.luckyColorLabel, t.luckyNumLabel, t.luckyDirLabel]);
+    } else if (kind === "year2027") {
+      D.score = num("y27Score"); D.scoreUnit = ui.scoreUnits.year2027;
+      D.headline = scSafe(state.y27Headline) || scElText("y27Headline");
+      D.takeaways = scListRows("y27Tips", 3);
+    } else if (kind === "love") {
+      D.score = num("loveScore"); D.scoreUnit = ui.scoreUnits.love;
+      D.headline = scSafe(state.loveHeadline) || scElText("loveHeadline");
+      D.takeaways = scCatRows("loveCats", 3);
+    } else if (kind === "match") {
+      D.score = num("matchScore"); D.scoreUnit = ui.scoreUnits.match;
+      D.headline = scSafe(state.matchHeadline) || scElText("matchHeadline");
+      D.sub = scElText("matchSub");
+      D.takeaways = scListRows("matchDetails", 3);
+    } else if (kind === "wealth" || kind === "exam" || kind === "career" || kind === "health") {
+      const cs = (state.catScores && state.catScores[kind]) || {};
+      D.score = num(kind + "Score"); D.scoreUnit = ui.scoreUnits[kind];
+      D.headline = scSafe(cs.headline) || scElText(kind + "Headline");
+      D.takeaways = scCatRows(kind + "Cats", 3);
+      D.chips = luckyChips(kind, [t.luckyColorLabel, t.luckyNumLabel, t.luckyDirLabel]);
+    } else if (kind === "pet") {
+      D.score = num("petScore"); D.scoreUnit = ui.scoreUnits.pet;
+      D.headline = scSafe(state.petHeadline) || scElText("petHeadline");
+      D.takeaways = scCatRows("petCats", 3);
+      D.chips = [
+        { label: t.petLuckyColorLabel || "", value: scElText("petLuckyColor") },
+        { label: t.petLuckyPlayLabel || "", value: scElText("petLuckyPlay") }
+      ].filter(function (c) { return c.value; });
+    } else if (kind === "spicychem") {
+      D.score = num("chemScore"); D.scoreUnit = ui.scoreUnits.spicychem;
+      D.headline = scSafe(state.chemHeadline) || scElText("chemHeadline");
+      D.takeaways = scCatRows("chemPoints", 3);
+      const cr = state.chemReality || null;
+      if (cr) {
+        D.special = {
+          tempLabel: ui.special.temp, tempValue: fmt(t.chem.tempFmt, { lo: cr.lo, hi: cr.hi }),
+          powerLabel: ui.special.power, powerValue: fmt(t.chem.powerFmt, { p: cr.pShare, m: cr.mShare }),
+          flagLabel: ui.special.flag, flagValue: fmt(t.chem.pctFmt, { n: cr.flag }),
+          flagWord: cr.flagTier === "red" ? t.spicyFlagRed : cr.flagTier === "yellow" ? t.spicyFlagYellow : t.spicyFlagGreen,
+          flagTier: cr.flagTier || "yellow"
+        };
+      }
+    } else if (kind === "saju") {
+      D.heroTag = scElText("dayMasterTag");
+      D.scoreUnit = ui.dayMasterUnit;
+      D.headline = scElText("dayMasterTitle");
+      D.sub = scElText("dayMasterDesc");
+      D.takeaways = scListRows("elementTips", 3);
+      const bars = document.querySelectorAll("#elementBars .el-row");
+      const parts = [];
+      Array.from(bars).forEach(function (row) {
+        const lab = row.firstElementChild, cnt = row.querySelector(".el-count");
+        if (lab && cnt) parts.push(scSafe(lab.textContent) + " " + scSafe(cnt.textContent));
+      });
+      D.elementSummary = parts.join("  ·  ");
+    }
+    if (!D.takeaways.length) D.takeaways = [];
+    return D;
+  }
+
+  /* ---- Canvas 렌더 (1080×1350) ---- */
+  function scDrawSajuCard(D, ui) {
+    const W = 1080, H = 1350;
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const spicy = D.kind === "spicychem";
+    const accent = spicy ? "#B21E52" : "#C2567A";
+    const accent2 = spicy ? "#E0457B" : "#D4943A";
+    const ink = "#3E261C", subInk = "#7A5A4F", softInk = "#9A8074";
+
+    scBackground(ctx, W, H,
+      [[0, "#FFF7EA"], [0.52, "#FFE8EE"], [1, "#FFF1DF"]],
+      [[880, 130, 430, "rgba(255,196,170,0.55)"], [140, 1180, 470, "rgba(255,224,150,0.60)"], [990, 980, 390, "rgba(255,190,214,0.50)"]],
+      "#E8A98C");
+    [[92, 150, 16, "#E8A26A", 0.55], [1002, 244, 12, "#E58BA5", 0.5], [118, 1216, 12, "#E8A26A", 0.45], [994, 1178, 18, "#E58BA5", 0.4], [66, 670, 10, "#E8A26A", 0.4]].forEach(function (a) { scSpark(ctx, a[0], a[1], a[2], a[3], a[4]); });
+
+    const CX = 60, CY = 56, CW = W - 120, CH = H - 112, R = 72;
+    ctx.save();
+    ctx.shadowColor = "rgba(170,100,90,0.22)"; ctx.shadowBlur = 46; ctx.shadowOffsetY = 20;
+    scRoundRect(ctx, CX, CY, CW, CH, R); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+    ctx.restore();
+    scRoundRect(ctx, CX + 10, CY + 10, CW - 20, CH - 20, R - 10);
+    ctx.strokeStyle = spicy ? "rgba(194,37,92,0.18)" : "rgba(226,150,110,0.30)"; ctx.lineWidth = 2.5; ctx.stroke();
+
+    const PX = 130, PW = 820;
+
+    // Top badge + card tag
+    scPill(ctx, D.badge, PX - 12, 112, 56, { size: 26, maxW: 600, bg: "#FFF2D9", border: "rgba(212,148,58,0.42)", color: "#8A4A2B", padX: 24 });
+    (function () {
+      const ft = scFitText(ctx, D.cardTag, 150, 20, 16, 700, "body");
+      const tw = ctx.measureText(ft.text).width;
+      const w = tw + 40, x = PX + PW - w;
+      scRoundRect(ctx, x, 112, w, 56, 28); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      ctx.strokeStyle = "rgba(194,37,92,0.24)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = accent; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(ft.text, x + 20, 141);
+    })();
+
+    // Topic title
+    (function () {
+      const ft = scFitText(ctx, D.topic, PW, 62, 38, 800, "display");
+      scSetFont(ctx, ft.size, 800, "display");
+      ctx.fillStyle = ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillText(ft.text, PX, 232);
+    })();
+
+    // Hero block (score or Day Master)
+    const heroTop = 272, heroH = 196;
+    const leftW = 268;
+    (function () {
+      ctx.save();
+      let big = "", unit = D.scoreUnit || "";
+      if (D.score != null) big = String(D.score);
+      else big = D.heroTag || "";
+      const ft = scFitText(ctx, big, leftW - 24, D.score != null ? 152 : 86, D.score != null ? 104 : 46, 800, "display");
+      scSetFont(ctx, ft.size, 800, "display");
+      const grad = ctx.createLinearGradient(0, heroTop, 0, heroTop + heroH);
+      grad.addColorStop(0, spicy ? "#B21E52" : "#D45D7A");
+      grad.addColorStop(1, spicy ? "#E0457B" : "#D99A3E");
+      ctx.fillStyle = grad; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      const baseY = D.score != null ? heroTop + 136 : heroTop + 118;
+      ctx.fillText(ft.text, PX + leftW / 2, baseY);
+      ctx.restore();
+
+      scSetFont(ctx, 25, 700, "body");
+      ctx.fillStyle = subInk; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      ctx.fillText(scTruncate(ctx, unit, leftW), PX + leftW / 2, heroTop + 180);
+
+      ctx.beginPath(); ctx.moveTo(PX + leftW + 24, heroTop + 14); ctx.lineTo(PX + leftW + 24, heroTop + heroH - 14);
+      ctx.strokeStyle = "rgba(180,120,100,0.24)"; ctx.lineWidth = 2; ctx.stroke();
+
+      const rx = PX + leftW + 54, rw = PW - leftW - 54;
+      const hasSub = !!D.sub;
+      const longHead = String(D.headline || "").length > 34;
+      const hSize = hasSub ? 35 : (longHead ? 32 : 39);
+      const hLineH = hasSub ? 48 : (longHead ? 45 : 54);
+      scSetFont(ctx, hSize, 800, "body");
+      const hl = scWrap(ctx, D.headline || "", rw, hasSub ? 2 : (longHead ? 4 : 3));
+      const hlH = hl.length * hLineH;
+      let sy = 0;
+      if (hasSub) {
+        scSetFont(ctx, 21, 600, "body");
+        const sl = scWrap(ctx, D.sub, rw, 3);
+        sy = sl.length * 30;
+        const total = hlH + 10 + sy;
+        const startY = heroTop + Math.max(10, (heroH - total) / 2);
+        scSetFont(ctx, hSize, 800, "body"); ctx.fillStyle = ink;
+        scDrawLines(ctx, hl, rx, startY + hSize, hLineH, "left");
+        scSetFont(ctx, 21, 600, "body"); ctx.fillStyle = subInk;
+        scDrawLines(ctx, sl, rx, startY + hlH + 8 + 21, 30, "left");
+      } else {
+        const total = hlH;
+        const startY = heroTop + Math.max(10, (heroH - total) / 2);
+        scSetFont(ctx, hSize, 800, "body"); ctx.fillStyle = ink;
+        scDrawLines(ctx, hl, rx, startY + hSize, hLineH, "left");
+      }
+    })();
+
+    // Special stats (빨간맛 케미)
+    let bodyTop = 560;
+    if (D.special) {
+      const spY = 486, spH = 164, gap = 16;
+      const bw = (PW - gap * 2) / 3;
+      const boxes = [
+        { label: D.special.tempLabel, value: D.special.tempValue, bg: "#FFF2E8", bd: "rgba(224,69,123,0.24)", lc: "#A1445C", vc: "#B21E52" },
+        { label: D.special.powerLabel, value: D.special.powerValue, bg: "#FFF7E0", bd: "rgba(212,148,58,0.34)", lc: "#8A5A18", vc: "#7A4A12" },
+        { label: D.special.flagLabel, value: D.special.flagValue, badge: D.special.flagWord, tier: D.special.flagTier }
+      ];
+      const tierCol = function (tier) {
+        if (tier === "red") return { bg: "#FFE9EC", bd: "rgba(194,37,92,0.38)", lc: "#B21E38", vc: "#B21E52", bc: "#B21E38" };
+        if (tier === "green") return { bg: "#EAF8F0", bd: "rgba(38,120,78,0.34)", lc: "#26784E", vc: "#26784E", bc: "#26784E" };
+        return { bg: "#FFF5D6", bd: "rgba(180,140,30,0.38)", lc: "#8A6415", vc: "#8A6415", bc: "#8A6415" };
+      };
+      boxes.forEach(function (b, i) {
+        const x = PX + i * (bw + gap);
+        const tc = b.tier ? tierCol(b.tier) : null;
+        scRoundRect(ctx, x, spY, bw, spH, 26);
+        ctx.fillStyle = tc ? tc.bg : b.bg; ctx.fill();
+        ctx.strokeStyle = tc ? tc.bd : b.bd; ctx.lineWidth = 2; ctx.stroke();
+        scSetFont(ctx, 20, 700, "body"); ctx.fillStyle = tc ? tc.lc : b.lc;
+        ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+        ctx.fillText(scTruncate(ctx, b.label, bw - 40), x + 20, spY + 36);
+        const ft = scFitText(ctx, b.value, bw - 40, 31, 19, 800, "display");
+        scSetFont(ctx, ft.size, 800, "display"); ctx.fillStyle = tc ? tc.vc : b.vc;
+        ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+        ctx.fillText(ft.text, x + 20, spY + 86);
+        if (b.badge) {
+          const bt = scFitText(ctx, b.badge, bw - 40, 18, 14, 800, "body");
+          const btW = ctx.measureText(bt.text).width;
+          const pillW = Math.min(bw - 32, btW + 24);
+          scRoundRect(ctx, x + 20, spY + 106, pillW, 34, 17);
+          ctx.fillStyle = "#FFFFFF"; ctx.fill();
+          ctx.strokeStyle = tc ? tc.bc : b.bd; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = tc ? tc.bc : b.lc;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(bt.text, x + 20 + pillW / 2, spY + 124);
+        }
+      });
+      bodyTop = 678;
+    } else if (D.chips && D.chips.length) {
+      const rowY = 486, rowH = 56, gap = 12;
+      const n = Math.min(D.chips.length, 3);
+      const cw = (PW - gap * (n - 1)) / n;
+      D.chips.slice(0, 3).forEach(function (c, i) {
+        const x = PX + i * (cw + gap);
+        scRoundRect(ctx, x, rowY, cw, rowH, 28);
+        ctx.fillStyle = "#FFF8EC"; ctx.fill();
+        ctx.strokeStyle = "rgba(212,148,58,0.32)"; ctx.lineWidth = 2; ctx.stroke();
+        const lab = c.label ? c.label + "  " : "";
+        scSetFont(ctx, 20, 700, "body"); ctx.fillStyle = "#9A6A3A";
+        const labW = ctx.measureText(lab).width;
+        const valFt = scFitText(ctx, c.value, cw - 40 - labW, 22, 15, 800, "body");
+        const totalW = labW + ctx.measureText(valFt.text).width;
+        let tx = x + (cw - totalW) / 2;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        scSetFont(ctx, 20, 700, "body"); ctx.fillStyle = "#9A6A3A"; ctx.fillText(lab, tx, rowY + rowH / 2 + 1);
+        tx += labW;
+        scSetFont(ctx, valFt.size, 800, "body"); ctx.fillStyle = "#5A3324"; ctx.fillText(valFt.text, tx, rowY + rowH / 2 + 1);
+      });
+      bodyTop = 566;
+    } else if (D.elementSummary) {
+      const rowY = 486, rowH = 66;
+      scRoundRect(ctx, PX, rowY, PW, rowH, 24);
+      ctx.fillStyle = "#FFF8EC"; ctx.fill();
+      ctx.strokeStyle = "rgba(212,148,58,0.32)"; ctx.lineWidth = 2; ctx.stroke();
+      scSetFont(ctx, 20, 800, "body"); ctx.fillStyle = "#9A6A3A"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(ui.elementLabel, PX + 24, rowY + rowH / 2 + 1);
+      const labW = ctx.measureText(ui.elementLabel).width;
+      const ft = scFitText(ctx, D.elementSummary, PW - 48 - labW - 20, 21, 14, 700, "body");
+      scSetFont(ctx, ft.size, 700, "body"); ctx.fillStyle = "#5A3324"; ctx.textAlign = "right";
+      ctx.fillText(ft.text, PX + PW - 24, rowY + rowH / 2 + 1);
+      bodyTop = 566;
+    } else {
+      bodyTop = spicy ? 678 : 566;
+    }
+
+    // Takeaways
+    const items = (D.takeaways || []).slice(0, 3);
+    if (items.length) {
+      const endY = 1104;
+      const gap = D.special ? 12 : 14;
+      const itemH = Math.min(D.special ? 136 : 172, (endY - bodyTop - gap * (items.length - 1)) / items.length);
+      items.forEach(function (it, i) {
+        const y = bodyTop + i * (itemH + gap);
+        const bgs = ["#FFF8F0", "#FFF2F5", "#FFF9E9"];
+        scRoundRect(ctx, PX, y, PW, itemH, 26);
+        ctx.fillStyle = bgs[i % bgs.length]; ctx.fill();
+        ctx.strokeStyle = "rgba(214,150,120,0.24)"; ctx.lineWidth = 2; ctx.stroke();
+        const small = !!D.special;
+        const dotX = PX + 36, dotY = y + (small ? 40 : 44), dotR = 21;
+        const dg = ctx.createLinearGradient(dotX - dotR, dotY - dotR, dotX + dotR, dotY + dotR);
+        dg.addColorStop(0, accent); dg.addColorStop(1, accent2);
+        ctx.beginPath(); ctx.arc(dotX, dotY, dotR, 0, Math.PI * 2); ctx.fillStyle = dg; ctx.fill();
+        scSetFont(ctx, 25, 800, "display"); ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(String(i + 1), dotX, dotY + 1);
+
+        const tx = PX + 74;
+        const hasTitle = !!it.title;
+        if (hasTitle) {
+          const maxTitleW = PW - 74 - 24 - (it.value ? 176 : 0);
+          const tf = scFitText(ctx, it.title, maxTitleW, small ? 25 : 28, 18, 800, "body");
+          scSetFont(ctx, tf.size, 800, "body"); ctx.fillStyle = ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+          ctx.fillText(tf.text, tx, y + (small ? 47 : 50));
+          if (it.value) {
+            const vf = scFitText(ctx, it.value, 170, small ? 22 : 25, 13, 800, "display");
+            scSetFont(ctx, vf.size, 800, "display"); ctx.fillStyle = accent; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+            ctx.fillText(vf.text, PX + PW - 26, y + (small ? 47 : 50));
+          }
+          const lineH = small ? 28 : 33;
+          const maxW = PW - 74 - 26;
+          scSetFont(ctx, small ? 21 : 23, 600, "body"); ctx.fillStyle = "#6B544A";
+          const lines = scWrap(ctx, it.text, maxW, 2);
+          scDrawLines(ctx, lines, tx, y + (small ? 78 : 86), lineH, "left");
+        } else {
+          scSetFont(ctx, small ? 21 : 23, 600, "body"); ctx.fillStyle = "#4A3A33";
+          const lines = scWrap(ctx, it.text, PW - 74 - 26, 2);
+          const lineH = small ? 29 : 34;
+          const startY = y + (itemH - (lines.length - 1) * lineH) / 2 + 8;
+          scDrawLines(ctx, lines, tx, startY, lineH, "left");
+        }
+      });
+    }
+
+    // Footer
+    ctx.beginPath(); ctx.moveTo(PX, 1128); ctx.lineTo(PX + PW, 1128);
+    ctx.strokeStyle = "rgba(180,120,100,0.20)"; ctx.lineWidth = 2; ctx.stroke();
+    scSetFont(ctx, 29, 800, "display"); ctx.fillStyle = "#5A3A2E"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(D.brand, PX, 1180);
+    scSetFont(ctx, 29, 800, "body"); ctx.fillStyle = accent; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(D.domain, PX + PW, 1180);
+    scSetFont(ctx, 20, 600, "body"); ctx.fillStyle = softInk; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(scTruncate(ctx, ui.privacyFoot, PW), W / 2, 1222);
+
+    return canvas;
+  }
+
+  /* ---- 미리보기 모달 · 저장 · 공유 ---- */
+  let scState = { blob: null, url: "", data: null, fileName: "" };
+  function scCaption(D) {
+    const ui = scT();
+    const tpl = D.score != null ? ui.captionScore : ui.caption;
+    const head = String(D.headline || "").length > 120 ? String(D.headline).slice(0, 118) + "…" : String(D.headline || "");
+    const line = fmt(tpl, { brand: D.brand, topic: D.topic, score: D.score, headline: head });
+    return line + "\n" + ui.domain;
+  }
+  function scFileName() {
+    return "bbsaju-result-" + scDateStamp() + ".png";
+  }
+  function scSyncModalLang() {
+    const ui = scT();
+    const set = function (id, val) { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set("shareCardTitle", ui.modalTitle);
+    set("shareCardPrivacy", ui.privacy);
+    set("shareCardSaveBtn", ui.save);
+    set("shareCardShareBtn", ui.share);
+    set("shareCardCloseBtn", ui.close);
+    const x = document.getElementById("shareCardCloseX"); if (x) x.setAttribute("aria-label", ui.close);
+    const img = document.getElementById("shareCardImg"); if (img) img.alt = ui.imgAlt;
+    document.querySelectorAll("[data-share-card]").forEach(function (btn) {
+      const lab = btn.querySelector(".card-label");
+      if (lab) lab.textContent = ui.btn;
+      btn.setAttribute("aria-label", ui.btn + " · " + ui.modalTitle.replace(/^📸\s*/, ""));
+    });
+  }
+  function scCloseCardModal() {
+    const m = document.getElementById("shareCardModal");
+    if (m) m.classList.remove("open");
+  }
+  function scDownloadCard(silent) {
+    if (!scState.blob || !scState.url) return false;
+    const ui = scT();
+    try {
+      const a = document.createElement("a");
+      a.href = scState.url;
+      a.download = scState.fileName || scFileName();
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { a.remove(); } catch (e) {} }, 1500);
+      if (!silent) showToast(ui.toastSaved);
+      return true;
+    } catch (e) { showToast(ui.toastFail); return false; }
+  }
+  async function scShareCard() {
+    if (!scState.blob) return;
+    const ui = scT();
+    const fileName = scState.fileName || scFileName();
+    const caption = scCaption(scState.data);
+    let file = null;
+    try { file = new File([scState.blob], fileName, { type: "image/png" }); } catch (e) { file = null; }
+    if (file && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      let can = true;
+      try { if (typeof navigator.canShare === "function") can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+      if (can) {
+        try {
+          await navigator.share({ files: [file], title: ui.brand + " · " + scState.data.topic, text: caption });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+    }
+    scDownloadCard(true);
+    showToast(ui.toastFallback);
+  }
+  function scOpenCard(kind) {
+    const ui = scT();
+    if (!kind) return;
+    let D = null, canvas = null;
+    try { D = scBuildSajuCardData(kind); canvas = scDrawSajuCard(D, ui); } catch (e) { D = null; canvas = null; }
+    if (!D || !canvas) { showToast(ui.toastFail); return; }
+    scCanvasToBlob(canvas, function (blob) {
+      if (!blob) { showToast(ui.toastFail); return; }
+      if (scState.url) { try { URL.revokeObjectURL(scState.url); } catch (e) {} }
+      let url = "";
+      try { url = URL.createObjectURL(blob); } catch (e) { url = ""; }
+      if (!url) { showToast(ui.toastFail); return; }
+      scState = { blob: blob, url: url, data: D, fileName: scFileName() };
+      const img = document.getElementById("shareCardImg");
+      if (img) { img.src = url; img.alt = ui.imgAlt; }
+      scSyncModalLang();
+      const modal = document.getElementById("shareCardModal");
+      if (modal) modal.classList.add("open");
+    });
+  }
+  function scInitShareCard() {
+    document.addEventListener("click", function (e) {
+      if (!e.target || !e.target.closest) return;
+      const btn = e.target.closest("[data-share-card]");
+      if (btn) {
+        e.preventDefault();
+        scOpenCard(btn.getAttribute("data-share-card"));
+        return;
+      }
+      if (e.target.closest("#shareCardSaveBtn")) { e.preventDefault(); scDownloadCard(false); return; }
+      if (e.target.closest("#shareCardShareBtn")) { e.preventDefault(); scShareCard(); return; }
+      if (e.target.closest("#shareCardCloseBtn") || e.target.closest("#shareCardCloseX")) { e.preventDefault(); scCloseCardModal(); return; }
+      const modal = document.getElementById("shareCardModal");
+      if (modal && e.target === modal) scCloseCardModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      const m = document.getElementById("shareCardModal");
+      if (m && m.classList.contains("open")) scCloseCardModal();
+    });
+  }
+
   /* ---- Language switcher ---- */
   const LANG_LABELS = { ko: "한국어", en: "English", ja: "日本語", zh: "繁體中文" };
   const langTrigger = document.getElementById("langTrigger");
@@ -10117,6 +10909,7 @@ renderUpsellCorners();
     renderUpsellCorners();
     if (upsSheetEl() && upsSheetEl().classList.contains("open")) upsOpenSheet(upsOpen.tier, upsOpen.topic, { history: false });
     try { vaultOnLangChange(); } catch (e) {}
+    try { scSyncModalLang(); } catch (e) {}
   }
 
   document.querySelectorAll(".lang-option").forEach(btn => {
@@ -10126,6 +10919,7 @@ renderUpsellCorners();
   vaultInit();
   initPageHistory();
   nyLocalizeDicts([I18N, UPSELL, CORE990]);
+  scInitShareCard();
   applyLang(curLang);
   initReferral();
 })();
