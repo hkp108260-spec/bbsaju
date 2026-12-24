@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>별별사주</title>
 <meta name="description" content="오늘의 운세부터 2027 신년운세, 연애운, 궁합, 내 사주팔자까지 — 별별사주에서 무료로 확인해 보세요." />
-<meta name="theme-color" content="#FFFCF7" />
+<meta name="theme-color" content="#FFF7EA" />
 <meta name="google-site-verification" content="cx25fA7YpGWk_kVxa9QCYaaIV68HhT_bwKm40gGhn2c" />
 <meta name="naver-site-verification" content="9066f477df8397a8544164e76b498a4fd4caa605" />
 <link rel="canonical" href="https://bbsaju.com/" />
@@ -720,20 +720,20 @@ input, select {
 
 .toast.show { opacity: 1; }
 
-/* === Pastel v3 Theme (soft pastel base — icon-tile home grid) === */
+/* === Pastel v3 Theme — 노랑·분홍 파스텔 브랜드 (2026-12-24) === */
 :root {
-  --bg: #FFFCF7;
-  --bg-deep: #FFF6EB;
+  --bg: #FFF9EF;
+  --bg-deep: #FFF2E2;
   --surface: #FFFFFF;
-  --surface-raised: #FFF9F0;
-  --line: rgba(145, 110, 82, 0.16);
-  --line-soft: rgba(145, 110, 82, 0.10);
+  --surface-raised: #FFF7EE;
+  --line: rgba(176, 118, 96, 0.16);
+  --line-soft: rgba(176, 118, 96, 0.10);
   --gold: #E08E3B;
   --gold-bright: #C96A22;
-  --gold-dim: rgba(244, 180, 90, 0.16);
-  --ink: #2C2320;
-  --ink-muted: #6E5C53;
-  --ink-subtle: #8C7A71;
+  --gold-dim: rgba(255, 196, 108, 0.18);
+  --ink: #3A2622;
+  --ink-muted: #70584F;
+  --ink-subtle: #8F7A70;
   --wood: #2E9B63;
   --fire: #DF564F;
   --earth: #C38B24;
@@ -744,21 +744,22 @@ input, select {
 
 body {
   background:
-    radial-gradient(circle at 85% 6%, rgba(255, 224, 234, 0.65) 0%, transparent 40%),
-    radial-gradient(circle at 12% 22%, rgba(255, 246, 196, 0.60) 0%, transparent 42%),
-    linear-gradient(180deg, #FFFBF3 0%, #FFFCF7 60%, #FFF7F9 100%) !important;
+    radial-gradient(circle at 85% 6%, rgba(255, 196, 218, 0.60) 0%, transparent 42%),
+    radial-gradient(circle at 12% 20%, rgba(255, 232, 158, 0.66) 0%, transparent 44%),
+    radial-gradient(circle at 50% 98%, rgba(255, 210, 226, 0.44) 0%, transparent 50%),
+    linear-gradient(180deg, #FFFBF0 0%, #FFF3E6 52%, #FFF0F5 100%) !important;
   color: var(--ink) !important;
   padding-bottom: calc(36px + env(safe-area-inset-bottom)) !important;
 }
 
 .wrap { max-width: 520px !important; padding: 14px 16px 28px !important; }
-.brand h1 { font-family: Jua, Pretendard, sans-serif !important; color: #2C2320 !important; font-size: 25px !important; }
+.brand h1 { font-family: Jua, Pretendard, sans-serif !important; color: #3E261C !important; font-size: 25px !important; }
 .brand .sub { color: var(--ink-muted) !important; }
 .profile-pill {
-  background: #FFFFFF !important;
-  border: 1.5px solid rgba(145, 110, 82, 0.18) !important;
-  color: #2C2320 !important;
-  box-shadow: 0 4px 12px rgba(120, 88, 60, 0.08);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF4F8 100%) !important;
+  border: 1.5px solid rgba(214, 130, 160, 0.24) !important;
+  color: #3E261C !important;
+  box-shadow: 0 4px 12px rgba(190, 110, 120, 0.10);
 }
 
 /* === Home 3×3 pastel-icon card grid — twin of 별별타로 home tiles (2026-12-23) === */
@@ -783,24 +784,24 @@ body {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8F3FF 100%);
-  box-shadow: 0 4px 12px rgba(98, 72, 138, 0.07);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF6EA 100%);
+  box-shadow: 0 4px 12px rgba(190, 120, 90, 0.09);
   transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   -webkit-tap-highlight-color: transparent;
 }
 .menu-card:active { transform: scale(0.97); }
-.menu-card:focus-visible { outline: 2.5px solid rgba(200, 155, 71, 0.85); outline-offset: 2px; }
+.menu-card:focus-visible { outline: 2.5px solid rgba(224, 120, 150, 0.85); outline-offset: 2px; }
 
-/* 9 harmonious pastel tints — warm cream/gold · coral-peach · butter-yellow · rose-pink · lavender · mint-jade · sky-blue · periwinkle · sage */
-.menu-card.c-cream  { background: linear-gradient(160deg, #FFFDF5 0%, #FFE9B0 100%); border-color: rgba(214, 166, 60, 0.30); }
-.menu-card.c-peach  { background: linear-gradient(160deg, #FFF7F1 0%, #FFD2BA 100%); border-color: rgba(240, 146, 104, 0.30); }
-.menu-card.c-butter { background: linear-gradient(160deg, #FFFCE6 0%, #FFE98C 100%); border-color: rgba(220, 178, 40, 0.30); }
-.menu-card.c-rose   { background: linear-gradient(160deg, #FFF4F9 0%, #FFD2E3 100%); border-color: rgba(232, 110, 160, 0.30); }
-.menu-card.c-lav    { background: linear-gradient(160deg, #F9F5FF 0%, #E2D3FF 100%); border-color: rgba(150, 120, 220, 0.28); }
-.menu-card.c-mint   { background: linear-gradient(160deg, #F2FBF6 0%, #C9EFDD 100%); border-color: rgba(90, 170, 130, 0.28); }
-.menu-card.c-sky    { background: linear-gradient(160deg, #F2F9FF 0%, #CCE7FF 100%); border-color: rgba(90, 160, 220, 0.28); }
-.menu-card.c-peri   { background: linear-gradient(160deg, #F3F5FF 0%, #D6DCFF 100%); border-color: rgba(110, 125, 220, 0.28); }
-.menu-card.c-sage   { background: linear-gradient(160deg, #F5F9F0 0%, #D8E9C6 100%); border-color: rgba(130, 170, 110, 0.30); }
+/* 6 yellow·pink pastel tints — butter-yellow · apricot-cream · rose-pink · honey-gold · blush-pink · peach-cream (여분 클래스도 같은 계열) */
+.menu-card.c-cream  { background: linear-gradient(160deg, #FFFDF2 0%, #FFE9A8 100%); border-color: rgba(214, 166, 60, 0.34); }
+.menu-card.c-peach  { background: linear-gradient(160deg, #FFF8F2 0%, #FFD9C4 100%); border-color: rgba(240, 146, 104, 0.32); }
+.menu-card.c-butter { background: linear-gradient(160deg, #FFFCE4 0%, #FFE380 100%); border-color: rgba(220, 178, 40, 0.36); }
+.menu-card.c-rose   { background: linear-gradient(160deg, #FFF5FA 0%, #FFCFE1 100%); border-color: rgba(232, 110, 160, 0.34); }
+.menu-card.c-lav    { background: linear-gradient(160deg, #FFF6FA 0%, #FFD6E6 100%); border-color: rgba(226, 120, 166, 0.30); }
+.menu-card.c-mint   { background: linear-gradient(160deg, #FFF7F9 0%, #FFDCE8 100%); border-color: rgba(232, 130, 170, 0.32); }
+.menu-card.c-sky    { background: linear-gradient(160deg, #FFFBF2 0%, #FFE5B4 100%); border-color: rgba(226, 166, 84, 0.32); }
+.menu-card.c-peri   { background: linear-gradient(160deg, #FFF8F4 0%, #FFDCCB 100%); border-color: rgba(236, 150, 120, 0.32); }
+.menu-card.c-sage   { background: linear-gradient(160deg, #FFFAF0 0%, #FFE3B8 100%); border-color: rgba(224, 160, 90, 0.32); }
 
 .menu-card .mc-ico {
   width: 40px;
@@ -812,9 +813,9 @@ body {
   justify-content: center;
   font-size: 21px;
   line-height: 1;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 3px 9px rgba(120, 88, 60, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 3px 9px rgba(190, 120, 90, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .menu-card .mc-title {
   display: block;
@@ -823,7 +824,7 @@ body {
   font-size: 14px;
   font-weight: 700;
   line-height: 1.18;
-  color: #2C2320;
+  color: #3A2622;
   white-space: normal;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -838,9 +839,10 @@ body {
   line-height: 1.3;
   padding: 2px 7px;
   border-radius: 999px;
-  background: #FBF1DB;
-  color: #9A6E1C;
+  background: rgba(255, 253, 246, 0.92);
+  color: #8A5A14;
   white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(170, 110, 50, 0.10);
 }
 .menu-card .price-pill.free { background: #E7F7EE; color: #26784E; }
 .menu-card .new-ribbon {
@@ -884,7 +886,7 @@ body {
   cursor: pointer; white-space: normal; word-break: keep-all; line-height: 1.25;
   transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
 }
-.subtab-btn.active { background: #FFFFFF; color: #3D2E5C; box-shadow: 0 3px 10px rgba(120, 88, 60, 0.14); }
+.subtab-btn.active { background: #FFFFFF; color: #4A2B3A; box-shadow: 0 3px 10px rgba(190, 120, 110, 0.14); }
 .subtab-btn:focus-visible { outline: 2.5px solid rgba(200, 155, 71, 0.85); outline-offset: 2px; }
 @media (max-width: 380px) {
   .subtab-btn { font-size: 12.5px; padding: 6px 5px; }
@@ -991,9 +993,9 @@ body {
   margin: 12px 0 0;
   padding: 10px 14px;
   border-radius: 20px;
-  border: 1.5px solid rgba(194, 37, 92, 0.30);
-  background: linear-gradient(135deg, #FFF1F5 0%, #FFDFE9 46%, #FFEFD8 100%);
-  box-shadow: 0 8px 20px rgba(160, 42, 82, 0.14);
+  border: 1.5px solid rgba(194, 37, 92, 0.36);
+  background: linear-gradient(135deg, #FFE6EE 0%, #FFD0E0 48%, #FFD9C6 100%);
+  box-shadow: 0 8px 20px rgba(160, 42, 82, 0.17);
   cursor: pointer;
   text-align: left;
   font-family: inherit;
@@ -1289,8 +1291,8 @@ input.date-text[aria-invalid="true"] {
   margin-top: 14px;
 }
 .quick-btn {
-  border: 1.5px solid rgba(145, 110, 82, 0.14);
-  background: #FFFFFF;
+  border: 1.5px solid rgba(214, 150, 110, 0.22);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF6EC 100%);
   border-radius: 18px;
   min-height: 50px;
   padding: 10px 14px;
@@ -1375,8 +1377,8 @@ input.date-text[aria-invalid="true"] {
 .lucky-cell .k, .pillar-cell .kor, .pillar-cell .lbl { color: #7C685F !important; }
 .tab-bar { display: none !important; }
 .btn-primary {
-  background: linear-gradient(135deg, #FF92B3 0%, #F56F9B 100%) !important;
-  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #FFE08A 0%, #FFB7CE 100%) !important;
+  color: #4A2418 !important;
   border: 0 !important;
 }
 .sheet {
@@ -1574,9 +1576,9 @@ input.date-text[aria-invalid="true"] {
   min-height: 38px;
   padding: 0 13px;
   border-radius: 999px;
-  border: 1.5px solid rgba(145, 110, 82, 0.18);
+  border: 1.5px solid rgba(206, 136, 130, 0.24);
   background: #FFFFFF;
-  color: #2C2320;
+  color: #3E261C;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -1584,9 +1586,9 @@ input.date-text[aria-invalid="true"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 3px 10px rgba(120, 88, 60, 0.08);
+  box-shadow: 0 3px 10px rgba(190, 120, 110, 0.10);
 }
-.lang-trigger svg { width: 16px; height: 16px; stroke: #2C2320; fill: none; stroke-width: 1.8; }
+.lang-trigger svg { width: 16px; height: 16px; stroke: #3E261C; fill: none; stroke-width: 1.8; }
 .lang-menu {
   display: none;
   position: absolute;
@@ -1637,13 +1639,13 @@ input.date-text[aria-invalid="true"] {
   padding: 0 15px;
   border-radius: 999px;
   border: 0;
-  background: #FFCF56;
-  color: #2C2320;
+  background: linear-gradient(135deg, #FFE08A 0%, #FFC7DA 100%);
+  color: #4A2418;
   font-family: inherit;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(214, 158, 30, 0.22);
+  box-shadow: 0 3px 10px rgba(214, 140, 90, 0.24);
 }
 .top-login-btn:active { transform: scale(0.97); }
 
@@ -1778,10 +1780,10 @@ input.date-text[aria-invalid="true"] {
   margin: 0 0 12px;
   padding: 12px 10px 12px 14px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #FFF0C9 0%, #FFE3C7 55%, #FFD9E4 100%);
-  border: 1.5px solid rgba(214, 140, 60, 0.30);
-  box-shadow: 0 8px 18px rgba(200, 130, 60, 0.14);
-  color: #4A3326;
+  background: linear-gradient(135deg, #FFEFC4 0%, #FFDDE8 55%, #FFE3C8 100%);
+  border: 1.5px solid rgba(224, 132, 126, 0.30);
+  box-shadow: 0 8px 18px rgba(206, 120, 110, 0.14);
+  color: #4A2B2E;
   font-size: 13.5px;
   font-weight: 700;
   line-height: 1.4;
@@ -1796,7 +1798,7 @@ input.date-text[aria-invalid="true"] {
   border: 0;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.65);
-  color: #6B4A2E;
+  color: #6B2E43;
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -1809,9 +1811,9 @@ input.date-text[aria-invalid="true"] {
   margin-top: 14px;
   padding: 13px 15px;
   border-radius: 22px;
-  border: 1.5px solid rgba(214, 140, 60, 0.34);
-  background: linear-gradient(135deg, #FFE9BD 0%, #FFD9B8 52%, #FFE0CC 100%);
-  box-shadow: 0 8px 20px rgba(214, 140, 60, 0.18);
+  border: 1.5px solid rgba(224, 132, 126, 0.36);
+  background: linear-gradient(135deg, #FFEFC4 0%, #FFDCE8 54%, #FFE6CC 100%);
+  box-shadow: 0 8px 20px rgba(214, 130, 120, 0.18);
   cursor: pointer;
   text-align: left;
   font-family: inherit;
@@ -1826,7 +1828,7 @@ input.date-text[aria-invalid="true"] {
   right: 44px;
   top: -10px;
   font-size: 56px;
-  color: rgba(200, 135, 55, 0.16);
+  color: rgba(224, 110, 150, 0.20);
   pointer-events: none;
 }
 .ref-ico {
@@ -1840,23 +1842,23 @@ input.date-text[aria-invalid="true"] {
   justify-content: center;
   font-size: 24px;
   line-height: 1;
-  box-shadow: 0 3px 10px rgba(200, 130, 60, 0.16);
+  box-shadow: 0 3px 10px rgba(206, 120, 110, 0.16);
 }
 .ref-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .ref-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.ref-title { font-family: Jua, Pretendard, sans-serif; font-size: 17px; color: #6B3E14; line-height: 1.2; }
-.ref-sub { font-size: 12.5px; font-weight: 600; color: #7A5330; line-height: 1.35; }
+.ref-title { font-family: Jua, Pretendard, sans-serif; font-size: 17px; color: #6B2E43; line-height: 1.2; }
+.ref-sub { font-size: 12.5px; font-weight: 600; color: #7A4A55; line-height: 1.35; }
 .ref-pill {
   font-size: 11px;
   font-weight: 800;
   padding: 3px 8px;
   border-radius: 999px;
   background: #FFFFFF;
-  color: #B4531B;
+  color: #B04468;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(120, 88, 60, 0.10);
+  box-shadow: 0 2px 6px rgba(190, 110, 120, 0.12);
 }
-.ref-arrow { font-size: 20px; font-weight: 800; color: #C9702E; flex: 0 0 auto; }
+.ref-arrow { font-size: 20px; font-weight: 800; color: #D45E8C; flex: 0 0 auto; }
 
 .ticket-modal .legal-body { display: flex; flex-direction: column; gap: 12px; }
 .ticket-code-row {
@@ -1968,8 +1970,20 @@ input.date-text[aria-invalid="true"] {
   max-width: 520px;
   border-radius: 24px 24px 0 0;
   max-height: 92vh;
+  border: 1px solid rgba(232, 130, 160, 0.26);
+  border-bottom: 0;
 }
-#shareTicketSheet .legal-head { padding: 16px 18px 10px; }
+#shareTicketSheet .legal-head {
+  padding: 16px 18px 12px;
+  background: linear-gradient(135deg, #FFF3DA 0%, #FFE4EE 100%);
+  border-bottom: 1px solid rgba(232, 130, 160, 0.24);
+}
+#shareTicketSheet .legal-head h2 { color: #5A2B3A; }
+#shareTicketSheet .legal-close {
+  border-color: rgba(224, 130, 150, 0.32) !important;
+  background: #FFFFFF !important;
+  color: #5A2B3A !important;
+}
 #shareTicketSheet .legal-body { padding: 10px 18px calc(18px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
 .ticket-perk-card {
   display: flex;
@@ -2142,20 +2156,20 @@ input.date-text[aria-invalid="true"] {
 }
 .app-tab-active {
   padding: 0 9px 0 5px;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(224, 142, 59, 0.32);
-  box-shadow: 0 3px 10px rgba(120, 88, 60, 0.08);
-  color: #2C2320;
+  background: linear-gradient(135deg, #FFFDF4 0%, #FFEFC4 100%);
+  border: 1.5px solid rgba(214, 150, 60, 0.38);
+  box-shadow: 0 3px 10px rgba(200, 140, 70, 0.12);
+  color: #4A2B14;
 }
 .app-tab-sister {
-  background: linear-gradient(135deg, #F5EEFF 0%, #FDEBF6 100%);
-  border: 1.5px solid rgba(110, 82, 150, 0.24);
-  color: #5A3F87;
+  background: linear-gradient(135deg, #FFF3F8 0%, #FFE0EC 100%);
+  border: 1.5px solid rgba(220, 110, 150, 0.32);
+  color: #7A2A50;
   font-weight: 700;
-  box-shadow: 0 3px 10px rgba(110, 82, 150, 0.10);
+  box-shadow: 0 3px 10px rgba(200, 110, 140, 0.12);
   transition: transform 0.12s ease, background 0.12s ease;
 }
-.app-tab-sister:active { transform: scale(0.96); background: #EFE4FF; }
+.app-tab-sister:active { transform: scale(0.96); background: #FFD3E5; }
 .moon-mark { width: 32px; height: 32px; flex: 0 0 32px; }
 .brand h1 {
   font-family: Jua, Pretendard, sans-serif !important;
@@ -2657,9 +2671,9 @@ input.date-text[aria-invalid="true"] {
   margin-top: 10px;
   padding: 11px 14px;
   border-radius: 18px;
-  border: 1.5px solid rgba(138, 102, 194, 0.28);
-  background: linear-gradient(135deg, #FFFFFF 0%, #F6F1FF 100%);
-  box-shadow: 0 6px 16px rgba(100, 80, 140, 0.10);
+  border: 1.5px solid rgba(232, 120, 160, 0.28);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF1F6 100%);
+  box-shadow: 0 6px 16px rgba(200, 110, 120, 0.10);
   cursor: pointer;
   text-align: left;
   font-family: inherit;
@@ -2670,19 +2684,19 @@ input.date-text[aria-invalid="true"] {
 .vault-card-ico {
   width: 38px; height: 38px; flex: 0 0 38px;
   border-radius: 12px;
-  background: #F1EAFF;
+  background: #FFEAF2;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 20px; line-height: 1;
 }
 .vault-card-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
 .vault-card-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.vault-card-title { font-family: Jua, Pretendard, sans-serif; font-size: 16.5px; color: #3D2E5C; line-height: 1.2; }
+.vault-card-title { font-family: Jua, Pretendard, sans-serif; font-size: 16.5px; color: #4A2B3A; line-height: 1.2; }
 .vault-card-pill {
   font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-  background: #F1EAFF; color: #6B47A6; white-space: nowrap;
+  background: #FFEAF2; color: #A63B66; white-space: nowrap;
 }
-.vault-card-sub { font-size: 12px; font-weight: 600; color: #6E6278; line-height: 1.35; }
-.vault-card-arrow { font-size: 19px; font-weight: 800; color: #8A66C2; flex: 0 0 auto; }
+.vault-card-sub { font-size: 12px; font-weight: 600; color: #6E5C53; line-height: 1.35; }
+.vault-card-arrow { font-size: 19px; font-weight: 800; color: #D45E8C; flex: 0 0 auto; }
 
 .vault-save-row { display: flex; justify-content: center; margin: 10px 0 2px; }
 .vault-save-btn {
