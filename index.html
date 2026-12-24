@@ -1961,6 +1961,155 @@ input.date-text[aria-invalid="true"] {
   cursor: pointer;
   white-space: nowrap;
 }
+
+/* === 🎁 별 나눠주기 share sheet — 1-row Kakao / Naver / LINE / SMS / Copy / More (2026-12-24) === */
+#shareTicketSheet { align-items: flex-end; padding: 0; }
+#shareTicketSheet .ticket-modal {
+  max-width: 520px;
+  border-radius: 24px 24px 0 0;
+  max-height: 92vh;
+}
+#shareTicketSheet .legal-head { padding: 16px 18px 10px; }
+#shareTicketSheet .legal-body { padding: 10px 18px calc(18px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
+.ticket-perk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 14px 10px;
+  border-radius: 16px;
+  background: #FFF4DC;
+  border: 1.5px solid rgba(200, 130, 60, 0.28);
+  text-align: center;
+}
+.ticket-perk-line {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #6B3E14;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.ticket-perk-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9A7B61;
+  line-height: 1.3;
+}
+.ticket-code-mini-val {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: #8A4E18;
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 1px 7px 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ticket-share-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  max-width: 372px;
+  margin: 2px auto 0;
+}
+.ticket-share-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 44px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ticket-share-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(44, 35, 32, 0.12);
+  transition: transform 0.12s ease;
+}
+.ticket-share-item:active .ticket-share-badge { transform: scale(0.94); }
+.ticket-share-badge.kakao { background: #FEE500; }
+.ticket-share-badge.naver { background: #03C75A; }
+.ticket-share-badge.line { background: #06C755; }
+.ticket-share-badge.sms { background: #3B82F6; }
+.ticket-share-badge.copy { background: #6B7280; }
+.ticket-share-badge.more {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(145, 110, 82, 0.28);
+  box-shadow: none;
+}
+.ticket-share-badge svg { display: block; }
+.ticket-share-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #5A4A42;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.ticket-more-panel {
+  border-top: 1px solid rgba(145, 110, 82, 0.14);
+  padding-top: 4px;
+}
+.ticket-more-panel summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #8C6A4C;
+  cursor: pointer;
+  user-select: none;
+}
+.ticket-more-panel summary::-webkit-details-marker { display: none; }
+.ticket-more-panel summary::after { content: "▾"; font-size: 11px; }
+.ticket-more-panel[open] summary::after { content: "▴"; }
+.ticket-more-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 2px;
+}
+.ticket-close-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(145, 110, 82, 0.22);
+  background: #FFFFFF;
+  color: #2C2320;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ticket-close-btn:active { transform: scale(0.985); }
+@media (max-width: 360px) {
+  .ticket-share-row { gap: 2px; }
+  .ticket-share-label { font-size: 10px; }
+  .ticket-perk-line { font-size: 14px; }
+}
 #shareModal { z-index: 78; }
 @media (max-width: 360px) {
   .ref-sub { font-size: 11.5px; }
@@ -3626,30 +3775,57 @@ input.date-text[aria-invalid="true"] {
       <button class="icon-close legal-close" type="button" data-close-legal="shareTicketSheet" aria-label="닫기" data-i18n-aria="closeLabel">×</button>
     </div>
     <div class="legal-body">
-      <div class="ticket-code-row">
-        <div style="flex:1;min-width:0;">
-          <div class="ticket-code-label" data-i18n="refCodeLabel">내 초대 코드</div>
-          <div class="ticket-code-val" id="refCodeText">BB7K2Q</div>
+      <div class="ticket-perk-card">
+        <div class="ticket-perk-line" data-i18n="refPerkLine">🎁 링크만 누르면 자동 적용! 둘 다 ⭐ 별 1개 무료</div>
+        <div class="ticket-perk-code"><span data-i18n="refCodeLabel">내 초대 코드</span> <span class="ticket-code-mini-val" id="refCodeText">BB7K2Q</span></div>
+      </div>
+      <div class="ticket-share-row" role="group" aria-label="카톡·SNS로 공유" data-i18n-aria="refShareRowAria">
+        <button class="ticket-share-item" id="shareKakaoBtn" type="button">
+          <span class="ticket-share-badge kakao" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#3B1A1A" d="M12 4.1c-4.75 0-8.6 3.02-8.6 6.75 0 2.35 1.53 4.43 3.86 5.62l-.97 3.28c-.08.26.2.49.44.34l3.92-2.6c.44.07.9.11 1.35.11 4.75 0 8.6-3.02 8.6-6.75S16.75 4.1 12 4.1z"/></svg></span>
+          <span class="ticket-share-label" data-i18n="refChipKakao">카톡</span>
+        </button>
+        <a class="ticket-share-item" id="shareNaverBtn" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="ticket-share-badge naver" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="#FFFFFF" d="M6.6 5h3.3l4.2 6.2V5h3.3v14h-3.3l-4.2-6.2V19H6.6z"/></svg></span>
+          <span class="ticket-share-label" data-i18n="refChipNaver">네이버</span>
+        </a>
+        <a class="ticket-share-item" id="shareLineBtn" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="ticket-share-badge line" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M12 3.9c-4.8 0-8.7 3.05-8.7 6.8 0 3.36 3.02 6.18 7.1 6.7.28.06.65.19.75.43.1.22.06.56.03.78l-.13.77c-.04.23-.18.9.78.49 3.3-1.83 4.7-3.15 5.8-4.2 1.35-1.24 1.97-2.68 1.97-4.27 0-3.75-3.8-6.8-8.6-6.8z"/><text x="12" y="13.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.2" font-weight="900" fill="#06C755">LINE</text></svg></span>
+          <span class="ticket-share-label" data-i18n="refChipLine">라인</span>
+        </a>
+        <a class="ticket-share-item" id="shareSmsBtn" href="#" role="button">
+          <span class="ticket-share-badge sms" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="#FFFFFF" d="M4.3 5.4h15.4c.94 0 1.7.76 1.7 1.7v8c0 .94-.76 1.7-1.7 1.7h-6.9l-4.4 3.2c-.4.29-.9.01-.9-.48V16.8H4.3c-.94 0-1.7-.76-1.7-1.7v-8c0-.94.76-1.7 1.7-1.7z"/><path d="M7.2 9.4h9.6M7.2 12.4h6.4" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></span>
+          <span class="ticket-share-label" data-i18n="refChipSms">SMS</span>
+        </a>
+        <button class="ticket-share-item" id="copyRefLinkBtn" type="button">
+          <span class="ticket-share-badge copy" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.4 13.6a4 4 0 0 0 5.66 0l2.5-2.5a4 4 0 0 0-5.66-5.66l-1.3 1.3"/><path d="M13.6 10.4a4 4 0 0 0-5.66 0l-2.5 2.5a4 4 0 0 0 5.66 5.66l1.3-1.3"/></svg></span>
+          <span class="ticket-share-label" data-i18n="refChipCopy">복사</span>
+        </button>
+        <button class="ticket-share-item" id="shareTicketBtn" type="button">
+          <span class="ticket-share-badge more" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="6" cy="12" r="1.9" fill="#6B7280"/><circle cx="12" cy="12" r="1.9" fill="#6B7280"/><circle cx="18" cy="12" r="1.9" fill="#6B7280"/></svg></span>
+          <span class="ticket-share-label" data-i18n="refChipMore">더보기</span>
+        </button>
+      </div>
+      <details class="ticket-more-panel">
+        <summary data-i18n="refMoreToggle">초대 링크 · 현황 · 코드 직접 입력</summary>
+        <div class="ticket-more-inner">
+          <div class="ticket-link-row">
+            <input class="ticket-link-text" id="refLinkText" type="text" readonly value="https://bbsaju.com/?ref=BB7K2Q" aria-label="내 초대 링크" data-i18n-aria="refLinkAria" />
+          </div>
+          <div class="ticket-stats">
+            <div class="ticket-stat"><div class="ticket-stat-num" id="refSentCount">0</div><div class="ticket-stat-label" data-i18n="refStatSent">보낸 초대</div></div>
+            <div class="ticket-stat"><div class="ticket-stat-num" id="refJoinedCount">0</div><div class="ticket-stat-label" data-i18n="refStatJoined">들어온 친구</div></div>
+            <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 별 · 적립 상한 5개</div></div>
+          </div>
+          <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 적립 최대 5개)</p>
+          <p class="ticket-pack-note" data-i18n="refPackNote">⭐ 별 충전팩 오픈 예정: 3개 2,900원 · 5개 4,500원 · 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!)</p>
+          <div class="ticket-section-label" data-i18n="refRedeemLabel">초대 코드 직접 입력</div>
+          <div class="ticket-redeem-row">
+            <input class="ticket-input" id="refCodeInput" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: BB7K2Q" data-i18n-placeholder="refCodePlaceholder" aria-label="초대 코드 직접 입력" data-i18n-aria="refRedeemLabel" />
+            <button class="ticket-redeem-btn" id="redeemRefBtn" type="button" data-i18n="refRedeemBtn">등록</button>
+          </div>
         </div>
-        <span class="ref-ico" aria-hidden="true" style="width:38px;height:38px;flex:0 0 38px;font-size:20px;">🎁</span>
-      </div>
-      <div class="ticket-link-row">
-        <input class="ticket-link-text" id="refLinkText" type="text" readonly value="https://bbsaju.com/?ref=BB7K2Q" aria-label="내 초대 링크" data-i18n-aria="refLinkAria" />
-        <button class="ticket-copy-btn" id="copyRefLinkBtn" type="button" data-i18n="refCopyLink">링크 복사</button>
-      </div>
-      <button class="ticket-share-btn" id="shareTicketBtn" type="button" data-i18n="refShareBtn">카톡·SNS로 별 보내기</button>
-      <div class="ticket-stats">
-        <div class="ticket-stat"><div class="ticket-stat-num" id="refSentCount">0</div><div class="ticket-stat-label" data-i18n="refStatSent">보낸 초대</div></div>
-        <div class="ticket-stat"><div class="ticket-stat-num" id="refJoinedCount">0</div><div class="ticket-stat-label" data-i18n="refStatJoined">들어온 친구</div></div>
-        <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 별 · 적립 상한 5개</div></div>
-      </div>
-      <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요.</p>
-      <p class="ticket-pack-note" data-i18n="refPackNote">⭐ 별 충전팩 오픈 예정: 3개 2,900원 · 5개 4,500원 · 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!)</p>
-      <div class="ticket-section-label" data-i18n="refRedeemLabel">초대 코드 직접 입력</div>
-      <div class="ticket-redeem-row">
-        <input class="ticket-input" id="refCodeInput" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: BB7K2Q" data-i18n-placeholder="refCodePlaceholder" aria-label="초대 코드 직접 입력" data-i18n-aria="refRedeemLabel" />
-        <button class="ticket-redeem-btn" id="redeemRefBtn" type="button" data-i18n="refRedeemBtn">등록</button>
-      </div>
+      </details>
+      <button class="ticket-close-btn" type="button" data-close-legal="shareTicketSheet" data-i18n="refCloseBtn">닫기</button>
     </div>
   </div>
 </div>
@@ -4022,6 +4198,18 @@ input.date-text[aria-invalid="true"] {
       refCodeLabel: "내 초대 코드",
       refLinkAria: "내 초대 링크",
       refCopyLink: "링크 복사",
+      refPerkLine: "🎁 링크만 누르면 자동 적용! 둘 다 ⭐ 별 1개 무료",
+      refShareRowAria: "카톡·SNS로 공유",
+      refChipKakao: "카톡",
+      refChipNaver: "네이버",
+      refChipLine: "라인",
+      refChipSms: "SMS",
+      refChipCopy: "복사",
+      refChipMore: "더보기",
+      refMoreToggle: "초대 링크 · 현황 · 코드 직접 입력",
+      refCloseBtn: "닫기",
+      refToastKakaoCopied: "메시지가 복사됐어요! 카카오톡에 붙여넣어 주세요",
+      refToastSmsCopied: "메시지가 복사됐어요! 문자 앱에 붙여넣어 주세요",
       refShareBtn: "카톡·SNS로 별 보내기",
       refStatSent: "보낸 초대",
       refStatJoined: "들어온 친구",
@@ -4036,7 +4224,7 @@ input.date-text[aria-invalid="true"] {
       refShareText: "별별사주 무료 별 선물했어요! 🎁 아래 링크로 들어오면 {nyYear} 신년운세·연애운·궁합을 무료로 볼 수 있어요.",
       refToastLinkCopied: "링크가 복사됐어요!",
       refToastLinkFail: "링크를 복사하지 못했어요",
-      refToastShareCopied: "초대 링크를 복사했어요! 친구에게 붙여넣어 보내 주세요.",
+      refToastShareCopied: "메시지가 복사됐어요! SNS에 붙여넣어 주세요",
       refToastRedeemed: "초대 코드 확인 완료! 별 1개를 받았어요 🎁",
       refToastCapReached: "초대 적립은 최대 5개까지예요. 친구는 무료 별 1개를 받았어요!",
       refToastSelfCode: "내 초대 코드는 입력할 수 없어요",
@@ -4358,6 +4546,18 @@ input.date-text[aria-invalid="true"] {
       refCodeLabel: "My invite code",
       refLinkAria: "My invite link",
       refCopyLink: "Copy link",
+      refPerkLine: "🎁 Just tap the link — applied automatically! You both get ⭐ 1 Star free",
+      refShareRowAria: "Share via KakaoTalk · SNS",
+      refChipKakao: "KakaoTalk",
+      refChipNaver: "Naver",
+      refChipLine: "LINE",
+      refChipSms: "SMS",
+      refChipCopy: "Copy",
+      refChipMore: "More",
+      refMoreToggle: "Invite link · stats · enter code",
+      refCloseBtn: "Close",
+      refToastKakaoCopied: "Message copied! Paste it into KakaoTalk.",
+      refToastSmsCopied: "Message copied! Paste it into your messaging app.",
       refShareBtn: "Send Stars via Kakao · SNS",
       refStatSent: "Invites sent",
       refStatJoined: "Friends joined",
@@ -4372,7 +4572,7 @@ input.date-text[aria-invalid="true"] {
       refShareText: "I'm gifting you a free Star on StarSaju! 🎁 Open the link to view your {nyYear} New Year fortune, love fortune and compatibility for free.",
       refToastLinkCopied: "Link copied!",
       refToastLinkFail: "Couldn't copy the link",
-      refToastShareCopied: "Invite link copied! Paste it to a friend.",
+      refToastShareCopied: "Message copied! Paste it into any SNS app.",
       refToastRedeemed: "Invite code confirmed! You received 1 Star 🎁",
       refToastCapReached: "Referral rewards are capped at 5 Stars. Your friend still received 1 free Star!",
       refToastSelfCode: "You can't enter your own invite code",
@@ -4694,6 +4894,18 @@ input.date-text[aria-invalid="true"] {
       refCodeLabel: "私の招待コード",
       refLinkAria: "私の招待リンク",
       refCopyLink: "リンクをコピー",
+      refPerkLine: "🎁 リンクを押すだけですぐ適用！二人とも ⭐ 星1個無料",
+      refShareRowAria: "Kakao・SNSで共有",
+      refChipKakao: "KakaoTalk",
+      refChipNaver: "Naver",
+      refChipLine: "LINE",
+      refChipSms: "SMS",
+      refChipCopy: "コピー",
+      refChipMore: "その他",
+      refMoreToggle: "招待リンク・状況・コード入力",
+      refCloseBtn: "閉じる",
+      refToastKakaoCopied: "メッセージをコピーしました！KakaoTalkに貼り付けてください。",
+      refToastSmsCopied: "メッセージをコピーしました！メッセージアプリに貼り付けてください。",
       refShareBtn: "Kakao・SNSで星を送る",
       refStatSent: "送った招待",
       refStatJoined: "参加した友だち",
@@ -4708,7 +4920,7 @@ input.date-text[aria-invalid="true"] {
       refShareText: "星々四柱の星をプレゼント！🎁 下のリンクから、{nyYear}年の新年運勢・恋愛運・相性を無料で見られます。",
       refToastLinkCopied: "リンクをコピーしました！",
       refToastLinkFail: "リンクをコピーできませんでした",
-      refToastShareCopied: "招待リンクをコピーしました！友だちに貼り付けて送ってください。",
+      refToastShareCopied: "メッセージをコピーしました！SNSに貼り付けてください。",
       refToastRedeemed: "招待コードを確認しました！星を1個受け取りました 🎁",
       refToastCapReached: "招待ボーナスは最大5個までです。友だちには星が1個届きました！",
       refToastSelfCode: "自分の招待コードは入力できません",
@@ -5030,6 +5242,18 @@ input.date-text[aria-invalid="true"] {
       refCodeLabel: "我的邀請碼",
       refLinkAria: "我的邀請連結",
       refCopyLink: "複製連結",
+      refPerkLine: "🎁 點連結就自動套用！雙方各得 ⭐ 1顆星免費",
+      refShareRowAria: "透過 Kakao・SNS 分享",
+      refChipKakao: "KakaoTalk",
+      refChipNaver: "Naver",
+      refChipLine: "LINE",
+      refChipSms: "SMS",
+      refChipCopy: "複製",
+      refChipMore: "更多",
+      refMoreToggle: "邀請連結・統計・輸入邀請碼",
+      refCloseBtn: "關閉",
+      refToastKakaoCopied: "已複製訊息！請貼到 KakaoTalk 傳送。",
+      refToastSmsCopied: "已複製訊息！請貼到簡訊 App 傳送。",
       refShareBtn: "用 Kakao・SNS 傳送星星",
       refStatSent: "已送出的邀請",
       refStatJoined: "加入的朋友",
@@ -5044,7 +5268,7 @@ input.date-text[aria-invalid="true"] {
       refShareText: "送你一顆星辰八字星星！🎁 點開下方連結，就能免費查看 {nyYear} 新年運勢、戀愛運與八字合盤。",
       refToastLinkCopied: "已複製連結！",
       refToastLinkFail: "無法複製連結",
-      refToastShareCopied: "已複製邀請連結！請貼給朋友傳送。",
+      refToastShareCopied: "已複製訊息！請貼到 SNS 傳送。",
       refToastRedeemed: "邀請碼確認完成！已獲得 1 顆星星 🎁",
       refToastCapReached: "邀請獎勵上限為 5 顆。朋友仍可獲得 1 顆星星！",
       refToastSelfCode: "不能輸入自己的邀請碼",
@@ -8150,6 +8374,11 @@ input.date-text[aria-invalid="true"] {
   }
 
   function refreshTicketUI() {
+    const auth = window.BBSajuAuth;
+    if (auth && auth.activated) {
+      if (typeof auth.render === "function") { try { auth.render(); } catch (e) {} }
+      return;
+    }
     const t = T();
     const code = getRefCode();
     const tickets = getTicketCount();
@@ -8165,6 +8394,7 @@ input.date-text[aria-invalid="true"] {
     if (jc) jc.textContent = String(getRefCount("bbsaju_ref_received"));
     const tc = document.getElementById("refTicketCount");
     if (tc) tc.textContent = String(tickets);
+    syncShareTargets();
   }
 
   async function copyTextToClipboard(text) {
@@ -8214,13 +8444,61 @@ input.date-text[aria-invalid="true"] {
     };
   }
 
+  function isMobileDevice() {
+    try {
+      return /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent || "") ||
+        ((navigator.maxTouchPoints || 0) > 1 && typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches);
+    } catch (e) { return false; }
+  }
+
+  function shareFullText(payload) { return payload.text + "\n" + payload.url; }
+
+  function shareTargetUrls(payload) {
+    const enc = encodeURIComponent;
+    return {
+      naver: "https://share.naver.com/web/shareView?url=" + enc(payload.url) + "&title=" + enc(payload.title),
+      line: "https://social-plugins.line.me/lineit/share?url=" + enc(payload.url),
+      sms: "sms:?&body=" + enc(shareFullText(payload))
+    };
+  }
+
+  function syncShareTargets() {
+    try {
+      const urls = shareTargetUrls(buildRefShare());
+      const naver = document.getElementById("shareNaverBtn");
+      if (naver) naver.setAttribute("href", urls.naver);
+      const line = document.getElementById("shareLineBtn");
+      if (line) line.setAttribute("href", urls.line);
+      const sms = document.getElementById("shareSmsBtn");
+      if (sms) sms.setAttribute("href", urls.sms);
+    } catch (e) {}
+  }
+
+  function noteLocalShare() {
+    bumpRefCount("bbsaju_invites_sent");
+    refreshTicketUI();
+  }
+
+  async function copySharePayload(payload, toastKey) {
+    const t = T();
+    const full = shareFullText(payload);
+    const copied = await copyTextToClipboard(full);
+    if (copied) {
+      noteLocalShare();
+      showToast(t[toastKey]);
+      return true;
+    }
+    showShareFallback(full);
+    showToast(t.toastCopyFail);
+    return false;
+  }
+
   async function copyRefLink() {
     const t = T();
     const url = refLinkFor(getRefCode());
     const copied = await copyTextToClipboard(url);
     if (copied) {
-      bumpRefCount("bbsaju_invites_sent");
-      refreshTicketUI();
+      noteLocalShare();
       showToast(t.refToastLinkCopied);
     } else {
       showShareFallback(url);
@@ -8229,28 +8507,44 @@ input.date-text[aria-invalid="true"] {
   }
 
   async function shareRefTicket() {
-    const t = T();
+    // 더보기 · native OS share sheet when available, otherwise copy + toast
     const payload = buildRefShare();
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
         await navigator.share({ title: payload.title, text: payload.text, url: payload.url });
-        bumpRefCount("bbsaju_invites_sent");
-        refreshTicketUI();
+        noteLocalShare();
         return;
       } catch (err) {
         if (err && err.name === "AbortError") return;
       }
     }
-    const full = payload.text + "\n" + payload.url;
-    const copied = await copyTextToClipboard(full);
-    if (copied) {
-      bumpRefCount("bbsaju_invites_sent");
-      refreshTicketUI();
-      showToast(t.refToastShareCopied);
+    await copySharePayload(payload, "refToastShareCopied");
+  }
+
+  async function shareKakao() {
+    // No registered Kakao JS SDK key here: mobile opens the native share sheet
+    // (KakaoTalk sits right at the top), desktop copies the message + link for pasting.
+    const payload = buildRefShare();
+    if (isMobileDevice() && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: payload.title, text: payload.text, url: payload.url });
+        noteLocalShare();
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    await copySharePayload(payload, "refToastKakaoCopied");
+  }
+
+  function shareSms(e) {
+    const payload = buildRefShare();
+    if (isMobileDevice()) {
+      noteLocalShare(); // default sms:?&body=... anchor opens the SMS app with the text prefilled
       return;
     }
-    showShareFallback(full);
-    showToast(t.toastCopyFail);
+    if (e) e.preventDefault();
+    copySharePayload(payload, "refToastSmsCopied");
   }
 
   function redeemRefCode(raw, opts) {
@@ -8303,6 +8597,10 @@ input.date-text[aria-invalid="true"] {
   });
   document.getElementById("copyRefLinkBtn")?.addEventListener("click", () => { copyRefLink(); });
   document.getElementById("shareTicketBtn")?.addEventListener("click", () => { shareRefTicket(); });
+  document.getElementById("shareKakaoBtn")?.addEventListener("click", () => { shareKakao(); });
+  document.getElementById("shareSmsBtn")?.addEventListener("click", (e) => { shareSms(e); });
+  document.getElementById("shareNaverBtn")?.addEventListener("click", () => { noteLocalShare(); });
+  document.getElementById("shareLineBtn")?.addEventListener("click", () => { noteLocalShare(); });
   document.getElementById("redeemRefBtn")?.addEventListener("click", () => {
     const inp = document.getElementById("refCodeInput");
     if (!inp) return;

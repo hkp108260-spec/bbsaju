@@ -99,7 +99,9 @@
       redeemed: "초대 코드 확인 완료! 990원 별 1개를 받았어요 🎁",
       linkCopied: "링크가 복사됐어요!",
       linkFail: "링크를 복사하지 못했어요",
-      shareCopied: "초대 링크를 복사했어요! 친구에게 붙여넣어 보내 주세요.",
+      shareCopied: "메시지가 복사됐어요! SNS에 붙여넣어 주세요",
+      kakaoCopied: "메시지가 복사됐어요! 카카오톡에 붙여넣어 주세요",
+      smsCopied: "메시지가 복사됐어요! 문자 앱에 붙여넣어 주세요",
       copyFail: "복사하지 못했어요. 아래 문구를 길게 눌러 복사해 주세요.",
       shareTitle: "별별사주 · 990원 무료 별 선물",
       shareText: "별별사주 990원 무료 별 선물했어요! 🎁 아래 링크로 들어오면 {nyYear} 신년운세·연애운·궁합을 무료로 볼 수 있어요.",
@@ -138,7 +140,9 @@
       redeemed: "Invite code confirmed! You received 1 Star 🎁",
       linkCopied: "Link copied!",
       linkFail: "Couldn't copy the link",
-      shareCopied: "Invite link copied! Paste it to a friend.",
+      shareCopied: "Message copied! Paste it into any SNS app.",
+      kakaoCopied: "Message copied! Paste it into KakaoTalk.",
+      smsCopied: "Message copied! Paste it into your messaging app.",
       copyFail: "Couldn't copy. Long-press the text below to copy it.",
       shareTitle: "StarSaju · Free Star Gift",
       shareText: "I'm gifting you a free Star on StarSaju! 🎁 Open the link to view your {nyYear} New Year fortune, love fortune and compatibility for free.",
@@ -177,7 +181,9 @@
       redeemed: "招待コード確認完了！星を1個受け取りました 🎁",
       linkCopied: "リンクをコピーしました！",
       linkFail: "リンクをコピーできませんでした",
-      shareCopied: "招待リンクをコピーしました！友だちに貼り付けて送ってください。",
+      shareCopied: "メッセージをコピーしました！SNSに貼り付けてください。",
+      kakaoCopied: "メッセージをコピーしました！KakaoTalkに貼り付けてください。",
+      smsCopied: "メッセージをコピーしました！メッセージアプリに貼り付けてください。",
       copyFail: "コピーできませんでした。下の文を長押ししてコピーしてください。",
       shareTitle: "星々四柱 · 星のプレゼント",
       shareText: "星々四柱の星をプレゼント！🎁 下のリンクから、{nyYear}年の新年運勢・恋愛運・相性を無料で見られます。",
@@ -216,7 +222,9 @@
       redeemed: "邀請碼確認完成！已獲得 1 顆星星 🎁",
       linkCopied: "已複製連結！",
       linkFail: "無法複製連結",
-      shareCopied: "已複製邀請連結！請貼給朋友傳送。",
+      shareCopied: "已複製訊息！請貼到 SNS 傳送。",
+      kakaoCopied: "已複製訊息！請貼到 KakaoTalk 傳送。",
+      smsCopied: "已複製訊息！請貼到簡訊 App 傳送。",
       copyFail: "無法複製。請長按下方文字複製。",
       shareTitle: "星辰八字 · 星星禮物",
       shareText: "送你一顆星辰八字星星！🎁 點開下方連結，就能免費查看 {nyYear} 新年運勢、戀愛運與八字合盤。",
@@ -612,6 +620,7 @@
       if (sentEl) sentEl.textContent = "–";
       if (joinedEl) joinedEl.textContent = "–";
       if (ticketEl) ticketEl.textContent = "–";
+      syncShareTargets();
       return;
     }
 
@@ -623,6 +632,7 @@
       if (sentEl) sentEl.textContent = "–";
       if (joinedEl) joinedEl.textContent = "–";
       if (ticketEl) ticketEl.textContent = "–";
+      syncShareTargets();
       return;
     }
 
@@ -637,6 +647,7 @@
     if (sentEl) sentEl.textContent = String(Number(profile.invites_sent) || 0);
     if (joinedEl) joinedEl.textContent = String(Number(joinedCount) || 0);
     if (ticketEl) ticketEl.textContent = String(n);
+    syncShareTargets();
   }
 
   function renderAllAuthUI() {
@@ -1019,6 +1030,47 @@
       });
   }
 
+  function isMobileDevice() {
+    try {
+      return /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent || "") ||
+        ((navigator.maxTouchPoints || 0) > 1 && typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches);
+    } catch (e) { return false; }
+  }
+
+  function shareFullText(text, url) { return text + "\n" + url; }
+
+  function shareTargetUrls() {
+    var url = inviteUrl();
+    var title = tt("shareTitle");
+    var text = tt("shareText");
+    var enc = encodeURIComponent;
+    return {
+      url: url,
+      naver: "https://share.naver.com/web/shareView?url=" + enc(url) + "&title=" + enc(title),
+      line: "https://social-plugins.line.me/lineit/share?url=" + enc(url),
+      sms: "sms:?&body=" + enc(shareFullText(text, url))
+    };
+  }
+
+  function syncShareTargets() {
+    var targets = shareTargetUrls();
+    var naver = document.getElementById("shareNaverBtn");
+    if (naver) naver.href = targets.url ? targets.naver : "#";
+    var line = document.getElementById("shareLineBtn");
+    if (line) line.href = targets.url ? targets.line : "#";
+    var sms = document.getElementById("shareSmsBtn");
+    if (sms) sms.href = targets.url ? targets.sms : "#";
+  }
+
+  function copyShareFallback(text, toastKey) {
+    return copyText(text).then(function (ok) {
+      if (ok) { showToast(tt(toastKey)); return bumpInvites(); }
+      showShareFallback(text);
+      showToast(tt("copyFail"));
+      return null;
+    });
+  }
+
   function handleCopyRef() {
     if (!requireLogin()) return;
     var url = inviteUrl();
@@ -1040,33 +1092,53 @@
     if (!url) { showToast(tt("genericError")); return; }
     var title = tt("shareTitle");
     var text = tt("shareText");
+    var full = shareFullText(text, url);
 
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       navigator.share({ title: title, text: text, url: url }).then(function () {
         return bumpInvites();
       }, function (err) {
         if (err && err.name === "AbortError") return;
-        var full = text + "\n" + url;
-        copyText(full).then(function (ok) {
-          if (ok) { showToast(tt("shareCopied")); return bumpInvites(); }
-          showShareFallback(full);
-          showToast(tt("copyFail"));
-          return null;
-        });
+        copyShareFallback(full, "shareCopied");
       });
       return;
     }
+    copyShareFallback(full, "shareCopied");
+  }
 
-    var fullText = text + "\n" + url;
-    copyText(fullText).then(function (ok) {
-      if (ok) {
-        showToast(tt("shareCopied"));
+  function handleKakaoShare() {
+    if (!requireLogin()) return;
+    var url = inviteUrl();
+    if (!url) { showToast(tt("genericError")); return; }
+    var title = tt("shareTitle");
+    var text = tt("shareText");
+    var full = shareFullText(text, url);
+
+    // No registered Kakao JS SDK key on this page: mobile opens the native share sheet
+    // (KakaoTalk sits right at the top), desktop copies the message + link for pasting.
+    if (isMobileDevice() && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      navigator.share({ title: title, text: text, url: url }).then(function () {
         return bumpInvites();
-      }
-      showShareFallback(fullText);
-      showToast(tt("copyFail"));
-      return null;
-    });
+      }, function (err) {
+        if (err && err.name === "AbortError") return;
+        copyShareFallback(full, "kakaoCopied");
+      });
+      return;
+    }
+    copyShareFallback(full, "kakaoCopied");
+  }
+
+  function handleSmsShare(e) {
+    if (!requireLogin()) { if (e) e.preventDefault(); return; }
+    var url = inviteUrl();
+    if (!url) { if (e) e.preventDefault(); showToast(tt("genericError")); return; }
+    if (isMobileDevice()) {
+      // Default sms:?&body=... anchor navigation opens the SMS app with the message prefilled.
+      bumpInvites();
+      return;
+    }
+    if (e) e.preventDefault();
+    copyShareFallback(shareFullText(tt("shareText"), url), "smsCopied");
   }
 
   /* ────────────────────────────────────────────────────────────────────────
@@ -1137,6 +1209,46 @@
       e.preventDefault();
       e.stopPropagation();
       handleShareRef();
+      return;
+    }
+    if (target.closest("#shareKakaoBtn")) {
+      e.preventDefault();
+      e.stopPropagation();
+      handleKakaoShare();
+      return;
+    }
+    if (target.closest("#shareNaverBtn") || target.closest("#shareLineBtn")) {
+      if (!isSignedIn()) {
+        e.preventDefault();
+        e.stopPropagation();
+        requireLogin();
+        return;
+      }
+      if (!inviteUrl()) {
+        e.preventDefault();
+        e.stopPropagation();
+        showToast(tt("genericError"));
+        return;
+      }
+      e.stopPropagation();
+      bumpInvites();
+      return;
+    }
+    if (target.closest("#shareSmsBtn")) {
+      if (!isSignedIn()) {
+        e.preventDefault();
+        e.stopPropagation();
+        requireLogin();
+        return;
+      }
+      e.stopPropagation();
+      if (isMobileDevice()) {
+        if (!inviteUrl()) { e.preventDefault(); showToast(tt("genericError")); return; }
+        bumpInvites();
+        return;
+      }
+      e.preventDefault();
+      handleSmsShare(e);
       return;
     }
     if (target.closest("#redeemRefBtn")) {
