@@ -2874,10 +2874,6 @@ input.date-text[aria-invalid="true"] {
   background: linear-gradient(180deg, #FFFFFF 0%, #FBF6FF 100%);
   border-color: rgba(138, 102, 194, 0.26);
 }
-.up-ai-badge {
-  display: inline-block; margin-left: 2px; padding: 2px 8px; border-radius: 999px;
-  background: #F1EAFF; color: #6B47A6; font-size: 10.5px; font-weight: 800; vertical-align: middle; white-space: nowrap;
-}
 .up-ai-body { margin: 6px 0 0; font-size: 13px; line-height: 1.72; color: var(--up-ink); white-space: pre-line; word-break: keep-all; }
 .up-ai-advice-title { margin: 11px 0 6px; font-size: 12px; font-weight: 800; color: #6B47A6; }
 .up-ai-advice { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
@@ -9304,10 +9300,10 @@ function renderUpsellCorners() {
 
 /* ===== ✨ 맞춤 AI 풀이 (Gemini Edge Function) — 실패·오프라인·타임아웃이면 조용히 기본 풀이 유지 ===== */
   const AI_UI = {
-    ko: { loading: ["사주를 꼼꼼히 읽어 보는 중...", "맞춤 풀이를 정리하고 있어요..."], badge: "맞춤 AI", advice: "바로 해볼 수 있는 3가지" },
-    en: { loading: ["Reading your chart carefully...", "Putting your personalized reading together..."], badge: "AI personalized", advice: "3 things you can do right now" },
-    ja: { loading: ["命式をていねいに読み解いています...", "あなた専用の鑑定をまとめています..."], badge: "AI個別鑑定", advice: "今すぐできる3つのこと" },
-    zh: { loading: ["正在細細解讀您的命盤...", "正在整理專屬解析內容..."], badge: "專屬 AI", advice: "現在就能做的 3 件事" }
+    ko: { loading: ["사주를 꼼꼼히 읽어 보는 중...", "맞춤 풀이를 정리하고 있어요..."], advice: "바로 해볼 수 있는 3가지" },
+    en: { loading: ["Reading your chart carefully...", "Putting your personalized reading together..."], advice: "3 things you can do right now" },
+    ja: { loading: ["命式をていねいに読み解いています...", "あなた専用の鑑定をまとめています..."], advice: "今すぐできる3つのこと" },
+    zh: { loading: ["正在細細解讀您的命盤...", "正在整理專屬解析內容..."], advice: "現在就能做的 3 件事" }
   };
   function upAiT() { return AI_UI[curLang] || AI_UI.ko; }
   function upAiEsc(s) {
@@ -9410,13 +9406,6 @@ function renderUpsellCorners() {
     const whyTextEl = box.querySelector(".up-why-text");
     if (why && why.body && whyTextEl) {
       whyTextEl.textContent = why.body;
-      const whyTitle = box.querySelector(".up-why-title");
-      if (whyTitle && !whyTitle.querySelector(".up-ai-badge")) {
-        const badge = document.createElement("span");
-        badge.className = "up-ai-badge";
-        badge.textContent = ui.badge;
-        whyTitle.appendChild(badge);
-      }
     }
     let html = "";
     ["deep", "plan"].forEach(function (id) {
