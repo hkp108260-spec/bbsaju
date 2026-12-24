@@ -4474,39 +4474,60 @@ input.date-text[aria-invalid="true"] {
         comp: "서로 부족한 오행을 채워주는 기운이 {n}가지 있어 보완 관계가 좋습니다."
       },
       privacyHtml: `
-        <p class="legal-updated">최종 업데이트: 2026년 12월</p>
-        <p>별별사주(이하 '서비스', <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>)는 이용자의 개인정보를 소중히 여기며, 아래와 같이 개인정보를 처리합니다.</p>
+        <p class="legal-updated">최종 업데이트: 2026년 12월 24일</p>
+        <p>별별사주(이하 '서비스', <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>)는 <strong>별별스튜디오</strong>가 운영하며, 별별타로와 같은 로그인 계정과 ⭐ 별 지갑을 공유합니다. 개인정보는 아래와 같이 처리됩니다.</p>
         <h3>1. 수집하는 정보</h3>
-        <p>사주 계산을 위해 이용자가 직접 입력하는 <strong>생년월일, 태어난 시간, 성별, 출생 지역</strong>이 있습니다. 현재 이 정보는 <strong>이용자의 브라우저(localStorage)에만 저장</strong>되며, 별도의 외부 서버로 전송되거나 보관되지 않습니다.</p>
+        <p><strong>회원 가입·로그인</strong>: 이메일, 소셜 계정 식별자, 닉네임, 프로필 사진(제공 시), 접속 기록(IP·기기·브라우저·접속 일시).<br /><strong>사주 입력값</strong>: 생년월일(양력·음력), 태어난 시간, 성별, 출생 지역(도시).<br /><strong>궁합·펫궁합</strong>: 상대방의 생년월일·태어난 시간, 반려동물 정보(이름·종류·생년월일·성별 등).<br /><strong>타로</strong>: 뽑은 카드, 최근 기록, 입력한 질문.<br /><strong>⭐ 별·초대·보관함</strong>: ⭐ 별 보유·적립·사용 내역, 초대 코드·관계, 보관함 저장 내역.<br /><strong>유료 결제 도입 시(PG 연동 후)</strong>: 구매 상품·금액, 결제·환불 내역(결제대행사 처리 정보).<br /><strong>문의</strong>: 이메일, 문의 내용.</p>
+        <p>현재는 무료 미리보기로 유료 결제가 없습니다. 사주 입력값·타로 기록·보관함은 <strong>브라우저(localStorage)에만 저장</strong>되며, 계정 정보와 ⭐ 별 내역은 Supabase에 저장됩니다. AI 맞춤 풀이 이용 시에는 아래 4항과 같이 입력값이 Google Gemini API로 전송됩니다.</p>
         <h3>2. 이용 목적</h3>
-        <p>입력한 정보는 사주팔자·오늘의 운세·신년운세·연애운·궁합운 등 운세 풀이 결과를 화면에 보여 드리는 목적으로만 사용됩니다.</p>
-        <h3>3. 보관 및 삭제</h3>
-        <p>입력 정보는 이용자 기기의 브라우저 저장소에만 남습니다. 브라우저의 사이트 데이터 삭제 또는 화면의 '정보 수정'에서 언제든 직접 지울 수 있습니다.</p>
-        <h3>4. 광고·추적 쿠키</h3>
-        <p>현재 별도의 광고 쿠키나 이용자 추적 도구는 사용하지 않습니다.</p>
-        <h3>5. 제3자 제공 및 위탁</h3>
-        <p>현재 외부 서버 전송이나 제3자 제공은 없습니다. 향후 SNS 간편 로그인이나 유료 결제(990원 등)가 도입될 때에는, 그 전에 필요한 개인정보 처리 내용과 제공 범위를 이 페이지와 본 방침에 먼저 안내하고 동의를 받습니다.</p>
-        <p><strong>AI 맞춤 문장 생성(처리위탁·국외이전)</strong>: 심층 풀이의 맞춤 문장을 만들기 위해 생년월일·출생시간·성별·도시, 뽑은 타로 카드, 입력한 질문을 Google LLC의 Gemini API로 HTTPS 전송합니다(이전 국가: 미국 등 Google 데이터센터 소재 국가, 목적: 맞춤 문장 생성). 회사는 전송 값을 별도로 보관하지 않으며, Google API 약관에 따라 처리됩니다. AI 맞춤 문장 기능을 쓰지 않거나 전송에 실패하면 해당 정보는 전송되지 않고 기본 풀이가 제공됩니다.</p>
-        <h3>6. 문의처</h3>
-        <p>개인정보 관련 문의는 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>으로 받습니다.</p>
-        <h3>7. 변경 고지</h3>
-        <p>본 방침은 서비스 기능이나 관계 법령의 변경에 따라 개정될 수 있으며, 변경 시 이 페이지에 게시합니다.</p>
+        <p>운세·타로 풀이 결과 생성 및 화면 표시, 로그인 유지·계정 관리, 별별사주·별별타로 공용 ⭐ 별 확인·적립·사용, 초대·보관함 기능, 문의 응대, 부정 이용·초대 어뷰징 방지, 서비스 안정성 및 법령상 의무 이행, 유료 결제 도입 시 결제·환불 처리.</p>
+        <h3>3. 보관·이용 기간 및 파기</h3>
+        <p>회원 탈퇴 시 지체 없이 파기합니다. 다만 관계 법령에 따라 계약·청약철회 기록 5년, 대금결제·재화공급 기록 5년, 소비자 불만·분쟁처리 기록 3년(전자상거래법), 웹사이트 접속 기록 3개월(통신비밀보호법)을 보존합니다. 브라우저 입력값은 화면에서 직접 삭제하거나 브라우저 사이트 데이터를 삭제하면 즉시 지워집니다. AI로 전송된 값은 회사가 별도 저장하지 않습니다.</p>
+        <h3>4. 제3자 제공·처리위탁 및 국외 이전</h3>
+        <p>법령에 근거한 경우를 제외하고 제3자에게 제공하지 않습니다. 서비스 제공을 위해 아래에 위탁·국외 이전합니다(HTTPS 암호화 전송).<br /><strong>Supabase, Inc.</strong> — 로그인 인증, 계정·⭐ 별 DB — 이메일·소셜 식별자·닉네임·프로필 사진·⭐ 별·초대 기록 — Supabase 데이터센터 소재 국가(운영 리전), 탈퇴 시까지.<br /><strong>Google LLC(Gemini API)</strong> — AI 맞춤 문장 생성 — 생년월일·출생시간·성별·도시, 뽑은 타로 카드, 입력한 질문 — 미국 등 Google 데이터센터 소재 국가, 회사는 별도 보관하지 않음.<br /><strong>GitHub, Inc.(GitHub Pages)</strong> — 정적 웹사이트 호스팅 — 접속 IP·기기·브라우저 정보 — 미국 등 GitHub 데이터센터 소재 국가.<br /><strong>Google LLC(Google Fonts)·jsDelivr CDN</strong> — 가이드 페이지 글꼴·정적 파일 — 접속 IP·브라우저 정보.</p>
+        <p>이용자는 국외 이전을 거부할 수 있으나 AI 맞춤 풀이 등 일부 기능 이용이 제한될 수 있습니다. AI 기능을 쓰지 않거나 전송에 실패하면 입력값은 전송되지 않고 기본 풀이가 제공됩니다. Google·카카오 로그인을 선택하면 해당 사업자가 인증을 수행하고 이메일·식별자·닉네임·프로필 사진을 회사에 제공합니다.</p>
+        <h3>5. AI 자동 생성 고지</h3>
+        <p>모든 풀이는 인적 상담이 아닌 <strong>AI(Google Gemini API)와 전통 명리학·타로 알고리즘으로 자동 생성되는 콘텐츠</strong>입니다. 사람이 개별 검수하지 않으며 정확성·완전성을 보장하지 않습니다. 오락·자기 성찰·참고 목적이며 의료·법률·투자·재무 등 중대한 결정의 근거로 사용할 수 없습니다.</p>
+        <h3>6. 광고·추적 쿠키 및 로컬 저장소</h3>
+        <p>현재 광고 쿠키나 추적 도구를 사용하지 않습니다. 입력값 유지·화면 설정·보관함 저장을 위해 브라우저 localStorage를 사용하며 언제든 삭제할 수 있습니다. Google AdSense 등 제3자 광고 도입 시 쿠키 사용, 제3자의 처리 방식, 맞춤형 광고 끄기 방법을 본 방침에 미리 안내하고 동의를 받습니다.</p>
+        <h3>7. 열람·수정·삭제 요청 방법</h3>
+        <p>화면의 '정보 수정'·'지우기'·보관함 '삭제' 또는 브라우저 사이트 데이터 삭제로 직접 지울 수 있습니다. 회원 탈퇴(계정·개인정보 삭제)나 열람·수정 요청은 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>으로 보내 주시면 본인 확인 후 <strong>영업일 기준 지체 없이</strong> 처리하고 결과를 알려 드립니다. 개인정보 침해 신고·상담은 개인정보침해신고센터(privacy.kisa.or.kr), 분쟁 조정은 개인정보분쟁조정위원회(kopico.go.kr)를 이용할 수 있습니다.</p>
+        <h3>8. 안전성 확보 및 아동의 개인정보</h3>
+        <p>관리자 접근 최소화, HTTPS 암호화, Supabase RLS 접근 통제, 정기 보안 점검을 시행합니다. 만 14세 미만 아동의 개인정보는 의도적으로 수집하지 않으며, 가입 시 법정대리인의 동의가 필요합니다.</p>
+        <h3>9. 문의처</h3>
+        <p>운영: 별별스튜디오 · 대표 및 개인정보 보호책임자: 박희경 · 문의: <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a></p>
+        <h3>10. 변경 고지</h3>
+        <p>본 방침은 서비스 기능이나 관계 법령 변경에 따라 개정될 수 있으며, 변경 시 이 페이지에 게시합니다. 이용자 권리에 중대한 변경은 시행일 7일 전(중대한 변경은 30일 전)부터 공지합니다.</p>
       `,
       termsHtml: `
-        <p class="legal-updated">시행일: 2026년 12월</p>
-        <p>본 약관은 별별사주(이하 '서비스', <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>)가 제공하는 사주·운세 콘텐츠 및 서비스의 이용 조건과 절차를 정합니다.</p>
-        <h3>1. 콘텐츠의 성격</h3>
-        <p>서비스의 모든 풀이는 전통 명리학을 바탕으로 한 <strong>오락·참고용 콘텐츠</strong>이며, 의학·법률·재무·투자 등 전문적 판단이나 결정을 대체하지 않습니다. 중요한 결정은 전문가와 상담하시기 바랍니다.</p>
-        <h3>2. 현재 제공 상태</h3>
-        <p>서비스는 정식 출시 전 <strong>무료 미리보기</strong> 상태로 제공됩니다. 화면에 표시된 유료 상품(990원 등)의 가격과 결제 연동은 정식 출시 시 적용될 예정이며, 현재에는 어떠한 결제도 청구되지 않습니다.</p>
-        <h3>3. 이용자의 책임</h3>
-        <p>이용자는 입력하는 정보(생년월일, 태어난 시간, 성별 등)가 본인 또는 동의를 받은 사람의 정보인지 확인해야 합니다.</p>
-        <h3>4. 지식재산권</h3>
-        <p>서비스의 디자인·일러스트·문구 등의 권리는 별별사주에 있습니다. 무단으로 복제·배포할 수 없습니다.</p>
-        <h3>5. 면책</h3>
-        <p>서비스 이용 또는 그 결과에 따른 결정과 손해에 대해 별별사주는 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다.</p>
-        <h3>6. 문의</h3>
-        <p>서비스 관련 문의는 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>으로 받습니다.</p>
+        <p class="legal-updated">시행일: 2026년 12월 24일</p>
+        <p>본 약관은 <strong>별별스튜디오</strong>가 운영하는 별별사주(이하 '서비스', <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>)의 이용 조건·절차와 회사·이용자 간 권리·의무·책임을 정합니다. 별별사주와 별별타로는 같은 로그인 계정과 ⭐ 별 지갑을 공유하므로 본 약관이 두 서비스에 함께 적용됩니다.</p>
+        <h3>1. 정의</h3>
+        <p><strong>이용자</strong>: 본 약관에 따라 서비스를 이용하는 사람. <strong>계정</strong>: 이메일·Google·카카오 로그인으로 생성되어 두 사이트에 공용되는 식별 정보. <strong>⭐ 별</strong>: 유료 충전 또는 서비스가 정한 방법(친구 초대 등)으로 무상 지급되어 유료 풀이에 사용하는 재화. <strong>유료 콘텐츠</strong>: ⭐ 별을 사용해 열람하는 사주·타로 풀이 등 디지털 콘텐츠.</p>
+        <h3>2. 약관의 효력 및 변경</h3>
+        <p>서비스 화면 게시 시 효력이 발생합니다. 회사는 관련 법령을 위반하지 않는 범위에서 약관을 개정할 수 있으며, 시행일 7일 전(이용자에게 불리하거나 중대한 변경은 30일 전)부터 이 페이지에 공지합니다. 변경에 동의하지 않으면 이용을 중단하고 회원 탈퇴를 요청할 수 있습니다.</p>
+        <h3>3. 서비스의 성격 및 면책</h3>
+        <p>모든 풀이는 전통 명리학·타로와 <strong>AI(Google Gemini API)·알고리즘으로 자동 생성되는 오락·자기 성찰·참고용 콘텐츠</strong>이며 인적 상담이 아닙니다. 의료·법률·투자·재무·세무·심리 상담 등 전문적 판단이 필요한 중대한 결정의 근거로 사용할 수 없으며, 중요한 결정은 전문가와 상담하시기 바랍니다. 회사는 이용자가 풀이를 신뢰하여 내린 결정이나 그에 따른 손해에 대해 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다. 다만 회사의 귀책사유로 인한 손해는 관련 법령에 따라 책임을 부담합니다.</p>
+        <h3>4. 현재 제공 상태</h3>
+        <p>정식 출시 전 <strong>무료 미리보기</strong> 상태로, 현재 어떠한 결제도 청구되지 않습니다. 화면에 표시된 유료 상품(⭐ 별 1개 990원·⭐ 별 2개 1,900원·10+1개 9,900원 등)의 가격과 결제 연동은 정식 출시 시 적용되며, 유료 결제 도입 시점부터 아래 청약철회·환불 조항이 적용됩니다.</p>
+        <h3>5. 회원 가입·계정 관리</h3>
+        <p>이메일·Google·카카오 간편 로그인으로 가입할 수 있으며, 만 14세 미만 아동은 법정대리인의 동의 없이 가입할 수 없습니다. 이용자는 계정을 안전하게 관리할 책임이 있고, 타인에게 양도·대여하거나 부정하게 사용할 수 없습니다.</p>
+        <h3>6. ⭐ 별의 충전·사용</h3>
+        <p>⭐ 별은 별별사주·별별타로에서 함께 사용할 수 있습니다. 유료 ⭐ 별의 가격·구성(예: ⭐ 별 1개 990원, ⭐ 별 2개 1,900원, 10+1개 9,900원)은 결제 화면 표시를 따릅니다. 무상 지급 ⭐ 별(이벤트·친구 초대 보너스 등)은 환불 대상이 아니며, 환불 시 무상 지급분부터 우선 차감될 수 있습니다.</p>
+        <h3>7. 청약철회 및 환불 (전자상거래법 제17조 기준)</h3>
+        <p><strong>① 미사용 유료 ⭐ 별</strong>: 구매 후 사용하지 않은 유료 ⭐ 별은 <strong>구매일로부터 7일 이내</strong> 전액 청약철회(환불)할 수 있습니다. 일부 사용 시에는 사용한 ⭐ 별을 제외한 <strong>잔여분을 결제 금액에 비례하여 환불</strong>합니다(예: 9,900원에 11개 구매 후 3개 사용 → 잔여 8개분 7,200원 환불).<br /><strong>② 이미 열람·제공이 개시된 디지털 콘텐츠</strong>: 제공(열람) 개시 후에는 원칙적으로 청약철회가 제한됩니다. 회사는 결제 전에 이 사실을 안내하고 동의를 받습니다. 시스템 오류 등 회사의 귀책사유로 정상 열람이 불가능한 경우 ⭐ 별 전액 복구 또는 결제 금액 100% 환불합니다. 풀이 시작 전이거나 생성 실패 시 ⭐ 별이 차감되지 않거나 전액 복구됩니다.<br /><strong>③ 요청 방법</strong>: <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>으로 구매 일시·결제 수단·사유를 보내 주세요. 영업일 기준 지체 없이 처리하며, 카드사·PG 사정에 따라 실제 반영 기간은 달라질 수 있습니다.</p>
+        <h3>8. 부정 이용 및 초대 어뷰징 제한</h3>
+        <p>반복·중복 가입, 타인 명의, 허위·자기 초대, 동일 기기·자동화 프로그램을 통한 초대 코드 입력 등 부정한 방법으로 ⭐ 별을 적립·사용하거나 초대 혜택을 받을 수 없습니다. 초대 적립 한도(초대한 쪽 최대 5개 등)는 운영 정책에 따라 변경될 수 있습니다. 부정 이용 확인 시 부정 적립 ⭐ 별 회수, 계정 이용 제한, 이용 계약 해지가 가능하며, 중요한 조치는 원칙적으로 사전에, 긴급한 경우 사후에 통지합니다.</p>
+        <h3>9. 청소년 보호 및 성인 권장 콘텐츠</h3>
+        <p>'🌶️ 빨간맛' 케미 궁합·속마음 타로 등 성숙한 연애·관계 주제 콘텐츠는 <strong>만 19세 이상 권장(19+)</strong>으로 이용 전 안내 화면을 표시합니다. 그 밖의 일부 콘텐츠는 <strong>만 15세 이상 권장(15+)</strong>으로 표시될 수 있으며 각 화면의 기준을 따릅니다. 빨간맛 콘텐츠는 직설적 연애 심리 표현을 포함하되 노골적인 성인·선정적 내용은 포함하지 않습니다. 위 등급은 법적 성인인증이 아닌 이용 안내이며, 회사는 주민등록번호 등 성인인증 정보를 수집하지 않습니다. 만 19세 미만 청소년은 법정대리인의 지도 아래 이용해 주시기 바랍니다.</p>
+        <h3>10. 지식재산권 및 무단 복제 금지</h3>
+        <p>서비스의 디자인·일러스트·로고·상표·타로 카드 이미지·해설·풀이 문장·소프트웨어 등 일체의 지식재산권은 회사 또는 정당한 권리자에게 있습니다. 개인적·비상업적 목적 외에는 회사의 사전 서면 동의 없이 복제·배포·수정·2차적 저작물 작성·자동 수집(크롤링)·상업적 이용·제3자 제공을 할 수 없으며, 위반 시 이용 제한 및 민·형사상 법적 조치를 취할 수 있습니다.</p>
+        <h3>11. 이용자의 의무·서비스 변경·책임 제한</h3>
+        <p>이용자는 입력 정보(생년월일·태어난 시간·성별·상대방·반려동물 정보 등)가 본인 또는 동의를 받은 사람의 정보인지 확인해야 하며, 타인의 정보를 무단 입력하거나 서비스 운영을 방해해서는 안 됩니다. 회사는 서비스를 변경·중단할 수 있고 가능한 한 사전에 공지합니다. 천재지변·점검·통신 장애 등 통제를 벗어난 사유로 중단될 수 있으며, 회사는 고의 또는 중대한 과실이 없는 한 이용으로 발생한 손해에 책임을 지지 않습니다. 소비자 분쟁 해결 기준(공정거래위원회 고시)에 따릅니다.</p>
+        <h3>12. 분쟁 해결 및 준거법</h3>
+        <p>본 약관은 대한민국 법률에 따라 해석·적용됩니다. 분쟁 시 성실히 협의하며, 협의가 되지 않으면 관련 법령에 따른 관할 법원에 제소할 수 있습니다.</p>
+        <h3>13. 사업자 정보 및 문의</h3>
+        <p>상호: <strong>별별스튜디오</strong> · 대표자: 박희경 · 서비스명: 별별사주(bbsaju.com) · 별별타로(tarot.bbsaju.com) · 이메일: <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> · 사업자등록번호: 발급 후 즉시 기재 예정 · 통신판매업신고번호: 발급 후 즉시 기재 예정. 사업자등록·통신판매업신고 완료 후 즉시 본 페이지에 반영됩니다.</p>
       `,
     },
     en: {
@@ -4822,39 +4843,60 @@ input.date-text[aria-invalid="true"] {
         comp: "{n} element(s) you each lack are supplied by the other — a great complementary bond."
       },
       privacyHtml: `
-        <p class="legal-updated">Last updated: December 2026</p>
-        <p>StarSaju (the "Service", <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>) values your privacy and handles personal information as described below.</p>
+        <p class="legal-updated">Last updated: December 24, 2026</p>
+        <p>StarSaju (the "Service", <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>) is operated by <strong>Byeolbyeol Studio</strong> and shares one sign-in account and ⭐ Star wallet with Byeolbyeol Tarot. We handle personal information as follows.</p>
         <h3>1. Information we collect</h3>
-        <p>The <strong>birth date, birth time, gender and birth region</strong> that you enter directly for the saju calculation. For now, this information is <strong>stored only in your own browser (localStorage)</strong> and is not sent to or kept on any external server.</p>
-        <h3>2. Purpose of use</h3>
-        <p>Your input is used only to display your readings on screen: Four Pillars, Today's Fortune, {nyYear} Outlook, Love Fortune and Compatibility.</p>
-        <h3>3. Storage and deletion</h3>
-        <p>Your input remains only in your device's browser storage. You can clear it at any time by deleting the site data in your browser or via "Edit info" on the screen.</p>
-        <h3>4. Advertising and tracking cookies</h3>
-        <p>We currently use no advertising cookies and no user tracking tools.</p>
-        <h3>5. Third-party sharing</h3>
-        <p>No data is currently sent to external servers or shared with third parties. If social sign-in or paid payments (e.g. $0.99) are introduced later, we will first describe the personal information involved and its scope on this page and in this policy, and obtain your consent beforehand.</p>
-        <p><strong>AI-personalized text (processing entrustment · overseas transfer)</strong>: To generate personalized deep-reading text, we send your birth date, birth time, gender, city, drawn tarot cards and any question you typed to Google LLC's Gemini API over HTTPS (destination: Google data centers in the US and other countries; purpose: generating personalized text). We do not store the transmitted values separately; they are processed under Google's API terms. If you do not use the AI feature, or the request fails, nothing is sent and the standard reading is shown.</p>
-        <h3>6. Contact</h3>
-        <p>For privacy questions, email <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>.</p>
-        <h3>7. Changes</h3>
-        <p>This policy may be revised as the Service or applicable laws change; updates will be posted on this page.</p>
+        <p><strong>Sign-in</strong> (email, Google or Kakao): email address, social account identifier, nickname, profile photo (if provided), access records (IP address, device, browser, time of access).<br /><strong>Saju and fortune inputs</strong>: birth date (solar or lunar), birth time, gender, birth region (city).<br /><strong>Compatibility and pet compatibility</strong>: the other person's birth date and birth time, pet information (name, species, birth date or age, gender, etc.).<br /><strong>Tarot</strong>: cards drawn, recent draw history, questions you type.<br /><strong>⭐ Stars, invites and Vault</strong>: Star balance and earn/use history, invite code and referral records, saved Vault items.<br /><strong>Paid payments (once a PG is connected)</strong>: product, amount, payment and refund records (details processed by the payment gateway).<br /><strong>Inquiries</strong>: email address and message.</p>
+        <p>There are no paid charges during the free preview. Saju inputs, tarot history and Vault items are <strong>stored only in your browser (localStorage)</strong>; account information and Star records are stored in Supabase. When you use AI personalized readings, the inputs are sent to Google Gemini API as described in section 4.</p>
+        <h3>2. How we use it</h3>
+        <p>To generate and display saju, fortune, compatibility, pet compatibility and tarot readings; to keep you signed in and manage your account; to check, earn and use Stars shared by StarSaju and Byeolbyeol Tarot; to provide invites and the Vault; to answer inquiries, prevent fraudulent use and invite abuse, keep the Service stable and comply with law; and to process payments and refunds once paid payments launch.</p>
+        <h3>3. Retention, use period and deletion</h3>
+        <p>We delete personal information without delay when the purpose is fulfilled or when you withdraw your membership. However, we keep records for the periods required by law: contract or withdrawal-of-offer records 5 years, payment and supply records 5 years, consumer complaints or dispute records 3 years (E-Commerce Act), and website access logs 3 months (Protection of Communications Secrets Act). Browser-stored inputs are deleted immediately when you clear them on screen or in browser site data. AI inputs sent for personalized text are not stored separately by us.</p>
+        <h3>4. Third-party sharing, processing entrustment and overseas transfer</h3>
+        <p>We do not share personal information with third parties except as required by law. We entrust and transfer overseas as below (over encrypted HTTPS).<br /><strong>Supabase, Inc.</strong> — sign-in authentication, account and Star database — email, social identifier, nickname, profile photo, Star records, invite records — Supabase cloud data centers (serving region), until account deletion.<br /><strong>Google LLC (Gemini API)</strong> — generating AI personalized deep-reading text — birth date, birth time, gender, city, drawn tarot cards, questions — Google data centers including the US; not stored separately by us.<br /><strong>GitHub, Inc. (GitHub Pages)</strong> — static website hosting — access IP, device and browser information — GitHub data centers including the US.<br /><strong>Google LLC (Google Fonts) and jsDelivr CDN</strong> — web fonts and static files on guide pages — access IP and browser information.</p>
+        <p>You may refuse overseas transfer, in which case AI personalized readings and some features may be unavailable. If you do not use the AI feature or the request fails, nothing is sent and a standard reading is shown. When you choose Google or Kakao sign-in, that provider authenticates you and shares your email, identifier, nickname and profile photo with us.</p>
+        <h3>5. AI-generated content notice</h3>
+        <p>All readings are <strong>content generated automatically by AI (Google Gemini API) and traditional saju/tarot algorithms</strong>, not a human consultation. No person reviews each reading, and we do not guarantee accuracy or completeness. Readings are for entertainment, self-reflection and reference only and must not be used as a basis for medical, legal, investment or financial decisions.</p>
+        <h3>6. Cookies, advertising and local storage</h3>
+        <p>We currently use no advertising cookies or tracking tools. We use browser localStorage to keep your inputs, display settings and Vault items; you can delete it at any time. If we introduce Google AdSense or other third-party advertising, we will explain the cookies used, the third party's cookie practices and how to turn off personalized ads in this policy and obtain your consent beforehand.</p>
+        <h3>7. Your rights (access, correction, deletion)</h3>
+        <p>Delete inputs directly with "Edit info", "Clear" or Vault "Delete", or by clearing site data. For membership withdrawal (account and personal data deletion) or access/correction requests, email <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>; after verifying your identity we will process it without delay within business days and let you know the result. You may also contact the Personal Information Infringement Report Center (privacy.kisa.or.kr) or the Personal Information Dispute Mediation Committee (kopico.go.kr).</p>
+        <h3>8. Safety measures and children</h3>
+        <p>We restrict administrator access, encrypt data in transit (HTTPS), apply Supabase row-level security (RLS) and review security regularly. We do not intentionally collect personal information from children under 14; a child under 14 needs a legal guardian's consent, and the guardian may request access, correction or deletion.</p>
+        <h3>9. Contact</h3>
+        <p>Operator: Byeolbyeol Studio (별별스튜디오) · Representative and privacy officer: Park Hee-kyung · Privacy inquiries: <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>.</p>
+        <h3>10. Changes</h3>
+        <p>This policy may be revised as the Service or applicable laws change, and updates are posted on this page. Material changes affecting your rights will be announced at least 7 days before they take effect (30 days for significant changes).</p>
       `,
       termsHtml: `
-        <p class="legal-updated">Effective: December 2026</p>
-        <p>These terms set out the conditions and procedures for using the saju and fortune content and services provided by StarSaju (the "Service", <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>).</p>
-        <h3>1. Nature of the content</h3>
-        <p>All readings are <strong>entertainment and reference content</strong> based on traditional Korean saju studies, and do not replace professional medical, legal, financial or investment judgment. Please consult an expert for important decisions.</p>
-        <h3>2. Current service status</h3>
-        <p>The Service is currently provided as a <strong>free preview</strong> before official launch. Prices and payment integration for paid items shown on screen (e.g. $0.99) will be applied at official launch; no payment is charged at present.</p>
-        <h3>3. User responsibilities</h3>
-        <p>You should confirm that the information you enter (birth date, birth time, gender, etc.) is your own or belongs to someone who has consented.</p>
-        <h3>4. Intellectual property</h3>
-        <p>Rights to the Service's design, illustrations and copy belong to StarSaju. They may not be copied or distributed without permission.</p>
-        <h3>5. Limitation of liability</h3>
-        <p>StarSaju is not liable for decisions or damages arising from use of the Service or its results, except in cases of intent or gross negligence.</p>
-        <h3>6. Contact</h3>
-        <p>For service questions, email <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>.</p>
+        <p class="legal-updated">Effective: December 24, 2026</p>
+        <p>These terms set the conditions and procedures for using StarSaju (the "Service", <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>), operated by <strong>Byeolbyeol Studio</strong> (the "Company"), and the rights, duties and liabilities between the Company and users. StarSaju and Byeolbyeol Tarot share one sign-in account and ⭐ Star wallet, so these terms apply to both services.</p>
+        <h3>1. Definitions</h3>
+        <p><strong>User</strong>: a person using the Service under these terms. <strong>Account</strong>: sign-in identity via email, Google or Kakao, shared across both sites. <strong>⭐ Stars</strong>: in-service currency purchased or granted free (e.g. friend invites) and used for paid readings. <strong>Paid content</strong>: digital content such as saju and tarot readings opened with Stars.</p>
+        <h3>2. Effect and changes of these terms</h3>
+        <p>These terms take effect when posted on the Service. The Company may revise them within the limits of applicable law and will announce revisions at least 7 days before the effective date on this page, and at least 30 days before for changes that are disadvantageous or material to users. If you do not agree to a revision, you may stop using the Service and request withdrawal.</p>
+        <h3>3. Nature of the Service and disclaimer</h3>
+        <p>All readings are <strong>entertainment, self-reflection and reference content generated automatically by traditional saju/tarot studies, AI (Google Gemini API) and algorithms</strong>, not a human consultation. They cannot be used as a basis for major decisions requiring professional judgment in medicine, law, investment, finance, tax or psychological counseling; please consult the relevant professional. The Company is not liable for decisions or damages based on readings except in cases of intent or gross negligence, and remains liable for damages caused by its own fault under applicable law.</p>
+        <h3>4. Current status</h3>
+        <p>Before official launch the Service is provided as a <strong>free preview</strong>; no payment is charged at present. Prices and payment integration for paid items shown (e.g. 1 Star 990 KRW, 2 Stars 1,900 KRW, 10+1 Stars 9,900 KRW) will apply at official launch, and the withdrawal and refund provisions below apply from the launch of paid payments.</p>
+        <h3>5. Accounts</h3>
+        <p>You may sign up with email, Google or Kakao. Children under 14 may not sign up without a legal guardian's consent. You are responsible for keeping your account safe and may not transfer, lend or fraudulently use it.</p>
+        <h3>6. Stars: purchase and use</h3>
+        <p>Stars can be used on both StarSaju and Byeolbyeol Tarot. Prices and packs of paid Stars (e.g. 1 Star 990 KRW, 2 Stars 1,900 KRW, 10+1 Stars 9,900 KRW) follow the payment screen. Free Stars (events, invite bonuses) are not refundable, and the Company may deduct free Stars first when refunding.</p>
+        <h3>7. Withdrawal of offer and refunds (Article 17 of the E-Commerce Act)</h3>
+        <p><strong>(1) Unused paid Stars</strong>: You may withdraw your offer (full refund) within <strong>7 days of purchase</strong> if the Stars are unused. If some were used, we refund the <strong>unused balance in proportion to the amount paid</strong> (e.g. bought 11 Stars for 9,900 KRW, used 3 → refund 7,200 KRW for the remaining 8).<br /><strong>(2) Digital content already opened</strong>: <strong>Withdrawal is in principle restricted once provision (viewing) has begun</strong>. The Company informs you before payment and obtains your consent. If a system error or other fault of the Company prevents normal viewing, we restore all Stars or refund 100% of the payment. If the reading never started or generation failed, Stars are not deducted or are fully restored.<br /><strong>(3) How to request</strong>: Email <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> with the purchase time, payment method and reason. We process requests without delay within business days; the time for a refund to appear may vary by card issuer or payment gateway.</p>
+        <h3>8. Fraud and invite abuse</h3>
+        <p>You may not earn or use Stars or receive invite rewards through fraudulent means such as repeated or duplicate sign-ups, using another person's identity, false or self-invites, or automated entry of invite codes. Invite limits (e.g. up to 5 for the inviter) may change. If abuse is confirmed, the Company may reclaim fraudulently earned Stars, restrict the account or terminate the agreement. We normally notify you beforehand and, in urgent cases, afterward.</p>
+        <h3>9. Youth protection and mature advisory content</h3>
+        <p>Content dealing with mature romance or relationship themes, such as the "🌶️ Spicy" chemistry match and inner-feelings tarot, is <strong>recommended for ages 19+ (19+)</strong> and shows a notice before use. Some other content may be marked <strong>recommended 15+ (15+)</strong>; follow the notice on each screen. Spicy content includes blunt romance-psychology expression but no explicit sexual content. These ratings are guidance, not legal age verification, and the Company does not collect resident registration numbers or other age-verification data. Users under 19 should use the Service under the guidance of a legal guardian.</p>
+        <h3>10. Intellectual property and no unauthorized copying</h3>
+        <p>All intellectual property in the Service — design, illustrations, logo, trademarks, tarot card images, explanations, reading text and software — belongs to the Company or its rightful owners. Apart from personal, non-commercial use, you may not copy, distribute, modify, create derivative works from, scrape or commercially use the content or provide it to third parties without the Company's prior written consent. Violations may lead to restrictions and civil or criminal action.</p>
+        <h3>11. User responsibilities, changes and limitation of liability</h3>
+        <p>You must confirm that information you enter (birth date, birth time, gender, partner or pet information) is your own or that of someone who consented, and must not enter another person's information without permission or interfere with the Service. The Company may change or suspend the Service and will announce this in advance where possible. The Service may be interrupted by events beyond our control such as natural disasters, maintenance or network failures. The Company is not liable for damages from use of the Service except in cases of intent or gross negligence, and follows the Consumer Dispute Resolution Standards (Fair Trade Commission).</p>
+        <h3>12. Disputes and governing law</h3>
+        <p>These terms are governed by and construed under the laws of the Republic of Korea. Disputes will be resolved in good faith; if unresolved, either party may bring the matter before the competent court under applicable law.</p>
+        <h3>13. Business information and contact</h3>
+        <p>Trade name: <strong>Byeolbyeol Studio</strong> (별별스튜디오) · Representative: Park Hee-kyung · Services: StarSaju (bbsaju.com) and Byeolbyeol Tarot (tarot.bbsaju.com) · Email: <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> · Business Registration No.: to be entered immediately upon issuance · Mail-Order Sales Report No.: to be entered immediately upon issuance. This business information will be updated on this page as soon as registration is complete.</p>
       `,
     },
     ja: {
@@ -5170,39 +5212,60 @@ input.date-text[aria-invalid="true"] {
         comp: "互いに不足する五行を補い合う気が{n}つあり、補完関係が良好です。"
       },
       privacyHtml: `
-        <p class="legal-updated">最終更新：2026年12月</p>
-        <p>星々四柱（以下「本サービス」、<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）は、利用者の個人情報を大切に扱い、以下のとおり取り扱います。</p>
+        <p class="legal-updated">最終更新：2026年12月24日</p>
+        <p>星々四柱（以下「本サービス」、<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）は <strong>별별스튜디오</strong> が運営し、星々タロットと同じログインアカウントおよび⭐星ウォレットを共有します。個人情報は以下のとおり取り扱います。</p>
         <h3>1. 取得する情報</h3>
-        <p>四柱の計算のために利用者が直接入力する<strong>生年月日・出生時刻・性別・出生地域</strong>です。現在、これらの情報は<strong>利用者のブラウザ（localStorage）にのみ保存</strong>され、外部サーバーへの送信や保管は行っていません。</p>
+        <p><strong>会員登録・ログイン</strong>（メール・Google・Kakao）：メールアドレス、ソーシャルアカウント識別子、ニックネーム、プロフィール画像（提供がある場合）、接続記録（IPアドレス・端末・ブラウザ・接続日時）。<br /><strong>四柱・運勢の入力値</strong>：生年月日（陽暦・陰暦）、出生時刻、性別、出生地域（都市）。<br /><strong>相性・ペット相性</strong>：相手の生年月日・出生時刻、ペット情報（名前・種類・生年月日や年齢・性別など）。<br /><strong>タロット</strong>：引いたカード、最近の履歴、入力した質問。<br /><strong>⭐星・招待・保管庫</strong>：星の保有・獲得・使用履歴、招待コード・関係、保管庫の保存内容。<br /><strong>有料決済導入後（PG連携後）</strong>：商品・金額、決済・返金履歴（決済代行会社が処理する情報）。<br /><strong>お問い合わせ</strong>：メールアドレス、お問い合わせ内容。</p>
+        <p>現在は無料プレビューで有料決済はありません。四柱の入力値・タロット履歴・保管庫は<strong>ブラウザ（localStorage）にのみ保存</strong>され、アカウント情報と星の履歴はSupabaseに保存されます。AI個別鑑定を使う際は、下記4のとおり入力値がGoogle Gemini APIへ送信されます。</p>
         <h3>2. 利用目的</h3>
-        <p>入力情報は、四柱命式・今日の運勢・新年運勢・恋愛運・相性占いなどの結果を画面に表示する目的にのみ使用します。</p>
-        <h3>3. 保管と削除</h3>
-        <p>入力情報は利用者の端末のブラウザ保存領域にのみ残ります。ブラウザのサイトデータ削除、または画面の「情報を編集」からいつでも削除できます。</p>
-        <h3>4. 広告・追跡クッキー</h3>
-        <p>現在、広告クッキーや利用者追跡ツールは使用していません。</p>
-        <h3>5. 第三者提供</h3>
-        <p>現在、外部サーバーへの送信や第三者提供はありません。今後SNSログインや有料決済（100円など）を導入する際は、その前に必要な個人情報の取り扱いと提供範囲を本ページおよび本ポリシーでお知らせし、同意を得ます。</p>
-        <p><strong>AI個別文章の生成（業務委託・国外移転）</strong>：深層リーディングの個別文章を生成するため、生年月日・出生時刻・性別・都市、引いたタロットカード、入力した質問を Google LLC の Gemini API へ HTTPS で送信します（移転先：米国など Google のデータセンター所在国、目的：個別文章の生成）。当社は送信値を別途保管せず、Google の API 規約に従って処理されます。AI機能を使わない場合や送信に失敗した場合は送信されず、通常の読み解きが表示されます。</p>
-        <h3>6. お問い合わせ</h3>
-        <p>個人情報に関するお問い合わせは <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> までお寄せください。</p>
-        <h3>7. 変更の告知</h3>
-        <p>本ポリシーはサービス機能や関係法令の変更に応じて改定されることがあり、変更時は本ページに掲載します。</p>
+        <p>運勢・タロット鑑定結果の生成および画面表示、ログイン状態の維持・アカウント管理、星々四柱と星々タロット共通の星の確認・獲得・使用、招待・保管庫機能、お問い合わせ対応、不正利用・招待あぶりの防止、サービス安定と法令上の義務の履行、有料決済導入後の決済・返金処理。</p>
+        <h3>3. 保管・利用期間および削除</h3>
+        <p>会員退会時に遅滞なく破棄します。ただし法令により、契約・申込撤回の記録5年、代金決済・商品供給の記録5年、消費者苦情・紛争処理の記録3年（電子商取引法）、ウェブサイト訪問記録3か月（通信秘密保護法）を保存します。ブラウザの入力値は画面やブラウザのサイトデータ削除ですぐに消去できます。AIへ送信した値は当社が別途保存しません。</p>
+        <h3>4. 第三者提供・業務委託・国外移転</h3>
+        <p>法令に基づく場合を除き、第三者へ提供しません。サービス提供のため以下に委託・国外移転します（HTTPS暗号化通信）。<br /><strong>Supabase, Inc.</strong> — ログイン認証、アカウント・⭐星DB — メール・ソーシャル識別子・ニックネーム・プロフィール画像・⭐星・招待記録 — Supabaseデータセンター所在国（運用リージョン）、退会まで。<br /><strong>Google LLC（Gemini API）</strong> — AI個別文章の生成 — 生年月日・出生時刻・性別・都市、引いたタロットカード、入力した質問 — 米国などGoogleデータセンター所在国、当社は別途保存しません。<br /><strong>GitHub, Inc.（GitHub Pages）</strong> — 静的ウェブサイトのホスティング — 接続IP・端末・ブラウザ情報 — 米国などGitHubデータセンター所在国。<br /><strong>Google LLC（Google Fonts）・jsDelivr CDN</strong> — ガイドページのフォント・静的ファイル — 接続IP・ブラウザ情報。</p>
+        <p>利用者は国外移転を拒否できますが、AI個別鑑定などの一部機能が制限されることがあります。AI機能を使わない場合や送信に失敗した場合は入力値は送信されず、通常の鑑定が表示されます。Google・Kakaoログインを選ぶと、各社が認証を行いメール・識別子・ニックネーム・プロフィール画像が当社に提供されます。</p>
+        <h3>5. AI自動生成コンテンツについて</h3>
+        <p>すべての鑑定は、人による相談ではなく<strong>AI（Google Gemini API）と伝統的な命理学・タロットのアルゴリズムにより自動生成されるコンテンツ</strong>です。個別の文章を人が検収することはなく、正確性・完全性を保証しません。娯楽・自己省察・参考のための情報であり、医療・法律・投資・財務などの重大な決定の根拠として使用できません。</p>
+        <h3>6. クッキー・広告・ローカルストレージ</h3>
+        <p>現在、広告クッキーや利用者追跡ツールは使用していません。入力値・画面設定・保管庫の保持にブラウザのlocalStorageを使用し、いつでも削除できます。Google AdSenseなどの第三者広告を導入する場合は、使用するクッキー、第三者の処理方式、パーソナライズ広告の停止方法を本ポリシーで事前に説明し同意を得ます。</p>
+        <h3>7. 閲覧・訂正・削除の請求方法</h3>
+        <p>画面の「情報を編集」「消す」、保管庫の「削除」またはブラウザのサイトデータ削除で直接消去できます。会員退会（アカウント・個人情報の削除）や閲覧・訂正の請求は <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> まで。本人確認後、<strong>営業日基準ですみやかに</strong>処理し結果をお知らせします。個人情報侵害の申告・相談は個人情報侵害申告センター（privacy.kisa.or.kr）、紛争調停は個人情報紛争調停委員会（kopico.go.kr）も利用できます。</p>
+        <h3>8. 安全対策および児童の個人情報</h3>
+        <p>管理者アクセスの最小化、HTTPS暗号化、Supabaseの行レベルセキュリティ（RLS）によるアクセス制御、定期的なセキュリティ点検を行います。14歳未満の児童の個人情報を意図的に収集せず、登録には法定代理人の同意が必要です。</p>
+        <h3>9. お問い合わせ</h3>
+        <p>運営：별별스튜디오 · 代表および個人情報保護責任者：박희경 · お問い合わせ：<a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a></p>
+        <h3>10. 変更のお知らせ</h3>
+        <p>本ポリシーはサービス機能や関係法令の変更に応じて改定されることがあり、変更時はこのページに掲載します。利用者の権利に重大な変更がある場合は施行日の7日前（重大な変更は30日前）からお知らせします。</p>
       `,
       termsHtml: `
-        <p class="legal-updated">施行日：2026年12月</p>
-        <p>本規約は、星々四柱（以下「本サービス」、<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）が提供する四柱・占いコンテンツおよびサービスの利用条件と手続きを定めるものです。</p>
-        <h3>1. コンテンツの性質</h3>
-        <p>本サービスのすべての鑑定は伝統命理学に基づく<strong>娯楽・参考用コンテンツ</strong>であり、医療・法律・財務・投資などの専門的判断を代替するものではありません。重要な決定は専門家にご相談ください。</p>
-        <h3>2. 現在の提供状況</h3>
-        <p>本サービスは正式リリース前の<strong>無料プレビュー</strong>として提供されています。画面に表示される有料商品（100円など）の価格および決済連携は正式リリース時に適用される予定で、現在はいかなる決済も請求されません。</p>
-        <h3>3. 利用者の責任</h3>
-        <p>利用者は、入力する情報（生年月日・出生時刻・性別など）がご本人または同意を得た方の情報であることをご確認ください。</p>
-        <h3>4. 知的財産権</h3>
-        <p>本サービスのデザイン・イラスト・文章などの権利は星々四柱に帰属します。無断での複製・配布はできません。</p>
-        <h3>5. 免責</h3>
-        <p>本サービスの利用またはその結果に基づく決定や損害について、星々四柱は故意または重大な過失がない限り責任を負いません。</p>
-        <h3>6. お問い合わせ</h3>
-        <p>サービスに関するお問い合わせは <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> までお寄せください。</p>
+        <p class="legal-updated">施行日：2026年12月24日</p>
+        <p>本規約は、<strong>별별스튜디오</strong> が運営する 星々四柱（以下「本サービス」、<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）の利用条件・手続きおよび当社と利用者との権利・義務・責任を定めます。星々四柱と星々タロットは同じログインアカウントと⭐星ウォレットを共有するため、本規約は両サービスに適用されます。</p>
+        <h3>1. 定義</h3>
+        <p><strong>利用者</strong>：本規約に従い本サービスを利用する人。<strong>アカウント</strong>：メール・Google・Kakaoログインで作られ両サイトに共通の識別情報。<strong>⭐星</strong>：有料購入またはサービスが定める方法（友だち招待など）で無償付与され、有料鑑定に使うサービス内の通貨。<strong>有料コンテンツ</strong>：⭐星を使って閲覧する四柱・タロット鑑定などのデジタルコンテンツ。</p>
+        <h3>2. 規約の効力および変更</h3>
+        <p>サービス画面に掲載することで効力を生じます。当社は法令に反しない範囲で規約を改定でき、施行日の7日前（利用者に不利または重大な変更は30日前）からこのページでお知らせします。変更に同意しない場合は利用を中止し退会を申請できます。</p>
+        <h3>3. サービスの性質および免責</h3>
+        <p>すべての鑑定は、伝統的な命理学・タロットと<strong>AI（Google Gemini API）・アルゴリズムにより自動生成される娯楽・自己省察・参考コンテンツ</strong>であり、人による相談ではありません。医療・法律・投資・財務・税務・心理相談など専門的な判断が必要な重大な決定の根拠として使用できず、重要な決定は専門家にご相談ください。当社は、鑑定を信頼して行った決定や損害について故意または重大な過失がない限り責任を負いません。ただし当社の帰責事由による損害は法令に従い責任を負います。</p>
+        <h3>4. 現在の提供状況</h3>
+        <p>正式リリース前の<strong>無料プレビュー</strong>として提供され、現在はいかなる決済も請求されません。画面に表示される有料商品（⭐星1個 990ウォン・⭐星2個 1,900ウォン・10+1個 9,900ウォンなど）の価格と決済連携は正式リリース時に適用され、有料決済導入時から下記の申込撤回・返金規定が適用されます。</p>
+        <h3>5. 会員登録・アカウント管理</h3>
+        <p>メール・Google・Kakaoログインで登録でき、14歳未満の児童は法定代理人の同意なしに登録できません。利用者はアカウントを安全に管理する責任があり、第三者への譲渡・貸与・不正利用はできません。</p>
+        <h3>6. ⭐星の購入・使用</h3>
+        <p>⭐星は星々四柱・星々タロットで共通に使えます。有料⭐星の価格・構成（例：⭐星1個 990ウォン、⭐星2個 1,900ウォン、10+1個 9,900ウォン）は決済画面の表示に従います。無償付与の⭐星（イベント・友だち招待ボーナスなど）は返金対象外で、返金時は無償分から優先的に差し引くことがあります。</p>
+        <h3>7. 申込撤回および返金（電子商取引法第17条基準）</h3>
+        <p><strong>① 未使用の有料⭐星</strong>：購入後使っていない有料⭐星は<strong>購入日から7日以内</strong>に全額の申込撤回（返金）ができます。一部使用した場合は、使用した⭐星を除いた<strong>残高を支払額に比例して返金</strong>します（例：9,900ウォンで11個購入し3個使用 → 残り8個分の7,200ウォンを返金）。<br /><strong>② 閲覧・提供が開始されたデジタルコンテンツ</strong>：提供（閲覧）開始後は原則として申込撤回が制限されます。当社は決済前にこの旨を説明し同意を得ます。システムエラーなど当社の帰責事由で正常に閲覧できない場合は⭐星を全額復元するか決済額を100%返金します。鑑定開始前または生成失敗時は⭐星を差し引かないか全額復元します。<br /><strong>③ 請求方法</strong>：<a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> へ購入日時・決済手段・理由をお送りください。営業日基準ですみやかに処理し、カード会社・PGの事情により実際の反映には時間がかかることがあります。</p>
+        <h3>8. 不正利用・招待あぶりの制限</h3>
+        <p>重複・反復登録、他人名義、虚偽・自己招待、同一端末・自動化プログラムによる招待コード入力など不正な方法で⭐星を獲得・使用したり招待特典を受けたりすることはできません。招待上限（招待した側は最大5個など）は運営方針により変更できます。不正確認時は不正獲得の⭐星を回収し、アカウント利用制限または契約解除ができます。重要な措置は原則として事前に、緊急時は事後に通知します。</p>
+        <h3>9. 青少年保護・成人向け推奨コンテンツ</h3>
+        <p>「🌶️ レッド（빨간맛）」相性・本音タロットなど成熟した恋愛・関係のテーマを扱うコンテンツは<strong>19歳以上推奨（19+）</strong>で、利用前に案内画面を表示します。その他の一部コンテンツは<strong>15歳以上推奨（15+）</strong>と表示される場合があり、各画面の基準に従います。レッドコンテンツは率直な恋愛心理表現を含みますが、露骨な成人・性的内容は含みません。上記の等級は法的な年齢確認ではなく利用案内であり、当社は住民登録番号などの年齢確認情報を収集しません。19歳未満の青少年は法定代理人の指導のもとで利用してください。</p>
+        <h3>10. 知的財産権および無断複製の禁止</h3>
+        <p>本サービスのデザイン・イラスト・ロゴ・商標・タロットカード画像・解説・鑑定文・ソフトウェアなどの知的財産権は、当社または正当な権利者に帰属します。個人的・非商業的な目的以外に、当社の事前の書面同意なく複製・配布・改変・二次的著作物の作成・自動収集（クローリング）・商業利用・第三者提供はできません。違反時は利用制限および民事・刑事上の法的措置を取ることがあります。</p>
+        <h3>11. 利用者の義務・変更・責任の制限</h3>
+        <p>利用者は、入力する情報（生年月日・出生時刻・性別・相手やペットの情報など）が本人または同意を得た人の情報であることを確認し、他人の情報を無断で入力したり運営を妨害したりしてはなりません。当社はサービスを変更・停止でき、可能な限り事前にお知らせします。災害・メンテナンス・通信障害など制御を超えた事由で停止することがあります。当社は故意または重大な過失がない限り利用により生じた損害に責任を負わず、消費者紛争解決基準（公正取引委員会告示）に従います。</p>
+        <h3>12. 紛争解決および準拠法</h3>
+        <p>本規約は大韓民国の法令に従い解釈・適用されます。紛争時は誠実に協議し、解決しない場合は法令に定める管轄裁判所に提訴できます。</p>
+        <h3>13. 事業者情報およびお問い合わせ</h3>
+        <p>商号：<strong>별별스튜디오</strong> · 代表者：박희경 · サービス名：星々四柱（bbsaju.com）・星々タロット（tarot.bbsaju.com）· メール：<a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> · 事業者登録番号：発給後すみやかに記載予定 · 通信販売業届出番号：発給後すみやかに記載予定。事業者登録・届出の完了後、直ちに本ページへ反映します。</p>
       `,
     },
     zh: {
@@ -5518,39 +5581,60 @@ input.date-text[aria-invalid="true"] {
         comp: "彼此能補足對方所缺的五行共 {n} 種，互補關係良好。"
       },
       privacyHtml: `
-        <p class="legal-updated">最後更新：2026年12月</p>
-        <p>星辰八字（以下稱「本服務」，<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）重視您的個人資料，並依下列方式處理。</p>
+        <p class="legal-updated">最後更新：2026年12月24日</p>
+        <p>星辰八字（以下稱「本服務」，<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）由 <strong>별별스튜디오</strong> 營運，與 星辰塔羅 共用同一登入帳號與 ⭐ 星星錢包。個人資料依下列方式處理。</p>
         <h3>1. 蒐集的資訊</h3>
-        <p>為了計算八字，您直接輸入的<strong>出生日期、出生時間、性別、出生地區</strong>。目前這些資訊<strong>僅儲存在您自己的瀏覽器（localStorage）</strong>，不會傳送至外部伺服器，也不會被保存於他處。</p>
+        <p><strong>會員註冊・登入</strong>（Email・Google・Kakao）：電子郵件、社群帳號識別碼、暱稱、個人頭像（若提供）、連線紀錄（IP 位址・裝置・瀏覽器・連線時間）。<br /><strong>八字・運勢輸入值</strong>：出生日期（陽曆・陰曆）、出生時間、性別、出生地區（城市）。<br /><strong>合盤・寵物合盤</strong>：對方的出生日期・出生時間，寵物資訊（名字、種類、生日或年齡、性別等）。<br /><strong>塔羅</strong>：抽出的牌、最近抽牌紀錄、您輸入的問題。<br /><strong>⭐ 星星・邀請・保管庫</strong>：星星持有・獲得・使用紀錄，邀請代碼・關係，保管庫儲存內容。<br /><strong>導入付費付款後（串接 PG 後）</strong>：商品・金額、付款・退款紀錄（由付款代辦業者處理的資訊）。<br /><strong>聯絡詢問</strong>：電子郵件與詢問內容。</p>
+        <p>目前為免費預覽，不會收取任何付款。八字輸入值・塔羅紀錄・保管庫<strong>僅儲存在您的瀏覽器（localStorage）</strong>，帳號資訊與星星紀錄儲存在 Supabase。使用 AI 專屬解讀時，輸入值會依下述第 4 點傳送至 Google Gemini API。</p>
         <h3>2. 使用目的</h3>
-        <p>輸入的資訊僅用於在畫面上顯示四柱八字、今日運勢、新年運勢、戀愛運勢與合盤解析結果。</p>
-        <h3>3. 保存與刪除</h3>
-        <p>輸入資訊只留在您裝置的瀏覽器儲存空間。可隨時透過瀏覽器刪除網站資料，或於畫面的「編輯資訊」中自行清除。</p>
-        <h3>4. 廣告與追蹤 Cookie</h3>
-        <p>目前未使用任何廣告 Cookie 或使用者追蹤工具。</p>
-        <h3>5. 第三方提供</h3>
-        <p>目前沒有外部伺服器傳輸或第三方提供。日後若導入社群快速登入或付費付款（如 NT$30），將在導入前先於本頁面與本政策說明所需的個人資料處理內容與提供範圍，並取得您的同意。</p>
-        <p><strong>AI 專屬文章生成（委託處理・跨境傳輸）</strong>：為生成深度解讀的專屬文章，會將出生日期・出生時間・性別・城市、抽出的塔羅牌與您輸入的問題，透過 HTTPS 傳送至 Google LLC 的 Gemini API（傳輸地區：美國等 Google 資料中心所在國家；目的：生成專屬文章）。本公司不另行保存傳送內容，並依 Google API 條款處理。若不使用 AI 功能或傳送失敗，該資訊不會被傳送，將顯示一般解讀。</p>
-        <h3>6. 聯絡方式</h3>
-        <p>個人資料相關問題請寄 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>。</p>
-        <h3>7. 政策變更</h3>
-        <p>本政策可能因服務功能或相關法規變更而修訂，修訂時將公告於本頁面。</p>
+        <p>產生並顯示運勢・塔羅解讀結果，維持登入狀態與管理帳號，確認・獲得・使用星辰八字與星辰塔羅共用的星星，提供邀請・保管庫功能，回覆詢問，防止不當使用與邀請濫用，維持服務穩定及履行法令義務，導入付費付款後的付款與退款處理。</p>
+        <h3>3. 保存・利用期間及刪除</h3>
+        <p>會員退會時將不延遲地銷毀。但依相關法令保存：契約・撤回申請紀錄 5 年，付款・商品供應紀錄 5 年，消費者申訴・爭議處理紀錄 3 年（電子商務法），網站訪問紀錄 3 個月（通訊秘密保護法）。瀏覽器內的輸入值可透過畫面或清除瀏覽器網站資料立即刪除。傳送至 AI 的內容，本公司不另行保存。</p>
+        <h3>4. 第三方提供・委託處理・跨境傳輸</h3>
+        <p>除法令要求外，不向第三方提供。為提供服務，委託或跨境傳輸予以下業者（HTTPS 加密傳輸）。<br /><strong>Supabase, Inc.</strong> — 登入認證、帳號・⭐ 星星資料庫 — 電子郵件・社群識別碼・暱稱・頭像・⭐ 星星・邀請紀錄 — Supabase 資料中心所在國家（營運區域），至退會為止。<br /><strong>Google LLC（Gemini API）</strong> — 產生 AI 專屬文章 — 出生日期・出生時間・性別・城市、抽出的塔羅牌、輸入的問題 — 美國等 Google 資料中心所在國家，本公司不另行保存。<br /><strong>GitHub, Inc.（GitHub Pages）</strong> — 靜態網站代管 — 連線 IP・裝置・瀏覽器資訊 — 美國等 GitHub 資料中心所在國家。<br /><strong>Google LLC（Google Fonts）・jsDelivr CDN</strong> — 指南頁面字型・靜態檔案 — 連線 IP・瀏覽器資訊。</p>
+        <p>您可拒絕跨境傳輸，但 AI 專屬解讀等部分功能可能受限。不使用 AI 功能或傳送失敗時不會傳送，並顯示一般解讀。選擇 Google・Kakao 登入時，各該業者會完成認證並向本公司提供電子郵件・識別碼・暱稱・頭像。</p>
+        <h3>5. AI 自動生成內容告知</h3>
+        <p>所有解讀皆非人工諮詢，而是<strong>由 AI（Google Gemini API）與傳統命理・塔羅演算法自動生成的內容</strong>。不會逐篇由人工檢視，亦不保證正確性與完整性。僅供娛樂、自我省思與參考，不得作為醫療、法律、投資、財務等重大決定的依據。</p>
+        <h3>6. Cookie・廣告・本機儲存</h3>
+        <p>目前不使用廣告 Cookie 或使用者追蹤工具。本公司使用瀏覽器 localStorage 保存輸入值・畫面設定・保管庫，您可隨時刪除。未來導入 Google AdSense 等第三方廣告時，將於本政策事先說明使用的 Cookie、第三方的處理方式及關閉個人化廣告的方法並取得同意。</p>
+        <h3>7. 查閱・更正・刪除的申請方式</h3>
+        <p>可直接用畫面的「編輯資訊」「清除」、保管庫「刪除」或清除瀏覽器網站資料刪除。會員退會（刪除帳號・個人資料）或查閱・更正申請，請寄至 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>；本公司在確認身分後於<strong>營業日基準不延遲地</strong>處理並告知結果。個人資料侵害申訴可洽個人資料侵害申訴中心（privacy.kisa.or.kr），爭議調解可洽個人資料爭議調解委員會（kopico.go.kr）。</p>
+        <h3>8. 安全措施及兒童個人資料</h3>
+        <p>本公司最小化管理員存取權限、HTTPS 加密、以 Supabase 列層級安全（RLS）控管存取，並定期進行安全檢查。本公司不會刻意蒐集未滿 14 歲兒童的個人資料，註冊須取得法定代理人同意。</p>
+        <h3>9. 聯絡方式</h3>
+        <p>營運：별별스튜디오 · 代表人及個人資料保護負責人：박희경 · 聯絡：<a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a></p>
+        <h3>10. 變更公告</h3>
+        <p>本政策可能因服務功能或相關法令變更而修訂，修訂時將公告於本頁面。若變更對使用者權利有重大影響，將於生效日至少 7 日前（重大變更為 30 日前）公告。</p>
       `,
       termsHtml: `
-        <p class="legal-updated">生效日：2026年12月</p>
-        <p>本條款訂定星辰八字（以下稱「本服務」，<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）所提供的八字・運勢內容與服務之使用條件及流程。</p>
-        <h3>1. 內容性質</h3>
-        <p>本服務所有解析皆為基於傳統命理學的<strong>娛樂・參考內容</strong>，不替代醫療、法律、財務或投資等專業判斷。重要決定請諮詢專業人士。</p>
-        <h3>2. 目前提供狀態</h3>
-        <p>本服務目前以正式上市前的<strong>免費預覽</strong>狀態提供。畫面上顯示之付費商品（如 NT$30）價格與付款串接將於正式上市時適用，目前不會收取任何費用。</p>
-        <h3>3. 使用者責任</h3>
-        <p>使用者應確認所輸入的資訊（出生日期、出生時間、性別等）為本人或經同意之人的資料。</p>
-        <h3>4. 智慧財產權</h3>
-        <p>本服務的設計、插畫與文案等權利屬於星辰八字，未經許可不得複製或散布。</p>
-        <h3>5. 免責</h3>
-        <p>因使用本服務或其結果所做之決定與損害，星辰八字除故意或重大過失外不負責任。</p>
-        <h3>6. 聯絡</h3>
-        <p>服務相關問題請寄 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>。</p>
+        <p class="legal-updated">生效日：2026年12月24日</p>
+        <p>本條款訂定 <strong>별별스튜디오</strong> 所營運之 星辰八字（以下稱「本服務」，<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）的使用條件・程序及本公司與使用者間的權利・義務・責任。星辰八字與星辰塔羅共用同一登入帳號與 ⭐ 星星錢包，本條款同時適用於兩項服務。</p>
+        <h3>1. 定義</h3>
+        <p><strong>使用者</strong>：依本條款使用本服務的人。<strong>帳號</strong>：以 Email・Google・Kakao 登入建立，於兩站共用的識別資訊。<strong>⭐ 星星</strong>：付費購買或由服務依指定方式（邀請朋友等）免費發送，用於付費解讀的服務內貨幣。<strong>付費內容</strong>：以星星開啟的八字・塔羅解讀等數位內容。</p>
+        <h3>2. 條款的效力及變更</h3>
+        <p>於服務畫面公告時生效。本公司在不違反相關法令的範圍內得修訂條款，並於生效日至少 7 日前（對使用者不利或重大的變更為 30 日前）在本頁面公告。若不同意變更，可停止使用並申請退會。</p>
+        <h3>3. 服務性質及免責</h3>
+        <p>所有解讀皆為<strong>以傳統命理・塔羅與 AI（Google Gemini API）・演算法自動生成的娛樂、自我省思與參考內容</strong>，並非人工諮詢。不得作為醫療、法律、投資、財務、稅務、心理諮商等需專業判斷之重大決定的依據；重要決定請諮詢專業人士。除故意或重大過失外，本公司對信任解讀結果所作的決定或損害不負責任；但因本公司歸責事由造成的損害，將依相關法令負責。</p>
+        <h3>4. 目前提供狀態</h3>
+        <p>正式上市前以<strong>免費預覽</strong>狀態提供，目前不會收取任何款項。畫面上顯示的付費商品（⭐ 星星 1 顆 990 韓元・⭐ 星星 2 顆 1,900 韓元・10+1 顆 9,900 韓元等）之價格與付款串接將於正式上市時適用，導入付費付款時起適用下述撤回申請・退款規定。</p>
+        <h3>5. 會員註冊・帳號管理</h3>
+        <p>可使用 Email・Google・Kakao 登入註冊，未滿 14 歲兒童須經法定代理人同意方得註冊。使用者有責任妥善管理帳號，不得轉讓、出借或非法使用。</p>
+        <h3>6. ⭐ 星星的購買・使用</h3>
+        <p>⭐ 星星可於星辰八字・星辰塔羅共用。付費 ⭐ 星星的價格・組合（例：⭐ 星星 1 顆 990 韓元、⭐ 星星 2 顆 1,900 韓元、10+1 顆 9,900 韓元）依付款畫面顯示為準。免費發送的 ⭐ 星星（活動・邀請獎勵等）不在退款範圍內，退款時本公司得優先扣除免費部分。</p>
+        <h3>7. 撤回申請及退款（依電子商務法第 17 條）</h3>
+        <p><strong>① 未使用的付費 ⭐ 星星</strong>：購買後未使用的付費 ⭐ 星星，可於<strong>購買日起 7 日內</strong>申請全額撤回（退款）。若已部分使用，將就扣除已使用 ⭐ 星星後的<strong>剩餘部分依付款金額比例退款</strong>（例：以 9,900 韓元購買 11 顆並使用 3 顆 → 剩餘 8 顆部分退還 7,200 韓元）。<br /><strong>② 已開始閱覽・提供的數位內容</strong>：開始提供（閱覽）後原則上限制撤回申請。本公司於付款前告知並取得您的同意。若因系統錯誤等本公司歸責事由導致無法正常閱覽，將全額復原 ⭐ 星星或 100% 退還付款金額。解讀未開始或生成失敗時，將不扣除 ⭐ 星星或全額復原。<br /><strong>③ 申請方式</strong>：請將購買時間・付款方式・事由寄至 <a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a>。於營業日基準不延遲地處理；實際退款入帳時間可能因發卡行或 PG 而異。</p>
+        <h3>8. 不當使用及邀請濫用限制</h3>
+        <p>不得以重複註冊、冒用他人名義、虛假或自我邀請、同裝置或自動化程式輸入邀請代碼等不當方式獲得・使用 ⭐ 星星或取得邀請獎勵。邀請上限（邀請方最多 5 顆等）得依營運政策變更。經確認有不當使用時，本公司得回收不當獲得的 ⭐ 星星、限制帳號使用或解除契約。重要措施原則上事先通知，緊急時事後通知。</p>
+        <h3>9. 青少年保護及成人建議內容</h3>
+        <p>「🌶️ 紅辣（빨간맛）」合盤・內心塔羅等涉及成熟戀愛・關係主題的內容為<strong>建議年滿 19 歲（19+）</strong>，使用前會顯示告知畫面。其他部分內容可能標示<strong>建議年滿 15 歲（15+）</strong>，請依各畫面基準為準。紅辣內容包含直率的戀愛心理表達，但不含露骨的成人・色情內容。上述等級並非法律年齡驗證，僅為使用告知；本公司不蒐集身分證號等年齡驗證資訊。未滿 19 歲青少年請在法定代理人指導下使用。</p>
+        <h3>10. 智慧財產權及禁止無權複製</h3>
+        <p>本服務的設計・插畫・標誌・商標・塔羅牌圖像・解說・解讀文字・軟體等一切智慧財產權，屬於本公司或正當權利人。除個人且非商業目的外，未經本公司事前書面同意，不得重製・散布・修改・製作衍生著作・自動蒐集（爬蟲）・商業利用或提供第三人。違反時本公司得限制使用並採取民事・刑事法律措施。</p>
+        <h3>11. 使用者義務・變更・責任限制</h3>
+        <p>使用者應確認所輸入的資訊（出生日期・出生時間・性別・對象及寵物資訊等）為本人或經同意之人的資料，不得擅自輸入他人資料或妨礙營運。本公司得變更或暫停服務並儘可能事先公告；因天災・維護・通訊障礙等無法控制之事由可能中斷。除故意或重大過失外，本公司對使用所生損害不負責任，並依消費者爭議解決基準（公平交易委員會告示）處理。</p>
+        <h3>12. 爭議解決及準據法</h3>
+        <p>本條款依大韓民國法令解釋・適用。發生爭議時雙方應誠信協商；協商不成時，得向相關法令所定之管轄法院起訴。</p>
+        <h3>13. 事業者資訊及聯絡方式</h3>
+        <p>商號：<strong>별별스튜디오</strong> · 代表人：박희경 · 服務名稱：星辰八字（bbsaju.com）・星辰塔羅（tarot.bbsaju.com）· Email：<a href="mailto:bbsaju.help@gmail.com">bbsaju.help@gmail.com</a> · 商業登記號碼：核發後立即補上 · 通訊販售業申報號碼：核發後立即補上。事業者登記・申報完成後將立即更新於本頁面。</p>
       `,
     },
   };
