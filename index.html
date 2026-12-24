@@ -3295,7 +3295,7 @@ input.date-text[aria-invalid="true"] {
       <h2 class="card-title"><span data-i18n="dayMasterHeading">일간 성향 풀이</span><span class="meta" id="dayMasterTag"></span></h2>
       <p class="reading-head" id="dayMasterTitle"></p>
       <p class="reading-body" id="dayMasterDesc"></p>
-      <a class="btn-ghost" id="askKomiLink" href="prompt:별별사주 미니앱의 내 사주와 2027년 운세를 바탕으로 더 자세한 풀이를 알려줘" data-i18n="askKomi">꼬미에게 더 자세한 사주 풀이 물어보기</a>
+      <button class="btn-ghost" id="moreFortuneBtn" type="button" data-go="home" data-i18n="moreFortuneBtn">✨ 다른 운세도 보러 가기</button>
     </div>
     <div class="share-row">
       <button class="share-btn" type="button" data-share="saju" id="shareBtn-saju">
@@ -4093,8 +4093,7 @@ input.date-text[aria-invalid="true"] {
       sajuChartTitle: "사주팔자 명식",
       elementTitle: "오행 분포",
       dayMasterHeading: "일간 성향 풀이",
-      askKomi: "꼬미에게 더 자세한 사주 풀이 물어보기",
-      askKomiPrompt: "별별사주 미니앱의 내 사주와 {nyYear}년 운세를 바탕으로 더 자세한 풀이를 알려줘",
+      moreFortuneBtn: "✨ 다른 운세도 보러 가기",
       todayTitle: "오늘의 운세",
       todayScoreUnit: "오늘 점수",
       luckyColorLabel: "행운 색",
@@ -4430,8 +4429,7 @@ input.date-text[aria-invalid="true"] {
       sajuChartTitle: "Four Pillars Chart",
       elementTitle: "Five Elements Balance",
       dayMasterHeading: "Day Master Personality",
-      askKomi: "Ask Komi for a deeper saju reading",
-      askKomiPrompt: "Please give me a deeper reading based on my Four Pillars and {nyYear} outlook in the StarSaju mini-app",
+      moreFortuneBtn: "✨ Explore more fortunes",
       todayTitle: "Today's Fortune",
       todayScoreUnit: "Today's score",
       luckyColorLabel: "Lucky color",
@@ -4767,8 +4765,7 @@ input.date-text[aria-invalid="true"] {
       sajuChartTitle: "四柱命式",
       elementTitle: "五行の分布",
       dayMasterHeading: "日主の性格鑑定",
-      askKomi: "コミにもっと詳しい占いを聞く",
-      askKomiPrompt: "「星々四柱」ミニアプリの私の命式と{nyYear}年の運勢をもとに、もっと詳しく鑑定して",
+      moreFortuneBtn: "✨ ほかの占いも見てみる",
       todayTitle: "今日の運勢",
       todayScoreUnit: "今日のスコア",
       luckyColorLabel: "ラッキーカラー",
@@ -5104,8 +5101,7 @@ input.date-text[aria-invalid="true"] {
       sajuChartTitle: "四柱八字命盤",
       elementTitle: "五行分布",
       dayMasterHeading: "日主性格解析",
-      askKomi: "向 Komi 詢問更詳細的八字解析",
-      askKomiPrompt: "請根據「星辰八字」小程式中我的八字與 {nyYear} 年運勢，告訴我更詳細的解析",
+      moreFortuneBtn: "✨ 看看其他運勢",
       todayTitle: "今日運勢",
       todayScoreUnit: "今日分數",
       luckyColorLabel: "幸運色",
@@ -9687,10 +9683,6 @@ renderUpsellCorners();
     // Share buttons
     document.querySelectorAll(".share-btn .share-label").forEach(el => { el.textContent = t.shareLabel; });
 
-    // askKomi prompt link
-    const ask = document.getElementById("askKomiLink");
-    if (ask) ask.setAttribute("href", "prompt:" + t.askKomiPrompt);
-
     // Login speech default
     const ls = document.getElementById("loginSpeech");
     if (ls) ls.textContent = t.loginSpeech;
@@ -9745,7 +9737,7 @@ renderUpsellCorners();
 
 <!-- Supabase Auth (Google · Kakao · Email) + live 990원 ticket DB UI.
      Graceful fallback: if keys are placeholders OR the CDN is unreachable
-     (e.g. offline Pickle mini-app), nothing changes and the preview UI stays. -->
+     (e.g. offline embedded preview), nothing changes and the preview UI stays. -->
 <script src="auth-client-patch.js"></script>
 
 <!-- ✨ Gemini AI 맞춤 문장 (Supabase Edge Function generate-reading) — 실패 시 조용히 기본 풀이로 폴백 -->

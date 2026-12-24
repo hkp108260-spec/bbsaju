@@ -17,7 +17,7 @@
  *      (This file loads @supabase/supabase-js@2 from the jsDelivr CDN itself —
  *       verified working with supabase-js 2.121.0, which recognises sb_publishable_ keys.)
  *
- * GRACEFUL FALLBACK (unconfigured keys OR offline, e.g. the Pickle mini-app)
+ * GRACEFUL FALLBACK (unconfigured keys OR offline, e.g. an embedded mini-app)
  *   Nothing on the page is changed until supabase-js has loaded successfully.
  *   If the keys are placeholders the script returns at once; if the CDN script
  *   cannot load (mini-app runs offline) it logs one line and leaves the page's
@@ -1248,7 +1248,7 @@
     captureUrlRefToPending();
 
     // IMPORTANT: do not touch any existing UI until supabase-js is actually
-    // loaded. In an offline context (Pickle mini-app) the CDN script cannot
+    // loaded. In an offline context (embedded mini-app) the CDN script cannot
     // load, so the page keeps its original localStorage preview behaviour.
     var clientPromise = injectedClient
       ? Promise.resolve(injectedClient)

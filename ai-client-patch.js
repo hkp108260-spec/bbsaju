@@ -6,7 +6,7 @@
  *  · 실패할 때는 언제나 `null`을 돌려줍니다 — 예외를 던지지 않고, console.error도
  *    찍지 않으며, DOM을 건드리지 않습니다. 그래서 사이트의 기존 결정형 풀이는
  *    100% 그대로 동작합니다(UI 깨짐 없음).
- *  · 오프라인, Pickle 미니앱 샌드박스(iframe), Edge Function 미배포/미설정(404·503),
+ *  · 오프라인, 임베드 미니앱 샌드박스(iframe), Edge Function 미배포/미설정(404·503),
  *    타임아웃, 한도 초과 — 모두 조용히 null → 기본 풀이로 폴백.
  *  · localStorage 캐시: 키 = (app | mode | lang | deterministic_signature)
  *      signature = "t{tier}-{payload.signature 또는 data의 안정 해시}"
@@ -188,9 +188,14 @@
     try {
       var w = typeof window !== "undefined" ? window : null;
       if (!w) return true;
-      // 1) Pickle mini-app markers (if the host injects one)
-      if (w.__PICKLE_MINI_APP__ || w.PickleMiniApp || w.pickleMiniApp || w.__PICKLE__) return true;
-      // 2) Loaded inside an iframe (Pickle mini-app sandbox / embedded preview)
+      // 1) Host-injected mini-app markers (if the host injects one)
+      try {
+        var mk = Object.keys(w);
+        for (var mi = 0; mi < mk.length; mi++) {
+          if (/mini_?app/i.test(mk[mi])) return true;
+        }
+      } catch (e1) { /* ignore */ }
+      // 2) Loaded inside an iframe (mini-app sandbox / embedded preview)
       var topOk = true;
       try { topOk = (w.top === w.self); } catch (e2) { topOk = false; }
       if (!topOk && !config.allowIframe) return true;
@@ -199,10 +204,6 @@
         var p = String((w.location && w.location.protocol) || "");
         if (p === "about:" || p === "data:" || p === "blob:") return true;
       } catch (e3) { return true; }
-      // 4) Referrer from a Pickle host while framed
-      try {
-        if (!topOk && typeof document !== "undefined" && /pickle/i.test(String(document.referrer || ""))) return true;
-      } catch (e4) { /* ignore */ }
       return false;
     } catch (e) {
       return true;
