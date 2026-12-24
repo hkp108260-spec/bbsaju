@@ -120,6 +120,8 @@
       loading: "확인 중…",
       pillFmt: "보유 {n}개",
       pillOne: "보유 1개",
+      ownerFreeBadge: "👑 대표자 무료",
+      ownerFreeLine: "👑 대표자 무제한 무료",
       accountMenuAria: "{name}님 계정 메뉴"
     },
     en: {
@@ -161,6 +163,8 @@
       loading: "Checking…",
       pillFmt: "{n} Stars",
       pillOne: "1 Star",
+      ownerFreeBadge: "👑 Owner · Free",
+      ownerFreeLine: "👑 Owner · Unlimited free",
       accountMenuAria: "Account menu for {name}"
     },
     ja: {
@@ -202,6 +206,8 @@
       loading: "確認中…",
       pillFmt: "保有 {n}個",
       pillOne: "保有 1個",
+      ownerFreeBadge: "👑 オーナー無料",
+      ownerFreeLine: "👑 オーナー・無制限無料",
       accountMenuAria: "{name}さんのアカウントメニュー"
     },
     zh: {
@@ -243,6 +249,8 @@
       loading: "確認中…",
       pillFmt: "持有 {n} 顆",
       pillOne: "持有 1 顆",
+      ownerFreeBadge: "👑 代表免費",
+      ownerFreeLine: "👑 代表・無限免費",
       accountMenuAria: "{name} 的帳號選單"
     }
   };
@@ -277,6 +285,44 @@
    * ──────────────────────────────────────────────────────────────────────── */
   var REF_CODE_RE = /^BB[A-HJ-NP-Z2-9]{4}$/;   // same alphabet as public.generate_ref_code()
   var REFERRAL_TICKET_CAP = 5;                 // referrer earns at most 5 referral tickets lifetime (same as SQL claim_referral)
+
+  /* ── 👑 대표자 무제한 무료 프리패스 ─────────────────────────────────────────
+     신뢰 근거는 오직 Supabase 로그인 세션뿐이다.
+     - URL 파라미터·localStorage·쿼리 값은 절대 보지 않는다.
+     - session.user.email(소문자)이 허용 목록에 있고, email_confirmed_at이 있거나
+       OAuth(Google·카카오) 인증 세션일 때만 true.
+     - access_token이 있는 실제 세션만 인정한다. */
+  var OWNER_EMAILS = ["hkp108260@gmail.com", "bbsaju.help@gmail.com"];
+
+  function sessionOwnerEmail(sess) {
+    var u = (sess && sess.user) || null;
+    if (!u || !u.email) return "";
+    return String(u.email).trim().toLowerCase();
+  }
+  function sessionIsOAuth(sess) {
+    var u = (sess && sess.user) || null;
+    if (!u) return false;
+    var meta = u.app_metadata || {};
+    var provider = String(meta.provider || "").toLowerCase();
+    if (provider && provider !== "email" && provider !== "phone") return true;
+    var ids = Array.isArray(u.identities) ? u.identities : [];
+    for (var i = 0; i < ids.length; i++) {
+      var p = String((ids[i] && ids[i].provider) || "").toLowerCase();
+      if (p && p !== "email" && p !== "phone") return true;
+    }
+    return false;
+  }
+  function isVerifiedOwnerSession(sess) {
+    var u = (sess && sess.user) || null;
+    if (!u || !sess.access_token) return false;
+    var email = sessionOwnerEmail(sess);
+    if (!email || OWNER_EMAILS.indexOf(email) === -1) return false;
+    if (!(u.email_confirmed_at || u.confirmed_at) && !sessionIsOAuth(sess)) return false;
+    return true;
+  }
+  function isOwnerAccount() {
+    return isVerifiedOwnerSession(session);
+  }
 
   function normalizeRefCode(raw) {
     return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -382,6 +428,7 @@
       ".bbs-account-meta strong{font-size:14.5px;color:#2C2320;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
       ".bbs-account-meta span{font-size:11.5px;color:#8C7A71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
       ".bbs-account-tickets{margin-top:10px;padding:8px 10px;border-radius:12px;background:#FFF6E6;color:#8A4E18;font-size:12.5px;font-weight:800;}",
+      ".bbs-account-tickets.is-owner{background:linear-gradient(135deg,#FFF1C9,#FFE3EC);color:#7A3E12;border:1px solid rgba(217,134,50,0.35);}",
       ".bbs-signout-btn{width:100%;margin-top:10px;min-height:40px;border-radius:12px;border:1.5px solid rgba(200,130,60,0.35);background:#FFF4DC;color:#8A4E18;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;}",
       ".bbs-email-form{display:flex;flex-direction:column;gap:8px;margin:10px 0 2px;}",
       ".bbs-email-form[hidden]{display:none;}",
@@ -599,7 +646,13 @@
       avatarWrap.appendChild(buildAvatarNode(true));
     }
     if (ticketsEl) {
-      ticketsEl.textContent = profile ? tt("myTicketsLine", { n: Number(profile.tickets) || 0 }) : "";
+      if (isOwnerAccount()) {
+        ticketsEl.textContent = tt("ownerFreeLine");
+        ticketsEl.classList.add("is-owner");
+      } else {
+        ticketsEl.textContent = profile ? tt("myTicketsLine", { n: Number(profile.tickets) || 0 }) : "";
+        ticketsEl.classList.remove("is-owner");
+      }
     }
     if (signOutBtn) signOutBtn.textContent = tt("signOut");
     menu.setAttribute("aria-label", tt("accountMenuAria", { name: displayName() }));
@@ -661,6 +714,26 @@
       if (banner) banner.classList.remove("show");
     }
     notifyMySajuBar();
+    notifyAuthChange();
+  }
+
+  // Tell the page (upsell badges etc.) whenever the verified owner state changes.
+  function notifyAuthChange() {
+    var owner = isOwnerAccount();
+    try {
+      document.documentElement.classList.toggle("bbs-owner-pass", owner);
+    } catch (e) {}
+    var detail = { signedIn: isSignedIn(), owner: owner };
+    try {
+      if (typeof window !== "undefined" && typeof window.BBSajuOnAuthChange === "function") {
+        window.BBSajuOnAuthChange(detail);
+      }
+    } catch (e) {}
+    try {
+      if (typeof document !== "undefined" && typeof CustomEvent === "function") {
+        document.dispatchEvent(new CustomEvent("bbsaju:authchange", { detail: detail }));
+      }
+    } catch (e) {}
   }
 
   // Tell the page's slim 'my saju' row whether the visitor is signed in or out.
@@ -1393,6 +1466,10 @@
 
   // Small public surface for debugging / automated checks.
   api.REFERRAL_TICKET_CAP = REFERRAL_TICKET_CAP;
+  api.OWNER_EMAILS = OWNER_EMAILS.slice();
+  api.isOwnerAccount = isOwnerAccount;
+  api.ownerBadgeText = function () { return tt("ownerFreeBadge"); };
+  api.ownerLineText = function () { return tt("ownerFreeLine"); };
   api.normalizeRefCode = normalizeRefCode;
   api.isValidRefCode = isValidRefCode;
   api.siteUrl = siteUrl;

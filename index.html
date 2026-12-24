@@ -2418,6 +2418,15 @@ input.date-text[aria-invalid="true"] {
   background: #FFF3D6; border: 1px solid rgba(217, 134, 50, 0.35);
   padding: 3px 9px; border-radius: 999px;
 }
+/* 👑 대표자 프리패스 뱃지 — 대표자 세션일 때만 DOM에 생성된다 */
+.up-owner-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-left: 6px; padding: 3px 9px; border-radius: 999px;
+  font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 800; line-height: 1.2;
+  color: #7A3E12; background: linear-gradient(135deg, #FFF1C9, #FFE3EC);
+  border: 1px solid rgba(217, 134, 50, 0.4); white-space: nowrap; vertical-align: middle;
+  letter-spacing: 0;
+}
 .up-sec {
   margin-bottom: 16px;
   background: #FFFFFF;
@@ -9048,13 +9057,56 @@ function upContent(seed, score, topicLabel, ctx) {
     monthsGuide, synth, principles, kitWhy, whyText: whyFilled, flow, need, basis: basis, tok: tok
   };
 }
+/* ===== 👑 대표자 무제한 무료 프리패스 =====
+   신뢰 근거는 오직 Supabase 로그인 세션(auth-client-patch.js의 isOwnerAccount)뿐이다.
+   URL 파라미터·localStorage 값으로는 절대 열리지 않는다. */
+function ownerFreePass() {
+  try {
+    const A = (typeof window !== "undefined") ? window.BBSajuAuth : null;
+    return !!(A && typeof A.isOwnerAccount === "function" && A.isOwnerAccount());
+  } catch (e) { return false; }
+}
+function ownerBadgeText() {
+  try {
+    const A = window.BBSajuAuth;
+    if (A && typeof A.ownerBadgeText === "function") return A.ownerBadgeText();
+  } catch (e) {}
+  return "👑 대표자 무료";
+}
+function ownerBadgeHTML() {
+  if (!ownerFreePass()) return "";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  return '<span class="up-owner-badge">' + esc(ownerBadgeText()) + '</span>';
+}
+function starBalanceNow() {
+  try {
+    const A = window.BBSajuAuth;
+    const p = (A && typeof A.getProfile === "function") ? A.getProfile() : null;
+    return p ? Math.max(0, Number(p.tickets) || 0) : 0;
+  } catch (e) { return 0; }
+}
+/* 유료 풀이 열람 단일 진입점.
+   대표자 프리패스면 별 잔액 확인·차감(spend_ticket 등) 호출을 건너뛰고 즉시 통과한다.
+   일반 사용자는 지금처럼 출시 전 무료 미리보기(차감 없음) 그대로다. */
+const STAR_PAYMENT_LIVE = false; // 결제 연동 시 true — 이 지점에서 잔액 확인 후 차감
+function paidReadingAccess(tier, topic) {
+  if (ownerFreePass()) {
+    return { allowed: true, ownerFree: true, chargeSkipped: true, balanceChecked: false, charged: false };
+  }
+  const need = (Number(tier) >= 2900) ? 3 : (Number(tier) >= 1900 ? 2 : 1);
+  const bal = starBalanceNow();
+  if (STAR_PAYMENT_LIVE && bal < need) {
+    return { allowed: false, ownerFree: false, chargeSkipped: false, balanceChecked: true, charged: false, balance: bal, need: need };
+  }
+  return { allowed: true, ownerFree: false, chargeSkipped: !STAR_PAYMENT_LIVE, balanceChecked: STAR_PAYMENT_LIVE, charged: false, balance: bal, need: need };
+}
 function upCornerHTML(topicKey) {
   const t = upT(), u = t.ui, tp = t.topics[topicKey];
   if (!tp) return "";
   const pr = upPr();
   const fill = (s) => upFill(s, { topic: tp.label });
   return '<div class="up-corner-head">' +
-      '<div class="up-corner-title">' + u.title + '</div>' +
+      '<div class="up-corner-title">' + u.title + ownerBadgeHTML() + '</div>' +
       '<div class="up-corner-sub">' + u.sub + '</div>' +
     '</div>' +
     '<button class="up-card up-card-2" type="button" data-upsell="1900" data-topic="' + topicKey + '">' +
@@ -9109,13 +9161,14 @@ function upSheetHTML(topicKey, tier, seed, score, ctx) {
   ctx = ctx || {};
   const t = upT(), u = t.ui, tp = t.topics[topicKey] || t.topics.love;
   const pr = upPr();
+  const ownerFree = !!ctx.ownerFree;
   const c = upContent(seed, score, tp.label, ctx);
   const months = u.months;
   const vars = { topic: tp.label, score: score };
   let h = '';
   h += '<div class="up-sheet-head">' +
     '<span class="up-sheet-badge">' + (pr.t1 + ' → ' + pr.t2) + '</span>' +
-    '<h2 class="up-sheet-title" id="upsellSheetTitle">' + u.tier2Name + '</h2>' +
+    '<h2 class="up-sheet-title" id="upsellSheetTitle">' + u.tier2Name + (ownerFree ? ownerBadgeHTML() : '') + '</h2>' +
     '<div class="up-sheet-price-row"><span class="up-price">' + pr.t2 + '</span>' +
       '<span class="up-sheet-value">' + upFill(u.priceApproxFmt, { price: pr.p2 }) + '</span>' +
       '<span class="up-sheet-topic">' + tp.label + ' · ' + upFill(u.scoreFmt, { score }) + '</span></div>' +
@@ -9296,6 +9349,12 @@ function renderUpsellCorners() {
     const el = document.getElementById("upsellCorner-" + key);
     if (el) el.innerHTML = upCornerHTML(key);
   });
+}
+/* 대표자 세션이 확인·해제되면 심층 분석 카드의 👑 뱃지를 다시 그린다 (일반 사용자는 변화 없음) */
+if (typeof window !== "undefined") {
+  window.BBSajuOnAuthChange = function () {
+    try { renderUpsellCorners(); } catch (e) {}
+  };
 }
 
 /* ===== ✨ 맞춤 AI 풀이 (Gemini Edge Function) — 실패·오프라인·타임아웃이면 조용히 기본 풀이 유지 ===== */
@@ -9510,6 +9569,8 @@ function upsOpenSheet(tier, topic, opts) {
   topic = UPS_TOPICS.indexOf(topic) !== -1 ? topic : "love";
   const sheetEl = upsSheetEl();
   if (!sheetEl) return;
+  const access = paidReadingAccess(tier, topic);
+  if (!access.allowed) { try { upsOpenTicket(); } catch (e) {} return; }
   const info = upsTopicInfo(topic);
   const u = upT().ui;
   const body = document.getElementById("upsellBody");
@@ -9518,7 +9579,7 @@ function upsOpenSheet(tier, topic, opts) {
   tier = 1900;
   if (tierEl) tierEl.textContent = u.tier2Name;
   if (priceEl) priceEl.textContent = upPr().t2;
-  const ctx = { headline: info.headline, extra: info.extra, brand: T().brand, domain: "bbsaju.com", basis: info.basis };
+  const ctx = { headline: info.headline, extra: info.extra, brand: T().brand, domain: "bbsaju.com", basis: info.basis, ownerFree: access.ownerFree };
   let plan = { state: "off" };
   try { plan = upsAiPlan(topic, info); } catch (e) { plan = { state: "off" }; }
   const seq = ++upsAiSeq;
