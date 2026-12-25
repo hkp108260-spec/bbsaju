@@ -38,7 +38,7 @@
     NOTIFY_HOUR: 8,
     NOTIFY_HOURS: [7, 8, 9, 10, 12, 18, 20, 21],
     SW_URL: "sw.js",
-    ICON_URL: "icons/icon-192.png",
+    ICON_URL: "icons/icon-192-v2.png",
     PUSH_URL: "/?from=daily-push",
     TEST_TAG: "bbsaju-daily-preview",
     // 크롬으로 바로 이동하는 안드로이드 intent 링크 (크롬 없으면 브라우저로 폴백)

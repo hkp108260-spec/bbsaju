@@ -9,7 +9,7 @@
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v1";
+const SW_VERSION = "bbsaju-sw-v2";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
@@ -18,9 +18,10 @@ function scopeUrl(path) {
 
 const PRECACHE = [
   "manifest.webmanifest",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "icons/apple-touch-icon.png",
+  "icons/icon-192-v2.png",
+  "icons/icon-512-v2.png",
+  "icons/icon-maskable-512-v2.png",
+  "icons/apple-touch-icon-v2.png",
   "favicon.png"
 ];
 
@@ -117,7 +118,7 @@ self.addEventListener("push", (event) => {
   const body = (data && typeof data.body === "string" && data.body) || DEFAULT_PUSH.body;
   const url = (data && typeof data.url === "string" && data.url) || DEFAULT_PUSH.url;
   const tag = (data && typeof data.tag === "string" && data.tag) || DEFAULT_PUSH.tag;
-  const icon = scopeUrl("icons/icon-192.png");
+  const icon = scopeUrl("icons/icon-192-v2.png");
 
   const options = {
     body: body,
