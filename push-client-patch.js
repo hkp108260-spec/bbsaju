@@ -2,7 +2,8 @@
  * 별별사주 (bbsaju.com) — 🔔 아침 운세 알림 (웹 푸시 + PWA) 클라이언트 패치
  * ----------------------------------------------------------------------------
  *  • PWA manifest 연결·Service Worker(sw.js) 등록
- *  • '오늘의 운세' 화면 하단 + 계정 메뉴 안에 아침 운세 알림 ON/OFF 스위치
+ *  • 홈 '내 보관함' 바로 아래 카드 + '오늘의 운세' 화면 하단 + 계정 메뉴 안 ON/OFF 스위치
+ *  • 알림 시간 선택(07·08(기본)·09·10·12·18·20·21시 KST · localStorage + notify_hour)
  *  • iOS Safari(홈 화면 미추가) → 공유 버튼 → 홈 화면에 추가 3단계 안내 시트
  *  • Android/PC Chrome beforeinstallprompt → 선택형 '홈 화면에 추가' 버튼
  *  • 🔔 테스트 알림 미리보기 (Service Worker showNotification)
@@ -30,6 +31,7 @@
     SUPABASE_ANON_KEY: "sb_publishable_eowr2ruHaJF54mHckcWayw_9CLHZ07c",
     TABLE: "push_subscriptions",
     NOTIFY_HOUR: 8,
+    NOTIFY_HOURS: [7, 8, 9, 10, 12, 18, 20, 21],
     SW_URL: "sw.js",
     ICON_URL: "icons/icon-192.png",
     PUSH_URL: "/?from=daily-push",
@@ -37,6 +39,7 @@
   };
 
   var LS_PREF = "bbsaju_daily_push";     // "on" | "off"
+  var LS_HOUR = "bbsaju_daily_push_hour"; // "7" | "8" | ... (KST 시, 기본 8)
   var LS_INSTALL_HINT = "bbsaju_pwa_install_hint";
 
   /* ── 2. 4개 언어 문구 ─────────────────────────────────────────────────── */
@@ -46,19 +49,19 @@
       cardTitle: "아침 운세 알림",
       pillOn: "켜짐",
       pillOff: "꺼짐",
-      subOn: "매일 오전 8:00에 도착해요 · 원치 않으면 언제든 OFF",
-      subOnPending: "매일 오전 8:00 예약됨 · 발송 서버 연결 후 자동 도착",
-      subOff: "매일 오전 8:00 · 오늘의 운세를 무료로 보내 드려요",
+      subOn: "매일 {time}에 도착해요 · 원치 않으면 언제든 OFF",
+      subOnPending: "매일 {time} 예약됨 · 발송 서버 연결 후 자동 도착",
+      subOff: "매일 {time} · 오늘의 운세를 무료로 보내 드려요",
       switchOnAria: "아침 운세 알림 끄기",
       switchOffAria: "아침 운세 알림 켜기",
       testBtn: "🔔 테스트 알림 미리보기",
       guideBtn: "📲 홈 화면·설정 안내",
-      notePending: "알림 설정이 저장되었어요. 정식 매일 발송 서버 연결 후 자동으로 도착해요! 지금은 ‘테스트 알림 미리보기’로 알림창을 바로 볼 수 있어요.",
+      notePending: "알림 설정이 저장되었어요. 매일 발송 서버 연결 후 선택한 시간에 자동으로 도착해요! 지금은 ‘테스트 알림 미리보기’로 알림창을 바로 볼 수 있어요.",
       noteDenied: "브라우저 설정에서 알림을 ‘허용’으로 바꾸면 다시 켤 수 있어요.",
       noteIos: "아이폰은 Safari 공유 버튼 → 홈 화면에 추가 후 알림을 켤 수 있어요.",
       noteUnsupported: "이 브라우저에서는 알림을 지원하지 않아요.",
       toastOnPending: "🔔 아침 운세 알림이 켜졌어요! (발송 서버 연결 후 매일 도착해요)",
-      toastOnReady: "🔔 아침 운세 알림이 켜졌어요! 매일 오전 8:00에 도착해요",
+      toastOnReady: "🔔 아침 운세 알림이 켜졌어요! 매일 {time}에 도착해요",
       toastOff: "아침 운세 알림을 껐어요",
       toastDenied: "알림 권한이 꺼져 있어요. 브라우저 설정에서 허용으로 바꿔 주세요",
       toastPermissionDismissed: "알림을 켜려면 권한 요청에서 ‘허용’을 눌러 주세요",
@@ -69,14 +72,14 @@
       toastInstallUnavailable: "지금은 홈 화면 추가 버튼을 바로 띄울 수 없어요. 브라우저 메뉴에서 ‘홈 화면에 추가’를 선택해 주세요",
       toastSubscribeFail: "알림 구독을 만들지 못했어요. 잠시 후 다시 시도해 주세요",
       sheetTitle: "🔔 아침 운세 알림 설정",
-      sheetDesc: "매일 오전 8:00(한국 시간)에 오늘의 운세를 무료로 알려 드려요. 원치 않으면 이 스위치를 언제든 끌 수 있어요.",
+      sheetDesc: "매일 {time}(한국 시간)에 오늘의 운세를 무료로 알려 드려요. 원치 않으면 이 스위치를 언제든 끌 수 있어요.",
       statusOn: "알림이 켜져 있어요",
       statusPending: "알림 설정이 저장됐어요 (발송 서버 연결 대기 중)",
       statusOff: "알림이 꺼져 있어요",
       statusDenied: "브라우저에서 알림이 차단되어 있어요",
       statusUnsupported: "이 브라우저는 알림을 지원하지 않아요",
       statusIos: "홈 화면에 추가한 뒤 알림을 켤 수 있어요",
-      statusTime: "매일 오전 8:00 (KST) · 오늘의 운세 무료",
+      statusTime: "매일 {time} (KST) · 오늘의 운세 무료",
       iosTitle: "아이폰에서 알림 켜는 방법",
       ios1: "Safari 하단의 공유 버튼(□↑)을 눌러요",
       ios2: "‘홈 화면에 추가’를 선택해요",
@@ -88,26 +91,30 @@
       testTitle: "오늘의 운세가 도착했어요 ☀️",
       testBody: "별별사주에서 오늘의 운세를 확인해 보세요 (테스트 알림)",
       closeLabel: "닫기",
-      acctLabel: "아침 운세 알림"
+      acctLabel: "아침 운세 알림",
+      timeLabel: "알림 시간",
+      timeSelectAria: "알림 받을 시간 선택 (한국 시간 기준)",
+      timeChangeToast: "⏰ 알림 시간을 {time}로 설정했어요",
+      hours: { 7: "오전 7:00", 8: "오전 8:00", 9: "오전 9:00", 10: "오전 10:00", 12: "낮 12:00", 18: "오후 6:00", 20: "오후 8:00", 21: "오후 9:00" }
     },
     en: {
       brand: "StarSaju",
       cardTitle: "Morning Fortune Alert",
       pillOn: "ON",
       pillOff: "OFF",
-      subOn: "Arrives daily at 8:00 AM · Turn OFF anytime",
-      subOnPending: "Scheduled for 8:00 AM · Auto-delivery once the server is connected",
-      subOff: "Daily at 8:00 AM · Free today's fortune delivered to you",
+      subOn: "Arrives daily at {time} · Turn OFF anytime",
+      subOnPending: "Scheduled for {time} · Auto-delivery once the server is connected",
+      subOff: "Daily at {time} · Free today's fortune delivered to you",
       switchOnAria: "Turn off morning fortune alerts",
       switchOffAria: "Turn on morning fortune alerts",
       testBtn: "🔔 Preview test notification",
       guideBtn: "📲 Home screen & settings",
-      notePending: "Your alert setting is saved. It will arrive automatically once the daily sending server is connected! For now, tap 'Preview test notification' to see how it looks.",
+      notePending: "Your alert setting is saved. It will arrive automatically at your chosen time once the daily sending server is connected! For now, tap 'Preview test notification' to see how it looks.",
       noteDenied: "Switch notifications to 'Allow' in your browser settings to turn this back on.",
       noteIos: "On iPhone, tap Share → Add to Home Screen first, then turn alerts on.",
       noteUnsupported: "This browser doesn't support notifications.",
       toastOnPending: "🔔 Morning fortune alerts are on! (They'll arrive daily once the sending server is connected)",
-      toastOnReady: "🔔 Morning fortune alerts are on! Arriving daily at 8:00 AM",
+      toastOnReady: "🔔 Morning fortune alerts are on! Arriving daily at {time}",
       toastOff: "Morning fortune alerts turned off",
       toastDenied: "Notifications are blocked. Please allow them in your browser settings",
       toastPermissionDismissed: "Please tap 'Allow' on the permission prompt to turn alerts on",
@@ -118,14 +125,14 @@
       toastInstallUnavailable: "The install button isn't available right now. Choose 'Add to Home Screen' from your browser menu.",
       toastSubscribeFail: "Couldn't create the notification subscription. Please try again in a moment",
       sheetTitle: "🔔 Morning Fortune Alert Settings",
-      sheetDesc: "Get your free daily fortune at 8:00 AM (KST). Turn the switch off anytime if you don't want it.",
+      sheetDesc: "Get your free daily fortune at {time} (KST). Turn the switch off anytime if you don't want it.",
       statusOn: "Alerts are ON",
       statusPending: "Setting saved (waiting for the sending server)",
       statusOff: "Alerts are OFF",
       statusDenied: "Notifications are blocked in your browser",
       statusUnsupported: "This browser doesn't support notifications",
       statusIos: "Add to Home Screen first, then turn alerts on",
-      statusTime: "Daily 8:00 AM (KST) · Today's fortune, free",
+      statusTime: "Daily {time} (KST) · Today's fortune, free",
       iosTitle: "How to turn on alerts on iPhone",
       ios1: "Tap the Share button (□↑) at the bottom of Safari",
       ios2: "Choose 'Add to Home Screen'",
@@ -137,26 +144,30 @@
       testTitle: "Your daily fortune has arrived ☀️",
       testBody: "Check today's fortune on StarSaju (test notification)",
       closeLabel: "Close",
-      acctLabel: "Morning fortune alert"
+      acctLabel: "Morning fortune alert",
+      timeLabel: "Alert time",
+      timeSelectAria: "Choose alert time (KST)",
+      timeChangeToast: "⏰ Alert time set to {time}",
+      hours: { 7: "7:00 AM", 8: "8:00 AM", 9: "9:00 AM", 10: "10:00 AM", 12: "12:00 PM", 18: "6:00 PM", 20: "8:00 PM", 21: "9:00 PM" }
     },
     ja: {
       brand: "星々四柱",
       cardTitle: "朝の運勢アラート",
       pillOn: "オン",
       pillOff: "オフ",
-      subOn: "毎朝8:00にお届け · いつでもオフにできます",
-      subOnPending: "毎朝8:00に予約済み · 送信サーバー接続後に自動で届きます",
-      subOff: "毎朝8:00 · 今日の運勢を無料でお届けします",
+      subOn: "毎日{time}にお届け · いつでもオフにできます",
+      subOnPending: "毎日{time}に予約済み · 送信サーバー接続後に自動で届きます",
+      subOff: "毎日{time} · 今日の運勢を無料でお届けします",
       switchOnAria: "朝の運勢アラートをオフにする",
       switchOffAria: "朝の運勢アラートをオンにする",
       testBtn: "🔔 テスト通知をプレビュー",
       guideBtn: "📲 ホーム画面・設定ガイド",
-      notePending: "通知設定を保存しました。正式な毎日配信サーバーに接続すると自動で届きます！今は「テスト通知をプレビュー」で通知の見た目をすぐ確認できます。",
+      notePending: "通知設定を保存しました。正式な毎日配信サーバーに接続すると、選んだ時間に自動で届きます！今は「テスト通知をプレビュー」で通知の見た目をすぐ確認できます。",
       noteDenied: "ブラウザの設定で通知を「許可」にすると、もう一度オンにできます。",
       noteIos: "iPhoneはSafariの共有ボタン →「ホーム画面に追加」の後、通知をオンにできます。",
       noteUnsupported: "このブラウザは通知に対応していません。",
       toastOnPending: "🔔 朝の運勢アラートをオンにしました！(送信サーバー接続後、毎日届きます)",
-      toastOnReady: "🔔 朝の運勢アラートをオンにしました！毎朝8:00に届きます",
+      toastOnReady: "🔔 朝の運勢アラートをオンにしました！毎日{time}に届きます",
       toastOff: "朝の運勢アラートをオフにしました",
       toastDenied: "通知がブロックされています。ブラウザの設定で許可にしてください",
       toastPermissionDismissed: "通知をオンにするには、権限の確認で「許可」を押してください",
@@ -167,14 +178,14 @@
       toastInstallUnavailable: "今はインストールボタンを表示できません。ブラウザのメニューから「ホーム画面に追加」を選んでください。",
       toastSubscribeFail: "通知の購読を作成できませんでした。少し後でもう一度お試しください",
       sheetTitle: "🔔 朝の運勢アラート設定",
-      sheetDesc: "毎朝8:00(韓国時間)に今日の運勢を無料でお知らせします。不要なときはいつでもスイッチをオフにできます。",
+      sheetDesc: "毎日{time}(韓国時間)に今日の運勢を無料でお知らせします。不要なときはいつでもスイッチをオフにできます。",
       statusOn: "通知はオンです",
       statusPending: "設定を保存しました(送信サーバー接続待ち)",
       statusOff: "通知はオフです",
       statusDenied: "ブラウザで通知がブロックされています",
       statusUnsupported: "このブラウザは通知に対応していません",
       statusIos: "ホーム画面に追加してから通知をオンにできます",
-      statusTime: "毎朝8:00 (KST) · 今日の運勢を無料で",
+      statusTime: "毎日{time} (KST) · 今日の運勢を無料で",
       iosTitle: "iPhoneで通知をオンにする方法",
       ios1: "Safari下部の共有ボタン(□↑)をタップします",
       ios2: "「ホーム画面に追加」を選びます",
@@ -186,26 +197,30 @@
       testTitle: "今日の運勢が届きました ☀️",
       testBody: "星々四柱で今日の運勢をチェックしましょう（テスト通知）",
       closeLabel: "閉じる",
-      acctLabel: "朝の運勢アラート"
+      acctLabel: "朝の運勢アラート",
+      timeLabel: "通知時間",
+      timeSelectAria: "通知を受け取る時間を選択（韓国時間）",
+      timeChangeToast: "⏰ 通知時間を{time}に設定しました",
+      hours: { 7: "午前7:00", 8: "午前8:00", 9: "午前9:00", 10: "午前10:00", 12: "昼12:00", 18: "午後6:00", 20: "午後8:00", 21: "午後9:00" }
     },
     zh: {
       brand: "星辰八字",
       cardTitle: "晨間運勢提醒",
       pillOn: "開啟",
       pillOff: "關閉",
-      subOn: "每天早上 8:00 送達 · 隨時可關閉",
-      subOnPending: "已預約每天早上 8:00 · 發送伺服器連線後自動送達",
-      subOff: "每天早上 8:00 · 免費送上今日運勢",
+      subOn: "每天 {time} 送達 · 隨時可關閉",
+      subOnPending: "已預約每天 {time} · 發送伺服器連線後自動送達",
+      subOff: "每天 {time} · 免費送上今日運勢",
       switchOnAria: "關閉晨間運勢提醒",
       switchOffAria: "開啟晨間運勢提醒",
       testBtn: "🔔 預覽測試通知",
       guideBtn: "📲 主畫面·設定說明",
-      notePending: "已儲存提醒設定。正式每日發送伺服器連線後會自動送達！現在可用「預覽測試通知」立即查看通知樣式。",
+      notePending: "已儲存提醒設定。正式每日發送伺服器連線後，會在您選擇的時間自動送達！現在可用「預覽測試通知」立即查看通知樣式。",
       noteDenied: "請在瀏覽器設定中將通知改為「允許」，即可重新開啟。",
       noteIos: "iPhone 請先點 Safari 分享按鈕 →「加入主畫面」，再開啟提醒。",
       noteUnsupported: "此瀏覽器不支援通知。",
       toastOnPending: "🔔 已開啟晨間運勢提醒！（發送伺服器連線後，每天自動送達）",
-      toastOnReady: "🔔 已開啟晨間運勢提醒！每天早上 8:00 送達",
+      toastOnReady: "🔔 已開啟晨間運勢提醒！每天 {time} 送達",
       toastOff: "已關閉晨間運勢提醒",
       toastDenied: "通知已被封鎖。請在瀏覽器設定中改為允許",
       toastPermissionDismissed: "請在權限提示中按「允許」以開啟提醒",
@@ -216,14 +231,14 @@
       toastInstallUnavailable: "目前無法顯示安裝按鈕，請從瀏覽器選單選擇「加入主畫面」。",
       toastSubscribeFail: "無法建立通知訂閱，請稍後再試一次",
       sheetTitle: "🔔 晨間運勢提醒設定",
-      sheetDesc: "每天早上 8:00（韓國時間）免費通知今日運勢。不想收到時，隨時可關閉開關。",
+      sheetDesc: "每天 {time}（韓國時間）免費通知今日運勢。不想收到時，隨時可關閉開關。",
       statusOn: "提醒已開啟",
       statusPending: "已儲存設定（等待發送伺服器連線）",
       statusOff: "提醒已關閉",
       statusDenied: "瀏覽器已封鎖通知",
       statusUnsupported: "此瀏覽器不支援通知",
       statusIos: "加入主畫面後即可開啟提醒",
-      statusTime: "每天早上 8:00 (KST) · 免費今日運勢",
+      statusTime: "每天 {time} (KST) · 免費今日運勢",
       iosTitle: "iPhone 開啟提醒的方法",
       ios1: "點 Safari 底部的分享按鈕（□↑）",
       ios2: "選擇「加入主畫面」",
@@ -235,7 +250,11 @@
       testTitle: "今日運勢已送達 ☀️",
       testBody: "到星辰八字查看今日運勢（測試通知）",
       closeLabel: "關閉",
-      acctLabel: "晨間運勢提醒"
+      acctLabel: "晨間運勢提醒",
+      timeLabel: "提醒時間",
+      timeSelectAria: "選擇提醒接收時間（韓國時間）",
+      timeChangeToast: "⏰ 已將提醒時間設為 {time}",
+      hours: { 7: "上午 7:00", 8: "上午 8:00", 9: "上午 9:00", 10: "上午 10:00", 12: "中午 12:00", 18: "下午 6:00", 20: "下午 8:00", 21: "下午 9:00" }
     }
   };
 
@@ -270,6 +289,28 @@
     return "ko";
   }
   function tb() { return PUSH_I18N[curLangCode()] || PUSH_I18N.ko; }
+
+  function isValidHour(h) {
+    return typeof h === "number" && isFinite(h) && h === Math.floor(h) && CFG.NOTIFY_HOURS.indexOf(h) !== -1;
+  }
+  function getHour() {
+    var h = NaN;
+    try { h = parseInt(localStorage.getItem(LS_HOUR) || "", 10); } catch (e) {}
+    return isValidHour(h) ? h : CFG.NOTIFY_HOUR;
+  }
+  function setHour(h) {
+    if (!isValidHour(h)) return false;
+    try { localStorage.setItem(LS_HOUR, String(h)); } catch (e) {}
+    return true;
+  }
+  function hourLabel(h, lang) {
+    var t = PUSH_I18N[lang || curLangCode()] || PUSH_I18N.ko;
+    if (t.hours && t.hours[h]) return t.hours[h];
+    return (h < 10 ? "0" : "") + h + ":00";
+  }
+  function fmtTime(str, lang) {
+    return String(str || "").replace(/\{time\}/g, hourLabel(getHour(), lang));
+  }
 
   function isIOSDevice() {
     var ua = navigator.userAgent || "";
@@ -339,6 +380,13 @@
       ".bbs-push-pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#FFFFFF;color:#9A7B6B;white-space:nowrap;box-shadow:0 2px 6px rgba(190,110,120,.12);}",
       ".bbs-push-pill.on{background:#E7F7EE;color:#1F7A4C;}",
       ".bbs-push-sub{font-size:12px;font-weight:600;color:#7A5248;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}",
+      ".bbs-push-home-card{margin-top:12px;}",
+      ".bbs-push-time-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:7px 9px 7px 11px;border-radius:14px;background:rgba(255,255,255,.78);border:1px solid rgba(224,150,120,.28);position:relative;z-index:1;}",
+      ".bbs-push-time-label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#6B3A3F;white-space:nowrap;}",
+      ".bbs-push-time-ico{font-size:13px;line-height:1;}",
+      ".bbs-push-hour{min-height:36px;max-width:64%;padding:5px 8px;border-radius:999px;border:1.5px solid rgba(224,140,120,.42);background:#FFFDF8;color:#5A2618;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;}",
+      ".bbs-push-hour:focus-visible{outline:2.5px solid rgba(224,120,150,.85);outline-offset:2px;}",
+      ".bbs-push-hour-sm{min-height:32px;font-size:12px;}",
       ".bbs-push-switch{position:relative;flex:0 0 auto;width:52px;height:30px;min-height:30px;border-radius:999px;border:1.5px solid rgba(200,120,120,.28);background:#EFE1DA;cursor:pointer;padding:0;transition:background .18s ease,border-color .18s ease;-webkit-appearance:none;appearance:none;}",
       ".bbs-push-switch .bbs-push-knob{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(140,70,60,.25);transition:transform .18s ease;pointer-events:none;}",
       ".bbs-push-switch[aria-checked='true']{background:linear-gradient(135deg,#FFC45B,#FF9BC0);border-color:rgba(230,130,110,.45);}",
@@ -376,7 +424,9 @@
       ".bbs-push-foot{margin:12px 0 0;font-size:11.5px;font-weight:600;color:#8A6A5C;line-height:1.45;word-break:keep-all;}",
 
       /* 계정 메뉴 안 */
-      ".bbs-push-acct{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 10px;border-radius:12px;background:#FFF7F1;border:1px solid rgba(224,150,120,.26);}",
+      ".bbs-push-acct{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:10px;padding:9px 10px;border-radius:12px;background:#FFF7F1;border:1px solid rgba(224,150,120,.26);}",
+      ".bbs-push-acct-top{display:flex;align-items:center;gap:8px;}",
+      ".bbs-push-acct .bbs-push-time-row{margin-top:0;padding:5px 6px 5px 9px;border-radius:10px;background:rgba(255,255,255,.88);}",
       ".bbs-push-acct-ico{font-size:15px;line-height:1;flex:0 0 auto;}",
       ".bbs-push-acct-label{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;color:#5E3A34;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
       ".bbs-push-switch.bbs-push-switch-sm{width:44px;height:26px;min-height:26px;}",
@@ -454,6 +504,7 @@
     note.hidden = true;
 
     card.appendChild(head);
+    card.appendChild(buildTimeRow("bbsPushTimeLabel", "bbsPushHour", ""));
     card.appendChild(actions);
     card.appendChild(note);
 
@@ -464,6 +515,76 @@
     } else {
       panel.appendChild(card);
     }
+  }
+
+  function buildTimeRow(labelSpanId, selectId, extraClass) {
+    var row = el("div", "bbs-push-time-row");
+    var lab = el("label", "bbs-push-time-label");
+    lab.setAttribute("for", selectId);
+    lab.appendChild(el("span", "bbs-push-time-ico", "⏰"));
+    var labText = el("span");
+    labText.id = labelSpanId;
+    lab.appendChild(labText);
+    var sel = el("select", "bbs-push-hour" + (extraClass ? " " + extraClass : ""));
+    sel.id = selectId;
+    sel.setAttribute("data-push-hour", "1");
+    sel.addEventListener("change", function () { onHourSelectChange(sel); });
+    row.appendChild(lab);
+    row.appendChild(sel);
+    return row;
+  }
+
+  function onHourSelectChange(sel) {
+    var h = parseInt(sel && sel.value, 10);
+    if (!setHour(h)) { renderPushUI(); return; }
+    renderPushUI();
+    resyncCurrentSubscription();
+    showToast(fmtTime(tb().timeChangeToast));
+  }
+
+  function buildHomeCard() {
+    if (document.getElementById("bbsPushHomeCard")) return;
+    var vaultBtn = document.getElementById("openVaultBtn");
+    if (!vaultBtn || !vaultBtn.parentNode) return;
+    var card = el("div", "bbs-push-card bbs-push-home-card");
+    card.id = "bbsPushHomeCard";
+    card.setAttribute("role", "region");
+    card.setAttribute("data-push-card", "home");
+
+    var head = el("div", "bbs-push-head");
+    head.appendChild(el("span", "bbs-push-ico", "🔔"));
+    var copy = el("div", "bbs-push-copy");
+    var titleRow = el("div", "bbs-push-title-row");
+    var title = el("span", "bbs-push-title");
+    title.id = "bbsPushHomeTitle";
+    var pill = el("span", "bbs-push-pill");
+    pill.id = "bbsPushHomePill";
+    titleRow.appendChild(title);
+    titleRow.appendChild(pill);
+    var sub = el("span", "bbs-push-sub");
+    sub.id = "bbsPushHomeSub";
+    copy.appendChild(titleRow);
+    copy.appendChild(sub);
+
+    var sw = el("button", "bbs-push-switch");
+    sw.id = "bbsPushHomeSwitch";
+    sw.type = "button";
+    sw.setAttribute("role", "switch");
+    sw.appendChild(el("span", "bbs-push-knob"));
+    sw.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      onSwitchClick();
+    });
+
+    head.appendChild(copy);
+    head.appendChild(sw);
+
+    card.appendChild(head);
+    card.appendChild(buildTimeRow("bbsPushHomeTimeLabel", "bbsPushHomeHour", ""));
+
+    // 홈: 📚 내 보관함 바로 아래 (내 사주팔자 / 오늘의 띠별 운세 바로가기 위)
+    vaultBtn.parentNode.insertBefore(card, vaultBtn.nextSibling);
   }
 
   function buildSheet() {
@@ -510,6 +631,7 @@
     state.appendChild(stateCopy);
     state.appendChild(sheetSw);
     sheet.appendChild(state);
+    sheet.appendChild(buildTimeRow("bbsPushSheetTimeLabel", "bbsPushSheetHour", ""));
 
     // iOS 3단계 안내
     var iosSec = el("div", "bbs-push-section");
@@ -572,16 +694,19 @@
 
     var row = el("div", "bbs-push-acct");
     row.id = "bbsPushAcct";
-    row.appendChild(el("span", "bbs-push-acct-ico", "🔔"));
+    var rowTop = el("div", "bbs-push-acct-top");
+    rowTop.appendChild(el("span", "bbs-push-acct-ico", "🔔"));
     var label = el("span", "bbs-push-acct-label");
     label.id = "bbsPushAcctLabel";
-    row.appendChild(label);
+    rowTop.appendChild(label);
     var sw = el("button", "bbs-push-switch bbs-push-switch-sm");
     sw.id = "bbsPushAcctSwitch";
     sw.type = "button";
     sw.setAttribute("role", "switch");
     sw.appendChild(el("span", "bbs-push-knob"));
-    row.appendChild(sw);
+    rowTop.appendChild(sw);
+    row.appendChild(rowTop);
+    row.appendChild(buildTimeRow("bbsPushAcctTimeLabel", "bbsPushAcctHour", "bbs-push-hour-sm"));
 
     var installBtn = el("button", "bbs-push-acct-install");
     installBtn.id = "bbsPushAcctInstall";
@@ -615,6 +740,22 @@
     if (n) n.textContent = text;
   }
 
+  function populateHourSelect(sel, curHour) {
+    var sig = curLangCode() + "|" + CFG.NOTIFY_HOURS.join(",");
+    if (sel.getAttribute("data-hour-sig") !== sig) {
+      while (sel.firstChild) sel.removeChild(sel.firstChild);
+      for (var i = 0; i < CFG.NOTIFY_HOURS.length; i++) {
+        var h = CFG.NOTIFY_HOURS[i];
+        var o = document.createElement("option");
+        o.value = String(h);
+        o.textContent = hourLabel(h);
+        sel.appendChild(o);
+      }
+      sel.setAttribute("data-hour-sig", sig);
+    }
+    sel.value = String(curHour);
+  }
+
   function renderPushUI() {
     var t = tb();
     var st = viewState();
@@ -630,10 +771,43 @@
     }
     var sub = document.getElementById("bbsPushSub");
     if (sub) {
-      if (st === "on") sub.textContent = t.subOn;
-      else if (st === "pending") sub.textContent = t.subOnPending;
-      else sub.textContent = t.subOff;
+      if (st === "on") sub.textContent = fmtTime(t.subOn);
+      else if (st === "pending") sub.textContent = fmtTime(t.subOnPending);
+      else sub.textContent = fmtTime(t.subOff);
     }
+    // 홈 카드 (내 보관함 바로 아래)
+    setText("bbsPushHomeTitle", t.cardTitle);
+    var homePill = document.getElementById("bbsPushHomePill");
+    if (homePill) {
+      homePill.textContent = on ? t.pillOn : t.pillOff;
+      homePill.classList.toggle("on", on);
+    }
+    var homeSub = document.getElementById("bbsPushHomeSub");
+    if (homeSub) {
+      if (st === "on") homeSub.textContent = fmtTime(t.subOn);
+      else if (st === "pending") homeSub.textContent = fmtTime(t.subOnPending);
+      else homeSub.textContent = fmtTime(t.subOff);
+    }
+    var homeSw = document.getElementById("bbsPushHomeSwitch");
+    if (homeSw) {
+      homeSw.setAttribute("aria-checked", on ? "true" : "false");
+      homeSw.setAttribute("aria-label", on ? t.switchOnAria : t.switchOffAria);
+      homeSw.setAttribute("title", on ? t.switchOnAria : t.switchOffAria);
+      homeSw.disabled = (st === "unsupported");
+    }
+    // 알림 시간 선택 (홈 카드 · 오늘의 운세 카드 · 시트 · 계정 메뉴)
+    var hourSelIds = ["bbsPushHomeHour", "bbsPushHour", "bbsPushSheetHour", "bbsPushAcctHour"];
+    var curHour = getHour();
+    for (var hi = 0; hi < hourSelIds.length; hi++) {
+      var sel = document.getElementById(hourSelIds[hi]);
+      if (!sel) continue;
+      populateHourSelect(sel, curHour);
+      sel.setAttribute("aria-label", t.timeSelectAria);
+    }
+    setText("bbsPushTimeLabel", t.timeLabel);
+    setText("bbsPushHomeTimeLabel", t.timeLabel);
+    setText("bbsPushSheetTimeLabel", t.timeLabel);
+    setText("bbsPushAcctTimeLabel", t.timeLabel);
     var sw = document.getElementById("bbsPushSwitch");
     if (sw) {
       sw.setAttribute("aria-checked", on ? "true" : "false");
@@ -657,7 +831,7 @@
 
     // 시트
     setText("bbsPushSheetTitle", t.sheetTitle);
-    setText("bbsPushSheetDesc", t.sheetDesc);
+    setText("bbsPushSheetDesc", fmtTime(t.sheetDesc));
     setText("bbsPushCloseBtn", "×");
     var closeBtn = document.getElementById("bbsPushCloseBtn");
     if (closeBtn) closeBtn.setAttribute("aria-label", t.closeLabel);
@@ -672,7 +846,7 @@
       else if (st === "ios") stateText = t.statusIos;
       stateTitle.textContent = stateText;
     }
-    setText("bbsPushStateTime", t.statusTime);
+    setText("bbsPushStateTime", fmtTime(t.statusTime));
     var sheetSw = document.getElementById("bbsPushSheetSwitch");
     if (sheetSw) {
       sheetSw.setAttribute("aria-checked", on ? "true" : "false");
@@ -785,7 +959,7 @@
         auth: keys.auth,
         lang: curLangCode(),
         enabled: true,
-        notify_hour: CFG.NOTIFY_HOUR,
+        notify_hour: getHour(),
         user_agent: (navigator.userAgent || "").slice(0, 300),
         updated_at: new Date().toISOString()
       };
@@ -881,7 +1055,7 @@
       await syncSubscriptionToDb(sub);
       setPref(true);
       renderPushUI();
-      showToast(t.toastOnReady);
+      showToast(fmtTime(t.toastOnReady));
       return;
     }
 
@@ -1007,6 +1181,7 @@
   function init() {
     injectStyles();
     buildCard();
+    buildHomeCard();
     buildSheet();
     watchAccountMenu();
 
@@ -1049,7 +1224,7 @@
     // 다른 탭에서 설정이 바뀌면 동기화
     try {
       window.addEventListener("storage", function (e) {
-        if (e && e.key === LS_PREF) renderPushUI();
+        if (e && (e.key === LS_PREF || e.key === LS_HOUR)) renderPushUI();
       });
     } catch (e) {}
 
@@ -1072,9 +1247,12 @@
     // Public debug/tests handle (does not expose secrets)
     try {
       window.BBSajuPush = {
-        version: "1.0.0",
+        version: "1.1.0",
         hasVapidKey: hasVapid,
         state: viewState,
+        getHour: getHour,
+        setHour: function (h) { var okk = setHour(h); if (okk) { renderPushUI(); resyncCurrentSubscription(); } return okk; },
+        hours: CFG.NOTIFY_HOURS.slice(),
         openSheet: openSheet,
         closeSheet: closeSheet,
         preview: previewPush,

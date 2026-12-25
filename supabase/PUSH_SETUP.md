@@ -119,7 +119,7 @@ select cron.schedule(
 ```
 
 - 함수는 호출 시각의 **KST 시(hour)** 를 계산해 `notify_hour = 그 시각` 이고 `enabled = true` 인 구독에만 발송합니다.
-- 따라서 `notify_hour` 기본값 8 → **매일 08:00 KST(전날 23:00 UTC)** 에 발송됩니다. 다른 시각을 원하면 `notify_hour`를 바꾸거나 프런트 `CFG.NOTIFY_HOUR`를 수정하세요.
+- 따라서 `notify_hour` 기본값 8 → **매일 08:00 KST(전날 23:00 UTC)** 에 발송됩니다. 사용자는 앱의 `🔔 아침 운세 알림` 카드·시트에서 **알림 시간**(07·08·09·10·12·18·20·21시 KST)을 고를 수 있고, 그 값이 `push_subscriptions.notify_hour`에 저장됩니다. 기본값을 바꾸려면 프런트 `CFG.NOTIFY_HOUR`를 수정하세요.
 - 구독이 404/410(만료·해지)을 돌려주면 함수가 해당 행을 `enabled = false`로 자동 비활성화합니다.
 
 ## 7) 확인 체크리스트
