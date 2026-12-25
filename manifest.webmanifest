@@ -1,0 +1,27 @@
+{
+  "name": "별별사주",
+  "short_name": "별별사주",
+  "description": "매일 아침 오늘의 운세부터 사주팔자·궁합까지 — 별별사주",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#FFF7EA",
+  "background_color": "#FFF7EA",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1092 @@
+/* ============================================================================
+ * 별별사주 (bbsaju.com) — 🔔 아침 운세 알림 (웹 푸시 + PWA) 클라이언트 패치
+ * ----------------------------------------------------------------------------
+ *  • PWA manifest 연결·Service Worker(sw.js) 등록
+ *  • '오늘의 운세' 화면 하단 + 계정 메뉴 안에 아침 운세 알림 ON/OFF 스위치
+ *  • iOS Safari(홈 화면 미추가) → 공유 버튼 → 홈 화면에 추가 3단계 안내 시트
+ *  • Android/PC Chrome beforeinstallprompt → 선택형 '홈 화면에 추가' 버튼
+ *  • 🔔 테스트 알림 미리보기 (Service Worker showNotification)
+ *  • 실제 매일 자동 발송: 공개 VAPID 키가 이 파일에 채워지고 Supabase
+ *    (push_subscriptions 테이블 + send-daily-push Edge Function + pg_cron)이
+ *    연결됐을 때만 pushManager.subscribe + DB 저장을 시도한다.
+ *
+ *  안전 원칙
+ *   - 첫 방문 시 Notification.requestPermission() 자동 팝업 금지(스위치 클릭 때만).
+ *   - VAPID "비밀키"는 절대 이 공개 파일에 넣지 않는다. 공개키만 여기에 둔다.
+ *   - 서버가 아직 연결되지 않았으면 "저장됨 + 연결 후 자동 도착"으로 정직하게 안내.
+ *
+ *  LOCALIZATION: ko / en / ja / zh-TW (사이트의 document.documentElement.lang 추적)
+ * ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ── 1. 설정 ──────────────────────────────────────────────────────────── */
+  var CFG = {
+    // VAPID "공개" 키만 (예: BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U).
+    // 비어 있으면: 알림 설정만 저장 + 테스트 알림 미리보기만 동작 (정직 안내).
+    // 비밀키(VAPID_PRIVATE_KEY)는 Supabase Edge Function Secrets에만 둔다.
+    VAPID_PUBLIC_KEY: "",
+    SUPABASE_URL: "https://gawrhizkwnisbppgazfl.supabase.co",
+    SUPABASE_ANON_KEY: "sb_publishable_eowr2ruHaJF54mHckcWayw_9CLHZ07c",
+    TABLE: "push_subscriptions",
+    NOTIFY_HOUR: 8,
+    SW_URL: "sw.js",
+    ICON_URL: "icons/icon-192.png",
+    PUSH_URL: "/?from=daily-push",
+    TEST_TAG: "bbsaju-daily-preview"
+  };
+
+  var LS_PREF = "bbsaju_daily_push";     // "on" | "off"
+  var LS_INSTALL_HINT = "bbsaju_pwa_install_hint";
+
+  /* ── 2. 4개 언어 문구 ─────────────────────────────────────────────────── */
+  var PUSH_I18N = {
+    ko: {
+      brand: "별별사주",
+      cardTitle: "아침 운세 알림",
+      pillOn: "켜짐",
+      pillOff: "꺼짐",
+      subOn: "매일 오전 8:00에 도착해요 · 원치 않으면 언제든 OFF",
+      subOnPending: "매일 오전 8:00 예약됨 · 발송 서버 연결 후 자동 도착",
+      subOff: "매일 오전 8:00 · 오늘의 운세를 무료로 보내 드려요",
+      switchOnAria: "아침 운세 알림 끄기",
+      switchOffAria: "아침 운세 알림 켜기",
+      testBtn: "🔔 테스트 알림 미리보기",
+      guideBtn: "📲 홈 화면·설정 안내",
+      notePending: "알림 설정이 저장되었어요. 정식 매일 발송 서버 연결 후 자동으로 도착해요! 지금은 ‘테스트 알림 미리보기’로 알림창을 바로 볼 수 있어요.",
+      noteDenied: "브라우저 설정에서 알림을 ‘허용’으로 바꾸면 다시 켤 수 있어요.",
+      noteIos: "아이폰은 Safari 공유 버튼 → 홈 화면에 추가 후 알림을 켤 수 있어요.",
+      noteUnsupported: "이 브라우저에서는 알림을 지원하지 않아요.",
+      toastOnPending: "🔔 아침 운세 알림이 켜졌어요! (발송 서버 연결 후 매일 도착해요)",
+      toastOnReady: "🔔 아침 운세 알림이 켜졌어요! 매일 오전 8:00에 도착해요",
+      toastOff: "아침 운세 알림을 껐어요",
+      toastDenied: "알림 권한이 꺼져 있어요. 브라우저 설정에서 허용으로 바꿔 주세요",
+      toastPermissionDismissed: "알림을 켜려면 권한 요청에서 ‘허용’을 눌러 주세요",
+      toastTestSent: "🔔 테스트 알림을 보냈어요! 알림창을 확인해 보세요",
+      toastTestFail: "테스트 알림을 보여 주지 못했어요. 잠시 후 다시 시도해 주세요",
+      toastIosInstall: "아이폰은 홈 화면에 추가한 뒤 알림을 켤 수 있어요",
+      toastUnsupported: "이 브라우저는 알림을 지원하지 않아요",
+      toastInstallUnavailable: "지금은 홈 화면 추가 버튼을 바로 띄울 수 없어요. 브라우저 메뉴에서 ‘홈 화면에 추가’를 선택해 주세요",
+      toastSubscribeFail: "알림 구독을 만들지 못했어요. 잠시 후 다시 시도해 주세요",
+      sheetTitle: "🔔 아침 운세 알림 설정",
+      sheetDesc: "매일 오전 8:00(한국 시간)에 오늘의 운세를 무료로 알려 드려요. 원치 않으면 이 스위치를 언제든 끌 수 있어요.",
+      statusOn: "알림이 켜져 있어요",
+      statusPending: "알림 설정이 저장됐어요 (발송 서버 연결 대기 중)",
+      statusOff: "알림이 꺼져 있어요",
+      statusDenied: "브라우저에서 알림이 차단되어 있어요",
+      statusUnsupported: "이 브라우저는 알림을 지원하지 않아요",
+      statusIos: "홈 화면에 추가한 뒤 알림을 켤 수 있어요",
+      statusTime: "매일 오전 8:00 (KST) · 오늘의 운세 무료",
+      iosTitle: "아이폰에서 알림 켜는 방법",
+      ios1: "Safari 하단의 공유 버튼(□↑)을 눌러요",
+      ios2: "‘홈 화면에 추가’를 선택해요",
+      ios3: "홈 화면의 별별사주 아이콘으로 열어 알림을 켜요",
+      installBtn: "📲 홈 화면에 추가",
+      installNote: "홈 화면에 추가하면 앱처럼 열리고 아이폰에서도 알림을 받을 수 있어요.",
+      deniedTitle: "알림 다시 켜기",
+      deniedGuide: "브라우저 설정에서 알림을 ‘허용’으로 바꾼 뒤 다시 시도해 주세요.",
+      testTitle: "오늘의 운세가 도착했어요 ☀️",
+      testBody: "별별사주에서 오늘의 운세를 확인해 보세요 (테스트 알림)",
+      closeLabel: "닫기",
+      acctLabel: "아침 운세 알림"
+    },
+    en: {
+      brand: "StarSaju",
+      cardTitle: "Morning Fortune Alert",
+      pillOn: "ON",
+      pillOff: "OFF",
+      subOn: "Arrives daily at 8:00 AM · Turn OFF anytime",
+      subOnPending: "Scheduled for 8:00 AM · Auto-delivery once the server is connected",
+      subOff: "Daily at 8:00 AM · Free today's fortune delivered to you",
+      switchOnAria: "Turn off morning fortune alerts",
+      switchOffAria: "Turn on morning fortune alerts",
+      testBtn: "🔔 Preview test notification",
+      guideBtn: "📲 Home screen & settings",
+      notePending: "Your alert setting is saved. It will arrive automatically once the daily sending server is connected! For now, tap 'Preview test notification' to see how it looks.",
+      noteDenied: "Switch notifications to 'Allow' in your browser settings to turn this back on.",
+      noteIos: "On iPhone, tap Share → Add to Home Screen first, then turn alerts on.",
+      noteUnsupported: "This browser doesn't support notifications.",
+      toastOnPending: "🔔 Morning fortune alerts are on! (They'll arrive daily once the sending server is connected)",
+      toastOnReady: "🔔 Morning fortune alerts are on! Arriving daily at 8:00 AM",
+      toastOff: "Morning fortune alerts turned off",
+      toastDenied: "Notifications are blocked. Please allow them in your browser settings",
+      toastPermissionDismissed: "Please tap 'Allow' on the permission prompt to turn alerts on",
+      toastTestSent: "🔔 Test notification sent! Check your notification shade",
+      toastTestFail: "Couldn't show the test notification. Please try again in a moment",
+      toastIosInstall: "On iPhone, add to Home Screen first to enable alerts",
+      toastUnsupported: "This browser doesn't support notifications",
+      toastInstallUnavailable: "The install button isn't available right now. Choose 'Add to Home Screen' from your browser menu.",
+      toastSubscribeFail: "Couldn't create the notification subscription. Please try again in a moment",
+      sheetTitle: "🔔 Morning Fortune Alert Settings",
+      sheetDesc: "Get your free daily fortune at 8:00 AM (KST). Turn the switch off anytime if you don't want it.",
+      statusOn: "Alerts are ON",
+      statusPending: "Setting saved (waiting for the sending server)",
+      statusOff: "Alerts are OFF",
+      statusDenied: "Notifications are blocked in your browser",
+      statusUnsupported: "This browser doesn't support notifications",
+      statusIos: "Add to Home Screen first, then turn alerts on",
+      statusTime: "Daily 8:00 AM (KST) · Today's fortune, free",
+      iosTitle: "How to turn on alerts on iPhone",
+      ios1: "Tap the Share button (□↑) at the bottom of Safari",
+      ios2: "Choose 'Add to Home Screen'",
+      ios3: "Open StarSaju from your Home Screen and turn alerts on",
+      installBtn: "📲 Add to Home Screen",
+      installNote: "Add to Home Screen to open like an app and receive alerts on iPhone too.",
+      deniedTitle: "Turn alerts back on",
+      deniedGuide: "Set notifications to 'Allow' in your browser settings, then try again.",
+      testTitle: "Your daily fortune has arrived ☀️",
+      testBody: "Check today's fortune on StarSaju (test notification)",
+      closeLabel: "Close",
+      acctLabel: "Morning fortune alert"
+    },
+    ja: {
+      brand: "星々四柱",
+      cardTitle: "朝の運勢アラート",
+      pillOn: "オン",
+      pillOff: "オフ",
+      subOn: "毎朝8:00にお届け · いつでもオフにできます",
+      subOnPending: "毎朝8:00に予約済み · 送信サーバー接続後に自動で届きます",
+      subOff: "毎朝8:00 · 今日の運勢を無料でお届けします",
+      switchOnAria: "朝の運勢アラートをオフにする",
+      switchOffAria: "朝の運勢アラートをオンにする",
+      testBtn: "🔔 テスト通知をプレビュー",
+      guideBtn: "📲 ホーム画面・設定ガイド",
+      notePending: "通知設定を保存しました。正式な毎日配信サーバーに接続すると自動で届きます！今は「テスト通知をプレビュー」で通知の見た目をすぐ確認できます。",
+      noteDenied: "ブラウザの設定で通知を「許可」にすると、もう一度オンにできます。",
+      noteIos: "iPhoneはSafariの共有ボタン →「ホーム画面に追加」の後、通知をオンにできます。",
+      noteUnsupported: "このブラウザは通知に対応していません。",
+      toastOnPending: "🔔 朝の運勢アラートをオンにしました！(送信サーバー接続後、毎日届きます)",
+      toastOnReady: "🔔 朝の運勢アラートをオンにしました！毎朝8:00に届きます",
+      toastOff: "朝の運勢アラートをオフにしました",
+      toastDenied: "通知がブロックされています。ブラウザの設定で許可にしてください",
+      toastPermissionDismissed: "通知をオンにするには、権限の確認で「許可」を押してください",
+      toastTestSent: "🔔 テスト通知を送信しました！通知を確認してください",
+      toastTestFail: "テスト通知を表示できませんでした。少し後でもう一度お試しください",
+      toastIosInstall: "iPhoneはホーム画面に追加してから通知をオンにできます",
+      toastUnsupported: "このブラウザは通知に対応していません",
+      toastInstallUnavailable: "今はインストールボタンを表示できません。ブラウザのメニューから「ホーム画面に追加」を選んでください。",
+      toastSubscribeFail: "通知の購読を作成できませんでした。少し後でもう一度お試しください",
+      sheetTitle: "🔔 朝の運勢アラート設定",
+      sheetDesc: "毎朝8:00(韓国時間)に今日の運勢を無料でお知らせします。不要なときはいつでもスイッチをオフにできます。",
+      statusOn: "通知はオンです",
+      statusPending: "設定を保存しました(送信サーバー接続待ち)",
+      statusOff: "通知はオフです",
+      statusDenied: "ブラウザで通知がブロックされています",
+      statusUnsupported: "このブラウザは通知に対応していません",
+      statusIos: "ホーム画面に追加してから通知をオンにできます",
+      statusTime: "毎朝8:00 (KST) · 今日の運勢を無料で",
+      iosTitle: "iPhoneで通知をオンにする方法",
+      ios1: "Safari下部の共有ボタン(□↑)をタップします",
+      ios2: "「ホーム画面に追加」を選びます",
+      ios3: "ホーム画面の星々四柱アイコンから開いて通知をオンにします",
+      installBtn: "📲 ホーム画面に追加",
+      installNote: "ホーム画面に追加するとアプリのように開き、iPhoneでも通知を受け取れます。",
+      deniedTitle: "通知を再びオンにする",
+      deniedGuide: "ブラウザの設定で通知を「許可」に変更してから、もう一度お試しください。",
+      testTitle: "今日の運勢が届きました ☀️",
+      testBody: "星々四柱で今日の運勢をチェックしましょう（テスト通知）",
+      closeLabel: "閉じる",
+      acctLabel: "朝の運勢アラート"
+    },
+    zh: {
+      brand: "星辰八字",
+      cardTitle: "晨間運勢提醒",
+      pillOn: "開啟",
+      pillOff: "關閉",
+      subOn: "每天早上 8:00 送達 · 隨時可關閉",
+      subOnPending: "已預約每天早上 8:00 · 發送伺服器連線後自動送達",
+      subOff: "每天早上 8:00 · 免費送上今日運勢",
+      switchOnAria: "關閉晨間運勢提醒",
+      switchOffAria: "開啟晨間運勢提醒",
+      testBtn: "🔔 預覽測試通知",
+      guideBtn: "📲 主畫面·設定說明",
+      notePending: "已儲存提醒設定。正式每日發送伺服器連線後會自動送達！現在可用「預覽測試通知」立即查看通知樣式。",
+      noteDenied: "請在瀏覽器設定中將通知改為「允許」，即可重新開啟。",
+      noteIos: "iPhone 請先點 Safari 分享按鈕 →「加入主畫面」，再開啟提醒。",
+      noteUnsupported: "此瀏覽器不支援通知。",
+      toastOnPending: "🔔 已開啟晨間運勢提醒！（發送伺服器連線後，每天自動送達）",
+      toastOnReady: "🔔 已開啟晨間運勢提醒！每天早上 8:00 送達",
+      toastOff: "已關閉晨間運勢提醒",
+      toastDenied: "通知已被封鎖。請在瀏覽器設定中改為允許",
+      toastPermissionDismissed: "請在權限提示中按「允許」以開啟提醒",
+      toastTestSent: "🔔 已送出測試通知！請查看通知欄",
+      toastTestFail: "無法顯示測試通知，請稍後再試一次",
+      toastIosInstall: "iPhone 需先加入主畫面才能開啟提醒",
+      toastUnsupported: "此瀏覽器不支援通知",
+      toastInstallUnavailable: "目前無法顯示安裝按鈕，請從瀏覽器選單選擇「加入主畫面」。",
+      toastSubscribeFail: "無法建立通知訂閱，請稍後再試一次",
+      sheetTitle: "🔔 晨間運勢提醒設定",
+      sheetDesc: "每天早上 8:00（韓國時間）免費通知今日運勢。不想收到時，隨時可關閉開關。",
+      statusOn: "提醒已開啟",
+      statusPending: "已儲存設定（等待發送伺服器連線）",
+      statusOff: "提醒已關閉",
+      statusDenied: "瀏覽器已封鎖通知",
+      statusUnsupported: "此瀏覽器不支援通知",
+      statusIos: "加入主畫面後即可開啟提醒",
+      statusTime: "每天早上 8:00 (KST) · 免費今日運勢",
+      iosTitle: "iPhone 開啟提醒的方法",
+      ios1: "點 Safari 底部的分享按鈕（□↑）",
+      ios2: "選擇「加入主畫面」",
+      ios3: "從主畫面的星辰八字圖示開啟後開啟提醒",
+      installBtn: "📲 加入主畫面",
+      installNote: "加入主畫面後可像 App 一樣開啟，iPhone 也能收到提醒。",
+      deniedTitle: "重新開啟提醒",
+      deniedGuide: "請在瀏覽器設定中將通知改為「允許」後再試一次。",
+      testTitle: "今日運勢已送達 ☀️",
+      testBody: "到星辰八字查看今日運勢（測試通知）",
+      closeLabel: "關閉",
+      acctLabel: "晨間運勢提醒"
+    }
+  };
+
+  /* ── 3. 상태 ──────────────────────────────────────────────────────────── */
+  var installPrompt = null;
+  var swReg = null;
+  var swRegistering = null;
+  var toastTimer = 0;
+  var sheetFocusIos = false;
+
+  // beforeinstallprompt 는 페이지 로드 직후에 올 수 있으므로 스크립트 시작 시 바로 잡는다.
+  if (typeof window !== "undefined") {
+    window.addEventListener("beforeinstallprompt", function (e) {
+      try { e.preventDefault(); } catch (err) {}
+      installPrompt = e;
+      try { renderPushUI(); } catch (err2) {}
+    });
+    window.addEventListener("appinstalled", function () {
+      installPrompt = null;
+      try { localStorage.setItem(LS_INSTALL_HINT, "installed"); } catch (err) {}
+      try { renderPushUI(); } catch (err2) {}
+    });
+  }
+
+  function curLangCode() {
+    var l = "";
+    try { l = (document.documentElement.lang || "").toLowerCase(); } catch (e) {}
+    if (!l) { try { l = (localStorage.getItem("saju_lang") || "ko").toLowerCase(); } catch (e2) {} }
+    if (l.indexOf("zh") === 0) return "zh";
+    if (l.indexOf("ja") === 0) return "ja";
+    if (l.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+  function tb() { return PUSH_I18N[curLangCode()] || PUSH_I18N.ko; }
+
+  function isIOSDevice() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  }
+  function isStandaloneMode() {
+    try {
+      if (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches)) return true;
+    } catch (e) {}
+    return navigator.standalone === true;
+  }
+  function isInIframe() {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  }
+  function isPushSupported() {
+    return typeof window !== "undefined" && typeof window.Notification !== "undefined" && !!window.Notification && ("serviceWorker" in navigator);
+  }
+  function getPref() {
+    try { return localStorage.getItem(LS_PREF) === "on"; } catch (e) { return false; }
+  }
+  function setPref(on) {
+    try { localStorage.setItem(LS_PREF, on ? "on" : "off"); } catch (e) {}
+  }
+  function getPermission() {
+    if (!isPushSupported()) return "unsupported";
+    try { return Notification.permission; } catch (e) { return "unsupported"; }
+  }
+  function hasVapid() {
+    return typeof CFG.VAPID_PUBLIC_KEY === "string" && CFG.VAPID_PUBLIC_KEY.length > 20 && !/your|placeholder|xxxx/i.test(CFG.VAPID_PUBLIC_KEY);
+  }
+  function viewState() {
+    var iosNeedsInstall = isIOSDevice() && !isStandaloneMode();
+    var pref = getPref();
+    if (iosNeedsInstall) return "ios"; // 홈 화면 추가 전에는 알림을 켤 수 없음 → 3단계 안내
+    if (!isPushSupported()) return "unsupported";
+    var perm = getPermission();
+    if (perm === "denied") return "denied"; // 권한 거부 → 브라우저 설정 안내 1줄 표시
+    if (pref && perm === "granted") return hasVapid() ? "on" : "pending";
+    return "off";
+  }
+  function isEffectivelyOn() {
+    var s = viewState();
+    return s === "on" || s === "pending";
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el || !msg) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    try { clearTimeout(toastTimer); } catch (e) {}
+    toastTimer = setTimeout(function () { try { el.classList.remove("show"); } catch (e) {} }, 2800);
+  }
+
+  /* ── 4. 스타일 ────────────────────────────────────────────────────────── */
+  function injectStyles() {
+    if (document.getElementById("bbsPushStyles")) return;
+    var css = [
+      ".bbs-push-card{position:relative;margin-top:14px;padding:14px 15px 13px;border-radius:22px;border:1.5px solid rgba(224,150,120,.34);background:linear-gradient(135deg,#FFF8DC 0%,#FFE6F0 54%,#FFF0DC 100%);box-shadow:0 8px 20px rgba(214,140,120,.16);overflow:hidden;text-align:left;font-family:inherit;}",
+      ".bbs-push-card::after{content:'☀';position:absolute;right:12px;top:-18px;font-size:66px;color:rgba(255,190,120,.22);pointer-events:none;}",
+      ".bbs-push-head{display:flex;align-items:center;gap:11px;position:relative;z-index:1;}",
+      ".bbs-push-ico{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:22px;line-height:1;box-shadow:0 3px 10px rgba(206,120,110,.16);}",
+      ".bbs-push-copy{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}",
+      ".bbs-push-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}",
+      ".bbs-push-title{font-family:Jua,Pretendard,sans-serif;font-size:16.5px;font-weight:700;color:#5E2B3E;line-height:1.2;}",
+      ".bbs-push-pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#FFFFFF;color:#9A7B6B;white-space:nowrap;box-shadow:0 2px 6px rgba(190,110,120,.12);}",
+      ".bbs-push-pill.on{background:#E7F7EE;color:#1F7A4C;}",
+      ".bbs-push-sub{font-size:12px;font-weight:600;color:#7A5248;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}",
+      ".bbs-push-switch{position:relative;flex:0 0 auto;width:52px;height:30px;min-height:30px;border-radius:999px;border:1.5px solid rgba(200,120,120,.28);background:#EFE1DA;cursor:pointer;padding:0;transition:background .18s ease,border-color .18s ease;-webkit-appearance:none;appearance:none;}",
+      ".bbs-push-switch .bbs-push-knob{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(140,70,60,.25);transition:transform .18s ease;pointer-events:none;}",
+      ".bbs-push-switch[aria-checked='true']{background:linear-gradient(135deg,#FFC45B,#FF9BC0);border-color:rgba(230,130,110,.45);}",
+      ".bbs-push-switch[aria-checked='true'] .bbs-push-knob{transform:translateX(22px);}",
+      ".bbs-push-switch:focus-visible{outline:2.5px solid rgba(224,120,150,.85);outline-offset:2px;}",
+      ".bbs-push-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;position:relative;z-index:1;}",
+      ".bbs-push-mini-btn{min-height:38px;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(200,140,110,.28);background:rgba(255,255,255,.92);color:#5E3A34;font-family:inherit;font-size:12px;font-weight:800;line-height:1.25;cursor:pointer;white-space:normal;word-break:keep-all;}",
+      ".bbs-push-mini-btn:active{transform:scale(.97);}",
+      ".bbs-push-mini-btn.primary{background:linear-gradient(135deg,#FFD36E,#FFB0CC);border-color:transparent;color:#5A2618;}",
+      ".bbs-push-mini-btn[hidden]{display:none;}",
+      ".bbs-push-note{margin-top:10px;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.8);border:1px dashed rgba(200,130,110,.36);font-size:11.5px;font-weight:600;color:#7A4438;line-height:1.45;position:relative;z-index:1;word-break:keep-all;overflow-wrap:anywhere;}",
+      ".bbs-push-note[hidden]{display:none;}",
+
+      /* 시트 */
+      "#dailyPushSheet .sheet{background:#FFFCF7 !important;border:1px solid rgba(145,110,82,.16) !important;border-radius:22px;padding:18px 16px calc(20px + env(safe-area-inset-bottom));}",
+      "#dailyPushSheet .bbs-push-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}",
+      "#dailyPushSheet .bbs-push-sheet-head h2{margin:0;font-family:Jua,Pretendard,sans-serif;font-size:19px;color:#3E261C;line-height:1.25;}",
+      "#dailyPushSheet .bbs-push-close{width:40px;height:40px;min-height:40px;border-radius:12px;border:1.5px solid rgba(145,110,82,.18);background:#FFF6EB;color:#5E3A34;font-size:19px;line-height:1;cursor:pointer;flex:0 0 auto;}",
+      "#dailyPushSheet .bbs-push-sheet-desc{margin:0 0 12px;font-size:13px;font-weight:600;color:#6B5148;line-height:1.5;word-break:keep-all;}",
+      ".bbs-push-state{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:16px;border:1px solid rgba(224,150,120,.3);background:linear-gradient(135deg,#FFF8E0,#FFE9F2);margin-bottom:12px;}",
+      ".bbs-push-state-ico{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 3px 9px rgba(200,120,110,.15);}",
+      ".bbs-push-state-copy{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}",
+      ".bbs-push-state-title{font-size:13.5px;font-weight:800;color:#4A2B2A;line-height:1.3;word-break:keep-all;}",
+      ".bbs-push-state-time{font-size:11.5px;font-weight:700;color:#8A5E4E;line-height:1.35;word-break:keep-all;}",
+      ".bbs-push-section{margin-top:12px;}",
+      ".bbs-push-section[hidden]{display:none;}",
+      ".bbs-push-section-title{margin:0 0 7px;font-family:Jua,Pretendard,sans-serif;font-size:14.5px;color:#5E2B3E;}",
+      ".bbs-push-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;}",
+      ".bbs-push-steps li{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:#FFF7F1;border:1px solid rgba(224,150,120,.24);font-size:13px;font-weight:700;color:#4A2E2A;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}",
+      ".bbs-push-step-num{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#FFD36E;color:#5A2618;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1;}",
+      ".bbs-push-denied-box{padding:11px 12px;border-radius:14px;background:#FFF3F1;border:1px solid rgba(220,120,110,.3);font-size:12.5px;font-weight:700;color:#7A3A34;line-height:1.45;word-break:keep-all;}",
+      ".bbs-push-install-note{margin:6px 0 0;font-size:11.5px;font-weight:600;color:#8A6A5C;line-height:1.4;word-break:keep-all;}",
+      ".bbs-push-sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px;}",
+      ".bbs-push-sheet-actions .bbs-push-mini-btn{min-height:44px;font-size:13.5px;padding:8px 14px;}",
+      ".bbs-push-foot{margin:12px 0 0;font-size:11.5px;font-weight:600;color:#8A6A5C;line-height:1.45;word-break:keep-all;}",
+
+      /* 계정 메뉴 안 */
+      ".bbs-push-acct{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 10px;border-radius:12px;background:#FFF7F1;border:1px solid rgba(224,150,120,.26);}",
+      ".bbs-push-acct-ico{font-size:15px;line-height:1;flex:0 0 auto;}",
+      ".bbs-push-acct-label{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;color:#5E3A34;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+      ".bbs-push-switch.bbs-push-switch-sm{width:44px;height:26px;min-height:26px;}",
+      ".bbs-push-switch.bbs-push-switch-sm .bbs-push-knob{width:19px;height:19px;top:2px;left:2px;}",
+      ".bbs-push-switch.bbs-push-switch-sm[aria-checked='true'] .bbs-push-knob{transform:translateX(18px);}",
+      ".bbs-push-acct-install{display:block;width:100%;margin-top:8px;min-height:38px;border-radius:12px;border:1.5px solid rgba(200,140,110,.3);background:linear-gradient(135deg,#FFE59A,#FFC7DA);color:#5A2618;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;}",
+      ".bbs-push-acct-install[hidden]{display:none;}"
+    ].join("");
+    var style = document.createElement("style");
+    style.id = "bbsPushStyles";
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+
+  /* ── 5. DOM 만들기 ────────────────────────────────────────────────────── */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function buildCard() {
+    if (document.getElementById("bbsPushCard")) return;
+    var panel = document.getElementById("panel-today");
+    if (!panel) return;
+    var card = el("div", "bbs-push-card");
+    card.id = "bbsPushCard";
+    card.setAttribute("role", "region");
+    card.setAttribute("data-push-card", "1");
+
+    var head = el("div", "bbs-push-head");
+    head.appendChild(el("span", "bbs-push-ico", "🔔"));
+    var copy = el("div", "bbs-push-copy");
+    var titleRow = el("div", "bbs-push-title-row");
+    var title = el("span", "bbs-push-title");
+    title.id = "bbsPushTitle";
+    var pill = el("span", "bbs-push-pill");
+    pill.id = "bbsPushPill";
+    titleRow.appendChild(title);
+    titleRow.appendChild(pill);
+    var sub = el("span", "bbs-push-sub");
+    sub.id = "bbsPushSub";
+    copy.appendChild(titleRow);
+    copy.appendChild(sub);
+
+    var sw = el("button", "bbs-push-switch");
+    sw.id = "bbsPushSwitch";
+    sw.type = "button";
+    sw.setAttribute("role", "switch");
+    sw.appendChild(el("span", "bbs-push-knob"));
+    sw.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      onSwitchClick();
+    });
+
+    head.appendChild(copy);
+    head.appendChild(sw);
+
+    var actions = el("div", "bbs-push-actions");
+    var testBtn = el("button", "bbs-push-mini-btn primary");
+    testBtn.id = "bbsPushTestBtn";
+    testBtn.type = "button";
+    testBtn.addEventListener("click", function (e) { e.preventDefault(); previewPush(); });
+    var guideBtn = el("button", "bbs-push-mini-btn");
+    guideBtn.id = "bbsPushGuideBtn";
+    guideBtn.type = "button";
+    guideBtn.addEventListener("click", function (e) { e.preventDefault(); openSheet(false); });
+    actions.appendChild(testBtn);
+    actions.appendChild(guideBtn);
+
+    var note = el("div", "bbs-push-note");
+    note.id = "bbsPushNote";
+    note.hidden = true;
+
+    card.appendChild(head);
+    card.appendChild(actions);
+    card.appendChild(note);
+
+    // '오늘의 운세' 화면 하단: 공유 버튼 줄 바로 아래
+    var shareRow = panel.querySelector(".share-row");
+    if (shareRow && shareRow.parentNode === panel) {
+      panel.insertBefore(card, shareRow.nextSibling);
+    } else {
+      panel.appendChild(card);
+    }
+  }
+
+  function buildSheet() {
+    if (document.getElementById("dailyPushSheet")) return;
+    var back = el("div", "sheet-backdrop");
+    back.id = "dailyPushSheet";
+    back.setAttribute("role", "dialog");
+    back.setAttribute("aria-modal", "true");
+    back.setAttribute("aria-labelledby", "bbsPushSheetTitle");
+    back.addEventListener("click", function (e) { if (e.target === back) closeSheet(); });
+
+    var sheet = el("div", "sheet");
+    var head = el("div", "bbs-push-sheet-head");
+    var h2 = el("h2");
+    h2.id = "bbsPushSheetTitle";
+    var closeBtn = el("button", "bbs-push-close", "×");
+    closeBtn.type = "button";
+    closeBtn.id = "bbsPushCloseBtn";
+    closeBtn.addEventListener("click", closeSheet);
+    head.appendChild(h2);
+    head.appendChild(closeBtn);
+    sheet.appendChild(head);
+
+    var desc = el("p", "bbs-push-sheet-desc");
+    desc.id = "bbsPushSheetDesc";
+    sheet.appendChild(desc);
+
+    var state = el("div", "bbs-push-state");
+    var stateIco = el("span", "bbs-push-state-ico", "🔔");
+    var stateCopy = el("div", "bbs-push-state-copy");
+    var stateTitle = el("span", "bbs-push-state-title");
+    stateTitle.id = "bbsPushStateTitle";
+    var stateTime = el("span", "bbs-push-state-time");
+    stateTime.id = "bbsPushStateTime";
+    stateCopy.appendChild(stateTitle);
+    stateCopy.appendChild(stateTime);
+    var sheetSw = el("button", "bbs-push-switch");
+    sheetSw.id = "bbsPushSheetSwitch";
+    sheetSw.type = "button";
+    sheetSw.setAttribute("role", "switch");
+    sheetSw.appendChild(el("span", "bbs-push-knob"));
+    sheetSw.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); onSwitchClick(); });
+    state.appendChild(stateIco);
+    state.appendChild(stateCopy);
+    state.appendChild(sheetSw);
+    sheet.appendChild(state);
+
+    // iOS 3단계 안내
+    var iosSec = el("div", "bbs-push-section");
+    iosSec.id = "bbsPushIosSection";
+    var iosTitle = el("p", "bbs-push-section-title");
+    iosTitle.id = "bbsPushIosTitle";
+    var steps = el("ol", "bbs-push-steps");
+    for (var i = 1; i <= 3; i++) {
+      var li = el("li");
+      li.appendChild(el("span", "bbs-push-step-num", String(i)));
+      var span = el("span");
+      span.id = "bbsPushIosStep" + i;
+      li.appendChild(span);
+      steps.appendChild(li);
+    }
+    iosSec.appendChild(iosTitle);
+    iosSec.appendChild(steps);
+    sheet.appendChild(iosSec);
+
+    // 권한 거부 안내
+    var deniedSec = el("div", "bbs-push-section");
+    deniedSec.id = "bbsPushDeniedSection";
+    var deniedTitle = el("p", "bbs-push-section-title");
+    deniedTitle.id = "bbsPushDeniedTitle";
+    var deniedBox = el("div", "bbs-push-denied-box");
+    deniedBox.id = "bbsPushDeniedGuide";
+    deniedSec.appendChild(deniedTitle);
+    deniedSec.appendChild(deniedBox);
+    sheet.appendChild(deniedSec);
+
+    // 홈 화면에 추가 (선택형 — beforeinstallprompt 잡혔을 때만 표시)
+    var installSec = el("div", "bbs-push-section");
+    installSec.id = "bbsPushInstallSection";
+    var installBtn = el("button", "bbs-push-mini-btn primary");
+    installBtn.id = "bbsPushInstallBtn";
+    installBtn.type = "button";
+    installBtn.addEventListener("click", function (e) { e.preventDefault(); doInstall(); });
+    var installNote = el("p", "bbs-push-install-note");
+    installNote.id = "bbsPushInstallNote";
+    installSec.appendChild(installBtn);
+    installSec.appendChild(installNote);
+    sheet.appendChild(installSec);
+
+    var actions = el("div", "bbs-push-sheet-actions");
+    var testBtn = el("button", "bbs-push-mini-btn primary");
+    testBtn.id = "bbsPushSheetTestBtn";
+    testBtn.type = "button";
+    testBtn.addEventListener("click", function (e) { e.preventDefault(); previewPush(); });
+    actions.appendChild(testBtn);
+    sheet.appendChild(actions);
+
+    back.appendChild(sheet);
+    document.body.appendChild(back);
+  }
+
+  function buildAccountRow() {
+    var menu = document.getElementById("bbsAccountMenu");
+    if (!menu || document.getElementById("bbsPushAcct")) return;
+    if (!menu.querySelector("#bbsSignOutBtn")) return; // 계정 메뉴가 완성되기 전이면 다음 기회에
+
+    var row = el("div", "bbs-push-acct");
+    row.id = "bbsPushAcct";
+    row.appendChild(el("span", "bbs-push-acct-ico", "🔔"));
+    var label = el("span", "bbs-push-acct-label");
+    label.id = "bbsPushAcctLabel";
+    row.appendChild(label);
+    var sw = el("button", "bbs-push-switch bbs-push-switch-sm");
+    sw.id = "bbsPushAcctSwitch";
+    sw.type = "button";
+    sw.setAttribute("role", "switch");
+    sw.appendChild(el("span", "bbs-push-knob"));
+    row.appendChild(sw);
+
+    var installBtn = el("button", "bbs-push-acct-install");
+    installBtn.id = "bbsPushAcctInstall";
+    installBtn.type = "button";
+    installBtn.hidden = true;
+
+    var signOutBtn = document.getElementById("bbsSignOutBtn");
+    menu.insertBefore(row, signOutBtn || null);
+    menu.insertBefore(installBtn, signOutBtn || null);
+    renderPushUI();
+  }
+
+  function watchAccountMenu() {
+    buildAccountRow();
+    try {
+      var topUtil = document.querySelector(".top-util");
+      if (topUtil && typeof MutationObserver === "function") {
+        var mo = new MutationObserver(function () { buildAccountRow(); });
+        mo.observe(topUtil, { childList: true, subtree: false });
+      }
+      if (typeof MutationObserver === "function") {
+        var menu = document.getElementById("bbsAccountMenu");
+        if (menu) new MutationObserver(function () { buildAccountRow(); }).observe(menu, { childList: true });
+      }
+    } catch (e) {}
+  }
+
+  /* ── 6. 렌더 ──────────────────────────────────────────────────────────── */
+  function setText(id, text) {
+    var n = document.getElementById(id);
+    if (n) n.textContent = text;
+  }
+
+  function renderPushUI() {
+    var t = tb();
+    var st = viewState();
+    var on = isEffectivelyOn();
+    var perm = getPermission();
+
+    // 오늘의 운세 카드
+    setText("bbsPushTitle", t.cardTitle);
+    var pill = document.getElementById("bbsPushPill");
+    if (pill) {
+      pill.textContent = on ? t.pillOn : t.pillOff;
+      pill.classList.toggle("on", on);
+    }
+    var sub = document.getElementById("bbsPushSub");
+    if (sub) {
+      if (st === "on") sub.textContent = t.subOn;
+      else if (st === "pending") sub.textContent = t.subOnPending;
+      else sub.textContent = t.subOff;
+    }
+    var sw = document.getElementById("bbsPushSwitch");
+    if (sw) {
+      sw.setAttribute("aria-checked", on ? "true" : "false");
+      sw.setAttribute("aria-label", on ? t.switchOnAria : t.switchOffAria);
+      sw.setAttribute("title", on ? t.switchOnAria : t.switchOffAria);
+    }
+    setText("bbsPushTestBtn", t.testBtn);
+    setText("bbsPushGuideBtn", t.guideBtn);
+
+    var note = document.getElementById("bbsPushNote");
+    if (note) {
+      var noteText = "";
+      if (st === "pending") noteText = t.notePending;
+      else if (st === "denied") noteText = t.noteDenied;
+      else if (st === "ios") noteText = t.noteIos;
+      else if (st === "unsupported") noteText = t.noteUnsupported;
+      note.hidden = !noteText;
+      note.textContent = noteText;
+    }
+    if (sw) sw.disabled = (st === "unsupported");
+
+    // 시트
+    setText("bbsPushSheetTitle", t.sheetTitle);
+    setText("bbsPushSheetDesc", t.sheetDesc);
+    setText("bbsPushCloseBtn", "×");
+    var closeBtn = document.getElementById("bbsPushCloseBtn");
+    if (closeBtn) closeBtn.setAttribute("aria-label", t.closeLabel);
+
+    var stateTitle = document.getElementById("bbsPushStateTitle");
+    if (stateTitle) {
+      var stateText = t.statusOff;
+      if (st === "on") stateText = t.statusOn;
+      else if (st === "pending") stateText = t.statusPending;
+      else if (st === "denied") stateText = t.statusDenied;
+      else if (st === "unsupported") stateText = t.statusUnsupported;
+      else if (st === "ios") stateText = t.statusIos;
+      stateTitle.textContent = stateText;
+    }
+    setText("bbsPushStateTime", t.statusTime);
+    var sheetSw = document.getElementById("bbsPushSheetSwitch");
+    if (sheetSw) {
+      sheetSw.setAttribute("aria-checked", on ? "true" : "false");
+      sheetSw.setAttribute("aria-label", on ? t.switchOnAria : t.switchOffAria);
+      sheetSw.disabled = (st === "unsupported");
+    }
+
+    var iosNeeded = isIOSDevice() && !isStandaloneMode();
+    var iosSec = document.getElementById("bbsPushIosSection");
+    if (iosSec) iosSec.hidden = !iosNeeded;
+    if (iosNeeded) {
+      setText("bbsPushIosTitle", t.iosTitle);
+      setText("bbsPushIosStep1", t.ios1);
+      setText("bbsPushIosStep2", t.ios2);
+      setText("bbsPushIosStep3", t.ios3);
+    }
+
+    var deniedSec = document.getElementById("bbsPushDeniedSection");
+    if (deniedSec) deniedSec.hidden = (perm !== "denied");
+    setText("bbsPushDeniedTitle", t.deniedTitle);
+    setText("bbsPushDeniedGuide", t.deniedGuide);
+
+    var canInstall = !!installPrompt && !iosNeeded;
+    var installSec = document.getElementById("bbsPushInstallSection");
+    if (installSec) installSec.hidden = !canInstall;
+    setText("bbsPushInstallBtn", t.installBtn);
+    setText("bbsPushInstallNote", t.installNote);
+    setText("bbsPushSheetTestBtn", t.testBtn);
+
+    // 계정 메뉴 행
+    var acctLabel = document.getElementById("bbsPushAcctLabel");
+    if (acctLabel) acctLabel.textContent = t.acctLabel;
+    var acctSw = document.getElementById("bbsPushAcctSwitch");
+    if (acctSw) {
+      acctSw.setAttribute("aria-checked", on ? "true" : "false");
+      acctSw.setAttribute("aria-label", on ? t.switchOnAria : t.switchOffAria);
+    }
+    var acctInstall = document.getElementById("bbsPushAcctInstall");
+    if (acctInstall) {
+      acctInstall.hidden = !canInstall;
+      acctInstall.textContent = t.installBtn;
+    }
+  }
+
+  /* ── 7. Service Worker · 구독 ─────────────────────────────────────────── */
+  function swAllowed() {
+    try {
+      var h = location.hostname;
+      return location.protocol === "https:" || h === "localhost" || h === "127.0.0.1" || h === "::1";
+    } catch (e) { return false; }
+  }
+
+  function ensureSW() {
+    if (!("serviceWorker" in navigator)) return Promise.resolve(null);
+    if (!swAllowed()) return Promise.resolve(null);
+    if (swReg) return Promise.resolve(swReg);
+    if (swRegistering) return swRegistering;
+    swRegistering = navigator.serviceWorker.register(CFG.SW_URL, { scope: "./" })
+      .then(function (reg) {
+        swReg = reg;
+        swRegistering = null;
+        return reg;
+      })
+      .catch(function () {
+        swRegistering = null;
+        return null;
+      });
+    return swRegistering;
+  }
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(base64);
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function getAuthClient() {
+    try {
+      var a = window.BBSajuAuth;
+      if (a && a.client && a.client.auth) return a.client;
+    } catch (e) {}
+    return null;
+  }
+
+  function getSessionPromise(client) {
+    if (!client) return Promise.resolve(null);
+    try {
+      return client.auth.getSession().then(function (r) {
+        return (r && r.data && r.data.session) || null;
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+
+  function syncSubscriptionToDb(sub) {
+    var client = getAuthClient();
+    if (!client || !sub) return Promise.resolve(false);
+    return getSessionPromise(client).then(function (session) {
+      if (!session || !session.user) return false;
+      var json;
+      try { json = sub.toJSON(); } catch (e) { return false; }
+      var keys = (json && json.keys) || {};
+      if (!json || !json.endpoint || !keys.p256dh || !keys.auth) return false;
+      var row = {
+        user_id: session.user.id,
+        endpoint: json.endpoint,
+        p256dh: keys.p256dh,
+        auth: keys.auth,
+        lang: curLangCode(),
+        enabled: true,
+        notify_hour: CFG.NOTIFY_HOUR,
+        user_agent: (navigator.userAgent || "").slice(0, 300),
+        updated_at: new Date().toISOString()
+      };
+      try {
+        // push_subscriptions.sql 이 아직 실행되지 않은 환경이면 조용히 넘어간다.
+        return client.from(CFG.TABLE).upsert(row, { onConflict: "endpoint" }).then(function (r) {
+          return !(r && r.error);
+        }).catch(function () { return false; });
+      } catch (e) { return false; }
+    });
+  }
+
+  function removeSubscriptionFromDb(endpoint) {
+    if (!endpoint) return Promise.resolve(false);
+    var client = getAuthClient();
+    if (!client) return Promise.resolve(false);
+    try {
+      return client.from(CFG.TABLE).delete().eq("endpoint", endpoint).then(function (r) {
+        return !(r && r.error);
+      }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+
+  function resyncCurrentSubscription() {
+    if (!hasVapid()) return;
+    var reg = swReg;
+    if (!reg || !reg.pushManager) return;
+    try {
+      reg.pushManager.getSubscription().then(function (sub) {
+        if (sub && getPref()) syncSubscriptionToDb(sub);
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ── 8. 동작 ──────────────────────────────────────────────────────────── */
+  async function onSwitchClick() {
+    if (isEffectivelyOn()) {
+      await disablePush();
+    } else {
+      await enablePush();
+    }
+  }
+
+  async function enablePush() {
+    var t = tb();
+    if (isIOSDevice() && !isStandaloneMode()) {
+      // iOS Safari 탭: 권한 요청을 시도하지 않고 3단계 홈 화면 추가 안내를 띄운다.
+      openSheet(true);
+      showToast(t.toastIosInstall);
+      return;
+    }
+    if (!isPushSupported()) {
+      setPref(false);
+      renderPushUI();
+      showToast(t.toastUnsupported);
+      return;
+    }
+    var perm = getPermission();
+    if (perm === "default") {
+      try {
+        perm = await Notification.requestPermission();
+      } catch (e) {
+        perm = getPermission();
+      }
+    }
+    if (perm !== "granted") {
+      setPref(false);
+      renderPushUI();
+      showToast(perm === "denied" ? t.toastDenied : t.toastPermissionDismissed);
+      return;
+    }
+
+    var reg = await ensureSW();
+    if (hasVapid() && reg && reg.pushManager) {
+      var sub = null;
+      try {
+        sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(CFG.VAPID_PUBLIC_KEY)
+          });
+        }
+      } catch (e) {
+        sub = null;
+      }
+      if (!sub) {
+        setPref(false);
+        renderPushUI();
+        showToast(t.toastSubscribeFail);
+        return;
+      }
+      await syncSubscriptionToDb(sub);
+      setPref(true);
+      renderPushUI();
+      showToast(t.toastOnReady);
+      return;
+    }
+
+    // VAPID 공개키가 아직 구성되지 않은 상태 — 설정만 저장하고 정직하게 안내한다.
+    setPref(true);
+    renderPushUI();
+    showToast(t.toastOnPending);
+  }
+
+  async function disablePush() {
+    var t = tb();
+    setPref(false);
+    try {
+      var reg = await ensureSW();
+      if (reg && reg.pushManager) {
+        var sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          var endpoint = sub.endpoint;
+          try { await sub.unsubscribe(); } catch (e) {}
+          await removeSubscriptionFromDb(endpoint);
+        }
+      }
+    } catch (e) {}
+    renderPushUI();
+    showToast(t.toastOff);
+  }
+
+  async function previewPush() {
+    var t = tb();
+    if (isIOSDevice() && !isStandaloneMode()) {
+      openSheet(true);
+      return;
+    }
+    if (!isPushSupported()) {
+      showToast(t.toastUnsupported);
+      return;
+    }
+    var perm = getPermission();
+    if (perm === "default") {
+      try { perm = await Notification.requestPermission(); } catch (e) { perm = getPermission(); }
+    }
+    if (perm !== "granted") {
+      showToast(perm === "denied" ? t.toastDenied : t.toastPermissionDismissed);
+      renderPushUI();
+      return;
+    }
+    var reg = await ensureSW();
+    var icon;
+    try { icon = new URL(CFG.ICON_URL, location.href).href; } catch (e) { icon = CFG.ICON_URL; }
+    var opts = {
+      body: t.testBody,
+      icon: icon,
+      badge: icon,
+      tag: CFG.TEST_TAG,
+      renotify: true,
+      data: { url: CFG.PUSH_URL }
+    };
+    var shown = false;
+    if (reg && typeof reg.showNotification === "function") {
+      try {
+        await reg.showNotification(t.testTitle, opts);
+        shown = true;
+      } catch (e) {}
+    }
+    if (!shown) {
+      try {
+        // 데스크톱 브라우저 폴백 (모바일은 Service Worker 알림만 허용)
+        var n = new Notification(t.testTitle, opts);
+        try { n.onclick = function () { try { window.focus(); } catch (e) {} }; } catch (e2) {}
+        shown = true;
+      } catch (e3) {}
+    }
+    showToast(shown ? t.toastTestSent : t.toastTestFail);
+  }
+
+  async function doInstall() {
+    var t = tb();
+    if (!installPrompt) {
+      openSheet(false);
+      showToast(t.toastInstallUnavailable);
+      return;
+    }
+    var p = installPrompt;
+    installPrompt = null;
+    try {
+      p.prompt();
+      if (p.userChoice && typeof p.userChoice.then === "function") await p.userChoice;
+    } catch (e) {}
+    renderPushUI();
+  }
+
+  function openSheet(focusIos) {
+    sheetFocusIos = !!focusIos;
+    var sheet = document.getElementById("dailyPushSheet");
+    if (!sheet) return;
+    renderPushUI();
+    sheet.classList.add("open");
+    try {
+      var closeBtn = document.getElementById("bbsPushCloseBtn");
+      if (closeBtn && closeBtn.focus) closeBtn.focus({ preventScroll: true });
+    } catch (e) {}
+  }
+  function closeSheet() {
+    var sheet = document.getElementById("dailyPushSheet");
+    if (sheet) sheet.classList.remove("open");
+  }
+
+  /* ── 9. 초기화 ────────────────────────────────────────────────────────── */
+  function openTodayIfFromPush() {
+    try {
+      var q = "";
+      try { q = new URLSearchParams(location.search); } catch (e) {}
+      var from = q ? q.get("from") : "";
+      if (from !== "daily-push") return;
+      var todayCard = document.querySelector('.menu-card[data-go="today"]');
+      var active = document.querySelector(".panel.active");
+      if (todayCard && (!active || active.id === "panel-home")) {
+        setTimeout(function () { try { todayCard.click(); } catch (e) {} }, 60);
+      }
+    } catch (e) {}
+  }
+
+  function init() {
+    injectStyles();
+    buildCard();
+    buildSheet();
+    watchAccountMenu();
+
+    // 계정 메뉴(#bbsAccountMenu) 안의 클릭은 auth-client-patch.js 가 document 캡처 단계에서
+    // 전파를 막으므로, 그보다 먼저 도는 window 캡처 단계에서 우리 버튼만 처리한다.
+    try {
+      window.addEventListener("click", function (e) {
+        var target = e.target;
+        if (!target || !target.closest) return;
+        if (target.closest("#bbsPushAcctSwitch")) {
+          e.preventDefault();
+          e.stopPropagation();
+          onSwitchClick();
+        } else if (target.closest("#bbsPushAcctInstall")) {
+          e.preventDefault();
+          e.stopPropagation();
+          doInstall();
+        }
+      }, true);
+    } catch (e) {}
+
+    // Service Worker 등록은 조용히(권한 요청 금지) 미리 해 둔다.
+    ensureSW();
+
+    // 언어 변경 추적
+    try {
+      if (typeof MutationObserver === "function") {
+        new MutationObserver(function () { renderPushUI(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      }
+    } catch (e) {}
+
+    // 로그인 상태 변경 시: 로그인했으면 현재 구독을 계정에 저장, 로그아웃하면 계정 메뉴 행 제거됨
+    try {
+      document.addEventListener("bbsaju:authchange", function () {
+        resyncCurrentSubscription();
+        setTimeout(function () { buildAccountRow(); renderPushUI(); }, 80);
+      });
+    } catch (e) {}
+
+    // 다른 탭에서 설정이 바뀌면 동기화
+    try {
+      window.addEventListener("storage", function (e) {
+        if (e && e.key === LS_PREF) renderPushUI();
+      });
+    } catch (e) {}
+
+    // 푸시 클릭으로 이미 열린 창에 메시지가 오면 오늘의 운세로 이동
+    try {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.addEventListener("message", function (ev) {
+          var d = ev && ev.data;
+          if (d && d.type === "bbsaju-push-click") openTodayIfFromPush();
+        });
+      }
+    } catch (e) {}
+    try {
+      window.addEventListener("popstate", function () { setTimeout(function () { openTodayIfFromPush(); }, 30); });
+    } catch (e) {}
+
+    renderPushUI();
+    openTodayIfFromPush();
+
+    // Public debug/tests handle (does not expose secrets)
+    try {
+      window.BBSajuPush = {
+        version: "1.0.0",
+        hasVapidKey: hasVapid,
+        state: viewState,
+        openSheet: openSheet,
+        closeSheet: closeSheet,
+        preview: previewPush,
+        render: renderPushUI,
+        _cfg: CFG
+      };
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

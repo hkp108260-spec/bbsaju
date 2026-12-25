@@ -1,0 +1,165 @@
+/* ============================================================================
+ * 별별사주 (bbsaju.com) — Service Worker
+ * ----------------------------------------------------------------------------
+ *  • HTML(/) 및 모든 페이지 이동은 반드시 Network-First로 처리한다.
+ *    (캐시 때문에 사용자가 수정본을 못 보는 일을 막기 위해서다.)
+ *  • 웹 푸시(push) 수신 시 알림 표시 → 클릭하면 /?from=daily-push 로 이동.
+ *  • 아이콘·매니페스트만 가볍게 캐시해 오프라인에서도 기본 화면이 뜬다.
+ *  • 비밀값은 이 파일에 없다. (VAPID는 Supabase Edge Function Secrets에만 둔다.)
+ * ========================================================================== */
+"use strict";
+
+const SW_VERSION = "bbsaju-sw-v1";
+const STATIC_CACHE = SW_VERSION + "-static";
+
+function scopeUrl(path) {
+  try { return new URL(path, self.registration.scope).href; } catch (e) { return path; }
+}
+
+const PRECACHE = [
+  "manifest.webmanifest",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/apple-touch-icon.png",
+  "favicon.png"
+];
+
+const DEFAULT_PUSH = {
+  title: "오늘의 운세가 도착했어요 ☀️",
+  body: "별별사주에서 오늘의 운세를 확인해 보세요",
+  url: "/?from=daily-push",
+  tag: "bbsaju-daily-fortune"
+};
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(STATIC_CACHE)
+      .then((cache) => Promise.all(
+        PRECACHE.map((p) => cache.add(new Request(scopeUrl(p), { cache: "reload" })).catch(() => {}))
+      ))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== STATIC_CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+      .catch(() => {})
+  );
+});
+
+function isHtmlRequest(req, url) {
+  if (req.mode === "navigate") return true;
+  const accept = req.headers.get("accept") || "";
+  if (accept.indexOf("text/html") !== -1) return true;
+  if (url.pathname === "/" || url.pathname.endsWith("/")) return true;
+  return /\.html?$/i.test(url.pathname);
+}
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  let url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return; // CDN · Supabase 등 외부 요청은 그대로 통과
+
+  if (isHtmlRequest(req, url)) {
+    // Network-First — 항상 최신 HTML을 먼저 받아 온다.
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            const key = new Request(url.origin + url.pathname, { method: "GET" });
+            caches.open(STATIC_CACHE).then((cache) => cache.put(key, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true })
+            .then((hit) => hit || caches.match(scopeUrl("index.html")) || new Response(
+              "<!doctype html><meta charset='utf-8'><title>별별사주</title><p style='font-family:sans-serif;padding:24px'>인터넷 연결을 확인해 주세요. 연결되면 별별사주가 바로 열려요.</p>",
+              { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
+            ))
+        )
+    );
+    return;
+  }
+
+  // 같은 도메인 정적 자산: Network-First + 캐시 폴백 (수정본이 항상 우선)
+  event.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(STATIC_CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((hit) => hit || caches.match(req, { ignoreSearch: true })))
+  );
+});
+
+/* ───────────────────────────── 웹 푸시 ───────────────────────────── */
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    if (event.data) {
+      try { data = event.data.json() || {}; } catch (e) { data = { body: event.data.text() }; }
+    }
+  } catch (e) { data = {}; }
+
+  const title = (data && typeof data.title === "string" && data.title) || DEFAULT_PUSH.title;
+  const body = (data && typeof data.body === "string" && data.body) || DEFAULT_PUSH.body;
+  const url = (data && typeof data.url === "string" && data.url) || DEFAULT_PUSH.url;
+  const tag = (data && typeof data.tag === "string" && data.tag) || DEFAULT_PUSH.tag;
+  const icon = scopeUrl("icons/icon-192.png");
+
+  const options = {
+    body: body,
+    icon: icon,
+    badge: icon,
+    tag: tag,
+    renotify: true,
+    data: { url: url },
+    vibrate: [80, 40, 80]
+  };
+  if (data && Array.isArray(data.actions) && data.actions.length) options.actions = data.actions;
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const rawUrl = (event.notification.data && event.notification.data.url) || DEFAULT_PUSH.url;
+  let target;
+  try { target = new URL(rawUrl, self.location.origin).href; } catch (e) { target = scopeUrl(DEFAULT_PUSH.url); }
+
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        let sameOrigin = false;
+        try { sameOrigin = new URL(client.url).origin === self.location.origin; } catch (e) {}
+        if (sameOrigin) {
+          try { client.postMessage({ type: "bbsaju-push-click", url: rawUrl }); } catch (e) {}
+          return Promise.resolve(client.focus())
+            .then(() => { try { return client.navigate(target).catch(() => client); } catch (e) { return client; } })
+            .catch(() => client);
+        }
+      }
+      return self.clients.openWindow ? self.clients.openWindow(target) : null;
+    })
+  );
+});
+
+self.addEventListener("message", (event) => {
+  const msg = event.data || {};
+  if (msg && msg.type === "bbsaju-skip-waiting") {
+    try { self.skipWaiting(); } catch (e) {}
+  }
+});
