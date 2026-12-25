@@ -7,10 +7,11 @@
  *  • 아이콘·매니페스트만 가볍게 캐시해 오프라인에서도 기본 화면이 뜬다.
  *  • 비밀값은 이 파일에 없다. (VAPID는 Supabase Edge Function Secrets에만 둔다.)
  *  • v3: 실제 웹 푸시 서버 연결(VAPID 공개키 반영) 배포에 맞춰 정적 캐시 이름 갱신.
+ *  • v4: 큰 글씨 모드(large-text, 홈 2×3 타일) 배포에 맞춰 정적 캐시 이름 갱신.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v3";
+const SW_VERSION = "bbsaju-sw-v4";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {

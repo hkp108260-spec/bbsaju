@@ -13,6 +13,10 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v2.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v2.png" />
 <link rel="manifest" href="manifest.webmanifest" />
+<script>
+  /* 🔠 큰 글씨 모드 — 저장된 설정(bbsaju_large_text)을 첫 페인트 전에 적용해 깜빡임 방지 */
+  try { if (localStorage.getItem("bbsaju_large_text") === "1") document.documentElement.classList.add("large-text"); } catch (e) {}
+</script>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="별별사주" />
@@ -2995,6 +2999,361 @@ input.date-text[aria-invalid="true"] {
 .share-card-act.share { border-color: rgba(194, 37, 92, 0.28); color: #8A2448; background: #FFF6F8; }
 .share-card-act.close { width: 100%; background: transparent; color: #6E5C53; border-color: rgba(145, 110, 82, 0.18); }
 
+/* === 🔠 큰 글씨 모드 (large-text) — 홈 2×3 타일 + 전체 가독성 확대 (2026-12-25) === */
+/* 홈 그리드 바로 위 컴팩트 바 — 한 번 누르면 켜지고 다시 누르면 기본 글씨 */
+.text-size-bar { display: flex; margin: 0 0 10px; }
+.large-text-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 12px 8px 10px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(214, 150, 60, 0.34);
+  background: linear-gradient(135deg, #FFFDF4 0%, #FFF1DC 100%);
+  color: #4A2B14;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(120, 88, 60, 0.08);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.large-text-toggle:active { transform: scale(0.985); }
+.large-text-toggle:focus-visible { outline: 2.5px solid rgba(224, 120, 150, 0.85); outline-offset: 2px; }
+.lt-ico {
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: #FFE9A8;
+  border: 1px solid rgba(214, 166, 60, 0.42);
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  color: #7A4A12;
+}
+.lt-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.lt-label { font-family: Jua, Pretendard, sans-serif; font-size: 16.5px; line-height: 1.2; color: #4A2B14; letter-spacing: -0.01em; }
+.lt-sub { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: #8A6A4E; word-break: keep-all; overflow-wrap: anywhere; }
+.lt-state { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: #9A8172; white-space: nowrap; }
+.lt-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px; height: 28px;
+  border-radius: 999px;
+  background: #E6D8CC;
+  box-shadow: inset 0 1px 2px rgba(90, 60, 40, 0.14);
+  transition: background 0.15s ease;
+}
+.lt-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(90, 60, 40, 0.26);
+  transition: transform 0.15s ease;
+}
+.large-text-toggle.is-on {
+  border-color: rgba(224, 142, 59, 0.78);
+  background: linear-gradient(135deg, #FFE79C 0%, #FFD3E1 100%);
+  box-shadow: 0 6px 16px rgba(214, 130, 120, 0.24);
+}
+.large-text-toggle.is-on .lt-ico { background: #FFFFFF; border-color: rgba(224, 142, 59, 0.55); }
+.large-text-toggle.is-on .lt-label { color: #5A2A12; }
+.large-text-toggle.is-on .lt-sub { color: #7A4A36; }
+.large-text-toggle.is-on .lt-state { color: #B0451A; }
+.large-text-toggle.is-on .lt-switch { background: linear-gradient(135deg, #E89A3C 0%, #E06A9A 100%); }
+.large-text-toggle.is-on .lt-knob { transform: translateX(18px); }
+@media (max-width: 380px) {
+  .large-text-toggle { gap: 8px; padding: 8px 10px 8px 8px; min-height: 52px; }
+  .lt-ico { width: 36px; height: 36px; font-size: 17px; }
+  .lt-label { font-size: 15.5px; }
+  .lt-sub { font-size: 11px; }
+  .lt-state { font-size: 11.5px; }
+  .lt-switch { width: 42px; height: 26px; }
+  .lt-knob { width: 20px; height: 20px; }
+  .large-text-toggle.is-on .lt-knob { transform: translateX(16px); }
+}
+
+/* ── 큰 글씨 ON (html.large-text) ─────────────────────────────── */
+html.large-text body { font-size: 19px; line-height: 1.62; }
+
+/* 헤더 — 360px에서도 겹침·넘침 없이 */
+html.large-text .moon-mark { width: 32px; height: 32px; flex-basis: 32px; }
+html.large-text .brand h1 { font-size: clamp(19px, 5.3vw, 23px) !important; }
+html.large-text .app-tab { font-size: 12.5px; min-height: 34px; }
+html.large-text .hero .lang-trigger { font-size: 13px; min-height: 36px; padding: 0 8px; }
+html.large-text .hero .top-login-btn { font-size: 13px; min-height: 36px; padding: 0 10px; }
+html.large-text .hero .lang-menu { top: 42px; }
+
+/* 내 사주 바 · 서브탭 · 서브 상단바 */
+html.large-text .my-saju-btn, html.large-text .my-saju-info { font-size: 15px; min-height: 42px; }
+html.large-text .my-saju-edit { font-size: 14px; min-height: 42px; padding: 0 12px; }
+html.large-text .my-saju-ico { font-size: 15px; }
+html.large-text .subtab-btn { font-size: 15px; min-height: 46px; padding: 7px 8px; }
+html.large-text .sub-nav { gap: 6px; }
+html.large-text .back-btn { font-size: 16px; min-height: 46px; padding: 0 14px; white-space: nowrap; flex: 0 0 auto; }
+html.large-text .sub-title-badge { font-size: 19px; flex: 1 1 auto; min-width: 0; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
+
+/* 홈 타일 — 3×2 → 2×3 자동 전환 + 아이콘·제목·배지 확대 */
+html.large-text .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 2px; }
+html.large-text .menu-card { min-height: 128px; padding: 14px 8px 12px; border-radius: 22px; gap: 8px; }
+html.large-text .menu-card .mc-ico { width: 56px; height: 56px; font-size: 29px; }
+html.large-text .menu-card .mc-title { font-size: 18.5px; line-height: 1.2; }
+html.large-text .menu-card .price-pill { font-size: 12.5px; padding: 3px 9px; }
+html.large-text .menu-card .new-ribbon { font-size: 10.5px; padding: 3px 6px; top: 6px; right: 6px; }
+
+/* 홈 배너·카드 */
+html.large-text .spicy-banner { padding: 13px 14px; }
+html.large-text .spicy-banner .sb-title { font-size: 19px; }
+html.large-text .spicy-banner .sb-sub { font-size: 14px; line-height: 1.4; }
+html.large-text .spicy-banner .sb-tag { font-size: 12px; padding: 4px 9px; }
+html.large-text .spicy-banner .sb-arrow { font-size: 23px; }
+html.large-text .ref-card { padding: 15px; }
+html.large-text .ref-ico { width: 48px; height: 48px; flex-basis: 48px; font-size: 26px; }
+html.large-text .ref-title { font-size: 20px; }
+html.large-text .ref-pill { font-size: 12.5px; padding: 3px 9px; }
+html.large-text .ref-sub { font-size: 14.5px; line-height: 1.4; }
+html.large-text .ref-arrow { font-size: 24px; }
+html.large-text .ref-welcome { font-size: 16px; }
+html.large-text .vault-card { padding: 13px 14px; }
+html.large-text .vault-card-ico { width: 44px; height: 44px; flex-basis: 44px; font-size: 23px; }
+html.large-text .vault-card-title { font-size: 19.5px; }
+html.large-text .vault-card-pill { font-size: 12.5px; }
+html.large-text .vault-card-sub { font-size: 14.5px; }
+html.large-text .vault-card-arrow { font-size: 23px; }
+html.large-text .quick-links { gap: 8px; }
+html.large-text .quick-btn { font-size: 16.5px; min-height: 58px; padding: 10px 12px; }
+
+/* 홈 아침 운세 알림 카드 */
+html.large-text .bbs-push-card { padding: 16px 15px 15px; }
+html.large-text .bbs-push-ico { width: 48px; height: 48px; flex-basis: 48px; font-size: 25px; }
+html.large-text .bbs-push-title { font-size: 19.5px; }
+html.large-text .bbs-push-pill { font-size: 12.5px; }
+html.large-text .bbs-push-sub { font-size: 14.5px; }
+html.large-text .bbs-push-time-label { font-size: 14.5px; }
+html.large-text .bbs-push-hour { font-size: 15px; }
+html.large-text .bbs-push-mini-btn { font-size: 14.5px; min-height: 42px; }
+html.large-text .bbs-push-note { font-size: 14px; }
+
+/* 리딩 카드 본문 */
+html.large-text .card { padding: 20px 17px; }
+html.large-text .card-title { font-size: 22px; line-height: 1.3; }
+html.large-text .card-title .meta { font-size: 14px; }
+html.large-text .reading-head { font-size: 23px !important; line-height: 1.32; }
+html.large-text .reading-body { font-size: 17.5px !important; line-height: 1.72; }
+html.large-text .tip-list li { font-size: 17px; line-height: 1.65; padding: 12px 13px; }
+html.large-text .preview-note { font-size: 15px; line-height: 1.45; }
+html.large-text .score-num { font-size: 38px; }
+html.large-text .score-unit { font-size: 14.5px; }
+html.large-text .lucky-cell .k { font-size: 14px; }
+html.large-text .lucky-cell .v { font-size: 17.5px; }
+html.large-text .p-label, html.large-text .p-god { font-size: 14px; }
+html.large-text .p-glyph { font-size: 33px; }
+html.large-text .p-ko { font-size: 15px; }
+html.large-text .el-row { font-size: 16.5px; }
+html.large-text .cat-head { font-size: 18px; }
+html.large-text .cat-name { font-size: 17px; }
+html.large-text .cat-score { font-size: 18px; }
+html.large-text .cat-text { font-size: 17px; line-height: 1.65; }
+html.large-text .cat-desc { font-size: 16.5px; line-height: 1.6; }
+html.large-text .q-body { font-size: 17px; line-height: 1.6; }
+html.large-text .z-text { font-size: 17px; line-height: 1.65; }
+html.large-text .z-badge, html.large-text .z-score { font-size: 19px; }
+html.large-text .stars { font-size: 17px; }
+html.large-text .synergy-title { font-size: 14.5px; }
+html.large-text .synergy-body { font-size: 16.5px; line-height: 1.65; }
+html.large-text .pet-label { font-size: 15px; }
+html.large-text .tst-note { font-size: 15px; line-height: 1.55; }
+html.large-text .disclaimer { font-size: 14px; line-height: 1.55; }
+html.large-text .btn-primary { font-size: 18px; min-height: 50px; }
+html.large-text .btn-ghost { font-size: 16.5px; }
+html.large-text .share-btn { font-size: 16px; }
+html.large-text .share-card-act { font-size: 17px; }
+html.large-text .share-card-privacy { font-size: 14.5px; }
+html.large-text .share-fallback-text { font-size: 16px; }
+
+/* 입력창 · 모달 · 약관 */
+html.large-text .field label { font-size: 15.5px; }
+html.large-text input, html.large-text select { font-size: 18px; }
+html.large-text .seg-btn { font-size: 16.5px; }
+html.large-text .sheet-head h2 { font-size: 22px; }
+html.large-text .sheet input, html.large-text .sheet select { font-size: 18px; }
+html.large-text .legal-head h2 { font-size: 22px; }
+html.large-text .legal-body { font-size: 16px; line-height: 1.72; }
+html.large-text .legal-body h3 { font-size: 17px; }
+html.large-text .legal-updated { font-size: 14px; }
+html.large-text .login-body p { font-size: 16px; line-height: 1.6; }
+html.large-text .login-body h3 { font-size: 23px; }
+html.large-text .login-speech { font-size: 15.5px; }
+html.large-text .login-open-btn { font-size: 15.5px; }
+html.large-text .sns-btn { font-size: 18px; }
+html.large-text .toast { font-size: 15.5px; }
+html.large-text .footer-links { font-size: 14px; }
+html.large-text .footer-link { font-size: 14px; }
+html.large-text .footer-copy { font-size: 13px; }
+
+/* 🌶️ 빨간맛 케미 */
+html.large-text .spicy-notice-badge { font-size: 13px; }
+html.large-text .spicy-notice-title { font-size: 22px; }
+html.large-text .spicy-notice-body { font-size: 16px; line-height: 1.65; }
+html.large-text .spicy-notice-btn { font-size: 17px; }
+html.large-text .spicy-sit-title { font-size: 14.5px; }
+html.large-text .spicy-sit-tab { font-size: 13px; min-height: 58px; padding: 6px 3px; }
+html.large-text .spicy-sit-tab .sst-ico { font-size: 17px; }
+html.large-text .spicy-meter .sp-ico { font-size: 14px; }
+html.large-text .spicy-meter .sp-k { font-size: 12px; }
+html.large-text .spicy-meter .sp-v { font-size: 15px; }
+html.large-text .spicy-score .sc-kick { font-size: 18px; }
+html.large-text .spicy-score .sc-sit { font-size: 12.5px; }
+html.large-text .spicy-score .sc-k { font-size: 14px; }
+html.large-text .spicy-score .sc-v { font-size: 16px; }
+html.large-text .spicy-score .sc-legend { font-size: 12.5px; }
+html.large-text .spicy-score .sc-verdict-text { font-size: 17px; }
+html.large-text .spicy-flag-list li { font-size: 16px; line-height: 1.6; }
+html.large-text .spicy-script-label { font-size: 13.5px; }
+html.large-text .spicy-script-text { font-size: 17px; }
+html.large-text .spicy-advice-line { font-size: 16px; line-height: 1.65; }
+
+/* 💎 심층 분석(업셀) 시트 */
+html.large-text .up-topbar-title { font-size: 18.5px; }
+html.large-text .up-topbar-price { font-size: 15px; }
+html.large-text .up-back-btn { font-size: 16px; }
+html.large-text .up-sheet-title { font-size: 25px; }
+html.large-text .up-sheet-topic { font-size: 15px; }
+html.large-text .up-sheet-badge { font-size: 12.5px; }
+html.large-text .up-sheet-value { font-size: 14px; }
+html.large-text .up-sheet-price-row .up-price { font-size: 17px; }
+html.large-text .up-sec-title { font-size: 19.5px; line-height: 1.3; }
+html.large-text .up-sec-title .up-ico { font-size: 18px; }
+html.large-text .up-list li { font-size: 15.5px; line-height: 1.65; }
+html.large-text .up-check li { font-size: 16px; line-height: 1.62; }
+html.large-text .up-week-label { font-size: 14px; }
+html.large-text .up-week-text { font-size: 16px; line-height: 1.6; }
+html.large-text .up-week-sub { font-size: 14.5px; }
+html.large-text .up-ai-body { font-size: 16px; line-height: 1.72; }
+html.large-text .up-ai-advice li { font-size: 16px; line-height: 1.65; }
+html.large-text .up-ai-advice-title { font-size: 15px; }
+html.large-text .up-ai-chip { font-size: 14.5px; }
+html.large-text .up-ai-closing { font-size: 16px; line-height: 1.65; }
+html.large-text .up-more-link { font-size: 15.5px; }
+html.large-text .up-btn { font-size: 16.5px; }
+html.large-text .up-foot-btn { font-size: 16.5px; }
+html.large-text .up-cross-btn { font-size: 16.5px; }
+html.large-text .up-price { font-size: 15.5px; }
+html.large-text .up-name { font-size: 19.5px; }
+html.large-text .up-note { font-size: 14px; line-height: 1.5; }
+html.large-text .up-cross-title { font-size: 19px; }
+html.large-text .up-cross-sub { font-size: 14.5px; }
+html.large-text .up-prin-k { font-size: 13px; }
+html.large-text .up-prin-v { font-size: 16px; }
+html.large-text .up-synth-k { font-size: 13.5px; }
+html.large-text .up-synth-v { font-size: 16px; }
+html.large-text .up-why-text { font-size: 16px; line-height: 1.62; }
+html.large-text .up-pdesc { font-size: 15.5px; line-height: 1.6; }
+html.large-text .up-chk-t { font-size: 16px; }
+html.large-text .up-chk-w { font-size: 14.5px; }
+html.large-text .up-cal-m { font-size: 18px; }
+html.large-text .up-cal-l { font-size: 15.5px; }
+html.large-text .up-cal-v { font-size: 14.5px; }
+html.large-text .up-kit-cell .k { font-size: 13.5px; }
+html.large-text .up-kit-cell .v { font-size: 17px; }
+html.large-text .up-chip-k { font-size: 12px; }
+html.large-text .up-chip-v { font-size: 14px; }
+html.large-text .up-mo-v { font-size: 15.5px; }
+html.large-text .up-mo-m { font-size: 18px; }
+html.large-text .up-mo-k { font-size: 12.5px; }
+html.large-text .up-mo-tag { font-size: 14.5px; }
+html.large-text .up-mo-badge { font-size: 13px; }
+html.large-text .up-mo-band { font-size: 12px; }
+html.large-text .up-mo-chev { font-size: 13px; }
+html.large-text .up-mem-topic { font-size: 23px; }
+html.large-text .up-mem-head { font-size: 15px; }
+html.large-text .up-mem-lines li { font-size: 15.5px; line-height: 1.6; }
+html.large-text .up-mem-foot { font-size: 13px; }
+html.large-text .up-mem-brand { font-size: 13px; }
+html.large-text .up-rank, html.large-text .up-best { font-size: 13px; }
+html.large-text .up-bar-val { font-size: 11px; }
+html.large-text .up-bar-m { font-size: 11.5px; }
+html.large-text .up-q-label { font-size: 12.5px; }
+html.large-text .up-chart-note { font-size: 15px; line-height: 1.55; }
+html.large-text .up-extra-line { font-size: 15px; line-height: 1.55; }
+html.large-text .up-plel-k { font-size: 12.5px; }
+html.large-text .up-plel-v { font-size: 15px; }
+html.large-text .up-ptitle { font-size: 16.5px; }
+html.large-text .up-ppct { font-size: 15px; }
+html.large-text .up-pmonth { font-size: 18px; }
+html.large-text .up-subhead { font-size: 14.5px; }
+html.large-text .up-corner-title { font-size: 21.5px; }
+html.large-text .up-corner-sub { font-size: 14.5px; }
+html.large-text .up-preview-badge, html.large-text .up-owner-badge { font-size: 13px; }
+html.large-text .up-why-tag { font-size: 13px; }
+html.large-text .up-kit-why-k { font-size: 13.5px; }
+html.large-text .up-kit-why-v { font-size: 15px; }
+
+/* 📚 내 보관함 · 🎁 별 나눠주기 */
+html.large-text .vault-head h2 { font-size: 23px; }
+html.large-text .vault-head-sub { font-size: 14.5px; }
+html.large-text .vault-topbar-title { font-size: 18.5px; }
+html.large-text .vault-topbar-tier { font-size: 14px; }
+html.large-text .vault-item-title { font-size: 19.5px; }
+html.large-text .vault-item-ico { font-size: 24px; }
+html.large-text .vault-item-tier { font-size: 12.5px; }
+html.large-text .vault-item-date { font-size: 14px; }
+html.large-text .vault-item-summary { font-size: 16px; line-height: 1.55; }
+html.large-text .vault-open-btn { font-size: 16px; }
+html.large-text .vault-share-btn { font-size: 15.5px; }
+html.large-text .vault-del-btn { font-size: 14.5px; }
+html.large-text .vault-empty-ico { font-size: 46px; }
+html.large-text .vault-empty-title { font-size: 20px; }
+html.large-text .vault-empty-desc { font-size: 16px; line-height: 1.6; }
+html.large-text .vault-note { font-size: 14px; }
+html.large-text .vault-back-btn { font-size: 16px; }
+html.large-text .vault-reader-meta { font-size: 14.5px; }
+html.large-text .vault-save-btn { font-size: 16px; min-height: 46px; }
+html.large-text .ticket-code-label { font-size: 14px; }
+html.large-text .ticket-code-val { font-size: 26px; }
+html.large-text .ticket-code-mini-val { font-size: 16px; }
+html.large-text .ticket-link-text { font-size: 15.5px; }
+html.large-text .ticket-copy-btn { font-size: 15.5px; }
+html.large-text .ticket-share-btn { font-size: 20px; }
+html.large-text .ticket-share-label { font-size: 12.5px; }
+html.large-text .ticket-stat-num { font-size: 25px; }
+html.large-text .ticket-stat-label { font-size: 13px; }
+html.large-text .ticket-note { font-size: 14px; line-height: 1.55; }
+html.large-text .ticket-pack-note { font-size: 14px; }
+html.large-text .ticket-section-label { font-size: 15px; }
+html.large-text .ticket-input { font-size: 17px; }
+html.large-text .ticket-redeem-btn { font-size: 16px; }
+html.large-text .ticket-perk-line { font-size: 17.5px; line-height: 1.55; }
+html.large-text .ticket-perk-code { font-size: 13px; }
+html.large-text .ticket-more-panel summary { font-size: 14.5px; }
+html.large-text .ticket-close-btn { font-size: 18px; }
+
+/* 계정 메뉴 · 알림·설치 시트 (auth/push patch 주입 CSS) */
+html.large-text .bbs-account-meta strong { font-size: 17px; }
+html.large-text .bbs-account-meta span { font-size: 14px; }
+html.large-text .bbs-account-tickets { font-size: 15px; }
+html.large-text .bbs-signout-btn { font-size: 15.5px; }
+html.large-text .bbs-email-input { font-size: 16px; }
+html.large-text .bbs-email-submit { font-size: 16px; }
+html.large-text .bbs-push-acct-label { font-size: 15px; }
+html.large-text .bbs-push-acct-install { font-size: 15px; }
+html.large-text .bbs-install-btn { font-size: 16px; }
+html.large-text .bbs-install-now-btn { font-size: 19px; }
+html.large-text .bbs-install-chrome-btn { font-size: 18px; }
+html.large-text .bbs-install-desc, html.large-text .bbs-install-hint { font-size: 15.5px; line-height: 1.55; }
+html.large-text #dailyPushSheet .bbs-push-sheet-head h2, html.large-text #bbsInstallSheet .bbs-push-sheet-head h2 { font-size: 22px; }
+html.large-text #dailyPushSheet .bbs-push-sheet-desc, html.large-text #bbsInstallSheet .bbs-push-sheet-desc { font-size: 16px; line-height: 1.6; }
+html.large-text .bbs-push-state-title { font-size: 16.5px; }
+html.large-text .bbs-push-state-time { font-size: 14px; }
+html.large-text .bbs-push-section-title { font-size: 18px; }
+html.large-text .bbs-push-steps li { font-size: 16px; line-height: 1.55; }
+html.large-text .bbs-push-denied-box { font-size: 15.5px; }
+html.large-text .bbs-push-install-note, html.large-text .bbs-push-foot { font-size: 14px; }
+html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
+
 </style>
 </head>
 <body>
@@ -3076,6 +3435,18 @@ input.date-text[aria-invalid="true"] {
 
   <!-- HOME: Pastel 3×2 Icon Menu (6 cards) — 별별타로 twin 3×2 style, merged tiles open in-panel sub-tabs -->
   <section class="panel active" id="panel-home">
+    <!-- 🔠 큰 글씨 모드 토글 (홈 그리드 바로 위 · localStorage.bbsaju_large_text) -->
+    <div class="text-size-bar" id="textSizeBar">
+      <button class="large-text-toggle" id="largeTextToggle" type="button" aria-pressed="false">
+        <span class="lt-ico" aria-hidden="true" data-i18n="largeTextShort">가+</span>
+        <span class="lt-copy">
+          <span class="lt-label" data-i18n="largeText">큰 글씨</span>
+          <span class="lt-sub" id="largeTextSub" data-i18n="largeTextSubOff">켜면 타일이 2×3으로 커져요</span>
+        </span>
+        <span class="lt-state" id="largeTextState" aria-hidden="true">꺼짐</span>
+        <span class="lt-switch" aria-hidden="true"><span class="lt-knob"></span></span>
+      </button>
+    </div>
     <div class="menu-grid">
       <button class="menu-card c-cream" data-go="today" type="button">
         <span class="mc-ico" aria-hidden="true">☀️</span>
@@ -4304,6 +4675,14 @@ input.date-text[aria-invalid="true"] {
       brand: "별별사주",
       back: "← 홈",
       loginBtn: "로그인",
+      largeText: "큰 글씨",
+      largeTextShort: "가+",
+      largeTextSubOff: "켜면 타일이 2×3으로 커져요",
+      largeTextSubOn: "지금 큰 글씨 · 다시 누르면 기본",
+      largeTextStateOff: "꺼짐",
+      largeTextStateOn: "켜짐",
+      largeTextToastOn: "🔠 큰 글씨 모드를 켰어요",
+      largeTextToastOff: "기본 글씨로 돌아왔어요",
       editInfo: "정보 수정",
       cards: [
         ["오늘의 운세", "무료", "오늘 나에게 오는 기운"],
@@ -4673,6 +5052,14 @@ input.date-text[aria-invalid="true"] {
       brand: "StarSaju",
       back: "← Home",
       loginBtn: "Log in",
+      largeText: "Large text",
+      largeTextShort: "A+",
+      largeTextSubOff: "Tiles switch to 2×3 when on",
+      largeTextSubOn: "Large text on · Tap again for default",
+      largeTextStateOff: "OFF",
+      largeTextStateOn: "ON",
+      largeTextToastOn: "🔠 Large text mode on",
+      largeTextToastOff: "Back to default text",
       editInfo: "Edit info",
       cards: [
         ["Today's Fortune", "Free", "Your daily energy & luck"],
@@ -5042,6 +5429,14 @@ input.date-text[aria-invalid="true"] {
       brand: "星々四柱",
       back: "← ホーム",
       loginBtn: "ログイン",
+      largeText: "大文字",
+      largeTextShort: "あ+",
+      largeTextSubOff: "オンでタイルが2×3に広がります",
+      largeTextSubOn: "大文字表示中・もう一度で標準",
+      largeTextStateOff: "オフ",
+      largeTextStateOn: "オン",
+      largeTextToastOn: "🔠 大文字モードをオンにしました",
+      largeTextToastOff: "標準の文字サイズに戻りました",
       editInfo: "情報を編集",
       cards: [
         ["今日の運勢", "無料", "今日のあなたの運気"],
@@ -5411,6 +5806,14 @@ input.date-text[aria-invalid="true"] {
       brand: "星辰八字",
       back: "← 首頁",
       loginBtn: "登入",
+      largeText: "大字",
+      largeTextShort: "字+",
+      largeTextSubOff: "開啟後磚塊變為 2×3 大字",
+      largeTextSubOn: "大字顯示中・再點回標準",
+      largeTextStateOff: "關閉",
+      largeTextStateOn: "開啟",
+      largeTextToastOn: "🔠 已開啟大字模式",
+      largeTextToastOff: "已恢復標準字體",
       editInfo: "編輯資訊",
       cards: [
         ["今日運勢", "免費", "今日專屬好運指南"],
@@ -10852,6 +11255,37 @@ renderUpsellCorners();
     });
   }
 
+  /* ---- 🔠 큰 글씨 모드 (large-text · localStorage.bbsaju_large_text) ---- */
+  const LARGE_TEXT_KEY = "bbsaju_large_text";
+  function largeTextOn() { return document.documentElement.classList.contains("large-text"); }
+  function syncLargeTextUI() {
+    const btn = document.getElementById("largeTextToggle");
+    if (!btn) return;
+    const on = largeTextOn();
+    const t = T();
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.toggle("is-on", on);
+    const sub = document.getElementById("largeTextSub");
+    if (sub) sub.textContent = (on ? t.largeTextSubOn : t.largeTextSubOff) || "";
+    const st = document.getElementById("largeTextState");
+    if (st) st.textContent = (on ? t.largeTextStateOn : t.largeTextStateOff) || "";
+  }
+  function setLargeText(on) {
+    document.documentElement.classList.toggle("large-text", !!on);
+    try { localStorage.setItem(LARGE_TEXT_KEY, on ? "1" : "0"); } catch (e) {}
+    syncLargeTextUI();
+    const t = T();
+    showToast(on ? t.largeTextToastOn : t.largeTextToastOff);
+  }
+  (function initLargeText() {
+    let on = false;
+    try { on = localStorage.getItem(LARGE_TEXT_KEY) === "1"; } catch (e) {}
+    document.documentElement.classList.toggle("large-text", on);
+    const btn = document.getElementById("largeTextToggle");
+    if (btn) btn.addEventListener("click", () => setLargeText(!largeTextOn()));
+    syncLargeTextUI();
+  })();
+
   /* ---- Language switcher ---- */
   const LANG_LABELS = { ko: "한국어", en: "English", ja: "日本語", zh: "繁體中文" };
   const langTrigger = document.getElementById("langTrigger");
@@ -10966,6 +11400,7 @@ renderUpsellCorners();
     if (upsSheetEl() && upsSheetEl().classList.contains("open")) upsOpenSheet(upsOpen.tier, upsOpen.topic, { history: false });
     try { vaultOnLangChange(); } catch (e) {}
     try { scSyncModalLang(); } catch (e) {}
+    try { syncLargeTextUI(); } catch (e) {}
   }
 
   document.querySelectorAll(".lang-option").forEach(btn => {
