@@ -8,10 +8,11 @@
  *  • 비밀값은 이 파일에 없다. (VAPID는 Supabase Edge Function Secrets에만 둔다.)
  *  • v3: 실제 웹 푸시 서버 연결(VAPID 공개키 반영) 배포에 맞춰 정적 캐시 이름 갱신.
  *  • v4: 큰 글씨 모드(large-text, 홈 2×3 타일) 배포에 맞춰 정적 캐시 이름 갱신.
+ *  • v5: 문의 메일 help.bbstudio@gmail.com 변경 배포에 맞춰 정적 캐시 이름 갱신.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v4";
+const SW_VERSION = "bbsaju-sw-v5";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {

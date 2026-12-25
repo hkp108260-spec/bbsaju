@@ -292,7 +292,7 @@
      - session.user.email(소문자)이 허용 목록에 있고, email_confirmed_at이 있거나
        OAuth(Google·카카오) 인증 세션일 때만 true.
      - access_token이 있는 실제 세션만 인정한다. */
-  var OWNER_EMAILS = ["hkp108260@gmail.com", "bbsaju.help@gmail.com"];
+  var OWNER_EMAILS = ["hkp108260@gmail.com", "bbsaju.help@gmail.com", "help.bbstudio@gmail.com"];
 
   function sessionOwnerEmail(sess) {
     var u = (sess && sess.user) || null;
