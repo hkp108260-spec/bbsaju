@@ -3,7 +3,7 @@
  * ----------------------------------------------------------------------------
  *  • PWA manifest 연결·Service Worker(sw.js) 등록
  *  • 홈 '내 보관함' 바로 아래 카드 + '오늘의 운세' 화면 하단 + 계정 메뉴 안 ON/OFF 스위치
- *  • 알림 시간 선택(07·08(기본)·09·10·12·18·20·21시 KST · localStorage + notify_hour)
+ *  • 알림 시간 선택(07·08(기본)·09·10·12·18·20·21시 KST · localStorage + send_hour)
  *  • iOS Safari(홈 화면 미추가) → 공유 버튼 → 홈 화면에 추가 3단계 안내 시트
  *  • 항상 보이는 '📲 홈 화면에 추가' 버튼 (홈 카드 · 알림 시트 · 계정 메뉴, standalone일 때만 숨김)
  *      - beforeinstallprompt 준비됨 → 즉시 원탭 설치 팝업
@@ -31,7 +31,7 @@
     // VAPID "공개" 키만 (예: BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U).
     // 비어 있으면: 알림 설정만 저장 + 테스트 알림 미리보기만 동작 (정직 안내).
     // 비밀키(VAPID_PRIVATE_KEY)는 Supabase Edge Function Secrets에만 둔다.
-    VAPID_PUBLIC_KEY: "",
+    VAPID_PUBLIC_KEY: "BMhRVJ7JJ0gEKCFhaeDL1knt8UHNPEoDotfP7DB1diCHWhAMIpOIjuI1hkM45ai0q8vkpVUe5YsKaIFRPh7Dqrw",
     SUPABASE_URL: "https://gawrhizkwnisbppgazfl.supabase.co",
     SUPABASE_ANON_KEY: "sb_publishable_eowr2ruHaJF54mHckcWayw_9CLHZ07c",
     TABLE: "push_subscriptions",
@@ -1285,33 +1285,34 @@
     } catch (e) { return Promise.resolve(null); }
   }
 
+  function getTimezone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Seoul"; } catch (e) { return "Asia/Seoul"; }
+  }
+
   function syncSubscriptionToDb(sub) {
     var client = getAuthClient();
     if (!client || !sub) return Promise.resolve(false);
-    return getSessionPromise(client).then(function (session) {
-      if (!session || !session.user) return false;
-      var json;
-      try { json = sub.toJSON(); } catch (e) { return false; }
-      var keys = (json && json.keys) || {};
-      if (!json || !json.endpoint || !keys.p256dh || !keys.auth) return false;
-      var row = {
-        user_id: session.user.id,
-        endpoint: json.endpoint,
-        p256dh: keys.p256dh,
-        auth: keys.auth,
-        lang: curLangCode(),
-        enabled: true,
-        notify_hour: getHour(),
-        user_agent: (navigator.userAgent || "").slice(0, 300),
-        updated_at: new Date().toISOString()
-      };
-      try {
-        // push_subscriptions.sql 이 아직 실행되지 않은 환경이면 조용히 넘어간다.
-        return client.from(CFG.TABLE).upsert(row, { onConflict: "endpoint" }).then(function (r) {
-          return !(r && r.error);
-        }).catch(function () { return false; });
-      } catch (e) { return false; }
-    });
+    var json;
+    try { json = sub.toJSON(); } catch (e) { return false; }
+    var keys = (json && json.keys) || {};
+    if (!json || !json.endpoint || !keys.p256dh || !keys.auth) return false;
+    try {
+      // 별별타로와 공용 RPC(register_push_subscription · service='saju')로 구독 저장.
+      // 로그인 전(anon)에도 저장되고, 로그인 상태면 user_id 가 함께 기록된다.
+      return Promise.resolve(client.rpc("register_push_subscription", {
+        p_service: "saju",
+        p_endpoint: String(json.endpoint),
+        p_p256dh: String(keys.p256dh),
+        p_auth: String(keys.auth),
+        p_timezone: getTimezone(),
+        p_send_hour: getHour(),
+        p_lang: curLangCode()
+      })).then(function (res) {
+        if (res && res.error) return false;
+        var d = res ? res.data : null;
+        return !!(d && (d.ok === true || d.ok === undefined));
+      }).catch(function () { return false; });
+    } catch (e) { return false; }
   }
 
   function removeSubscriptionFromDb(endpoint) {
@@ -1319,7 +1320,10 @@
     var client = getAuthClient();
     if (!client) return Promise.resolve(false);
     try {
-      return client.from(CFG.TABLE).delete().eq("endpoint", endpoint).then(function (r) {
+      return Promise.resolve(client.rpc("unregister_push_subscription", {
+        p_service: "saju",
+        p_endpoint: String(endpoint)
+      })).then(function (r) {
         return !(r && r.error);
       }).catch(function () { return false; });
     } catch (e) { return Promise.resolve(false); }
@@ -1331,7 +1335,19 @@
     if (!reg || !reg.pushManager) return;
     try {
       reg.pushManager.getSubscription().then(function (sub) {
-        if (sub && getPref()) syncSubscriptionToDb(sub);
+        if (sub) {
+          if (getPref()) syncSubscriptionToDb(sub);
+          return null;
+        }
+        // 구독이 아직 없고 알림을 켜 둔 상태(권한 허용)라면 새로 구독한다.
+        if (!getPref() || getPermission() !== "granted") return null;
+        return reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(CFG.VAPID_PUBLIC_KEY)
+        }).then(function (created) {
+          if (created) return syncSubscriptionToDb(created);
+          return null;
+        });
       }).catch(function () {});
     } catch (e) {}
   }
@@ -1589,6 +1605,12 @@
 
     // Service Worker 등록은 조용히(권한 요청 금지) 미리 해 둔다.
     ensureSW();
+    // 이미 알림을 켜 둔 상태(권한 허용)라면 앱을 열 때 서버 구독을 다시 확인·동기화한다.
+    try {
+      if (hasVapid() && getPref() && getPermission() === "granted") {
+        ensureSW().then(function () { setTimeout(resyncCurrentSubscription, 0); }).catch(function () {});
+      }
+    } catch (e) {}
 
     // 언어 변경 추적
     try {

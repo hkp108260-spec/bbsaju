@@ -3,7 +3,8 @@
  *  (Deno / TypeScript)
  * ----------------------------------------------------------------------------
  *  매시간 정각(pg_cron → 0 * * * *) 호출되어, 지금이 한국 시간(KST) 기준
- *  notify_hour 인 구독자(enabled = true)에게 오늘의 운세 웹 푸시를 보낸다.
+ *  send_hour 인 구독자(service = 'saju' & enabled = true)에게 오늘의 운세 웹 푸시를 보낸다.
+ *  (별별타로와 같은 공용 테이블 push_subscriptions 를 service 컬럼으로 나눠 쓴다)
  *
  *  ▸ 시크릿 (Supabase Dashboard → Edge Functions → Secrets 에서만 설정)
  *      VAPID_PUBLIC_KEY       (필수)  웹 푸시 VAPID 공개키  (push-client-patch.js 와 동일)
@@ -15,7 +16,7 @@
  *  ▸ 호출
  *      POST /functions/v1/send-daily-push
  *        headers: { "Content-Type": "application/json", "x-push-cron-secret": "<PUSH_CRON_SECRET>" }
- *        body:    {}                        → 지금 KST 시각의 notify_hour 구독자에게 발송
+ *        body:    {}                        → 지금 KST 시각의 send_hour 구독자(service='saju')에게 발송
  *                 { "hour": 8 }             → 특정 시각(0~23 KST) 구독자에게 발송 (테스트)
  *                 { "dryRun": true }        → 실제 발송 없이 대상 수만 반환
  *
@@ -46,7 +47,7 @@ interface SubRow {
   p256dh: string;
   auth: string;
   lang: Lang | null;
-  notify_hour: number;
+  send_hour: number;
 }
 
 const PUSH_COPY: Record<Lang, { title: string; body: string }> = {
@@ -177,9 +178,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
   const { data, error } = await supabase
     .from("push_subscriptions")
-    .select("id,user_id,endpoint,p256dh,auth,lang,notify_hour")
+    .select("id,user_id,endpoint,p256dh,auth,lang,send_hour")
+    .eq("service", "saju")
     .eq("enabled", true)
-    .eq("notify_hour", hourKst)
+    .eq("send_hour", hourKst)
     .limit(5000);
 
   if (error) {
@@ -214,6 +216,12 @@ Deno.serve(async (req: Request): Promise<Response> => {
           { TTL: 6 * 60 * 60, urgency: "normal" },
         );
         sent++;
+        try {
+          await supabase
+            .from("push_subscriptions")
+            .update({ last_sent_at: new Date().toISOString(), fail_count: 0, last_error: null })
+            .eq("id", row.id);
+        } catch (_e) { /* 발송 기록 갱신 실패는 다음 실행에 영향 없음 */ }
       } catch (e) {
         const status = Number((e as { statusCode?: number })?.statusCode ?? 0);
         if (status === 404 || status === 410) {

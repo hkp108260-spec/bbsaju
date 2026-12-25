@@ -6,10 +6,11 @@
  *  • 웹 푸시(push) 수신 시 알림 표시 → 클릭하면 /?from=daily-push 로 이동.
  *  • 아이콘·매니페스트만 가볍게 캐시해 오프라인에서도 기본 화면이 뜬다.
  *  • 비밀값은 이 파일에 없다. (VAPID는 Supabase Edge Function Secrets에만 둔다.)
+ *  • v3: 실제 웹 푸시 서버 연결(VAPID 공개키 반영) 배포에 맞춰 정적 캐시 이름 갱신.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v2";
+const SW_VERSION = "bbsaju-sw-v3";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
