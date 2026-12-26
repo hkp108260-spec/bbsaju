@@ -2291,10 +2291,14 @@ input.date-text[aria-invalid="true"] {
 .fam-head .fam-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
 .fam-head .fam-tabs .app-tab {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 0 6px; gap: 0;
+  width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 0 6px; gap: 5px;
   border-radius: 14px; box-sizing: border-box;
   font-family: Jua, Pretendard, sans-serif; font-size: 13.5px; font-weight: 700; line-height: 1; letter-spacing: -0.01em;
   white-space: nowrap; text-decoration: none;
+}
+.fam-head .fam-tabs .app-tab .app-tab-ico {
+  display: block; flex: 0 0 20px; width: 20px; height: 20px; max-width: none;
+  border-radius: 5px; object-fit: cover; box-shadow: 0 1px 4px rgba(120, 70, 30, 0.22);
 }
 .fam-head .fam-tabs .app-tab h1 { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
 .fam-head .fam-tabs .app-tab-active { background: linear-gradient(135deg, #FFFDF4 0%, #FFE8B8 100%); border: 1.5px solid rgba(214, 150, 60, 0.62); color: #4A2B14; font-weight: 800; box-shadow: 0 4px 12px rgba(200, 140, 70, 0.18); }
@@ -3404,9 +3408,9 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 <div class="wrap">
   <header class="hero fam-head">
     <nav class="fam-tabs app-switch" aria-label="별별 앱 전환" data-i18n-aria="switchAria">
-      <div class="app-tab app-tab-active" aria-current="page"><h1 data-i18n="switchSaju">별별사주</h1></div>
-      <a class="app-tab app-tab-sister" id="tarotTabLink" href="https://tarot.bbsaju.com" aria-label="별별타로로 이동" data-i18n-aria="switchTarotAria"><span data-i18n="switchTarot">별별타로</span></a>
-      <a class="app-tab app-tab-sister" id="songeumTabLink" href="https://songeum.bbsaju.com" aria-label="별별손금으로 이동" data-i18n-aria="switchSongeumAria"><span data-i18n="switchSongeum">별별손금</span></a>
+      <div class="app-tab app-tab-active" aria-current="page"><img class="app-tab-ico" src="icons/tab-saju.png" alt="" width="20" height="20" decoding="async" /><h1 data-i18n="switchSaju">별별사주</h1></div>
+      <a class="app-tab app-tab-sister" id="tarotTabLink" href="https://tarot.bbsaju.com" aria-label="별별타로로 이동" data-i18n-aria="switchTarotAria"><img class="app-tab-ico" src="icons/tab-tarot.png" alt="" width="20" height="20" decoding="async" /><span data-i18n="switchTarot">별별타로</span></a>
+      <a class="app-tab app-tab-sister" id="songeumTabLink" href="https://songeum.bbsaju.com" aria-label="별별손금으로 이동" data-i18n-aria="switchSongeumAria"><img class="app-tab-ico" src="icons/tab-palm.png" alt="" width="20" height="20" decoding="async" /><span data-i18n="switchSongeum">별별손금</span></a>
     </nav>
     <div class="top-util">
       <button class="large-text-toggle" id="largeTextToggle" type="button" aria-pressed="false">
