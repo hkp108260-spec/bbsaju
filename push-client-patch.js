@@ -99,6 +99,7 @@
       installReadyNote: "아래 버튼을 누르면 홈 화면 추가 창이 바로 떠요.",
       installSheetTitle: "📲 홈 화면에 추가",
       installSheetDesc: "홈 화면에 별별사주를 추가하면 앱처럼 한 번에 열려요. 알림도 더 잘 받을 수 있어요.",
+      installAlreadyNote: "이미 홈 화면에 추가된 별별사주 앱에서 열고 계세요 ✨ 다른 기기에서는 아래 방법으로 추가할 수 있어요.",
       installInAppTitle: "앱 안에서는 바로 추가할 수 없어요",
       installInAppDesc: "지금 보시는 앱(카카오톡·인스타 등 인앱 브라우저)에서는 홈 화면에 추가가 막혀 있어요. 크롬으로 열면 한 번에 추가할 수 있어요.",
       installOpenChrome: "크롬으로 바로 열기 →",
@@ -177,6 +178,7 @@
       installReadyNote: "Tap the button below and the add-to-home-screen prompt will appear right away.",
       installSheetTitle: "📲 Add to Home Screen",
       installSheetDesc: "Add StarSaju to your Home Screen to open it in one tap like an app — and get alerts more reliably.",
+      installAlreadyNote: "You are already in the StarSaju app added to your Home Screen ✨ On another device, follow the steps below.",
       installInAppTitle: "You can't add it from inside this app",
       installInAppDesc: "In-app browsers (KakaoTalk, Instagram, etc.) block adding to the Home Screen. Open it in Chrome and you can add it in one tap.",
       installOpenChrome: "Open in Chrome →",
@@ -255,6 +257,7 @@
       installReadyNote: "下のボタンを押すと、ホーム画面への追加画面がすぐに表示されます。",
       installSheetTitle: "📲 ホーム画面に追加",
       installSheetDesc: "ホーム画面に星々四柱を追加すると、アプリのようにすぐ開けて、通知も届きやすくなります。",
+      installAlreadyNote: "すでにホーム画面に追加した星々四柱アプリで開いています ✨ 別の端末では下記の方法で追加できます。",
       installInAppTitle: "アプリ内からは追加できません",
       installInAppDesc: "今見ているアプリ（カカオトーク・Instagramなどのアプリ内ブラウザ）ではホーム画面への追加ができません。Chromeで開けば一度で追加できます。",
       installOpenChrome: "Chromeで開く →",
@@ -333,6 +336,7 @@
       installReadyNote: "按下下方按鈕，就會立刻跳出加入主畫面視窗。",
       installSheetTitle: "📲 加入主畫面",
       installSheetDesc: "把星辰八字加入主畫面，就能像 App 一樣一鍵開啟，也更容易收到提醒。",
+      installAlreadyNote: "您正在從已加入主畫面的星辰八字 App 開啟 ✨ 其他裝置可依下方方法加入。",
       installInAppTitle: "在 App 內無法直接加入",
       installInAppDesc: "目前所在的 App（KakaoTalk、Instagram 等內建瀏覽器）不允許加入主畫面。用 Chrome 開啟就能一鍵加入。",
       installOpenChrome: "用 Chrome 開啟 →",
@@ -765,6 +769,12 @@
     desc.id = "bbsInstallSheetDesc";
     sheet.appendChild(desc);
 
+    // standalone(이미 홈 화면에 추가된 앱)에서 열었을 때만 보이는 안내
+    var doneNote = el("p", "bbs-push-install-note");
+    doneNote.id = "bbsInstallDoneNote";
+    doneNote.hidden = true;
+    sheet.appendChild(doneNote);
+
     // beforeinstallprompt 준비됨 또는 ?install=1 준비 중 → '📲 지금 바로 추가하기'
     var promptSec = el("div", "bbs-install-prompt");
     promptSec.id = "bbsInstallPromptSec";
@@ -1141,9 +1151,9 @@
     setText("bbsPushInstallNote", standalone ? "" : t.installNote);
     setText("bbsPushSheetTestBtn", t.testBtn);
 
-    // 홈 '아침 운세 알림' 카드 안 항상 보이는 '📲 홈 화면에 추가' 버튼 (standalone일 때만 숨김)
+    // 홈 '아침 운세 알림' 카드 안 항상 보이는 '📲 홈 화면에 추가' 버튼 (별별손금처럼 standalone에서도 항상 표시)
     var homeInstallRow = document.getElementById("bbsPushHomeInstallRow");
-    if (homeInstallRow) homeInstallRow.hidden = standalone;
+    if (homeInstallRow) homeInstallRow.hidden = false;
     setText("bbsPushHomeInstallBtn", t.installBtn);
 
     // 계정 메뉴 행
@@ -1167,7 +1177,11 @@
   function renderInstallSheet(t, standalone) {
     var sheet = document.getElementById("bbsInstallSheet");
     if (!sheet) return;
-    if (standalone) sheet.classList.remove("open");
+    var doneNote = document.getElementById("bbsInstallDoneNote");
+    if (doneNote) {
+      doneNote.hidden = !standalone;
+      doneNote.textContent = standalone ? (t.installAlreadyNote || "") : "";
+    }
     var mode = installSheetMode || "";
     var isAndroid = isAndroidDevice();
     var inApp = isInAppBrowser();
@@ -1490,7 +1504,7 @@
   }
 
   async function doInstall() {
-    if (isStandaloneMode()) return;
+    if (isStandaloneMode()) { openInstallSheet(installSheetDefaultMode()); return; }
     if (!installPrompt) {
       // beforeinstallprompt 없음 → 환경별 스마트 안내 시트로 분기
       openInstallSheet(installSheetDefaultMode());
@@ -1517,13 +1531,11 @@
   //  3) Android 인앱 브라우저 → 크롬 intent 링크 시트
   //  4) 일반 Android/Desktop Chrome → ⋮ 메뉴 안내 시트
   function onInstallClick() {
-    if (isStandaloneMode()) return;
-    if (installPrompt) { doInstall(); return; }
+    if (!isStandaloneMode() && installPrompt) { doInstall(); return; }
     openInstallSheet(installSheetDefaultMode());
   }
 
   function openInstallSheet(mode) {
-    if (isStandaloneMode()) return;
     installSheetMode = mode || installSheetDefaultMode();
     var sheet = document.getElementById("bbsInstallSheet");
     if (!sheet) return;
