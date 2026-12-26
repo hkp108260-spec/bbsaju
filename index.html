@@ -2286,6 +2286,14 @@ input.date-text[aria-invalid="true"] {
 
 
 
+/* === 별별 패밀리 3총사(사주·타로·손금): 별별손금 탭 추가 — 좁은 화면에서는 탭 줄과 언어·로그인 줄로 자연 줄바꿈 (2026-12-26) === */
+.app-tab-ext { font-size: 0.88em; line-height: 1; opacity: 0.72; margin-left: -1px; }
+@media (max-width: 480px) {
+  .hero { flex-wrap: wrap; row-gap: 6px; }
+  .hero .brand.app-switch { flex: 1 1 100%; }
+  .hero .top-util { margin-left: auto; }
+}
+
 /* ===== 💎 990 → 1,900 → 2,900 심층 업셀 (deep upsell corner + sheet) ===== */
 .upsell-corner, .upsell-backdrop {
   --up-ink: #2C2532;
@@ -3391,6 +3399,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h1 data-i18n="switchSaju">별별사주</h1>
       </div>
       <a class="app-tab app-tab-sister" id="tarotTabLink" href="https://tarot.bbsaju.com" aria-label="별별타로로 이동" data-i18n-aria="switchTarotAria"><span data-i18n="switchTarot">별별타로</span></a>
+      <a class="app-tab app-tab-sister" id="songeumTabLink" href="https://songeum.bbsaju.com" aria-label="별별손금으로 이동" data-i18n-aria="switchSongeumAria"><span data-i18n="switchSongeum">별별손금</span><span class="app-tab-ext" aria-hidden="true">↗</span></a>
     </nav>
     <div class="top-util">
       <div class="lang-wrap">
@@ -4728,6 +4737,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       switchTarot: "별별타로",
       switchSajuAria: "별별사주로 이동",
       switchTarotAria: "별별타로로 이동",
+      switchSongeum: "별별손금",
+      switchSongeumAria: "별별손금으로 이동",
       switchAria: "별별 앱 전환",
       refTitle: "별 나눠주기",
       refSub: "친구 1명당 둘 다 ⭐ 별 1개! · 최대 5개",
@@ -5105,6 +5116,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       switchTarot: "Tarot",
       switchSajuAria: "Go to Saju",
       switchTarotAria: "Go to Tarot",
+      switchSongeum: "Palm",
+      switchSongeumAria: "Go to Palm",
       switchAria: "Switch app",
       refTitle: "Share Stars",
       refSub: "1 friend = 1 Star for both of you! · Max 5 Stars",
@@ -5482,6 +5495,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       switchTarot: "タロット",
       switchSajuAria: "四柱へ移動",
       switchTarotAria: "タロットへ移動",
+      switchSongeum: "手相",
+      switchSongeumAria: "手相へ移動",
       switchAria: "アプリを切り替え",
       refTitle: "星をシェア",
       refSub: "友だち1人につき二人とも ⭐ 星1個！・最大5個",
@@ -5859,6 +5874,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       switchTarot: "塔羅",
       switchSajuAria: "前往八字",
       switchTarotAria: "前往塔羅",
+      switchSongeum: "手相",
+      switchSongeumAria: "前往手相",
       switchAria: "切換應用",
       refTitle: "分享星星",
       refSub: "每位朋友雙方各得 ⭐ 1顆星！・上限 5 顆",

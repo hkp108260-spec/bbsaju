@@ -10,10 +10,11 @@
  *  • v4: 큰 글씨 모드(large-text, 홈 2×3 타일) 배포에 맞춰 정적 캐시 이름 갱신.
  *  • v5: 문의 메일 help.bbstudio@gmail.com 변경 배포에 맞춰 정적 캐시 이름 갱신.
  *  • v6: 보안 패치(R5 SDK 버전 핀+SRI · R3 방침 · CSP·referrer 메타 · 보관함 HTML 정제) 배포에 맞춰 갱신.
+ *  • v7: 별별 패밀리 3총사 크로스 링크(상단 별별손금 ↗ 탭) 배포에 맞춰 갱신.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v6";
+const SW_VERSION = "bbsaju-sw-v7";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
