@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<!-- 🛡️ Content-Security-Policy (GitHub Pages 는 응답 헤더를 넣을 수 없어 메타로 적용 · 2026-12-26)
+     · script: 같은 출처 + 인라인(앱 본문 스크립트·i18n) + jsDelivr(Supabase SDK 2.121.0, SRI 고정)
+     · connect: 같은 출처 + Supabase 프로젝트(로그인·DB·AI Edge Function)
+     · img: 같은 출처·data·blob + https(Google/Kakao 프로필 사진)
+     · frame-ancestors 는 <meta> 로 지정할 수 없어(브라우저가 무시) 여기 넣지 않음 — 클릭재킹 차단은 앞단 프록시 헤더로 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://gawrhizkwnisbppgazfl.supabase.co; manifest-src 'self'; worker-src 'self'; media-src 'self' blob: data:; form-action 'self'" />
 <title>별별사주</title>
 <meta name="description" content="오늘의 운세부터 2027 신년운세, 연애운, 궁합, 내 사주팔자까지 — 별별사주에서 무료로 확인해 보세요." />
 <meta name="theme-color" content="#FFF7EA" />
@@ -4992,17 +4999,17 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         comp: "서로 부족한 오행을 채워주는 기운이 {n}가지 있어 보완 관계가 좋습니다."
       },
       privacyHtml: `
-        <p class="legal-updated">최종 업데이트: 2026년 12월 24일</p>
+        <p class="legal-updated">최종 업데이트: 2026년 12월 26일</p>
         <p>별별사주(이하 '서비스', <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>)는 <strong>별별스튜디오</strong>가 운영하며, 별별타로와 같은 로그인 계정과 ⭐ 별 지갑을 공유합니다. 개인정보는 아래와 같이 처리됩니다.</p>
         <h3>1. 수집하는 정보</h3>
-        <p><strong>회원 가입·로그인</strong>: 이메일, 소셜 계정 식별자, 닉네임, 프로필 사진(제공 시), 접속 기록(IP·기기·브라우저·접속 일시).<br /><strong>사주 입력값</strong>: 생년월일(양력·음력), 태어난 시간, 성별, 출생 지역(도시).<br /><strong>궁합·펫궁합</strong>: 상대방의 생년월일·태어난 시간, 반려동물 정보(이름·종류·생년월일·성별 등).<br /><strong>타로</strong>: 뽑은 카드, 최근 기록, 입력한 질문.<br /><strong>⭐ 별·초대·보관함</strong>: ⭐ 별 보유·적립·사용 내역, 초대 코드·관계, 보관함 저장 내역.<br /><strong>유료 결제 도입 시(PG 연동 후)</strong>: 구매 상품·금액, 결제·환불 내역(결제대행사 처리 정보).<br /><strong>문의</strong>: 이메일, 문의 내용.</p>
-        <p>현재는 무료 미리보기로 유료 결제가 없습니다. 사주 입력값·타로 기록·보관함은 <strong>브라우저(localStorage)에만 저장</strong>되며, 계정 정보와 ⭐ 별 내역은 Supabase에 저장됩니다. AI 맞춤 풀이 이용 시에는 아래 4항과 같이 입력값이 Google Gemini API로 전송됩니다.</p>
+        <p><strong>회원 가입·로그인</strong>: 이메일, 소셜 계정 식별자, 닉네임, 프로필 사진(제공 시), 접속 기록(IP·기기·브라우저·접속 일시).<br /><strong>사주 입력값</strong>: 생년월일(양력·음력), 태어난 시간, 성별, 출생 지역(도시).<br /><strong>궁합·펫궁합</strong>: 상대방의 생년월일·태어난 시간, 반려동물 정보(이름·종류·생년월일·성별 등).<br /><strong>타로</strong>: 뽑은 카드, 최근 기록, 입력한 질문.<br /><strong>⭐ 별·초대·보관함</strong>: ⭐ 별 보유·적립·사용 내역, 초대 코드·관계, 보관함 저장 내역.<br /><strong>유료 결제 도입 시(PG 연동 후)</strong>: 구매 상품·금액, 결제·환불 내역(결제대행사 처리 정보).<br /><strong>문의</strong>: 이메일, 문의 내용.<br /><strong>아침 운세 알림(웹 푸시) 구독</strong>: 브라우저 푸시 엔드포인트(구독 URL), 암호화 키(p256dh·auth), 알림을 받을 시간대, 알림 언어, 기기 정보(브라우저 User-Agent), 알림 켜짐/꺼짐 상태·발송 기록.</p>
+        <p>현재는 무료 미리보기로 유료 결제가 없습니다. 사주 입력값·타로 기록·보관함은 <strong>브라우저(localStorage)에만 저장</strong>되며, 계정 정보와 ⭐ 별 내역, 아침 운세 알림 구독 정보는 Supabase에 저장됩니다. AI 맞춤 풀이 이용 시에는 아래 4항과 같이 입력값이 Google Gemini API로 전송됩니다.</p>
         <h3>2. 이용 목적</h3>
         <p>운세·타로 풀이 결과 생성 및 화면 표시, 로그인 유지·계정 관리, 별별사주·별별타로 공용 ⭐ 별 확인·적립·사용, 초대·보관함 기능, 문의 응대, 부정 이용·초대 어뷰징 방지, 서비스 안정성 및 법령상 의무 이행, 유료 결제 도입 시 결제·환불 처리.</p>
         <h3>3. 보관·이용 기간 및 파기</h3>
-        <p>회원 탈퇴 시 지체 없이 파기합니다. 다만 관계 법령에 따라 계약·청약철회 기록 5년, 대금결제·재화공급 기록 5년, 소비자 불만·분쟁처리 기록 3년(전자상거래법), 웹사이트 접속 기록 3개월(통신비밀보호법)을 보존합니다. 브라우저 입력값은 화면에서 직접 삭제하거나 브라우저 사이트 데이터를 삭제하면 즉시 지워집니다. AI로 전송된 값은 회사가 별도 저장하지 않습니다.</p>
+        <p>회원 탈퇴 시 지체 없이 파기합니다. 다만 관계 법령에 따라 계약·청약철회 기록 5년, 대금결제·재화공급 기록 5년, 소비자 불만·분쟁처리 기록 3년(전자상거래법), 웹사이트 접속 기록 3개월(통신비밀보호법)을 보존합니다. 브라우저 입력값은 화면에서 직접 삭제하거나 브라우저 사이트 데이터를 삭제하면 즉시 지워집니다. AI로 전송된 값은 회사가 별도 저장하지 않습니다. 아침 운세 알림을 끄면 구독이 비활성화되고, 브라우저에서 알림 구독을 해지하거나 사이트 데이터를 삭제하면 푸시 엔드포인트·암호화 키가 함께 해지·삭제됩니다. 회원 탈퇴 시에는 계정과 연결된 푸시 구독 정보가 지체 없이 함께 삭제됩니다.</p>
         <h3>4. 제3자 제공·처리위탁 및 국외 이전</h3>
-        <p>법령에 근거한 경우를 제외하고 제3자에게 제공하지 않습니다. 서비스 제공을 위해 아래에 위탁·국외 이전합니다(HTTPS 암호화 전송).<br /><strong>Supabase, Inc.</strong> — 로그인 인증, 계정·⭐ 별 DB — 이메일·소셜 식별자·닉네임·프로필 사진·⭐ 별·초대 기록 — Supabase 데이터센터 소재 국가(운영 리전), 탈퇴 시까지.<br /><strong>Google LLC(Gemini API)</strong> — AI 맞춤 문장 생성 — 생년월일·출생시간·성별·도시, 뽑은 타로 카드, 입력한 질문 — 미국 등 Google 데이터센터 소재 국가, 회사는 별도 보관하지 않음.<br /><strong>GitHub, Inc.(GitHub Pages)</strong> — 정적 웹사이트 호스팅 — 접속 IP·기기·브라우저 정보 — 미국 등 GitHub 데이터센터 소재 국가.<br /><strong>Google LLC(Google Fonts)·jsDelivr CDN</strong> — 가이드 페이지 글꼴·정적 파일 — 접속 IP·브라우저 정보.</p>
+        <p>법령에 근거한 경우를 제외하고 제3자에게 제공하지 않습니다. 서비스 제공을 위해 아래에 위탁·국외 이전합니다(HTTPS 암호화 전송).<br /><strong>Supabase, Inc.</strong> — 로그인 인증, 계정·⭐ 별 DB, 아침 운세 알림 구독 저장·발송 — 이메일·소셜 식별자·닉네임·프로필 사진·⭐ 별·초대 기록, 아침 운세 알림 구독 정보(푸시 엔드포인트·암호화 키·시간대·언어·기기 정보) — Supabase 데이터센터 소재 국가(운영 리전), 탈퇴 시까지.<br /><strong>Google LLC(Gemini API)</strong> — AI 맞춤 문장 생성 — 생년월일·출생시간·성별·도시, 뽑은 타로 카드, 입력한 질문 — 미국 등 Google 데이터센터 소재 국가, 회사는 별도 보관하지 않음.<br /><strong>GitHub, Inc.(GitHub Pages)</strong> — 정적 웹사이트 호스팅 — 접속 IP·기기·브라우저 정보 — 미국 등 GitHub 데이터센터 소재 국가.<br /><strong>Google LLC(Google Fonts)·jsDelivr CDN</strong> — 가이드 페이지 글꼴·정적 파일, 본문 앱 로그인용 Supabase SDK(JavaScript 라이브러리) 배포(버전 고정·무결성 검증) — 접속 IP·브라우저 정보.</p>
         <p>이용자는 국외 이전을 거부할 수 있으나 AI 맞춤 풀이 등 일부 기능 이용이 제한될 수 있습니다. AI 기능을 쓰지 않거나 전송에 실패하면 입력값은 전송되지 않고 기본 풀이가 제공됩니다. Google·카카오 로그인을 선택하면 해당 사업자가 인증을 수행하고 이메일·식별자·닉네임·프로필 사진을 회사에 제공합니다.</p>
         <h3>5. AI 자동 생성 고지</h3>
         <p>모든 풀이는 인적 상담이 아닌 <strong>AI(Google Gemini API)와 전통 명리학·타로 알고리즘으로 자동 생성되는 콘텐츠</strong>입니다. 사람이 개별 검수하지 않으며 정확성·완전성을 보장하지 않습니다. 오락·자기 성찰·참고 목적이며 의료·법률·투자·재무 등 중대한 결정의 근거로 사용할 수 없습니다.</p>
@@ -5369,17 +5376,17 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         comp: "{n} element(s) you each lack are supplied by the other — a great complementary bond."
       },
       privacyHtml: `
-        <p class="legal-updated">Last updated: December 24, 2026</p>
+        <p class="legal-updated">Last updated: December 26, 2026</p>
         <p>StarSaju (the "Service", <a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>) is operated by <strong>Byeolbyeol Studio</strong> and shares one sign-in account and ⭐ Star wallet with Byeolbyeol Tarot. We handle personal information as follows.</p>
         <h3>1. Information we collect</h3>
-        <p><strong>Sign-in</strong> (email, Google or Kakao): email address, social account identifier, nickname, profile photo (if provided), access records (IP address, device, browser, time of access).<br /><strong>Saju and fortune inputs</strong>: birth date (solar or lunar), birth time, gender, birth region (city).<br /><strong>Compatibility and pet compatibility</strong>: the other person's birth date and birth time, pet information (name, species, birth date or age, gender, etc.).<br /><strong>Tarot</strong>: cards drawn, recent draw history, questions you type.<br /><strong>⭐ Stars, invites and Vault</strong>: Star balance and earn/use history, invite code and referral records, saved Vault items.<br /><strong>Paid payments (once a PG is connected)</strong>: product, amount, payment and refund records (details processed by the payment gateway).<br /><strong>Inquiries</strong>: email address and message.</p>
-        <p>There are no paid charges during the free preview. Saju inputs, tarot history and Vault items are <strong>stored only in your browser (localStorage)</strong>; account information and Star records are stored in Supabase. When you use AI personalized readings, the inputs are sent to Google Gemini API as described in section 4.</p>
+        <p><strong>Sign-in</strong> (email, Google or Kakao): email address, social account identifier, nickname, profile photo (if provided), access records (IP address, device, browser, time of access).<br /><strong>Saju and fortune inputs</strong>: birth date (solar or lunar), birth time, gender, birth region (city).<br /><strong>Compatibility and pet compatibility</strong>: the other person's birth date and birth time, pet information (name, species, birth date or age, gender, etc.).<br /><strong>Tarot</strong>: cards drawn, recent draw history, questions you type.<br /><strong>⭐ Stars, invites and Vault</strong>: Star balance and earn/use history, invite code and referral records, saved Vault items.<br /><strong>Paid payments (once a PG is connected)</strong>: product, amount, payment and refund records (details processed by the payment gateway).<br /><strong>Inquiries</strong>: email address and message.<br /><strong>Morning fortune push alerts (web push) subscription</strong>: browser push endpoint (subscription URL), encryption keys (p256dh, auth), notification timezone, notification language, device information (browser User-Agent), on/off status and delivery records.</p>
+        <p>There are no paid charges during the free preview. Saju inputs, tarot history and Vault items are <strong>stored only in your browser (localStorage)</strong>; account information, Star records and morning-alert push subscription information are stored in Supabase. When you use AI personalized readings, the inputs are sent to Google Gemini API as described in section 4.</p>
         <h3>2. How we use it</h3>
         <p>To generate and display saju, fortune, compatibility, pet compatibility and tarot readings; to keep you signed in and manage your account; to check, earn and use Stars shared by StarSaju and Byeolbyeol Tarot; to provide invites and the Vault; to answer inquiries, prevent fraudulent use and invite abuse, keep the Service stable and comply with law; and to process payments and refunds once paid payments launch.</p>
         <h3>3. Retention, use period and deletion</h3>
-        <p>We delete personal information without delay when the purpose is fulfilled or when you withdraw your membership. However, we keep records for the periods required by law: contract or withdrawal-of-offer records 5 years, payment and supply records 5 years, consumer complaints or dispute records 3 years (E-Commerce Act), and website access logs 3 months (Protection of Communications Secrets Act). Browser-stored inputs are deleted immediately when you clear them on screen or in browser site data. AI inputs sent for personalized text are not stored separately by us.</p>
+        <p>We delete personal information without delay when the purpose is fulfilled or when you withdraw your membership. However, we keep records for the periods required by law: contract or withdrawal-of-offer records 5 years, payment and supply records 5 years, consumer complaints or dispute records 3 years (E-Commerce Act), and website access logs 3 months (Protection of Communications Secrets Act). Browser-stored inputs are deleted immediately when you clear them on screen or in browser site data. AI inputs sent for personalized text are not stored separately by us. When you turn off morning alerts, the subscription is deactivated; if you unsubscribe in your browser or clear site data, the push endpoint and encryption keys are also released and deleted. When you withdraw your membership, the push subscription linked to your account is deleted without delay.</p>
         <h3>4. Third-party sharing, processing entrustment and overseas transfer</h3>
-        <p>We do not share personal information with third parties except as required by law. We entrust and transfer overseas as below (over encrypted HTTPS).<br /><strong>Supabase, Inc.</strong> — sign-in authentication, account and Star database — email, social identifier, nickname, profile photo, Star records, invite records — Supabase cloud data centers (serving region), until account deletion.<br /><strong>Google LLC (Gemini API)</strong> — generating AI personalized deep-reading text — birth date, birth time, gender, city, drawn tarot cards, questions — Google data centers including the US; not stored separately by us.<br /><strong>GitHub, Inc. (GitHub Pages)</strong> — static website hosting — access IP, device and browser information — GitHub data centers including the US.<br /><strong>Google LLC (Google Fonts) and jsDelivr CDN</strong> — web fonts and static files on guide pages — access IP and browser information.</p>
+        <p>We do not share personal information with third parties except as required by law. We entrust and transfer overseas as below (over encrypted HTTPS).<br /><strong>Supabase, Inc.</strong> — sign-in authentication, account and Star database, morning-alert push subscription storage and delivery — email, social identifier, nickname, profile photo, Star records, invite records, morning-alert push subscription information (push endpoint, encryption keys, timezone, language, device information) — Supabase cloud data centers (serving region), until account deletion.<br /><strong>Google LLC (Gemini API)</strong> — generating AI personalized deep-reading text — birth date, birth time, gender, city, drawn tarot cards, questions — Google data centers including the US; not stored separately by us.<br /><strong>GitHub, Inc. (GitHub Pages)</strong> — static website hosting — access IP, device and browser information — GitHub data centers including the US.<br /><strong>Google LLC (Google Fonts) and jsDelivr CDN</strong> — web fonts and static files on guide pages, and the Supabase SDK (JavaScript library) that powers sign-in on the main app (pinned version, integrity-checked) — access IP and browser information.</p>
         <p>You may refuse overseas transfer, in which case AI personalized readings and some features may be unavailable. If you do not use the AI feature or the request fails, nothing is sent and a standard reading is shown. When you choose Google or Kakao sign-in, that provider authenticates you and shares your email, identifier, nickname and profile photo with us.</p>
         <h3>5. AI-generated content notice</h3>
         <p>All readings are <strong>content generated automatically by AI (Google Gemini API) and traditional saju/tarot algorithms</strong>, not a human consultation. No person reviews each reading, and we do not guarantee accuracy or completeness. Readings are for entertainment, self-reflection and reference only and must not be used as a basis for medical, legal, investment or financial decisions.</p>
@@ -5746,17 +5753,17 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         comp: "互いに不足する五行を補い合う気が{n}つあり、補完関係が良好です。"
       },
       privacyHtml: `
-        <p class="legal-updated">最終更新：2026年12月24日</p>
+        <p class="legal-updated">最終更新：2026年12月26日</p>
         <p>星々四柱（以下「本サービス」、<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）は <strong>별별스튜디오</strong> が運営し、星々タロットと同じログインアカウントおよび⭐星ウォレットを共有します。個人情報は以下のとおり取り扱います。</p>
         <h3>1. 取得する情報</h3>
-        <p><strong>会員登録・ログイン</strong>（メール・Google・Kakao）：メールアドレス、ソーシャルアカウント識別子、ニックネーム、プロフィール画像（提供がある場合）、接続記録（IPアドレス・端末・ブラウザ・接続日時）。<br /><strong>四柱・運勢の入力値</strong>：生年月日（陽暦・陰暦）、出生時刻、性別、出生地域（都市）。<br /><strong>相性・ペット相性</strong>：相手の生年月日・出生時刻、ペット情報（名前・種類・生年月日や年齢・性別など）。<br /><strong>タロット</strong>：引いたカード、最近の履歴、入力した質問。<br /><strong>⭐星・招待・保管庫</strong>：星の保有・獲得・使用履歴、招待コード・関係、保管庫の保存内容。<br /><strong>有料決済導入後（PG連携後）</strong>：商品・金額、決済・返金履歴（決済代行会社が処理する情報）。<br /><strong>お問い合わせ</strong>：メールアドレス、お問い合わせ内容。</p>
-        <p>現在は無料プレビューで有料決済はありません。四柱の入力値・タロット履歴・保管庫は<strong>ブラウザ（localStorage）にのみ保存</strong>され、アカウント情報と星の履歴はSupabaseに保存されます。AI個別鑑定を使う際は、下記4のとおり入力値がGoogle Gemini APIへ送信されます。</p>
+        <p><strong>会員登録・ログイン</strong>（メール・Google・Kakao）：メールアドレス、ソーシャルアカウント識別子、ニックネーム、プロフィール画像（提供がある場合）、接続記録（IPアドレス・端末・ブラウザ・接続日時）。<br /><strong>四柱・運勢の入力値</strong>：生年月日（陽暦・陰暦）、出生時刻、性別、出生地域（都市）。<br /><strong>相性・ペット相性</strong>：相手の生年月日・出生時刻、ペット情報（名前・種類・生年月日や年齢・性別など）。<br /><strong>タロット</strong>：引いたカード、最近の履歴、入力した質問。<br /><strong>⭐星・招待・保管庫</strong>：星の保有・獲得・使用履歴、招待コード・関係、保管庫の保存内容。<br /><strong>有料決済導入後（PG連携後）</strong>：商品・金額、決済・返金履歴（決済代行会社が処理する情報）。<br /><strong>お問い合わせ</strong>：メールアドレス、お問い合わせ内容。<br /><strong>朝の運勢通知（ウェブプッシュ）購読</strong>：ブラウザのプッシュエンドポイント（購読URL）、暗号化キー（p256dh・auth）、通知を受け取るタイムゾーン、通知言語、端末情報（ブラウザのUser-Agent）、通知のオン・オフ状態および送信記録。</p>
+        <p>現在は無料プレビューで有料決済はありません。四柱の入力値・タロット履歴・保管庫は<strong>ブラウザ（localStorage）にのみ保存</strong>され、アカウント情報と星の履歴、朝の運勢通知の購読情報はSupabaseに保存されます。AI個別鑑定を使う際は、下記4のとおり入力値がGoogle Gemini APIへ送信されます。</p>
         <h3>2. 利用目的</h3>
         <p>運勢・タロット鑑定結果の生成および画面表示、ログイン状態の維持・アカウント管理、星々四柱と星々タロット共通の星の確認・獲得・使用、招待・保管庫機能、お問い合わせ対応、不正利用・招待あぶりの防止、サービス安定と法令上の義務の履行、有料決済導入後の決済・返金処理。</p>
         <h3>3. 保管・利用期間および削除</h3>
-        <p>会員退会時に遅滞なく破棄します。ただし法令により、契約・申込撤回の記録5年、代金決済・商品供給の記録5年、消費者苦情・紛争処理の記録3年（電子商取引法）、ウェブサイト訪問記録3か月（通信秘密保護法）を保存します。ブラウザの入力値は画面やブラウザのサイトデータ削除ですぐに消去できます。AIへ送信した値は当社が別途保存しません。</p>
+        <p>会員退会時に遅滞なく破棄します。ただし法令により、契約・申込撤回の記録5年、代金決済・商品供給の記録5年、消費者苦情・紛争処理の記録3年（電子商取引法）、ウェブサイト訪問記録3か月（通信秘密保護法）を保存します。ブラウザの入力値は画面やブラウザのサイトデータ削除ですぐに消去できます。AIへ送信した値は当社が別途保存しません。朝の運勢通知をオフにすると購読は無効になり、ブラウザで購読を解除したりサイトデータを削除するとプッシュエンドポイントと暗号化キーも解除・削除されます。会員退会時は、アカウントに紐づくプッシュ購読情報も遅滞なく削除されます。</p>
         <h3>4. 第三者提供・業務委託・国外移転</h3>
-        <p>法令に基づく場合を除き、第三者へ提供しません。サービス提供のため以下に委託・国外移転します（HTTPS暗号化通信）。<br /><strong>Supabase, Inc.</strong> — ログイン認証、アカウント・⭐星DB — メール・ソーシャル識別子・ニックネーム・プロフィール画像・⭐星・招待記録 — Supabaseデータセンター所在国（運用リージョン）、退会まで。<br /><strong>Google LLC（Gemini API）</strong> — AI個別文章の生成 — 生年月日・出生時刻・性別・都市、引いたタロットカード、入力した質問 — 米国などGoogleデータセンター所在国、当社は別途保存しません。<br /><strong>GitHub, Inc.（GitHub Pages）</strong> — 静的ウェブサイトのホスティング — 接続IP・端末・ブラウザ情報 — 米国などGitHubデータセンター所在国。<br /><strong>Google LLC（Google Fonts）・jsDelivr CDN</strong> — ガイドページのフォント・静的ファイル — 接続IP・ブラウザ情報。</p>
+        <p>法令に基づく場合を除き、第三者へ提供しません。サービス提供のため以下に委託・国外移転します（HTTPS暗号化通信）。<br /><strong>Supabase, Inc.</strong> — ログイン認証、アカウント・⭐星DB、朝の運勢通知の購読保存・配信 — メール・ソーシャル識別子・ニックネーム・プロフィール画像・⭐星・招待記録、朝の運勢通知の購読情報（プッシュエンドポイント・暗号化キー・タイムゾーン・言語・端末情報） — Supabaseデータセンター所在国（運用リージョン）、退会まで。<br /><strong>Google LLC（Gemini API）</strong> — AI個別文章の生成 — 生年月日・出生時刻・性別・都市、引いたタロットカード、入力した質問 — 米国などGoogleデータセンター所在国、当社は別途保存しません。<br /><strong>GitHub, Inc.（GitHub Pages）</strong> — 静的ウェブサイトのホスティング — 接続IP・端末・ブラウザ情報 — 米国などGitHubデータセンター所在国。<br /><strong>Google LLC（Google Fonts）・jsDelivr CDN</strong> — ガイドページのフォント・静的ファイル、本文アプリのログイン用Supabase SDK（JavaScriptライブラリ）の配信（バージョン固定・完全性検証） — 接続IP・ブラウザ情報。</p>
         <p>利用者は国外移転を拒否できますが、AI個別鑑定などの一部機能が制限されることがあります。AI機能を使わない場合や送信に失敗した場合は入力値は送信されず、通常の鑑定が表示されます。Google・Kakaoログインを選ぶと、各社が認証を行いメール・識別子・ニックネーム・プロフィール画像が当社に提供されます。</p>
         <h3>5. AI自動生成コンテンツについて</h3>
         <p>すべての鑑定は、人による相談ではなく<strong>AI（Google Gemini API）と伝統的な命理学・タロットのアルゴリズムにより自動生成されるコンテンツ</strong>です。個別の文章を人が検収することはなく、正確性・完全性を保証しません。娯楽・自己省察・参考のための情報であり、医療・法律・投資・財務などの重大な決定の根拠として使用できません。</p>
@@ -6123,17 +6130,17 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         comp: "彼此能補足對方所缺的五行共 {n} 種，互補關係良好。"
       },
       privacyHtml: `
-        <p class="legal-updated">最後更新：2026年12月24日</p>
+        <p class="legal-updated">最後更新：2026年12月26日</p>
         <p>星辰八字（以下稱「本服務」，<a href="https://bbsaju.com" target="_blank" rel="noopener">https://bbsaju.com</a>）由 <strong>별별스튜디오</strong> 營運，與 星辰塔羅 共用同一登入帳號與 ⭐ 星星錢包。個人資料依下列方式處理。</p>
         <h3>1. 蒐集的資訊</h3>
-        <p><strong>會員註冊・登入</strong>（Email・Google・Kakao）：電子郵件、社群帳號識別碼、暱稱、個人頭像（若提供）、連線紀錄（IP 位址・裝置・瀏覽器・連線時間）。<br /><strong>八字・運勢輸入值</strong>：出生日期（陽曆・陰曆）、出生時間、性別、出生地區（城市）。<br /><strong>合盤・寵物合盤</strong>：對方的出生日期・出生時間，寵物資訊（名字、種類、生日或年齡、性別等）。<br /><strong>塔羅</strong>：抽出的牌、最近抽牌紀錄、您輸入的問題。<br /><strong>⭐ 星星・邀請・保管庫</strong>：星星持有・獲得・使用紀錄，邀請代碼・關係，保管庫儲存內容。<br /><strong>導入付費付款後（串接 PG 後）</strong>：商品・金額、付款・退款紀錄（由付款代辦業者處理的資訊）。<br /><strong>聯絡詢問</strong>：電子郵件與詢問內容。</p>
-        <p>目前為免費預覽，不會收取任何付款。八字輸入值・塔羅紀錄・保管庫<strong>僅儲存在您的瀏覽器（localStorage）</strong>，帳號資訊與星星紀錄儲存在 Supabase。使用 AI 專屬解讀時，輸入值會依下述第 4 點傳送至 Google Gemini API。</p>
+        <p><strong>會員註冊・登入</strong>（Email・Google・Kakao）：電子郵件、社群帳號識別碼、暱稱、個人頭像（若提供）、連線紀錄（IP 位址・裝置・瀏覽器・連線時間）。<br /><strong>八字・運勢輸入值</strong>：出生日期（陽曆・陰曆）、出生時間、性別、出生地區（城市）。<br /><strong>合盤・寵物合盤</strong>：對方的出生日期・出生時間，寵物資訊（名字、種類、生日或年齡、性別等）。<br /><strong>塔羅</strong>：抽出的牌、最近抽牌紀錄、您輸入的問題。<br /><strong>⭐ 星星・邀請・保管庫</strong>：星星持有・獲得・使用紀錄，邀請代碼・關係，保管庫儲存內容。<br /><strong>導入付費付款後（串接 PG 後）</strong>：商品・金額、付款・退款紀錄（由付款代辦業者處理的資訊）。<br /><strong>聯絡詢問</strong>：電子郵件與詢問內容。<br /><strong>每日運勢通知（網路推播）訂閱</strong>：瀏覽器推播端點（訂閱網址）、加密金鑰（p256dh・auth）、通知時區、通知語言、裝置資訊（瀏覽器 User-Agent）、通知開關狀態及發送紀錄。</p>
+        <p>目前為免費預覽，不會收取任何付款。八字輸入值・塔羅紀錄・保管庫<strong>僅儲存在您的瀏覽器（localStorage）</strong>，帳號資訊、星星紀錄與每日運勢通知的訂閱資訊儲存在 Supabase。使用 AI 專屬解讀時，輸入值會依下述第 4 點傳送至 Google Gemini API。</p>
         <h3>2. 使用目的</h3>
         <p>產生並顯示運勢・塔羅解讀結果，維持登入狀態與管理帳號，確認・獲得・使用星辰八字與星辰塔羅共用的星星，提供邀請・保管庫功能，回覆詢問，防止不當使用與邀請濫用，維持服務穩定及履行法令義務，導入付費付款後的付款與退款處理。</p>
         <h3>3. 保存・利用期間及刪除</h3>
-        <p>會員退會時將不延遲地銷毀。但依相關法令保存：契約・撤回申請紀錄 5 年，付款・商品供應紀錄 5 年，消費者申訴・爭議處理紀錄 3 年（電子商務法），網站訪問紀錄 3 個月（通訊秘密保護法）。瀏覽器內的輸入值可透過畫面或清除瀏覽器網站資料立即刪除。傳送至 AI 的內容，本公司不另行保存。</p>
+        <p>會員退會時將不延遲地銷毀。但依相關法令保存：契約・撤回申請紀錄 5 年，付款・商品供應紀錄 5 年，消費者申訴・爭議處理紀錄 3 年（電子商務法），網站訪問紀錄 3 個月（通訊秘密保護法）。瀏覽器內的輸入值可透過畫面或清除瀏覽器網站資料立即刪除。傳送至 AI 的內容，本公司不另行保存。關閉每日運勢通知時訂閱即停用；在瀏覽器取消訂閱或清除網站資料時，推播端點與加密金鑰也會一併解除、刪除。會員退會時，與帳號連結的推播訂閱資訊將不延遲地一併刪除。</p>
         <h3>4. 第三方提供・委託處理・跨境傳輸</h3>
-        <p>除法令要求外，不向第三方提供。為提供服務，委託或跨境傳輸予以下業者（HTTPS 加密傳輸）。<br /><strong>Supabase, Inc.</strong> — 登入認證、帳號・⭐ 星星資料庫 — 電子郵件・社群識別碼・暱稱・頭像・⭐ 星星・邀請紀錄 — Supabase 資料中心所在國家（營運區域），至退會為止。<br /><strong>Google LLC（Gemini API）</strong> — 產生 AI 專屬文章 — 出生日期・出生時間・性別・城市、抽出的塔羅牌、輸入的問題 — 美國等 Google 資料中心所在國家，本公司不另行保存。<br /><strong>GitHub, Inc.（GitHub Pages）</strong> — 靜態網站代管 — 連線 IP・裝置・瀏覽器資訊 — 美國等 GitHub 資料中心所在國家。<br /><strong>Google LLC（Google Fonts）・jsDelivr CDN</strong> — 指南頁面字型・靜態檔案 — 連線 IP・瀏覽器資訊。</p>
+        <p>除法令要求外，不向第三方提供。為提供服務，委託或跨境傳輸予以下業者（HTTPS 加密傳輸）。<br /><strong>Supabase, Inc.</strong> — 登入認證、帳號・⭐ 星星資料庫、每日運勢通知訂閱的儲存與發送 — 電子郵件・社群識別碼・暱稱・頭像・⭐ 星星・邀請紀錄、每日運勢通知訂閱資訊（推播端點・加密金鑰・時區・語言・裝置資訊） — Supabase 資料中心所在國家（營運區域），至退會為止。<br /><strong>Google LLC（Gemini API）</strong> — 產生 AI 專屬文章 — 出生日期・出生時間・性別・城市、抽出的塔羅牌、輸入的問題 — 美國等 Google 資料中心所在國家，本公司不另行保存。<br /><strong>GitHub, Inc.（GitHub Pages）</strong> — 靜態網站代管 — 連線 IP・裝置・瀏覽器資訊 — 美國等 GitHub 資料中心所在國家。<br /><strong>Google LLC（Google Fonts）・jsDelivr CDN</strong> — 指南頁面字型・靜態檔案，以及本服務登入用 Supabase SDK（JavaScript 程式庫）的傳送（版本固定・完整性驗證） — 連線 IP・瀏覽器資訊。</p>
         <p>您可拒絕跨境傳輸，但 AI 專屬解讀等部分功能可能受限。不使用 AI 功能或傳送失敗時不會傳送，並顯示一般解讀。選擇 Google・Kakao 登入時，各該業者會完成認證並向本公司提供電子郵件・識別碼・暱稱・頭像。</p>
         <h3>5. AI 自動生成內容告知</h3>
         <p>所有解讀皆非人工諮詢，而是<strong>由 AI（Google Gemini API）與傳統命理・塔羅演算法自動生成的內容</strong>。不會逐篇由人工檢視，亦不保證正確性與完整性。僅供娛樂、自我省思與參考，不得作為醫療、法律、投資、財務等重大決定的依據。</p>
@@ -10210,6 +10217,30 @@ renderUpsellCorners();
     const cs = (state.catScores && state.catScores[key]) || {};
     return cs.headline || "";
   }
+  /* 🛡️ 보관함 HTML 정제 — localStorage(bbsaju_vault)에 저장된 스냅샷을 화면에 다시 꽂기 전에
+     스크립트·이벤트 핸들러·javascript: URL 등 실행 가능한 부분을 제거합니다. (defense-in-depth)
+     <template> 안에서 파싱하므로 스크립트·이미지가 이 단계에서 실행·로드되지 않습니다. */
+  function vaultSanitizeFragment(html) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = String(html == null ? "" : html);
+    const root = tpl.content;
+    root.querySelectorAll("script, style, iframe, frame, object, embed, link, meta, base, form, input, button, select, textarea, noscript").forEach((el) => el.remove());
+    const URL_ATTRS = { href: 1, src: 1, "xlink:href": 1, action: 1, formaction: 1, srcdoc: 1, data: 1 };
+    root.querySelectorAll("*").forEach((el) => {
+      Array.prototype.slice.call(el.attributes).forEach((attr) => {
+        const name = String(attr.name || "").toLowerCase();
+        const val = String(attr.value || "");
+        if (name.indexOf("on") === 0 || name === "srcdoc") { el.removeAttribute(attr.name); return; }
+        if (URL_ATTRS[name]) {
+          const compact = val.replace(/[\u0000-\u0020]+/g, "").toLowerCase();
+          if (/^(javascript|vbscript):/.test(compact) || /^data:(?!image\/)/.test(compact)) el.removeAttribute(attr.name);
+        } else if (name === "style" && /expression\s*\(|javascript:|url\s*\(\s*['"]?\s*(javascript:|data:text)/i.test(val)) {
+          el.removeAttribute(attr.name);
+        }
+      });
+    });
+    return root;
+  }
   function vaultCleanUpsellHTML(html) {
     const box = document.createElement("div");
     box.innerHTML = html;
@@ -10363,7 +10394,7 @@ renderUpsellCorners();
     if (titleEl) titleEl.textContent = info.icon + " " + info.title;
     if (tierEl) { tierEl.textContent = vaultTierLabel(tierN); tierEl.className = "vault-topbar-tier tier-" + tierN; }
     if (metaEl) metaEl.innerHTML = '<span class="vault-meta-date">📅 ' + vaultEsc(vaultFmtDate(item.savedAt)) + '</span>';
-    if (bodyEl) { bodyEl.className = "vault-snap " + (tierN >= 2 ? "is-upsell" : "is-panel"); bodyEl.innerHTML = item.html || ""; }
+    if (bodyEl) { bodyEl.className = "vault-snap " + (tierN >= 2 ? "is-upsell" : "is-panel"); bodyEl.replaceChildren(vaultSanitizeFragment(item.html || "")); }
     if (backEl) backEl.textContent = t.vaultBack;
     if (shareEl) shareEl.textContent = t.shareLabel;
     const saveBtn = document.getElementById("vaultReaderSaveBtn");

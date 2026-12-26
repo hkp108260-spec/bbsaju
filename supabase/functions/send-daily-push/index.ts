@@ -9,7 +9,7 @@
  *  ▸ 시크릿 (Supabase Dashboard → Edge Functions → Secrets 에서만 설정)
  *      VAPID_PUBLIC_KEY       (필수)  웹 푸시 VAPID 공개키  (push-client-patch.js 와 동일)
  *      VAPID_PRIVATE_KEY      (필수)  웹 푸시 VAPID 비밀키  (공개 저장소·프런트에 절대 금지)
- *      VAPID_SUBJECT          (선택)  기본 "mailto:bbsaju.help@gmail.com"
+ *      VAPID_SUBJECT          (선택)  기본 "mailto:help.bbstudio@gmail.com"
  *      PUSH_CRON_SECRET       (필수)  pg_cron 호출용 공유 시크릿 (x-push-cron-secret 헤더)
  *      SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  → Supabase 가 자동 주입
  *
@@ -28,13 +28,19 @@
  *      supabase functions deploy send-daily-push --no-verify-jwt
  *      (함수 안에서 x-push-cron-secret 를 직접 검증하므로 JWT 검증은 끄고 배포한다)
  *
+ *  ▸ 보안 메모 (2026-12-26)
+ *      - 서버 간 호출(pg_cron · 관리자 curl) 전용이므로 CORS 헤더(Access-Control-Allow-Origin: *)를
+ *        두지 않는다. 브라우저에서 교차 출처로 호출하는 경로가 없다.
+ *      - 호출 인증은 상수시간 비교(safeEqual)로 x-push-cron-secret 또는 service_role Bearer 를 검사한다.
+ *      - 인앱/앱에서 이 함수를 직접 부를 일이 생기면 그때 별도 CORS 허용목록을 추가해야 한다.
+ *
  *  ▸ 필요한 테이블: supabase/push_subscriptions.sql 참고
  * ========================================================================== */
 
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-export const FUNCTION_VERSION = "1.0.0";
+export const FUNCTION_VERSION = "1.0.1";
 
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 
@@ -72,14 +78,13 @@ const PUSH_COPY: Record<Lang, { title: string; body: string }> = {
 const PUSH_URL = "/?from=daily-push";
 
 function jsonResponse(body: Record<string, unknown>, status = 200): Response {
+  // 서버 간 호출 전용 — CORS 헤더를 두지 않는다(Access-Control-Allow-Origin: * 제거).
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Headers": "content-type, x-push-cron-secret, authorization",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "X-Content-Type-Options": "nosniff",
     },
   });
 }
@@ -129,7 +134,7 @@ function isAuthorized(req: Request): boolean {
 }
 
 Deno.serve(async (req: Request): Promise<Response> => {
-  if (req.method === "OPTIONS") return new Response("ok", { status: 204, headers: { "Access-Control-Allow-Origin": "*" } });
+  // 서버 간 호출 전용 — 브라우저 사전 요청(OPTIONS)에 CORS 허용을 내주지 않는다.
   if (req.method !== "POST") return jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
 
   if (!isAuthorized(req)) {
@@ -140,7 +145,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const serviceKey = env("SUPABASE_SERVICE_ROLE_KEY");
   const vapidPublic = env("VAPID_PUBLIC_KEY");
   const vapidPrivate = env("VAPID_PRIVATE_KEY");
-  const vapidSubject = env("VAPID_SUBJECT") || "mailto:bbsaju.help@gmail.com";
+  const vapidSubject = env("VAPID_SUBJECT") || "mailto:help.bbstudio@gmail.com";
 
   if (!supabaseUrl || !serviceKey) {
     return jsonResponse({ ok: false, error: "supabase_env_missing" }, 500);

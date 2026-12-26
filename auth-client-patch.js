@@ -14,8 +14,10 @@
  *      )
  *   2. One line right before </body>, AFTER the main inline <script>:
  *        <script src="auth-client-patch.js"></script>
- *      (This file loads @supabase/supabase-js@2 from the jsDelivr CDN itself —
- *       verified working with supabase-js 2.121.0, which recognises sb_publishable_ keys.)
+ *      (This file loads supabase-js 2.121.0 from the jsDelivr CDN itself, pinned
+ *       to an exact version with a SHA-384 Subresource Integrity hash —
+ *       verified working with sb_publishable_ keys. When bumping the version,
+ *       update SUPABASE_JS_VERSION / SUPABASE_JS_CDN / SUPABASE_JS_SRI together.)
  *
  * GRACEFUL FALLBACK (unconfigured keys OR offline, e.g. an embedded mini-app)
  *   Nothing on the page is changed until supabase-js has loaded successfully.
@@ -47,7 +49,17 @@
    * ──────────────────────────────────────────────────────────────────────── */
   var SUPABASE_URL = "https://gawrhizkwnisbppgazfl.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_eowr2ruHaJF54mHckcWayw_9CLHZ07c";
-  var SUPABASE_JS_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  // ── Supabase JS SDK — exact version pin + Subresource Integrity (security R5) ──
+  //  • Do NOT use the floating "@2" path here: jsDelivr rewrites/minifies that file
+  //    on the fly, so its bytes (and any SRI hash) can change without notice.
+  //  • The URL below is the immutable, exact-version UMD bundle (2.121.0).
+  //  • To upgrade: bump SUPABASE_JS_VERSION + SUPABASE_JS_CDN, then recompute the hash
+  //      curl -sL "<SUPABASE_JS_CDN>" | openssl dgst -sha384 -binary | openssl base64 -A
+  //    and write "sha384-<value>" into SUPABASE_JS_SRI. A mismatch makes the browser
+  //    refuse the script (login falls back to preview mode) — always test after a bump.
+  var SUPABASE_JS_VERSION = "2.121.0";
+  var SUPABASE_JS_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js";
+  var SUPABASE_JS_SRI = "sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p";
   var CANONICAL_SITE = "https://bbsaju.com/";
   var PENDING_REF_KEY = "bbsaju_pending_ref";
 
@@ -1380,7 +1392,8 @@
       var s = document.createElement("script");
       s.src = SUPABASE_JS_CDN;
       s.async = true;
-      s.crossOrigin = "anonymous";
+      s.integrity = SUPABASE_JS_SRI;   // SRI — the browser refuses tampered/mismatched bytes
+      s.crossOrigin = "anonymous";     // required for SRI checks on a cross-origin script
       s.onload = function () {
         if (window.supabase && typeof window.supabase.createClient === "function") resolve(window.supabase);
         else reject(new Error("supabase-js loaded but window.supabase.createClient is missing"));
@@ -1466,6 +1479,9 @@
 
   // Small public surface for debugging / automated checks.
   api.REFERRAL_TICKET_CAP = REFERRAL_TICKET_CAP;
+  api.supabaseJsVersion = SUPABASE_JS_VERSION;
+  api.supabaseJsCdn = SUPABASE_JS_CDN;
+  api.supabaseJsSri = SUPABASE_JS_SRI;
   api.OWNER_EMAILS = OWNER_EMAILS.slice();
   api.isOwnerAccount = isOwnerAccount;
   api.ownerBadgeText = function () { return tt("ownerFreeBadge"); };

@@ -6,6 +6,9 @@
 <title>개인정보처리방침 | 별별사주</title>
 <meta name="description" content="별별사주가 수집하는 개인정보 항목, 이용 목적, 보유·이용 기간과 파기, 국외 이전·처리위탁, AI 자동 생성 고지, 이용자 권리 및 문의처를 안내합니다." />
 <meta name="theme-color" content="#FFFCF7" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<!-- 🛡️ CSP (GitHub Pages 는 응답 헤더가 없어 메타로 적용): 같은 출처 + Google Fonts + jsDelivr CSS 만 허용 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://bbsaju.com; connect-src 'self'; manifest-src 'self'; form-action 'self'" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <link rel="canonical" href="https://bbsaju.com/guide/privacy.html" />
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png" />
@@ -91,7 +94,7 @@
 </header>
 
 <section class="box legal">
-  <p class="updated">최종 업데이트: 2026년 12월 24일</p>
+  <p class="updated">최종 업데이트: 2026년 12월 26일</p>
   <p>별별사주(이하 '서비스', <a href="https://bbsaju.com">https://bbsaju.com</a>)는 <strong>별별스튜디오</strong>(이하 '회사')가 운영하며, 별별타로(<a href="https://tarot.bbsaju.com">tarot.bbsaju.com</a>)와 같은 로그인 계정과 ⭐ 별 지갑을 공유합니다. 회사는 「개인정보 보호법」 등 관련 법령에 따라 이용자의 개인정보를 다음과 같이 처리합니다.</p>
 
   <h2>1. 수집하는 개인정보 항목 및 수집 방법</h2>
@@ -103,8 +106,9 @@
     <li><strong>⭐ 별·초대·보관함 이용 시</strong>: ⭐ 별 보유 수와 적립·사용 내역, 초대 코드·초대 관계, 보관함 저장 내역</li>
     <li><strong>유료 결제 도입 시(PG 연동 후)</strong>: 구매 상품·금액, 결제·환불 내역, 결제 수단 정보(카드사·승인번호 등 결제대행사(PG)가 처리하는 정보). 회사는 카드번호 등 결제 비밀 정보를 직접 저장하지 않습니다.</li>
     <li><strong>문의 시</strong>: 이메일 주소, 문의 내용</li>
+    <li><strong>아침 운세 알림(웹 푸시) 구독 시</strong>: 브라우저 푸시 엔드포인트(구독 URL), 암호화 키(p256dh·auth), 알림을 받을 시간대, 알림 언어, 기기 정보(브라우저 User-Agent), 알림 켜짐/꺼짐 상태·발송 기록</li>
   </ul>
-  <p>현재는 정식 출시 전 무료 미리보기 상태로 유료 결제가 이루어지지 않습니다. 위 정보 중 <strong>사주 입력값·타로 기록·보관함</strong>은 이용자의 브라우저(localStorage)에만 저장되며, 회원 계정 정보와 ⭐ 별 내역만 Supabase에 저장됩니다. 다만 AI 맞춤 풀이를 이용할 때에는 아래 제5항과 같이 해당 입력값이 Google Gemini API로 전송됩니다.</p>
+  <p>현재는 정식 출시 전 무료 미리보기 상태로 유료 결제가 이루어지지 않습니다. 위 정보 중 <strong>사주 입력값·타로 기록·보관함</strong>은 이용자의 브라우저(localStorage)에만 저장되며, 회원 계정 정보와 ⭐ 별 내역, 아침 운세 알림 구독 정보는 Supabase에 저장됩니다. 다만 AI 맞춤 풀이를 이용할 때에는 아래 제5항과 같이 해당 입력값이 Google Gemini API로 전송됩니다.</p>
 
   <h2>2. 개인정보의 이용 목적</h2>
   <ul>
@@ -128,7 +132,7 @@
     </tbody>
   </table>
   </div>
-  <p>브라우저(localStorage)에 저장된 사주 입력값·타로 기록·보관함은 이용자가 화면에서 직접 삭제하거나 브라우저 사이트 데이터를 삭제하면 즉시 지워집니다. 파기 방법은 전자적 파일의 경우 복구할 수 없는 방법으로 영구 삭제하며, 종이 문서는 분쇄합니다. AI 맞춤 문장 생성을 위해 전송된 값은 회사가 별도로 저장하지 않습니다.</p>
+  <p>브라우저(localStorage)에 저장된 사주 입력값·타로 기록·보관함은 이용자가 화면에서 직접 삭제하거나 브라우저 사이트 데이터를 삭제하면 즉시 지워집니다. 파기 방법은 전자적 파일의 경우 복구할 수 없는 방법으로 영구 삭제하며, 종이 문서는 분쇄합니다. AI 맞춤 문장 생성을 위해 전송된 값은 회사가 별도로 저장하지 않습니다. 아침 운세 알림을 끄면 구독이 비활성화되고, 브라우저에서 알림 구독을 해지하거나 사이트 데이터를 삭제하면 푸시 엔드포인트·암호화 키가 함께 해지·삭제됩니다. 회원 탈퇴 시에는 계정(이메일·소셜 식별자)과 연결된 푸시 구독 정보가 지체 없이 함께 삭제됩니다.</p>
 
   <h2>4. 개인정보의 제3자 제공</h2>
   <p>회사는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 근거하거나 수사기관의 적법한 요청이 있는 경우에는 관계 법령에 따라 제공할 수 있습니다. 향후 유료 결제(결제대행사(PG))나 Google AdSense 등 제3자 광고 서비스를 도입하는 경우에는, 그 전에 제공·처리 내용과 범위를 본 방침에 안내하고 필요한 동의를 받습니다.</p>
@@ -139,10 +143,10 @@
   <table>
     <thead><tr><th>이전받는 자</th><th>목적 및 업무</th><th>항목</th><th>이전 국가·보유 기간</th></tr></thead>
     <tbody>
-      <tr><td>Supabase, Inc.</td><td>회원 인증, 계정·⭐ 별 데이터베이스 운영</td><td>이메일, 소셜 식별자, 닉네임, 프로필 사진, ⭐ 별 보유·사용 내역, 초대 기록</td><td>Supabase 클라우드 데이터센터 소재 국가(운영 리전) · 위탁 계약 종료 또는 회원 탈퇴 시까지</td></tr>
+      <tr><td>Supabase, Inc.</td><td>회원 인증, 계정·⭐ 별 데이터베이스 운영, 아침 운세 알림 구독 저장·발송</td><td>이메일, 소셜 식별자, 닉네임, 프로필 사진, ⭐ 별 보유·사용 내역, 초대 기록, 아침 운세 알림 구독 정보(푸시 엔드포인트·암호화 키·시간대·언어·기기 정보)</td><td>Supabase 클라우드 데이터센터 소재 국가(운영 리전) · 위탁 계약 종료 또는 회원 탈퇴 시까지</td></tr>
       <tr><td>Google LLC (Gemini API)</td><td>AI 맞춤 문장(심층 풀이) 생성</td><td>생년월일·출생시간·성별·도시, 뽑은 타로 카드, 입력한 질문</td><td>미국 등 Google 데이터센터 소재 국가 · 전송 시 처리되며 회사는 별도 저장하지 않음</td></tr>
       <tr><td>GitHub, Inc. (GitHub Pages)</td><td>웹사이트 정적 파일 호스팅</td><td>접속 IP, 브라우저·기기 정보 등 접속 과정에서 처리되는 정보</td><td>미국 등 GitHub 데이터센터 소재 국가 · 서비스 이용 기간</td></tr>
-      <tr><td>Google LLC (Google Fonts), jsDelivr CDN</td><td>가이드 페이지의 웹폰트·정적 파일 전송</td><td>접속 IP, 브라우저 정보</td><td>미국 등 해당 사업자 데이터센터 소재 국가 · 요청 시 처리</td></tr>
+      <tr><td>Google LLC (Google Fonts), jsDelivr CDN</td><td>가이드 페이지의 웹폰트·정적 파일 전송, 본문 앱 로그인용 Supabase SDK(JavaScript 라이브러리) 배포(버전 고정·무결성 검증)</td><td>접속 IP, 브라우저 정보</td><td>미국 등 해당 사업자 데이터센터 소재 국가 · 요청 시 처리</td></tr>
     </tbody>
   </table>
   </div>

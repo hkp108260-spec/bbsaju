@@ -15,13 +15,20 @@
 --  • 비밀키(VAPID private key, service_role key)는 이 파일에 없습니다.
 --  • 여러 번 실행해도 안전(idempotent)합니다. 이미 같은 이름의 테이블이 있어도
 --    빠진 컬럼을 보강합니다.
+--  • 2026-12-26 보안 보강(R4):
+--      - user_id FK 를 on delete cascade 로 변경 → 회원 탈퇴(auth.users 삭제) 시
+--        푸시 구독 행도 함께 삭제됩니다. 기존 테이블의 set null FK 도 아래 DO 블록이
+--        자동으로 교체합니다. ★ 이미 테이블이 있는 DB 에서도 이 파일을 한 번 더 실행하세요.
+--      - 두 RPC 모두 set search_path = '' + 스키마 한정(public.push_subscriptions)으로 통일.
+--      - endpoint 는 실제 웹 푸시 서비스 호스트(FCM/Google · Apple · Mozilla · Windows WNS)
+--        의 HTTPS 주소만 허용(임의 URL 등록을 통한 스팸·SSRF 차단).
 -- ============================================================================
 
 create extension if not exists pgcrypto;
 
 create table if not exists public.push_subscriptions (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users(id) on delete set null,
+  user_id uuid references auth.users(id) on delete cascade,
   service text not null default 'tarot' check (service in ('saju', 'tarot')),
   endpoint text not null,
   p256dh text not null,
@@ -39,7 +46,8 @@ create table if not exists public.push_subscriptions (
 );
 
 -- 기존 테이블이 먼저 만들어져 있어도 충돌 없이 컬럼 보강
-alter table public.push_subscriptions add column if not exists user_id uuid references auth.users(id) on delete set null;
+-- (user_id 컬럼 자체가 없다면 새로 만들고, 이미 있으면 아래 DO 블록이 FK 를 cascade 로 교체합니다)
+alter table public.push_subscriptions add column if not exists user_id uuid references auth.users(id) on delete cascade;
 alter table public.push_subscriptions add column if not exists service text not null default 'tarot';
 alter table public.push_subscriptions add column if not exists timezone text not null default 'Asia/Seoul';
 alter table public.push_subscriptions add column if not exists send_hour smallint not null default 8;
@@ -52,6 +60,44 @@ alter table public.push_subscriptions add column if not exists last_error text;
 alter table public.push_subscriptions add column if not exists created_at timestamptz not null default now();
 alter table public.push_subscriptions add column if not exists updated_at timestamptz not null default now();
 
+-- ────────────────────────────────────────────────────────────────────────────
+-- R4) user_id FK → on delete cascade 로 교체 (회원 탈퇴 시 구독 행 자동 삭제)
+--   기존 테이블에 on delete set null FK 가 이미 있어도 안전하게 바꿉니다. (idempotent)
+--   ※ 이미 탈퇴한 사용자의 남은 행(user_id 가 null)·다른 앱이 남긴 알 수 없는 endpoint 는
+--     별도 정리 SQL 로 지우면 됩니다(아래 파일 끝 cleanup 주석 참고).
+-- ────────────────────────────────────────────────────────────────────────────
+do $$
+declare
+  v_rec record;
+begin
+  for v_rec in
+    select c.conname, c.confdeltype
+      from pg_constraint c
+      join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
+     where c.conrelid = 'public.push_subscriptions'::regclass
+       and c.contype = 'f'
+       and a.attname = 'user_id'
+  loop
+    if v_rec.confdeltype <> 'c' then
+      execute format('alter table public.push_subscriptions drop constraint %I', v_rec.conname);
+    end if;
+  end loop;
+
+  if not exists (
+    select 1
+      from pg_constraint c
+      join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
+     where c.conrelid = 'public.push_subscriptions'::regclass
+       and c.contype = 'f'
+       and a.attname = 'user_id'
+       and c.confdeltype = 'c'
+  ) then
+    alter table public.push_subscriptions
+      add constraint push_subscriptions_user_id_fkey
+      foreign key (user_id) references auth.users(id) on delete cascade;
+  end if;
+end $$;
+
 create unique index if not exists push_subscriptions_endpoint_key on public.push_subscriptions (endpoint);
 create index if not exists push_subscriptions_service_enabled_idx on public.push_subscriptions (service, enabled);
 create index if not exists push_subscriptions_service_hour_idx on public.push_subscriptions (service, enabled, send_hour);
@@ -60,6 +106,7 @@ create index if not exists push_subscriptions_service_hour_idx on public.push_su
 create or replace function public.push_subscriptions_touch_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -106,7 +153,7 @@ create or replace function public.register_push_subscription(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_uid uuid := auth.uid();
@@ -116,16 +163,34 @@ declare
   v_tz text := coalesce(nullif(trim(p_timezone), ''), 'Asia/Seoul');
   v_headers jsonb := coalesce(nullif(current_setting('request.headers', true), '')::jsonb, '{}'::jsonb);
   v_ua text := left(coalesce(v_headers ->> 'user-agent', ''), 300);
+  v_host text;
   v_row public.push_subscriptions%rowtype;
   v_id uuid;
 begin
   if v_service not in ('saju', 'tarot') then
     return jsonb_build_object('ok', false, 'message', 'invalid_service');
   end if;
-  if p_endpoint is null or length(p_endpoint) < 20 or length(p_endpoint) > 2048 or p_endpoint !~ '^https://' then
+  if p_endpoint is null or length(p_endpoint) < 20 or length(p_endpoint) > 2048
+     or p_endpoint !~ '^https://[^[:space:]]+$' then
     return jsonb_build_object('ok', false, 'message', 'invalid_endpoint');
   end if;
-  if p_p256dh is null or p_auth is null or length(p_p256dh) < 10 or length(p_auth) < 8 then
+  -- endpoint 호스트 allowlist — 실제 웹 푸시 서비스(FCM/Google · Apple · Mozilla · Windows WNS)만 허용
+  -- (임의의 HTTPS URL 을 등록해 발송 서버가 그 주소로 POST 하게 만드는 스팸·SSRF 를 막습니다)
+  v_host := lower(split_part(substring(p_endpoint from '^https://([^/?#]+)'), ':', 1));
+  if v_host is null or v_host !~ '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$' then
+    return jsonb_build_object('ok', false, 'message', 'invalid_endpoint');
+  end if;
+  if not (
+       v_host = 'fcm.googleapis.com'
+       or v_host like '%.push.services.mozilla.com'
+       or v_host like '%.push.apple.com'
+       or v_host like '%.notify.windows.com'
+       or v_host like '%.wns.windows.com'
+     ) then
+    return jsonb_build_object('ok', false, 'message', 'invalid_endpoint_host');
+  end if;
+  if p_p256dh is null or p_auth is null or length(p_p256dh) < 10 or length(p_auth) < 8
+     or length(p_p256dh) > 512 or length(p_auth) > 256 then
     return jsonb_build_object('ok', false, 'message', 'invalid_keys');
   end if;
   if v_lang not in ('ko', 'en', 'ja', 'zh') then v_lang := 'ko'; end if;
@@ -178,7 +243,7 @@ create or replace function public.unregister_push_subscription(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_uid uuid := auth.uid();
@@ -188,7 +253,8 @@ begin
   if v_service not in ('saju', 'tarot') then
     return jsonb_build_object('ok', false, 'message', 'invalid_service');
   end if;
-  if p_endpoint is null or length(p_endpoint) < 20 then
+  if p_endpoint is null or length(p_endpoint) < 20 or length(p_endpoint) > 2048
+     or p_endpoint !~ '^https://[^[:space:]]+$' then
     return jsonb_build_object('ok', false, 'message', 'invalid_endpoint');
   end if;
 
@@ -213,3 +279,9 @@ revoke all on function public.unregister_push_subscription(text, text) from publ
 grant execute on function public.unregister_push_subscription(text, text) to anon, authenticated;
 
 comment on table public.push_subscriptions is '별별사주·별별타로 공용 웹 푸시 구독 (service = saju | tarot, 매일 아침 알림 ON/OFF)';
+
+-- ────────────────────────────────────────────────────────────────────────────
+-- (참고) 기존 데이터 정리 예시 — 필요할 때만 직접 실행하세요. 이 파일에는 포함하지 않습니다.
+--   · 이미 탈퇴한 사용자의 주인 없는 행:  delete from public.push_subscriptions where user_id is null and created_at < now() - interval '30 days';
+--   · 허용하지 않는 호스트의 옛 행:        delete from public.push_subscriptions where endpoint !~* '^https://((fcm\.googleapis\.com)|([a-z0-9.-]+\.push\.(services\.mozilla|apple)\.com)|([a-z0-9.-]+\.notify\.windows\.com)|([a-z0-9.-]+\.wns\.windows\.com))/';
+-- ────────────────────────────────────────────────────────────────────────────

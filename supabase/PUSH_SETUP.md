@@ -1,12 +1,20 @@
 # 🔔 별별사주 아침 운세 알림 — 웹 푸시 서버 (연결 완료 · 운영 메모)
 
 > **현재 상태 (2026-12-25 연결 완료)**
-> - ✅ 프런트엔드(`push-client-patch.js` · `sw.js` `bbsaju-sw-v3`) — VAPID **공개키** 반영 → 라이브 `https://bbsaju.com`
+> - ✅ 프런트엔드(`push-client-patch.js` · `sw.js` `bbsaju-sw-v6`) — VAPID **공개키** 반영 → 라이브 `https://bbsaju.com`
 > - ✅ Supabase 공용 테이블 `public.push_subscriptions` (`service = 'saju' | 'tarot'`) + RPC `register_push_subscription` / `unregister_push_subscription`
 > - ✅ Edge Function `send-daily-push` 배포 완료 (`verify_jwt = false`, 함수 안에서 `x-push-cron-secret` 검증)
 > - ✅ Edge Function Secrets 등록: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `PUSH_CRON_SECRET`, `CRON_SECRET`(타로와 공용 이름)
 > - ✅ pg_cron `send-daily-push-hourly` (`0 * * * *`, 매시 정각 UTC) 등록 — Vault `push_cron_secret`
 > - 이 문서와 저장소에는 **비밀값이 하나도 없습니다.** VAPID **공개키만** `push-client-patch.js`의 `CFG.VAPID_PUBLIC_KEY`에 있습니다.
+
+> **🔒 2026-12-26 보안 보강(R4) — Supabase 에 수동 반영 필요**
+> - `supabase/push_subscriptions.sql` 을 SQL Editor 에서 **다시 한 번 실행**하세요(여러 번 실행해도 안전).
+>   - `user_id` FK `on delete set null` → **`on delete cascade`** (회원 탈퇴 시 구독 행 자동 삭제)
+>   - 두 RPC `set search_path = ''` + 스키마 한정(`public.push_subscriptions`)
+>   - `endpoint` 호스트 allowlist — `fcm.googleapis.com`, `*.push.services.mozilla.com`, `*.push.apple.com`, `*.notify.windows.com`, `*.wns.windows.com` 만 허용(그 외는 `{ ok:false, message:'invalid_endpoint_host' }`)
+> - `supabase functions deploy send-daily-push --no-verify-jwt` 로 **재배포**: 기본 `VAPID_SUBJECT` `mailto:help.bbstudio@gmail.com`, CORS `Access-Control-Allow-Origin: *` 제거(서버 간 호출 전용), `FUNCTION_VERSION 1.0.1`
+> - (같은 테이블을 쓰는 별별타로 저장소의 `push_subscriptions.sql` 도 같은 보강을 적용해야 합니다.)
 
 ## 동작 방식
 
