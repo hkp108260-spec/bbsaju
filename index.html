@@ -2286,13 +2286,33 @@ input.date-text[aria-invalid="true"] {
 
 
 
-/* === 별별 패밀리 3총사(사주·타로·손금): 별별손금 탭 추가 — 좁은 화면에서는 탭 줄과 언어·로그인 줄로 자연 줄바꿈 (2026-12-26) === */
-.app-tab-ext { font-size: 0.88em; line-height: 1; opacity: 0.72; margin-left: -1px; }
-@media (max-width: 480px) {
-  .hero { flex-wrap: wrap; row-gap: 6px; }
-  .hero .brand.app-switch { flex: 1 1 100%; }
-  .hero .top-util { margin-left: auto; }
+/* === 별별 패밀리 3총사 공통 2줄 헤더 (2026-12-26) — 1줄: 3앱 동일 크기 탭 / 2줄: 가+ 큰 글씨 · 언어 · 로그인 === */
+.hero.fam-head { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 2px 2px 8px; }
+.fam-head .fam-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.fam-head .fam-tabs .app-tab {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 0 6px; gap: 0;
+  border-radius: 14px; box-sizing: border-box;
+  font-family: Jua, Pretendard, sans-serif; font-size: 13.5px; font-weight: 700; line-height: 1; letter-spacing: -0.01em;
+  white-space: nowrap; text-decoration: none;
 }
+.fam-head .fam-tabs .app-tab h1 { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.fam-head .fam-tabs .app-tab-active { background: linear-gradient(135deg, #FFFDF4 0%, #FFE8B8 100%); border: 1.5px solid rgba(214, 150, 60, 0.62); color: #4A2B14; font-weight: 800; box-shadow: 0 4px 12px rgba(200, 140, 70, 0.18); }
+.fam-head .fam-tabs .app-tab-sister { background: linear-gradient(135deg, #FFF7FA 0%, #FFE9F1 100%); border: 1.5px solid rgba(220, 110, 150, 0.30); color: #7A2A50; box-shadow: 0 3px 10px rgba(200, 110, 140, 0.10); transition: transform 0.12s ease, background 0.12s ease; }
+.fam-head .fam-tabs .app-tab-sister:active { transform: scale(0.96); background: #FFD3E5; }
+.hero.fam-head .top-util { display: flex; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; margin: 0; padding: 0; position: relative; z-index: 40; }
+.fam-head .top-util .large-text-toggle { flex: 0 0 auto; width: auto; height: 38px; min-height: 38px; gap: 5px; padding: 0 10px 0 4px; border-radius: 999px; }
+.fam-head .top-util .large-text-toggle .lt-copy { flex-direction: row; align-items: center; gap: 4px; }
+.fam-head .top-util .large-text-toggle .lt-sub,
+.fam-head .top-util .large-text-toggle .lt-state { display: none; }
+.fam-head .top-util .large-text-toggle .lt-ico { width: 28px; height: 28px; border-radius: 999px; font-size: 12.5px; }
+.fam-head .top-util .large-text-toggle .lt-label { font-size: 12.5px; white-space: nowrap; }
+.fam-head .top-util .large-text-toggle .lt-switch { width: 32px; height: 19px; }
+.fam-head .top-util .large-text-toggle .lt-knob { top: 2.5px; left: 2.5px; width: 14px; height: 14px; }
+.fam-head .top-util .large-text-toggle.is-on .lt-knob { transform: translateX(13px); }
+.fam-head .top-util .lang-wrap { margin-left: auto; }
+.fam-head .top-util .lang-trigger { min-height: 38px; height: 38px; }
+.fam-head .top-util .top-login-btn { min-height: 38px; height: 38px; }
 
 /* ===== 💎 990 → 1,900 → 2,900 심층 업셀 (deep upsell corner + sheet) ===== */
 .upsell-corner, .upsell-backdrop {
@@ -3382,26 +3402,22 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 </svg>
 
 <div class="wrap">
-  <header class="hero">
-    <nav class="brand app-switch" aria-label="별별 앱 전환" data-i18n-aria="switchAria">
-      <div class="app-tab app-tab-active" aria-current="page">
-        <svg class="moon-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <defs>
-            <radialGradient id="gBg" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="#222C4D"/>
-              <stop offset="100%" stop-color="#0C1224"/>
-            </radialGradient>
-          </defs>
-          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#gBg)" stroke="rgba(229,196,111,0.45)" stroke-width="1.5"/>
-          <path d="M36 14a18 18 0 1 0 12 31.3A14.5 14.5 0 1 1 36 14Z" fill="#F4DC94"/>
-          <polygon points="44,18 45.7,22.3 50,23.2 46.7,26.1 47.4,30.5 44,28.2 40.6,30.5 41.3,26.1 38,23.2 42.3,22.3" fill="#FFF2BF"/>
-        </svg>
-        <h1 data-i18n="switchSaju">별별사주</h1>
-      </div>
+  <header class="hero fam-head">
+    <nav class="fam-tabs app-switch" aria-label="별별 앱 전환" data-i18n-aria="switchAria">
+      <div class="app-tab app-tab-active" aria-current="page"><h1 data-i18n="switchSaju">별별사주</h1></div>
       <a class="app-tab app-tab-sister" id="tarotTabLink" href="https://tarot.bbsaju.com" aria-label="별별타로로 이동" data-i18n-aria="switchTarotAria"><span data-i18n="switchTarot">별별타로</span></a>
-      <a class="app-tab app-tab-sister" id="songeumTabLink" href="https://songeum.bbsaju.com" aria-label="별별손금으로 이동" data-i18n-aria="switchSongeumAria"><span data-i18n="switchSongeum">별별손금</span><span class="app-tab-ext" aria-hidden="true">↗</span></a>
+      <a class="app-tab app-tab-sister" id="songeumTabLink" href="https://songeum.bbsaju.com" aria-label="별별손금으로 이동" data-i18n-aria="switchSongeumAria"><span data-i18n="switchSongeum">별별손금</span></a>
     </nav>
     <div class="top-util">
+      <button class="large-text-toggle" id="largeTextToggle" type="button" aria-pressed="false">
+        <span class="lt-ico" aria-hidden="true" data-i18n="largeTextShort">가+</span>
+        <span class="lt-copy">
+          <span class="lt-label" data-i18n="largeText">큰 글씨</span>
+          <span class="lt-sub" id="largeTextSub" data-i18n="largeTextSubOff">켜면 타일이 2×3으로 커져요</span>
+        </span>
+        <span class="lt-state" id="largeTextState" aria-hidden="true">꺼짐</span>
+        <span class="lt-switch" aria-hidden="true"><span class="lt-knob"></span></span>
+      </button>
       <div class="lang-wrap">
         <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="true" aria-expanded="false">
           <span id="langLabel">한국어</span>
@@ -3451,18 +3467,6 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 
   <!-- HOME: Pastel 3×2 Icon Menu (6 cards) — 별별타로 twin 3×2 style, merged tiles open in-panel sub-tabs -->
   <section class="panel active" id="panel-home">
-    <!-- 🔠 큰 글씨 모드 토글 (홈 그리드 바로 위 · localStorage.bbsaju_large_text) -->
-    <div class="text-size-bar" id="textSizeBar">
-      <button class="large-text-toggle" id="largeTextToggle" type="button" aria-pressed="false">
-        <span class="lt-ico" aria-hidden="true" data-i18n="largeTextShort">가+</span>
-        <span class="lt-copy">
-          <span class="lt-label" data-i18n="largeText">큰 글씨</span>
-          <span class="lt-sub" id="largeTextSub" data-i18n="largeTextSubOff">켜면 타일이 2×3으로 커져요</span>
-        </span>
-        <span class="lt-state" id="largeTextState" aria-hidden="true">꺼짐</span>
-        <span class="lt-switch" aria-hidden="true"><span class="lt-knob"></span></span>
-      </button>
-    </div>
     <div class="menu-grid">
       <button class="menu-card c-cream" data-go="today" type="button">
         <span class="mc-ico" aria-hidden="true">☀️</span>

@@ -11,10 +11,11 @@
  *  • v5: 문의 메일 help.bbstudio@gmail.com 변경 배포에 맞춰 정적 캐시 이름 갱신.
  *  • v6: 보안 패치(R5 SDK 버전 핀+SRI · R3 방침 · CSP·referrer 메타 · 보관함 HTML 정제) 배포에 맞춰 갱신.
  *  • v7: 별별 패밀리 3총사 크로스 링크(상단 별별손금 ↗ 탭) 배포에 맞춰 갱신.
+ *  • v8: 3개 앱 통일 2줄 헤더(1줄 사주·타로·손금 3탭 / 2줄 가+ 큰 글씨·언어·로그인) 배포에 맞춰 갱신.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v7";
+const SW_VERSION = "bbsaju-sw-v8";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
