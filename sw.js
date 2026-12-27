@@ -14,10 +14,11 @@
  *  • v8: 3개 앱 통일 2줄 헤더(1줄 사주·타로·손금 3탭 / 2줄 가+ 큰 글씨·언어·로그인) 배포에 맞춰 갱신.
  *  • v9: 1줄 3탭 브랜드 아이콘 복원(icons/tab-saju.png·tab-tarot.png·tab-palm.png 로컬 아이콘 20×20) 배포에 맞춰 갱신.
  *  • v10: 큰 글씨 홈 정리(🌶️ 빨간맛 케미 궁합 한 줄·오늘 띠별운세) · 심층 분석 차액 ⭐ 별 1개 문구/차감 · 홈 화면에 추가 버튼 상시 표시 · AI 기반 고지 반영.
+ *  • v11: 3개 앱 하단 카드 순서 통일(📚 내 보관함 → 🎁 별 나눠주기 → 🔔 아침 운세 알림 → 📲 홈 화면에 추가) 반영.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v10";
+const SW_VERSION = "bbsaju-sw-v11";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {

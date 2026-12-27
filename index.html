@@ -2726,7 +2726,7 @@ input.date-text[aria-invalid="true"] {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: 14px;
   padding: 11px 14px;
   border-radius: 18px;
   border: 1.5px solid rgba(232, 120, 160, 0.28);
@@ -3536,18 +3536,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       <button class="ref-welcome-close" id="refWelcomeClose" type="button" aria-label="닫기" data-i18n-aria="closeLabel">×</button>
     </div>
 
-    <button class="ref-card" id="openShareTicketBtn" type="button" aria-haspopup="dialog" aria-controls="shareTicketSheet">
-      <span class="ref-ico" aria-hidden="true">🎁</span>
-      <span class="ref-copy">
-        <span class="ref-title-row">
-          <span class="ref-title" data-i18n="refTitle">별 나눠주기</span>
-          <span class="ref-pill" id="ticketCountPill">보유 0개</span>
-        </span>
-        <span class="ref-sub" data-i18n="refSub">친구 1명당 둘 다 ⭐ 별 1개! · 최대 5개</span>
-      </span>
-      <span class="ref-arrow" aria-hidden="true">→</span>
-    </button>
-
+    <!-- 홈 하단 카드 순서(3개 앱 통일 · 2026-12-27): 📚 내 보관함 → 🎁 별 나눠주기 → 🔔 아침 운세 알림 → 📲 홈 화면에 추가 -->
     <button class="vault-card" id="openVaultBtn" type="button" aria-haspopup="dialog" aria-controls="vaultSheet">
       <span class="vault-card-ico" aria-hidden="true">📚</span>
       <span class="vault-card-copy">
@@ -3558,6 +3547,18 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <span class="vault-card-sub" data-i18n="vaultHomeSub">저장한 사주 풀이, 언제든 다시 보기</span>
       </span>
       <span class="vault-card-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <button class="ref-card" id="openShareTicketBtn" type="button" aria-haspopup="dialog" aria-controls="shareTicketSheet">
+      <span class="ref-ico" aria-hidden="true">🎁</span>
+      <span class="ref-copy">
+        <span class="ref-title-row">
+          <span class="ref-title" data-i18n="refTitle">별 나눠주기</span>
+          <span class="ref-pill" id="ticketCountPill">보유 0개</span>
+        </span>
+        <span class="ref-sub" data-i18n="refSub">친구 1명당 둘 다 ⭐ 별 1개! · 최대 5개</span>
+      </span>
+      <span class="ref-arrow" aria-hidden="true">→</span>
     </button>
 
     <div class="quick-links">
@@ -11494,7 +11495,7 @@ renderUpsellCorners();
 
 <!-- 🔔 아침 운세 알림 (웹 푸시 + PWA) — 오늘의 운세 하단·계정 메뉴 ON/OFF, iOS 홈 화면 추가 안내, 테스트 알림
      VAPID 공개키가 채워지고 Supabase(push_subscriptions·send-daily-push·pg_cron)가 연결되면 실제 매일 발송 -->
-<script src="push-client-patch.js"></script>
+<script src="push-client-patch.js?v=1.1.0"></script>
 
 </body>
 </html>

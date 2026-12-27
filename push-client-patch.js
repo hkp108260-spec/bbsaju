@@ -521,9 +521,9 @@
       ".bbs-push-switch[aria-checked='true'] .bbs-push-knob{transform:translateX(22px);}",
       ".bbs-push-switch:focus-visible{outline:2.5px solid rgba(224,120,150,.85);outline-offset:2px;}",
       ".bbs-push-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;position:relative;z-index:1;}",
-      ".bbs-push-install-row{margin-top:9px;display:flex;gap:7px;position:relative;z-index:1;}",
+      ".bbs-push-install-row{margin-top:10px;display:flex;gap:7px;}",
       ".bbs-push-install-row[hidden]{display:none;}",
-      ".bbs-install-btn{flex:1 1 auto;min-height:42px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(224,140,120,.4);background:linear-gradient(135deg,#FFE59A,#FFC7DA);color:#5A2618;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all;}",
+      ".bbs-install-btn{flex:1 1 auto;min-height:42px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(224,140,120,.4);background:linear-gradient(135deg,#FFE59A,#FFC7DA);color:#5A2618;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all;box-shadow:0 6px 16px rgba(214,140,120,.18);}",
       ".bbs-install-btn:active{transform:scale(.98);}",
       ".bbs-install-btn:focus-visible{outline:2.5px solid rgba(224,120,150,.85);outline-offset:2px;}",
       ".bbs-push-mini-btn{min-height:38px;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(200,140,110,.28);background:rgba(255,255,255,.92);color:#5E3A34;font-family:inherit;font-size:12px;font-weight:800;line-height:1.25;cursor:pointer;white-space:normal;word-break:keep-all;}",
@@ -730,7 +730,7 @@
     card.appendChild(head);
     card.appendChild(buildTimeRow("bbsPushHomeTimeLabel", "bbsPushHomeHour", ""));
 
-    // 항상 보이는 '📲 홈 화면에 추가' 버튼 (standalone PWA로 실행 중일 때만 숨김)
+    // 항상 보이는 '📲 홈 화면에 추가' 버튼 — 알림 카드 바깥 바로 아래(타로·손금과 동일한 위치 · standalone에서도 항상 표시)
     var installRow = el("div", "bbs-push-install-row");
     installRow.id = "bbsPushHomeInstallRow";
     var installBtn = el("button", "bbs-install-btn");
@@ -738,10 +738,12 @@
     installBtn.type = "button";
     installBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); onInstallClick(); });
     installRow.appendChild(installBtn);
-    card.appendChild(installRow);
 
-    // 홈: 📚 내 보관함 바로 아래 (내 사주팔자 / 오늘의 띠별 운세 바로가기 위)
-    vaultBtn.parentNode.insertBefore(card, vaultBtn.nextSibling);
+    // 홈 하단 카드 순서 통일(3개 앱 · 2026-12-27): 📚 내 보관함 → 🎁 별 나눠주기 → 🔔 아침 운세 알림 → 📲 홈 화면에 추가 (그리고 내 사주팔자 / 오늘의 띠별 운세)
+    var refBtn = document.getElementById("openShareTicketBtn");
+    var anchor = (refBtn && refBtn.parentNode) ? refBtn : vaultBtn;
+    anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    anchor.parentNode.insertBefore(installRow, card.nextSibling);
   }
 
   function buildInstallSheet() {
@@ -1151,7 +1153,7 @@
     setText("bbsPushInstallNote", standalone ? "" : t.installNote);
     setText("bbsPushSheetTestBtn", t.testBtn);
 
-    // 홈 '아침 운세 알림' 카드 안 항상 보이는 '📲 홈 화면에 추가' 버튼 (별별손금처럼 standalone에서도 항상 표시)
+    // 홈 '아침 운세 알림' 카드 아래 항상 보이는 '📲 홈 화면에 추가' 버튼 (별별타로·별별손금처럼 standalone에서도 항상 표시)
     var homeInstallRow = document.getElementById("bbsPushHomeInstallRow");
     if (homeInstallRow) homeInstallRow.hidden = false;
     setText("bbsPushHomeInstallBtn", t.installBtn);
