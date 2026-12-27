@@ -22,6 +22,8 @@
  *   - 서버가 아직 연결되지 않았으면 "저장됨 + 연결 후 자동 도착"으로 정직하게 안내.
  *
  *  LOCALIZATION: ko / en / ja / zh-TW (사이트의 document.documentElement.lang 추적)
+ *  • 2026-12-27 (v1.1.1): 3개 앱(사주·타로·손금) 아침 알림 문구 통일 — 제목·켜짐/꺼짐 배지·
+ *    매일 {시간} 문구·⏰ 알림 시간 라벨·권한 차단 안내(차단일 때만) · 4개 국어(JA 배지 ON/OFF).
  * ========================================================================== */
 (function () {
   "use strict";
@@ -60,6 +62,7 @@
       subOn: "매일 {time}에 도착해요 · 원치 않으면 언제든 OFF",
       subOnPending: "매일 {time} 예약됨 · 발송 서버 연결 후 자동 도착",
       subOff: "매일 {time} · 오늘의 운세를 무료로 보내 드려요",
+      homeSubDenied: "알림이 차단되어 있어요 · 눌러서 허용 방법 보기",
       switchOnAria: "아침 운세 알림 끄기",
       switchOffAria: "아침 운세 알림 켜기",
       testBtn: "🔔 테스트 알림 미리보기",
@@ -139,6 +142,7 @@
       subOn: "Arrives daily at {time} · Turn OFF anytime",
       subOnPending: "Scheduled for {time} · Auto-delivery once the server is connected",
       subOff: "Daily at {time} · Free today's fortune delivered to you",
+      homeSubDenied: "Notifications are blocked · Tap to see how to allow",
       switchOnAria: "Turn off morning fortune alerts",
       switchOffAria: "Turn on morning fortune alerts",
       testBtn: "🔔 Preview test notification",
@@ -213,11 +217,12 @@
     ja: {
       brand: "星々四柱",
       cardTitle: "朝の運勢アラート",
-      pillOn: "オン",
-      pillOff: "オフ",
-      subOn: "毎日{time}にお届け · いつでもオフにできます",
+      pillOn: "ON",
+      pillOff: "OFF",
+      subOn: "毎日{time}に届きます · いつでもOFFにできます",
       subOnPending: "毎日{time}に予約済み · 送信サーバー接続後に自動で届きます",
       subOff: "毎日{time} · 今日の運勢を無料でお届けします",
+      homeSubDenied: "通知がブロックされています · タップで許可方法",
       switchOnAria: "朝の運勢アラートをオフにする",
       switchOffAria: "朝の運勢アラートをオンにする",
       testBtn: "🔔 テスト通知をプレビュー",
@@ -297,6 +302,7 @@
       subOn: "每天 {time} 送達 · 隨時可關閉",
       subOnPending: "已預約每天 {time} · 發送伺服器連線後自動送達",
       subOff: "每天 {time} · 免費送上今日運勢",
+      homeSubDenied: "通知已被封鎖 · 點此看允許方法",
       switchOnAria: "關閉晨間運勢提醒",
       switchOffAria: "開啟晨間運勢提醒",
       testBtn: "🔔 預覽測試通知",
@@ -617,6 +623,12 @@
     titleRow.appendChild(pill);
     var sub = el("span", "bbs-push-sub");
     sub.id = "bbsPushSub";
+    sub.addEventListener("click", function (e) {
+      if (getPermission() !== "denied") return;
+      e.preventDefault();
+      e.stopPropagation();
+      openSheet(false);
+    });
     copy.appendChild(titleRow);
     copy.appendChild(sub);
 
@@ -710,6 +722,12 @@
     titleRow.appendChild(pill);
     var sub = el("span", "bbs-push-sub");
     sub.id = "bbsPushHomeSub";
+    sub.addEventListener("click", function (e) {
+      if (getPermission() !== "denied") return;
+      e.preventDefault();
+      e.stopPropagation();
+      openSheet(false);
+    });
     copy.appendChild(titleRow);
     copy.appendChild(sub);
 
@@ -1048,9 +1066,11 @@
     }
     var sub = document.getElementById("bbsPushSub");
     if (sub) {
-      if (st === "on") sub.textContent = fmtTime(t.subOn);
+      if (perm === "denied") sub.textContent = t.homeSubDenied;
+      else if (st === "on") sub.textContent = fmtTime(t.subOn);
       else if (st === "pending") sub.textContent = fmtTime(t.subOnPending);
       else sub.textContent = fmtTime(t.subOff);
+      sub.style.cursor = perm === "denied" ? "pointer" : "";
     }
     // 홈 카드 (내 보관함 바로 아래)
     setText("bbsPushHomeTitle", t.cardTitle);
@@ -1061,9 +1081,11 @@
     }
     var homeSub = document.getElementById("bbsPushHomeSub");
     if (homeSub) {
-      if (st === "on") homeSub.textContent = fmtTime(t.subOn);
+      if (perm === "denied") homeSub.textContent = t.homeSubDenied;
+      else if (st === "on") homeSub.textContent = fmtTime(t.subOn);
       else if (st === "pending") homeSub.textContent = fmtTime(t.subOnPending);
       else homeSub.textContent = fmtTime(t.subOff);
+      homeSub.style.cursor = perm === "denied" ? "pointer" : "";
     }
     var homeSw = document.getElementById("bbsPushHomeSwitch");
     if (homeSw) {
