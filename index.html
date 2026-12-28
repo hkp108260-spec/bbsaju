@@ -8,8 +8,17 @@
      · script: 같은 출처 + 인라인(앱 본문 스크립트·i18n) + jsDelivr(Supabase SDK 2.121.0, SRI 고정)
      · connect: 같은 출처 + Supabase 프로젝트(로그인·DB·AI Edge Function)
      · img: 같은 출처·data·blob + https(Google/Kakao 프로필 사진)
+     · Google Analytics 4 (GA4 · G-R2QB28SVJ1 · 2026-12-28): googletagmanager 스크립트 + google-analytics 수집만 허용(광고/개인식별 정보 전송 없음)
      · frame-ancestors 는 <meta> 로 지정할 수 없어(브라우저가 무시) 여기 넣지 않음 — 클릭재킹 차단은 앞단 프록시 헤더로 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://gawrhizkwnisbppgazfl.supabase.co; manifest-src 'self'; worker-src 'self'; media-src 'self' blob: data:; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://gawrhizkwnisbppgazfl.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; worker-src 'self'; media-src 'self' blob: data:; form-action 'self'" />
+<!-- Google tag (gtag.js) — GA4 G-R2QB28SVJ1 (개인식별 정보·입력값 전송 없음) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R2QB28SVJ1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R2QB28SVJ1', { send_page_view: true });
+</script>
 <title>별별사주</title>
 <meta name="description" content="오늘의 운세부터 2027 신년운세, 연애운, 궁합, 내 사주팔자까지 — 별별사주에서 무료로 확인해 보세요." />
 <meta name="theme-color" content="#FFF7EA" />
@@ -5046,7 +5055,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>5. AI 자동 생성 고지</h3>
         <p>모든 풀이는 인적 상담이 아닌 <strong>AI(Google Gemini API)와 전통 명리학·타로 알고리즘으로 자동 생성되는 콘텐츠</strong>입니다. 사람이 개별 검수하지 않으며 정확성·완전성을 보장하지 않습니다. 오락·자기 성찰·참고 목적이며 의료·법률·투자·재무 등 중대한 결정의 근거로 사용할 수 없습니다.</p>
         <h3>6. 광고·추적 쿠키 및 로컬 저장소</h3>
-        <p>현재 광고 쿠키나 추적 도구를 사용하지 않습니다. 입력값 유지·화면 설정·보관함 저장을 위해 브라우저 localStorage를 사용하며 언제든 삭제할 수 있습니다. Google AdSense 등 제3자 광고 도입 시 쿠키 사용, 제3자의 처리 방식, 맞춤형 광고 끄기 방법을 본 방침에 미리 안내하고 동의를 받습니다.</p>
+        <p>방문 통계 분석을 위해 Google 애널리틱스(GA4)를 사용하며, 개인을 식별하는 정보나 입력 데이터는 전송되지 않습니다. 광고 쿠키나 추적 도구는 사용하지 않습니다. 입력값 유지·화면 설정·보관함 저장을 위해 브라우저 localStorage를 사용하며 언제든 삭제할 수 있습니다. Google AdSense 등 제3자 광고 도입 시 쿠키 사용, 제3자의 처리 방식, 맞춤형 광고 끄기 방법을 본 방침에 미리 안내하고 동의를 받습니다.</p>
         <h3>7. 열람·수정·삭제 요청 방법</h3>
         <p>화면의 '정보 수정'·'지우기'·보관함 '삭제' 또는 브라우저 사이트 데이터 삭제로 직접 지울 수 있습니다. 회원 탈퇴(계정·개인정보 삭제)나 열람·수정 요청은 <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>으로 보내 주시면 본인 확인 후 <strong>영업일 기준 지체 없이</strong> 처리하고 결과를 알려 드립니다. 개인정보 침해 신고·상담은 개인정보침해신고센터(privacy.kisa.or.kr), 분쟁 조정은 개인정보분쟁조정위원회(kopico.go.kr)를 이용할 수 있습니다.</p>
         <h3>8. 안전성 확보 및 아동의 개인정보</h3>
@@ -5425,7 +5434,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>5. AI-generated content notice</h3>
         <p>All readings are <strong>content generated automatically by AI (Google Gemini API) and traditional saju/tarot algorithms</strong>, not a human consultation. No person reviews each reading, and we do not guarantee accuracy or completeness. Readings are for entertainment, self-reflection and reference only and must not be used as a basis for medical, legal, investment or financial decisions.</p>
         <h3>6. Cookies, advertising and local storage</h3>
-        <p>We currently use no advertising cookies or tracking tools. We use browser localStorage to keep your inputs, display settings and Vault items; you can delete it at any time. If we introduce Google AdSense or other third-party advertising, we will explain the cookies used, the third party's cookie practices and how to turn off personalized ads in this policy and obtain your consent beforehand.</p>
+        <p>We use Google Analytics (GA4) to understand aggregate visits. No personally identifiable information or reading inputs are sent. We use no advertising cookies. We use browser localStorage to keep your inputs, display settings and Vault items; you can delete it at any time. If we introduce Google AdSense or other third-party advertising, we will explain the cookies used, the third party's cookie practices and how to turn off personalized ads in this policy and obtain your consent beforehand.</p>
         <h3>7. Your rights (access, correction, deletion)</h3>
         <p>Delete inputs directly with "Edit info", "Clear" or Vault "Delete", or by clearing site data. For membership withdrawal (account and personal data deletion) or access/correction requests, email <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>; after verifying your identity we will process it without delay within business days and let you know the result. You may also contact the Personal Information Infringement Report Center (privacy.kisa.or.kr) or the Personal Information Dispute Mediation Committee (kopico.go.kr).</p>
         <h3>8. Safety measures and children</h3>
@@ -5804,7 +5813,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>5. AI自動生成コンテンツについて</h3>
         <p>すべての鑑定は、人による相談ではなく<strong>AI（Google Gemini API）と伝統的な命理学・タロットのアルゴリズムにより自動生成されるコンテンツ</strong>です。個別の文章を人が検収することはなく、正確性・完全性を保証しません。娯楽・自己省察・参考のための情報であり、医療・法律・投資・財務などの重大な決定の根拠として使用できません。</p>
         <h3>6. クッキー・広告・ローカルストレージ</h3>
-        <p>現在、広告クッキーや利用者追跡ツールは使用していません。入力値・画面設定・保管庫の保持にブラウザのlocalStorageを使用し、いつでも削除できます。Google AdSenseなどの第三者広告を導入する場合は、使用するクッキー、第三者の処理方式、パーソナライズ広告の停止方法を本ポリシーで事前に説明し同意を得ます。</p>
+        <p>アクセス統計の分析にGoogleアナリティクス（GA4）を利用しています。個人を特定できる情報や入力内容は送信されません。広告クッキーは使用していません。入力値・画面設定・保管庫の保持にブラウザのlocalStorageを使用し、いつでも削除できます。Google AdSenseなどの第三者広告を導入する場合は、使用するクッキー、第三者の処理方式、パーソナライズ広告の停止方法を本ポリシーで事前に説明し同意を得ます。</p>
         <h3>7. 閲覧・訂正・削除の請求方法</h3>
         <p>画面の「情報を編集」「消す」、保管庫の「削除」またはブラウザのサイトデータ削除で直接消去できます。会員退会（アカウント・個人情報の削除）や閲覧・訂正の請求は <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> まで。本人確認後、<strong>営業日基準ですみやかに</strong>処理し結果をお知らせします。個人情報侵害の申告・相談は個人情報侵害申告センター（privacy.kisa.or.kr）、紛争調停は個人情報紛争調停委員会（kopico.go.kr）も利用できます。</p>
         <h3>8. 安全対策および児童の個人情報</h3>
@@ -6183,7 +6192,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>5. AI 自動生成內容告知</h3>
         <p>所有解讀皆非人工諮詢，而是<strong>由 AI（Google Gemini API）與傳統命理・塔羅演算法自動生成的內容</strong>。不會逐篇由人工檢視，亦不保證正確性與完整性。僅供娛樂、自我省思與參考，不得作為醫療、法律、投資、財務等重大決定的依據。</p>
         <h3>6. Cookie・廣告・本機儲存</h3>
-        <p>目前不使用廣告 Cookie 或使用者追蹤工具。本公司使用瀏覽器 localStorage 保存輸入值・畫面設定・保管庫，您可隨時刪除。未來導入 Google AdSense 等第三方廣告時，將於本政策事先說明使用的 Cookie、第三方的處理方式及關閉個人化廣告的方法並取得同意。</p>
+        <p>本服務使用 Google Analytics (GA4) 統計匿名造訪數據，不會傳送任何個人識別資訊或輸入內容。目前不使用廣告 Cookie。本公司使用瀏覽器 localStorage 保存輸入值・畫面設定・保管庫，您可隨時刪除。未來導入 Google AdSense 等第三方廣告時，將於本政策事先說明使用的 Cookie、第三方的處理方式及關閉個人化廣告的方法並取得同意。</p>
         <h3>7. 查閱・更正・刪除的申請方式</h3>
         <p>可直接用畫面的「編輯資訊」「清除」、保管庫「刪除」或清除瀏覽器網站資料刪除。會員退會（刪除帳號・個人資料）或查閱・更正申請，請寄至 <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>；本公司在確認身分後於<strong>營業日基準不延遲地</strong>處理並告知結果。個人資料侵害申訴可洽個人資料侵害申訴中心（privacy.kisa.or.kr），爭議調解可洽個人資料爭議調解委員會（kopico.go.kr）。</p>
         <h3>8. 安全措施及兒童個人資料</h3>
