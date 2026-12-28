@@ -4,13 +4,13 @@
  *  • PWA manifest 연결·Service Worker(sw.js) 등록
  *  • 홈 '내 보관함' 바로 아래 카드 + '오늘의 운세' 화면 하단 + 계정 메뉴 안 ON/OFF 스위치
  *  • 알림 시간 선택(07·08(기본)·09·10·12·18·20·21시 KST · localStorage + send_hour)
- *  • iOS Safari(홈 화면 미추가) → 공유 버튼 → 홈 화면에 추가 3단계 안내 시트
- *  • 항상 보이는 '📲 홈 화면에 추가' 버튼 (홈 카드 · 알림 시트 · 계정 메뉴, standalone일 때만 숨김)
- *      - beforeinstallprompt 준비됨 → 즉시 원탭 설치 팝업
+ *  • v1.3.0 (2026-12-28): '📲 홈 화면에 앱으로 설치' 필 카드로 개편 (4개 국어)
+ *      - 홈 하단 유틸리티 영역(아침 알림 카드 바로 아래) · standalone 설치 앱에서는 자동 숨김
+ *      - beforeinstallprompt 준비됨 → 원탭 설치 팝업 (수락 → 버튼 숨김 + 토스트 / 취소 → 버튼 유지)
+ *      - iOS Safari → 2단계(공유 → 홈 화면에 추가) 안내 시트 · Android Chrome·Samsung Internet →
+ *        2단계(⋮/≡ 메뉴 → 설치 및 바로가기 만들기/홈 화면에 추가) 안내 시트 · PC → 2단계 안내 시트
  *      - Android 인앱 브라우저(카카오·인스타·네이버·Facebook·WebView 등) → 크롬 intent 링크 시트
- *      - Android/Desktop Chrome(프롬프트 없음) → ⋮ → 홈 화면에 추가(또는 앱 설치) 안내 시트
- *      - iOS → 공유 ⬆️ → 홈 화면에 추가 3단계 시트
- *      - ?install=1 진입 → 안내 시트 자동 오픈, beforeinstallprompt 도착 시 '지금 바로 추가하기' 활성화
+ *      - History API: 뒤로가기 1번으로 시트만 닫힘 · X/배경/Esc/확인 닫기 · ?install=1 진입 → 안내 시트 자동 오픈
  *  • 🔔 테스트 알림 미리보기 (Service Worker showNotification)
  *  • 실제 매일 자동 발송: 공개 VAPID 키가 이 파일에 채워지고 Supabase
  *    (push_subscriptions 테이블 + send-daily-push Edge Function + pg_cron)이
@@ -95,34 +95,35 @@
       ios1: "Safari 하단의 공유 버튼(□↑)을 눌러요",
       ios2: "‘홈 화면에 추가’를 선택해요",
       ios3: "홈 화면의 별별사주 아이콘으로 열어 알림을 켜요",
-      installBtn: "📲 홈 화면에 추가",
-      installNote: "홈 화면에 추가하면 앱처럼 열리고 아이폰에서도 알림을 받을 수 있어요.",
-      installNowBtn: "📲 지금 바로 추가하기",
-      installPreparing: "설치 버튼을 준비하고 있어요… 잠시 후 아래 버튼이 켜져요. 지금은 아래 방법으로도 추가할 수 있어요.",
-      installReadyNote: "아래 버튼을 누르면 홈 화면 추가 창이 바로 떠요.",
-      installSheetTitle: "📲 홈 화면에 추가",
-      installSheetDesc: "홈 화면에 별별사주를 추가하면 앱처럼 한 번에 열려요. 알림도 더 잘 받을 수 있어요.",
-      installAlreadyNote: "이미 홈 화면에 추가된 별별사주 앱에서 열고 계세요 ✨ 다른 기기에서는 아래 방법으로 추가할 수 있어요.",
-      installInAppTitle: "앱 안에서는 바로 추가할 수 없어요",
-      installInAppDesc: "지금 보시는 앱(카카오톡·인스타 등 인앱 브라우저)에서는 홈 화면에 추가가 막혀 있어요. 크롬으로 열면 한 번에 추가할 수 있어요.",
+      installTitle: "홈 화면에 앱으로 설치",
+      installSub: "메뉴 찾을 필요 없이 한 번에 바로 열기",
+      installBtn: "📲 홈 화면에 앱으로 설치",
+      installNote: "홈 화면에 추가하면 앱처럼 한 번에 열리고, 아이폰에서도 알림을 받을 수 있어요.",
+      installSheetTitle: "📲 홈 화면에 앱으로 설치",
+      installSheetDesc: "메뉴 찾을 필요 없이 한 번에 바로 열기",
+      installNowBtn: "📲 지금 바로 설치하기",
+      installPreparing: "설치 버튼을 준비하고 있어요… 잠시 후 아래 버튼이 켜져요.",
+      installReadyNote: "아래 버튼을 누르면 설치 창이 바로 떠요.",
+      installAlreadyNote: "이미 홈 화면에 앱으로 설치해서 사용 중이에요 ✨",
+      guideIosTitle: "아이폰(Safari)에서 설치하기",
+      guideIos1: "하단 ‘공유’ 버튼 탭",
+      guideIos2: "‘홈 화면에 추가’ 탭",
+      guideIosNote: "오른쪽 위 ‘추가’를 누르면 홈 화면에 생겨요.",
+      guideIosInApp: "카카오톡·인스타 등 앱 안이라면 먼저 ‘Safari로 열기’를 눌러 주세요.",
+      guideAndroidTitle: "안드로이드에서 설치하기",
+      guideAndroid1: "오른쪽 위 ‘⋮’ 또는 아래 ‘≡’ 메뉴",
+      guideAndroid2: "‘설치 및 바로가기 만들기’ 또는 ‘홈 화면에 추가’",
+      guideAndroidNote: "메뉴 이름은 브라우저마다 조금 다를 수 있어요.",
+      guideDesktopTitle: "PC 브라우저에서 설치하기",
+      guideDesktop1: "주소창 오른쪽 설치 아이콘 또는 ‘⋮’ 메뉴",
+      guideDesktop2: "‘앱 설치’ 선택",
+      guideDesktopNote: "설치하면 앱처럼 열 수 있어요.",
+      installInAppTitle: "앱 안에서는 바로 설치할 수 없어요",
+      installInAppDesc: "지금 보시는 앱(카카오톡·인스타 등)에서는 홈 화면 추가가 막혀 있어요. 크롬으로 열면 한 번에 설치할 수 있어요.",
       installOpenChrome: "크롬으로 바로 열기 →",
-      installInAppTip: "버튼을 눌러도 크롬이 안 열리면 오른쪽 위 ⋮ → ‘다른 브라우저로 열기’ → Chrome을 선택해 주세요.",
-      installIosTitle2: "아이폰에서 홈 화면에 추가하는 방법",
-      installIos1: "Safari 하단의 공유 버튼(□↑)을 눌러요",
-      installIos2: "‘홈 화면에 추가’를 선택해요",
-      installIos3: "오른쪽 위 ‘추가’를 누르면 홈 화면에 생겨요",
-      installIosInApp: "카카오톡·인스타 등 앱 안이라면 먼저 공유 → ‘Safari로 열기’를 눌러 주세요.",
-      installManualTitle: "크롬에서 홈 화면에 추가하는 방법",
-      installManual1: "브라우저 오른쪽 위 ⋮ 메뉴를 눌러요",
-      installManual2: "‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택해요",
-      installManual3: "‘추가’를 누르면 홈 화면에 생겨요",
-      installDesktopTitle: "PC 크롬에서 홈 화면에 추가하는 방법",
-      installDesktop1: "주소창 오른쪽 설치 아이콘(⊕) 또는 ⋮ 메뉴를 눌러요",
-      installDesktop2: "‘앱 설치’(또는 ‘저장 및 공유 → 바로가기 만들기’)를 선택해요",
-      installDesktop3: "‘설치’를 누르면 앱 목록·바탕화면에 생겨요",
-      hintAddHome: "홈 화면에 추가",
-      hintInstallApp: "앱 설치",
-      toastInstalled: "✅ 홈 화면에 추가되었어요!",
+      installInAppTip: "버튼을 눌러도 크롬이 안 열리면 오른쪽 위 ‘⋮’ → ‘다른 브라우저로 열기’ → Chrome을 선택해 주세요.",
+      confirmBtn: "확인",
+      toastInstalled: "✅ 홈 화면에 앱으로 설치했어요!",
       deniedTitle: "알림 다시 켜기",
       deniedGuide: "브라우저 설정에서 알림을 ‘허용’으로 바꾼 뒤 다시 시도해 주세요.",
       testTitle: "오늘의 운세가 도착했어요 ☀️",
@@ -175,34 +176,35 @@
       ios1: "Tap the Share button (□↑) at the bottom of Safari",
       ios2: "Choose 'Add to Home Screen'",
       ios3: "Open StarSaju from your Home Screen and turn alerts on",
-      installBtn: "📲 Add to Home Screen",
-      installNote: "Add to Home Screen to open like an app and receive alerts on iPhone too.",
-      installNowBtn: "📲 Add it now",
-      installPreparing: "Getting the install button ready… It will turn on in a moment. You can also use the steps below.",
-      installReadyNote: "Tap the button below and the add-to-home-screen prompt will appear right away.",
-      installSheetTitle: "📲 Add to Home Screen",
-      installSheetDesc: "Add StarSaju to your Home Screen to open it in one tap like an app — and get alerts more reliably.",
-      installAlreadyNote: "You are already in the StarSaju app added to your Home Screen ✨ On another device, follow the steps below.",
-      installInAppTitle: "You can't add it from inside this app",
-      installInAppDesc: "In-app browsers (KakaoTalk, Instagram, etc.) block adding to the Home Screen. Open it in Chrome and you can add it in one tap.",
+      installTitle: "Install App on Home Screen",
+      installSub: "Open in one tap — no app store needed",
+      installBtn: "📲 Install App on Home Screen",
+      installNote: "Add it to your Home Screen to open in one tap — and get alerts on iPhone too.",
+      installSheetTitle: "📲 Install App on Home Screen",
+      installSheetDesc: "Open in one tap — no app store needed",
+      installNowBtn: "📲 Install now",
+      installPreparing: "Getting the install button ready… It turns on in a moment.",
+      installReadyNote: "Tap the button below and the install prompt appears right away.",
+      installAlreadyNote: "You're already using the app installed on your Home Screen ✨",
+      guideIosTitle: "Install on iPhone (Safari)",
+      guideIos1: "Tap the Share button at the bottom",
+      guideIos2: "Tap Add to Home Screen",
+      guideIosNote: "Tap Add at the top right and it appears on your Home Screen.",
+      guideIosInApp: "If you're inside KakaoTalk or Instagram, first tap Share → Open in Safari.",
+      guideAndroidTitle: "Install on Android",
+      guideAndroid1: "Top-right ⋮ or bottom ≡ menu",
+      guideAndroid2: "Install and create shortcut, or Add to Home screen",
+      guideAndroidNote: "Menu names may vary slightly between browsers.",
+      guideDesktopTitle: "Install on your computer",
+      guideDesktop1: "Install icon at the right of the address bar, or the ⋮ menu",
+      guideDesktop2: "Choose Install app",
+      guideDesktopNote: "It opens like an app from your desktop or app list.",
+      installInAppTitle: "You can't install from inside this app",
+      installInAppDesc: "In-app browsers (KakaoTalk, Instagram, etc.) block adding to the Home Screen. Open in Chrome and you can install in one tap.",
       installOpenChrome: "Open in Chrome →",
-      installInAppTip: "If Chrome doesn't open, tap ⋮ at the top right → 'Open in browser' → choose Chrome.",
-      installIosTitle2: "How to add to Home Screen on iPhone",
-      installIos1: "Tap the Share button (□↑) at the bottom of Safari",
-      installIos2: "Choose 'Add to Home Screen'",
-      installIos3: "Tap 'Add' at the top right and it appears on your Home Screen",
-      installIosInApp: "If you're inside an app like KakaoTalk or Instagram, tap Share → 'Open in Safari' first.",
-      installManualTitle: "How to add to Home Screen in Chrome",
-      installManual1: "Tap the ⋮ menu at the top right of the browser",
-      installManual2: "Choose 'Add to Home screen' or 'Install app'",
-      installManual3: "Tap 'Add' and it appears on your Home Screen",
-      installDesktopTitle: "How to add to your computer in Chrome",
-      installDesktop1: "Tap the install icon (⊕) at the right of the address bar, or the ⋮ menu",
-      installDesktop2: "Choose 'Install app' (or 'Cast, save & share → Create shortcut')",
-      installDesktop3: "Tap 'Install' to add it to your apps or desktop",
-      hintAddHome: "Add to Home screen",
-      hintInstallApp: "Install app",
-      toastInstalled: "✅ Added to your Home Screen!",
+      installInAppTip: "If Chrome doesn't open, tap ⋮ at the top right → Open in browser → Chrome.",
+      confirmBtn: "OK",
+      toastInstalled: "✅ Installed on your Home Screen!",
       deniedTitle: "Turn alerts back on",
       deniedGuide: "Set notifications to 'Allow' in your browser settings, then try again.",
       testTitle: "Your daily fortune has arrived ☀️",
@@ -255,33 +257,34 @@
       ios1: "Safari下部の共有ボタン(□↑)をタップします",
       ios2: "「ホーム画面に追加」を選びます",
       ios3: "ホーム画面の星々四柱アイコンから開いて通知をオンにします",
-      installBtn: "📲 ホーム画面に追加",
-      installNote: "ホーム画面に追加するとアプリのように開き、iPhoneでも通知を受け取れます。",
+      installTitle: "ホーム画面にアプリを追加",
+      installSub: "ストア不要・ワンタップですぐ開けます",
+      installBtn: "📲 ホーム画面にアプリを追加",
+      installNote: "ホーム画面に追加するとアプリのようにワンタップで開け、iPhoneでも通知を受け取れます。",
+      installSheetTitle: "📲 ホーム画面にアプリを追加",
+      installSheetDesc: "ストア不要・ワンタップですぐ開けます",
       installNowBtn: "📲 今すぐ追加する",
-      installPreparing: "インストールボタンを準備しています… まもなく下のボタンが有効になります。下の方法でも追加できます。",
-      installReadyNote: "下のボタンを押すと、ホーム画面への追加画面がすぐに表示されます。",
-      installSheetTitle: "📲 ホーム画面に追加",
-      installSheetDesc: "ホーム画面に星々四柱を追加すると、アプリのようにすぐ開けて、通知も届きやすくなります。",
-      installAlreadyNote: "すでにホーム画面に追加した星々四柱アプリで開いています ✨ 別の端末では下記の方法で追加できます。",
-      installInAppTitle: "アプリ内からは追加できません",
-      installInAppDesc: "今見ているアプリ（カカオトーク・Instagramなどのアプリ内ブラウザ）ではホーム画面への追加ができません。Chromeで開けば一度で追加できます。",
+      installPreparing: "インストールボタンを準備しています… まもなく下のボタンが有効になります。",
+      installReadyNote: "下のボタンを押すと、インストール画面がすぐに表示されます。",
+      installAlreadyNote: "すでにホーム画面のアプリから開いています ✨",
+      guideIosTitle: "iPhone（Safari）で追加する方法",
+      guideIos1: "下の「共有」ボタンをタップ",
+      guideIos2: "「ホーム画面に追加」をタップ",
+      guideIosNote: "右上の「追加」を押すとホーム画面に追加されます。",
+      guideIosInApp: "カカオトーク・Instagramなどのアプリ内の場合は、先に共有 →「Safariで開く」を押してください。",
+      guideAndroidTitle: "Androidで追加する方法",
+      guideAndroid1: "右上の「⋮」または下の「≡」メニュー",
+      guideAndroid2: "「インストールとショートカットの作成」または「ホーム画面に追加」",
+      guideAndroidNote: "メニュー名はブラウザによって少し異なる場合があります。",
+      guideDesktopTitle: "パソコンのブラウザで追加する方法",
+      guideDesktop1: "アドレスバー右のインストールアイコン、または「⋮」メニュー",
+      guideDesktop2: "「アプリをインストール」を選択",
+      guideDesktopNote: "デスクトップからアプリのように開けます。",
+      installInAppTitle: "アプリ内からはインストールできません",
+      installInAppDesc: "今見ているアプリ（カカオトーク・Instagramなど）ではホーム画面への追加ができません。Chromeで開くとワンタップで追加できます。",
       installOpenChrome: "Chromeで開く →",
-      installInAppTip: "ボタンを押してもChromeが開かない場合は、右上の⋮ →「他のブラウザで開く」→ Chrome を選んでください。",
-      installIosTitle2: "iPhoneでホーム画面に追加する方法",
-      installIos1: "Safari下部の共有ボタン(□↑)をタップします",
-      installIos2: "「ホーム画面に追加」を選びます",
-      installIos3: "右上の「追加」を押すとホーム画面に表示されます",
-      installIosInApp: "カカオトーク・Instagramなどのアプリ内の場合は、先に共有 →「Safariで開く」を押してください。",
-      installManualTitle: "Chromeでホーム画面に追加する方法",
-      installManual1: "ブラウザ右上の⋮メニューをタップします",
-      installManual2: "「ホーム画面に追加」または「アプリをインストール」を選びます",
-      installManual3: "「追加」を押すとホーム画面に表示されます",
-      installDesktopTitle: "PCのChromeで追加する方法",
-      installDesktop1: "アドレスバー右のインストールアイコン(⊕)または⋮メニューを押します",
-      installDesktop2: "「アプリをインストール」（または「キャスト・保存・共有 → ショートカットを作成」）を選びます",
-      installDesktop3: "「インストール」を押すとアプリ一覧・デスクトップに追加されます",
-      hintAddHome: "ホーム画面に追加",
-      hintInstallApp: "アプリをインストール",
+      installInAppTip: "ボタンを押してもChromeが開かない場合は、右上の「⋮」→「他のブラウザで開く」→ Chrome を選んでください。",
+      confirmBtn: "確認",
       toastInstalled: "✅ ホーム画面に追加しました！",
       deniedTitle: "通知を再びオンにする",
       deniedGuide: "ブラウザの設定で通知を「許可」に変更してから、もう一度お試しください。",
@@ -335,34 +338,35 @@
       ios1: "點 Safari 底部的分享按鈕（□↑）",
       ios2: "選擇「加入主畫面」",
       ios3: "從主畫面的星辰八字圖示開啟後開啟提醒",
-      installBtn: "📲 加入主畫面",
-      installNote: "加入主畫面後可像 App 一樣開啟，iPhone 也能收到提醒。",
-      installNowBtn: "📲 立即加入",
-      installPreparing: "正在準備安裝按鈕… 稍後下方按鈕就會啟用。也可以用下面的方法加入。",
-      installReadyNote: "按下下方按鈕，就會立刻跳出加入主畫面視窗。",
-      installSheetTitle: "📲 加入主畫面",
-      installSheetDesc: "把星辰八字加入主畫面，就能像 App 一樣一鍵開啟，也更容易收到提醒。",
-      installAlreadyNote: "您正在從已加入主畫面的星辰八字 App 開啟 ✨ 其他裝置可依下方方法加入。",
-      installInAppTitle: "在 App 內無法直接加入",
-      installInAppDesc: "目前所在的 App（KakaoTalk、Instagram 等內建瀏覽器）不允許加入主畫面。用 Chrome 開啟就能一鍵加入。",
+      installTitle: "安裝到手機主畫面",
+      installSub: "免下載商店，一點就能直接打開",
+      installBtn: "📲 安裝到手機主畫面",
+      installNote: "加入主畫面後，一點就能像 App 一樣開啟，iPhone 也能收到提醒。",
+      installSheetTitle: "📲 安裝到手機主畫面",
+      installSheetDesc: "免下載商店，一點就能直接打開",
+      installNowBtn: "📲 立即安裝",
+      installPreparing: "正在準備安裝按鈕… 稍後下方按鈕就會啟用。",
+      installReadyNote: "按下下方按鈕，就會立刻跳出安裝視窗。",
+      installAlreadyNote: "您已經從主畫面的 App 開啟 ✨",
+      guideIosTitle: "在 iPhone（Safari）安裝",
+      guideIos1: "點下方「分享」按鈕",
+      guideIos2: "點「加入主畫面」",
+      guideIosNote: "再按右上角「新增」就會出現在主畫面。",
+      guideIosInApp: "若在 KakaoTalk、Instagram 等 App 內，請先點分享 →「在 Safari 中開啟」。",
+      guideAndroidTitle: "在 Android 安裝",
+      guideAndroid1: "點右上角「⋮」或下方「≡」選單",
+      guideAndroid2: "選「安裝並建立捷徑」或「加入主畫面」",
+      guideAndroidNote: "選單名稱可能因瀏覽器而略有不同。",
+      guideDesktopTitle: "在電腦瀏覽器安裝",
+      guideDesktop1: "點網址列右側的安裝圖示或「⋮」選單",
+      guideDesktop2: "選擇「安裝應用程式」",
+      guideDesktopNote: "之後就能像 App 一樣從桌面開啟。",
+      installInAppTitle: "在 App 內無法直接安裝",
+      installInAppDesc: "目前所在的 App（KakaoTalk、Instagram 等內建瀏覽器）不允許加入主畫面。用 Chrome 開啟就能一鍵安裝。",
       installOpenChrome: "用 Chrome 開啟 →",
-      installInAppTip: "按下按鈕仍沒開啟 Chrome 時，請點右上角 ⋮ →「以其他瀏覽器開啟」→ 選擇 Chrome。",
-      installIosTitle2: "iPhone 加入主畫面的方法",
-      installIos1: "點 Safari 底部的分享按鈕（□↑）",
-      installIos2: "選擇「加入主畫面」",
-      installIos3: "點右上角「加入」就會出現在主畫面",
-      installIosInApp: "若在 KakaoTalk、Instagram 等 App 內，請先點分享 →「在 Safari 中開啟」。",
-      installManualTitle: "Chrome 加入主畫面的方法",
-      installManual1: "點瀏覽器右上角的 ⋮ 選單",
-      installManual2: "選擇「加入主畫面」或「安裝應用程式」",
-      installManual3: "點「加入」就會出現在主畫面",
-      installDesktopTitle: "在電腦版 Chrome 加入的方法",
-      installDesktop1: "點網址列右側的安裝圖示（⊕）或 ⋮ 選單",
-      installDesktop2: "選擇「安裝應用程式」（或「投放、儲存與分享 → 建立捷徑」）",
-      installDesktop3: "點「安裝」就會加入應用程式或桌面",
-      hintAddHome: "加入主畫面",
-      hintInstallApp: "安裝應用程式",
-      toastInstalled: "✅ 已加入主畫面！",
+      installInAppTip: "按下按鈕仍沒開啟 Chrome 時，請點右上角「⋮」→「以其他瀏覽器開啟」→ 選擇 Chrome。",
+      confirmBtn: "確認",
+      toastInstalled: "✅ 已安裝到主畫面！",
       deniedTitle: "重新開啟提醒",
       deniedGuide: "請在瀏覽器設定中將通知改為「允許」後再試一次。",
       testTitle: "今日運勢已送達 ☀️",
@@ -378,8 +382,10 @@
 
   /* ── 3. 상태 ──────────────────────────────────────────────────────────── */
   var installPrompt = null;
-  var installSheetMode = "";   // "ios" | "intent" | "manual-android" | "manual-desktop"
-  var installEntry = false;     // ?install=1 로 진입했는지 (크롬 안내 시트 자동 오픈 + 준비 중 버튼)
+  var installSheetMode = "";   // "ios" | "android" | "desktop" | "intent"
+  var installEntry = false;     // ?install=1 로 진입했는지 (안내 시트 자동 오픈)
+  var installAccepted = false;  // 방금 설치를 수락(accepted · appinstalled) → 버튼 자동 숨김
+  var installCloseTimer = 0;
   var swReg = null;
   var swRegistering = null;
   var toastTimer = 0;
@@ -394,10 +400,22 @@
     });
     window.addEventListener("appinstalled", function () {
       installPrompt = null;
+      installAccepted = true;
       try { localStorage.setItem(LS_INSTALL_HINT, "installed"); } catch (err) {}
+      try { closeInstallSheetNow(); } catch (err3) {}
       try { renderPushUI(); } catch (err2) {}
-      try { closeInstallSheet(); } catch (err3) {}
       try { showToast(tb().toastInstalled); } catch (err4) {}
+    });
+    // 뒤로가기(popstate)로 설치 안내 시트가 닫히면 내부 상태도 정리한다.
+    // (이 리스너는 index.html의 onHistoryPop 보다 나중에 등록되므로, 앱의 closeOpenOverlays()가
+    //  먼저 .sheet-backdrop.open 을 닫아 현재 화면·스크롤을 그대로 유지해 준다.)
+    window.addEventListener("popstate", function () {
+      try {
+        if (installCloseTimer) { clearTimeout(installCloseTimer); installCloseTimer = 0; }
+        var sh = document.getElementById("bbsInstallSheet");
+        if (sh && sh.classList.contains("open")) hideInstallSheet();
+        else if (installSheetMode) installSheetMode = "";
+      } catch (err) {}
     });
   }
 
@@ -527,11 +545,31 @@
       ".bbs-push-switch[aria-checked='true'] .bbs-push-knob{transform:translateX(22px);}",
       ".bbs-push-switch:focus-visible{outline:2.5px solid rgba(224,120,150,.85);outline-offset:2px;}",
       ".bbs-push-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;position:relative;z-index:1;}",
-      ".bbs-push-install-row{margin-top:10px;display:flex;gap:7px;}",
+      ".bbs-push-install-row{margin-top:12px;display:flex;}",
       ".bbs-push-install-row[hidden]{display:none;}",
-      ".bbs-install-btn{flex:1 1 auto;min-height:42px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(224,140,120,.4);background:linear-gradient(135deg,#FFE59A,#FFC7DA);color:#5A2618;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all;box-shadow:0 6px 16px rgba(214,140,120,.18);}",
-      ".bbs-install-btn:active{transform:scale(.98);}",
-      ".bbs-install-btn:focus-visible{outline:2.5px solid rgba(224,120,150,.85);outline-offset:2px;}",
+      ".bbs-install-pill{flex:1 1 auto;display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:9px 12px 9px 11px;border-radius:20px;border:1.5px solid rgba(224,150,120,.34);background:linear-gradient(135deg,rgba(255,251,241,.97) 0%,rgba(255,239,245,.97) 100%);color:#5A2618;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(214,140,120,.12);transition:transform .12s ease;}",
+      ".bbs-install-pill:active{transform:scale(.985);}",
+      ".bbs-install-pill:focus-visible{outline:2.5px solid rgba(224,120,150,.85);outline-offset:2px;}",
+      ".bbs-install-pill-ico{flex:0 0 40px;width:40px;height:40px;border-radius:14px;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;box-shadow:0 3px 9px rgba(206,120,110,.16);}",
+      ".bbs-install-pill-copy{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}",
+      ".bbs-install-pill-title{font-family:Jua,Pretendard,sans-serif;font-size:14.5px;font-weight:700;color:#5E2B3E;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere;}",
+      ".bbs-install-pill-sub{font-size:11.5px;font-weight:600;color:#8A5E4E;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}",
+      ".bbs-install-pill-go{flex:0 0 auto;font-size:22px;line-height:1;color:#C58B7A;padding-right:2px;}",
+      "html.large-text .bbs-install-pill{min-height:66px;padding:10px 13px 10px 12px;gap:12px;}",
+      "html.large-text .bbs-install-pill-ico{flex-basis:46px;width:46px;height:46px;font-size:23px;}",
+      "html.large-text .bbs-install-pill-title{font-size:17px;}",
+      "html.large-text .bbs-install-pill-sub{font-size:13.5px;line-height:1.4;}",
+      ".bbs-install-guide{margin:0 0 4px;}",
+      ".bbs-install-guide[hidden]{display:none;}",
+      ".bbs-install-guide-head{display:flex;align-items:center;gap:8px;margin:0 0 9px;}",
+      ".bbs-install-guide-ico{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#FFF1C9,#FFDCE8);display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;}",
+      ".bbs-install-guide-label{margin:0;font-family:Jua,Pretendard,sans-serif;font-size:15px;color:#5E2B3E;line-height:1.3;word-break:keep-all;}",
+      ".bbs-install-actions{margin-top:14px;}",
+      ".bbs-install-confirm-btn{display:block;width:100%;min-height:48px;padding:10px 14px;border-radius:16px;border:none;background:linear-gradient(135deg,#FFD36E,#FFB0CC);color:#5A2618;font-family:Jua,Pretendard,sans-serif;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(214,140,120,.22);word-break:keep-all;}",
+      ".bbs-install-confirm-btn:active{transform:scale(.985);}",
+      ".bbs-install-confirm-btn:focus-visible{outline:2.5px solid rgba(224,120,150,.85);outline-offset:2px;}",
+      "html.large-text .bbs-install-guide-label{font-size:18px;}",
+      "html.large-text .bbs-install-confirm-btn{font-size:19px;min-height:54px;}",
       ".bbs-push-mini-btn{min-height:38px;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(200,140,110,.28);background:rgba(255,255,255,.92);color:#5E3A34;font-family:inherit;font-size:12px;font-weight:800;line-height:1.25;cursor:pointer;white-space:normal;word-break:keep-all;}",
       ".bbs-push-mini-btn:active{transform:scale(.97);}",
       ".bbs-push-mini-btn.primary{background:linear-gradient(135deg,#FFD36E,#FFB0CC);border-color:transparent;color:#5A2618;}",
@@ -748,12 +786,23 @@
     card.appendChild(head);
     card.appendChild(buildTimeRow("bbsPushHomeTimeLabel", "bbsPushHomeHour", ""));
 
-    // 항상 보이는 '📲 홈 화면에 추가' 버튼 — 알림 카드 바깥 바로 아래(타로·손금과 동일한 위치 · standalone에서도 항상 표시)
+    // 홈 하단 유틸리티 영역의 '📲 홈 화면에 앱으로 설치' 필 카드 — 알림 카드 바로 아래
+    // (이미 앱으로 설치한 standalone 모드·방금 설치를 수락한 경우 자동 숨김: renderPushUI 참고)
     var installRow = el("div", "bbs-push-install-row");
     installRow.id = "bbsPushHomeInstallRow";
-    var installBtn = el("button", "bbs-install-btn");
+    var installBtn = el("button", "bbs-install-pill");
     installBtn.id = "bbsPushHomeInstallBtn";
     installBtn.type = "button";
+    installBtn.appendChild(el("span", "bbs-install-pill-ico", "📲")).setAttribute("aria-hidden", "true");
+    var installCopy = el("span", "bbs-install-pill-copy");
+    var installTitle = el("span", "bbs-install-pill-title");
+    installTitle.id = "bbsPushHomeInstallTitle";
+    var installSub = el("span", "bbs-install-pill-sub");
+    installSub.id = "bbsPushHomeInstallSub";
+    installCopy.appendChild(installTitle);
+    installCopy.appendChild(installSub);
+    installBtn.appendChild(installCopy);
+    installBtn.appendChild(el("span", "bbs-install-pill-go", "›")).setAttribute("aria-hidden", "true");
     installBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); onInstallClick(); });
     installRow.appendChild(installBtn);
 
@@ -773,7 +822,7 @@
     back.setAttribute("aria-labelledby", "bbsInstallSheetTitle");
     back.addEventListener("click", function (e) { if (e.target === back) closeInstallSheet(); });
 
-    var sheet = el("div", "sheet");
+    var sheet = el("div", "sheet bbs-install-sheet");
     var head = el("div", "bbs-push-sheet-head");
     var h2 = el("h2");
     h2.id = "bbsInstallSheetTitle";
@@ -789,13 +838,7 @@
     desc.id = "bbsInstallSheetDesc";
     sheet.appendChild(desc);
 
-    // standalone(이미 홈 화면에 추가된 앱)에서 열었을 때만 보이는 안내
-    var doneNote = el("p", "bbs-push-install-note");
-    doneNote.id = "bbsInstallDoneNote";
-    doneNote.hidden = true;
-    sheet.appendChild(doneNote);
-
-    // beforeinstallprompt 준비됨 또는 ?install=1 준비 중 → '📲 지금 바로 추가하기'
+    // beforeinstallprompt 준비됨(?install=1 진입 등) → '📲 지금 바로 설치하기'
     var promptSec = el("div", "bbs-install-prompt");
     promptSec.id = "bbsInstallPromptSec";
     promptSec.hidden = true;
@@ -808,6 +851,32 @@
     promptSec.appendChild(nowBtn);
     promptSec.appendChild(promptNote);
     sheet.appendChild(promptSec);
+
+    // 플랫폼별 2단계 설치 안내 (iOS Safari / Android Chrome·Samsung Internet / PC)
+    var guideSec = el("div", "bbs-install-guide");
+    guideSec.id = "bbsInstallGuideSec";
+    var guideHead = el("div", "bbs-install-guide-head");
+    var guideIco = el("span", "bbs-install-guide-ico", "📲");
+    guideIco.setAttribute("aria-hidden", "true");
+    var guideLabel = el("p", "bbs-install-guide-label");
+    guideLabel.id = "bbsInstallGuideLabel";
+    guideHead.appendChild(guideIco);
+    guideHead.appendChild(guideLabel);
+    guideSec.appendChild(guideHead);
+    var steps = el("ol", "bbs-push-steps");
+    for (var si = 1; si <= 2; si++) {
+      var li = el("li");
+      li.appendChild(el("span", "bbs-push-step-num", String(si)));
+      var span = el("span");
+      span.id = "bbsInstallGuideStep" + si;
+      li.appendChild(span);
+      steps.appendChild(li);
+    }
+    guideSec.appendChild(steps);
+    var guideNote = el("p", "bbs-push-install-note");
+    guideNote.id = "bbsInstallGuideNote";
+    guideSec.appendChild(guideNote);
+    sheet.appendChild(guideSec);
 
     // Android 인앱 브라우저(카카오톡·인스타·네이버·Facebook 등) → 크롬으로 바로 열기
     var intentSec = el("div", "bbs-push-section");
@@ -829,55 +898,13 @@
     intentSec.appendChild(inAppTip);
     sheet.appendChild(intentSec);
 
-    // iOS Safari / iOS 인앱 브라우저 → 공유 ⬆️ → 홈 화면에 추가 → 완료 3단계
-    var iosSec = el("div", "bbs-push-section");
-    iosSec.id = "bbsInstallIosSec";
-    iosSec.hidden = true;
-    var iosTitle = el("p", "bbs-push-section-title");
-    iosTitle.id = "bbsInstallIosTitle";
-    var iosInAppNote = el("p", "bbs-push-install-note");
-    iosInAppNote.id = "bbsInstallIosInAppNote";
-    iosInAppNote.hidden = true;
-    var iosSteps = el("ol", "bbs-push-steps");
-    for (var ii = 1; ii <= 3; ii++) {
-      var iosLi = el("li");
-      iosLi.appendChild(el("span", "bbs-push-step-num", String(ii)));
-      var iosSpan = el("span");
-      iosSpan.id = "bbsInstallIosStep" + ii;
-      iosLi.appendChild(iosSpan);
-      iosSteps.appendChild(iosLi);
-    }
-    iosSec.appendChild(iosTitle);
-    iosSec.appendChild(iosInAppNote);
-    iosSec.appendChild(iosSteps);
-    sheet.appendChild(iosSec);
-
-    // 일반 Android / Desktop Chrome (beforeinstallprompt 없음) → ⋮ 메뉴 안내
-    var manualSec = el("div", "bbs-push-section");
-    manualSec.id = "bbsInstallManualSec";
-    manualSec.hidden = true;
-    var manualTitle = el("p", "bbs-push-section-title");
-    manualTitle.id = "bbsInstallManualTitle";
-    var hint = el("div", "bbs-install-hint");
-    hint.setAttribute("aria-hidden", "true");
-    hint.appendChild(el("span", "bbs-install-hint-menu", "⋮"));
-    hint.appendChild(el("span", "bbs-install-hint-arrow", "→"));
-    var hintPill = el("span", "bbs-install-hint-pill");
-    hintPill.id = "bbsInstallHintPill";
-    hint.appendChild(hintPill);
-    var steps = el("ol", "bbs-push-steps");
-    for (var mi = 1; mi <= 3; mi++) {
-      var mLi = el("li");
-      mLi.appendChild(el("span", "bbs-push-step-num", String(mi)));
-      var mSpan = el("span");
-      mSpan.id = "bbsInstallManualStep" + mi;
-      mLi.appendChild(mSpan);
-      steps.appendChild(mLi);
-    }
-    manualSec.appendChild(manualTitle);
-    manualSec.appendChild(hint);
-    manualSec.appendChild(steps);
-    sheet.appendChild(manualSec);
+    var actions = el("div", "bbs-install-actions");
+    var confirmBtn = el("button", "bbs-install-confirm-btn");
+    confirmBtn.id = "bbsInstallConfirmBtn";
+    confirmBtn.type = "button";
+    confirmBtn.addEventListener("click", closeInstallSheet);
+    actions.appendChild(confirmBtn);
+    sheet.appendChild(actions);
 
     back.appendChild(sheet);
     document.body.appendChild(back);
@@ -964,7 +991,7 @@
     var installBtn = el("button", "bbs-push-mini-btn primary");
     installBtn.id = "bbsPushInstallBtn";
     installBtn.type = "button";
-    installBtn.addEventListener("click", function (e) { e.preventDefault(); doInstall(); });
+    installBtn.addEventListener("click", function (e) { e.preventDefault(); onInstallClick(); });
     var installNote = el("p", "bbs-push-install-note");
     installNote.id = "bbsPushInstallNote";
     installSec.appendChild(installBtn);
@@ -1169,16 +1196,21 @@
     setText("bbsPushDeniedGuide", t.deniedGuide);
 
     var standalone = isStandaloneMode();
+    var installHiddenNow = standalone || installAccepted;
     var installSec = document.getElementById("bbsPushInstallSection");
-    if (installSec) installSec.hidden = standalone;
+    if (installSec) installSec.hidden = installHiddenNow;
     setText("bbsPushInstallBtn", t.installBtn);
-    setText("bbsPushInstallNote", standalone ? "" : t.installNote);
+    setText("bbsPushInstallNote", installHiddenNow ? "" : t.installNote);
     setText("bbsPushSheetTestBtn", t.testBtn);
 
-    // 홈 '아침 운세 알림' 카드 아래 항상 보이는 '📲 홈 화면에 추가' 버튼 (별별타로·별별손금처럼 standalone에서도 항상 표시)
+    // 홈 하단 유틸리티 영역의 '📲 홈 화면에 앱으로 설치' 필 카드
+    // — 이미 앱으로 설치(standalone)했거나 방금 설치를 수락(appinstalled)했으면 자동으로 숨긴다.
     var homeInstallRow = document.getElementById("bbsPushHomeInstallRow");
-    if (homeInstallRow) homeInstallRow.hidden = false;
-    setText("bbsPushHomeInstallBtn", t.installBtn);
+    if (homeInstallRow) homeInstallRow.hidden = installHiddenNow;
+    setText("bbsPushHomeInstallTitle", t.installTitle);
+    setText("bbsPushHomeInstallSub", t.installSub);
+    var homeInstallBtn = document.getElementById("bbsPushHomeInstallBtn");
+    if (homeInstallBtn) homeInstallBtn.setAttribute("aria-label", t.installBtn);
 
     // 계정 메뉴 행
     var acctLabel = document.getElementById("bbsPushAcctLabel");
@@ -1190,36 +1222,29 @@
     }
     var acctInstall = document.getElementById("bbsPushAcctInstall");
     if (acctInstall) {
-      acctInstall.hidden = standalone;
+      acctInstall.hidden = installHiddenNow;
       acctInstall.textContent = t.installBtn;
     }
 
-    // 홈 화면 추가 안내 시트
-    renderInstallSheet(t, standalone);
+    // 홈 화면에 앱으로 설치 안내 시트
+    renderInstallSheet(t, installHiddenNow);
   }
 
-  function renderInstallSheet(t, standalone) {
+  function renderInstallSheet(t, hiddenNow) {
     var sheet = document.getElementById("bbsInstallSheet");
     if (!sheet) return;
-    var doneNote = document.getElementById("bbsInstallDoneNote");
-    if (doneNote) {
-      doneNote.hidden = !standalone;
-      doneNote.textContent = standalone ? (t.installAlreadyNote || "") : "";
-    }
-    var mode = installSheetMode || "";
-    var isAndroid = isAndroidDevice();
+    var mode = installSheetMode || installDevicePlatform();
     var inApp = isInAppBrowser();
-    var isIos = isIOSDevice();
-    var desktop = (mode === "manual-desktop");
 
     setText("bbsInstallSheetTitle", t.installSheetTitle);
     setText("bbsInstallSheetDesc", t.installSheetDesc);
     var closeBtn = document.getElementById("bbsInstallCloseBtn");
     if (closeBtn) closeBtn.setAttribute("aria-label", t.closeLabel);
+    setText("bbsInstallConfirmBtn", t.confirmBtn);
 
-    // beforeinstallprompt 준비됨(활성) 또는 ?install=1로 진입해 아직 도착 전(준비 중 버튼)
+    // beforeinstallprompt 준비됨(?install=1 진입 등) → '📲 지금 바로 설치하기'
     var promptSec = document.getElementById("bbsInstallPromptSec");
-    var showPrompt = !standalone && !!mode && (!!installPrompt || (installEntry && isChromeLike() && !isIos && (mode === "manual-android" || mode === "manual-desktop")));
+    var showPrompt = !hiddenNow && mode !== "intent" && !!installPrompt;
     if (promptSec) promptSec.hidden = !showPrompt;
     var nowBtn = document.getElementById("bbsInstallNowBtn");
     if (nowBtn) {
@@ -1243,31 +1268,26 @@
       }
     }
 
-    // iOS 3단계 안내
-    var iosSec = document.getElementById("bbsInstallIosSec");
-    if (iosSec) iosSec.hidden = !(mode === "ios");
-    if (mode === "ios") {
-      setText("bbsInstallIosTitle", t.installIosTitle2);
-      setText("bbsInstallIosStep1", t.installIos1);
-      setText("bbsInstallIosStep2", t.installIos2);
-      setText("bbsInstallIosStep3", t.installIos3);
-      var iosInApp = document.getElementById("bbsInstallIosInAppNote");
-      if (iosInApp) {
-        iosInApp.hidden = !inApp;
-        iosInApp.textContent = t.installIosInApp;
+    // 플랫폼별 2단계 설치 안내 (iOS Safari / Android Chrome·Samsung Internet / PC)
+    var guideSec = document.getElementById("bbsInstallGuideSec");
+    if (guideSec) guideSec.hidden = (mode === "intent");
+    if (mode !== "intent") {
+      if (mode === "ios") {
+        setText("bbsInstallGuideLabel", t.guideIosTitle);
+        setText("bbsInstallGuideStep1", t.guideIos1);
+        setText("bbsInstallGuideStep2", t.guideIos2);
+        setText("bbsInstallGuideNote", inApp ? t.guideIosInApp : t.guideIosNote);
+      } else if (mode === "desktop") {
+        setText("bbsInstallGuideLabel", t.guideDesktopTitle);
+        setText("bbsInstallGuideStep1", t.guideDesktop1);
+        setText("bbsInstallGuideStep2", t.guideDesktop2);
+        setText("bbsInstallGuideNote", t.guideDesktopNote);
+      } else {
+        setText("bbsInstallGuideLabel", t.guideAndroidTitle);
+        setText("bbsInstallGuideStep1", t.guideAndroid1);
+        setText("bbsInstallGuideStep2", t.guideAndroid2);
+        setText("bbsInstallGuideNote", t.guideAndroidNote);
       }
-    }
-
-    // 일반 Android / Desktop Chrome → ⋮ 메뉴 2줄 안내
-    var showManual = (mode === "manual-android" || mode === "manual-desktop");
-    var manualSec = document.getElementById("bbsInstallManualSec");
-    if (manualSec) manualSec.hidden = !showManual;
-    if (showManual) {
-      setText("bbsInstallManualTitle", desktop ? t.installDesktopTitle : t.installManualTitle);
-      setText("bbsInstallManualStep1", desktop ? t.installDesktop1 : t.installManual1);
-      setText("bbsInstallManualStep2", desktop ? t.installDesktop2 : t.installManual2);
-      setText("bbsInstallManualStep3", desktop ? t.installDesktop3 : t.installManual3);
-      setText("bbsInstallHintPill", desktop ? t.hintInstallApp : t.hintAddHome);
     }
   }
 
@@ -1528,51 +1548,108 @@
   }
 
   async function doInstall() {
-    if (isStandaloneMode()) { openInstallSheet(installSheetDefaultMode()); return; }
+    if (isStandaloneMode() || installAccepted) return;
     if (!installPrompt) {
-      // beforeinstallprompt 없음 → 환경별 스마트 안내 시트로 분기
-      openInstallSheet(installSheetDefaultMode());
+      // beforeinstallprompt 없음 → 플랫폼별 2단계 안내 시트로 분기
+      openInstallSheet(installDevicePlatform());
       return;
     }
     var p = installPrompt;
     installPrompt = null;
+    var outcome = "";
     try {
       p.prompt();
-      if (p.userChoice && typeof p.userChoice.then === "function") await p.userChoice;
-    } catch (e) {}
+      if (p.userChoice && typeof p.userChoice.then === "function") {
+        var choice = await p.userChoice;
+        outcome = (choice && choice.outcome) ? choice.outcome : "";
+      }
+    } catch (e) { outcome = ""; }
+    if (outcome === "accepted") {
+      // 수락 → 버튼을 자동으로 숨기고 짧은 토스트
+      installAccepted = true;
+      closeInstallSheetNow();
+      renderPushUI();
+      try { showToast(tb().toastInstalled); } catch (e2) {}
+      return;
+    }
+    // dismissed → 설치 버튼은 그대로 유지(다음 탭에서 다시 시도하거나 안내 시트로 이동)
     renderPushUI();
   }
 
-  function installSheetDefaultMode() {
+  function installDevicePlatform() {
     if (isIOSDevice()) return "ios";
-    if (isAndroidDevice()) return isInAppBrowser() ? "intent" : "manual-android";
-    return "manual-desktop";
+    if (isAndroidDevice()) return isInAppBrowser() ? "intent" : "android";
+    return "desktop";
   }
 
-  // '📲 홈 화면에 추가' 버튼 공통 스마트 분기
-  //  1) beforeinstallprompt 준비됨 → 즉시 원탭 설치 팝업
-  //  2) iOS Safari/인앱 → 3단계 안내 시트
-  //  3) Android 인앱 브라우저 → 크롬 intent 링크 시트
-  //  4) 일반 Android/Desktop Chrome → ⋮ 메뉴 안내 시트
+  // '📲 홈 화면에 앱으로 설치' 공통 분기
+  //  1) beforeinstallprompt 준비됨 → 즉시 원탭 설치 팝업 (accepted → 숨김 / dismissed → 유지)
+  //  2) iOS Safari → 2단계 안내 시트
+  //  3) Android Chrome·Samsung Internet → 2단계 안내 시트
+  //  4) Android 인앱 브라우저 → 크롬으로 열기 안내 시트
+  //  5) PC 브라우저 → 2단계 안내 시트
   function onInstallClick() {
-    if (!isStandaloneMode() && installPrompt) { doInstall(); return; }
-    openInstallSheet(installSheetDefaultMode());
+    if (isStandaloneMode() || installAccepted) return;
+    if (installPrompt) { doInstall(); return; }
+    openInstallSheet(installDevicePlatform());
   }
 
   function openInstallSheet(mode) {
-    installSheetMode = mode || installSheetDefaultMode();
+    installSheetMode = mode || installDevicePlatform();
     var sheet = document.getElementById("bbsInstallSheet");
     if (!sheet) return;
     renderPushUI();
     sheet.classList.add("open");
+    // History API: 뒤로가기 1번으로 시트만 닫히도록 엔트리를 하나 쌓는다.
+    try {
+      if (!(history.state && history.state.__bbsInstallSheet)) {
+        var st = {};
+        try { if (history.state && typeof history.state === "object") { for (var k in history.state) st[k] = history.state[k]; } } catch (e0) {}
+        st.__bbsInstallSheet = true;
+        history.pushState(st, "", location.href);
+      }
+    } catch (e1) {}
     try {
       var closeBtn = document.getElementById("bbsInstallCloseBtn");
       if (closeBtn && closeBtn.focus) closeBtn.focus({ preventScroll: true });
     } catch (e) {}
   }
-  function closeInstallSheet() {
+  function hideInstallSheet() {
     var sheet = document.getElementById("bbsInstallSheet");
     if (sheet) sheet.classList.remove("open");
+    installSheetMode = "";
+    if (installCloseTimer) { try { clearTimeout(installCloseTimer); } catch (e) {} installCloseTimer = 0; }
+  }
+  function closeInstallSheetNow() {
+    hideInstallSheet();
+    // 수락·appinstalled로 닫을 때: 남아 있는 history 마커만 조용히 지운다(점프 없음).
+    try {
+      if (history.state && history.state.__bbsInstallSheet) {
+        var st2 = {};
+        for (var k2 in history.state) if (k2 !== "__bbsInstallSheet") st2[k2] = history.state[k2];
+        history.replaceState(st2, "", location.href);
+      }
+    } catch (e4) {}
+  }
+  // X · 확인 · 배경 탭 · Esc → 시트를 닫는다. 우리가 쌓은 history 엔트리가 있으면
+  // history.back()으로 되돌린다 → popstate에서 index.html의 onHistoryPop → closeOpenOverlays()가
+  // .sheet-backdrop.open 을 제거하고 현재 화면을 그대로 유지하므로 스크롤·화면 점프가 없다.
+  function closeInstallSheet() {
+    var sheet = document.getElementById("bbsInstallSheet");
+    if (!sheet || !sheet.classList.contains("open")) return;
+    var hasOurEntry = false;
+    try { hasOurEntry = !!(history.state && history.state.__bbsInstallSheet); } catch (e) {}
+    if (hasOurEntry) {
+      try { history.back(); } catch (e2) { hideInstallSheet(); return; }
+      if (installCloseTimer) { try { clearTimeout(installCloseTimer); } catch (e3) {} }
+      installCloseTimer = setTimeout(function () {
+        installCloseTimer = 0;
+        var sh = document.getElementById("bbsInstallSheet");
+        if (sh && sh.classList.contains("open")) hideInstallSheet();
+      }, 450);
+      return;
+    }
+    hideInstallSheet();
   }
   function isInstallEntryUrl() {
     try {
@@ -1634,7 +1711,7 @@
         } else if (target.closest("#bbsPushAcctInstall")) {
           e.preventDefault();
           e.stopPropagation();
-          doInstall();
+          onInstallClick();
         }
       }, true);
     } catch (e) {}
@@ -1683,6 +1760,15 @@
       window.addEventListener("popstate", function () { setTimeout(function () { openTodayIfFromPush(); }, 30); });
     } catch (e) {}
 
+    // 설치 안내 시트: Esc로 닫기 (X · 배경 탭과 동일하게 history 엔트리까지 정리)
+    try {
+      document.addEventListener("keydown", function (e) {
+        if (!e || (e.key !== "Escape" && e.keyCode !== 27)) return;
+        var sh = document.getElementById("bbsInstallSheet");
+        if (sh && sh.classList.contains("open")) closeInstallSheet();
+      }, true);
+    } catch (e) {}
+
     renderPushUI();
     openTodayIfFromPush();
 
@@ -1690,14 +1776,14 @@
     // (beforeinstallprompt가 도착하면 시트 안의 '📲 지금 바로 추가하기' 버튼이 자동으로 활성화된다 — 자동 권한 팝업 0건)
     if (installEntry) {
       setTimeout(function () {
-        try { if (!isStandaloneMode()) openInstallSheet(installSheetDefaultMode()); } catch (e) {}
+        try { if (!isStandaloneMode()) openInstallSheet(installDevicePlatform()); } catch (e) {}
       }, 260);
     }
 
     // Public debug/tests handle (does not expose secrets)
     try {
       window.BBSajuPush = {
-        version: "1.2.0",
+        version: "1.3.0",
         hasVapidKey: hasVapid,
         state: viewState,
         getHour: getHour,
@@ -1709,6 +1795,7 @@
         closeInstallSheet: closeInstallSheet,
         installClick: onInstallClick,
         installMode: function () { return installSheetMode; },
+        installAccepted: function () { return installAccepted; },
         isInAppBrowser: isInAppBrowser,
         hasInstallPrompt: function () { return !!installPrompt; },
         isStandalone: isStandaloneMode,
