@@ -1959,6 +1959,10 @@ input.date-text[aria-invalid="true"] {
 .ticket-stat-num { font-family: Jua, Pretendard, sans-serif; font-size: 22px; color: #B4531B; line-height: 1.1; }
 .ticket-stat-label { font-size: 11.5px; font-weight: 700; color: #6E5C53; margin-top: 2px; line-height: 1.3; }
 .ticket-note { font-size: 11.5px; color: #8C7A71; line-height: 1.5; margin: 0; }
+.ticket-daily-row { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border-radius: 14px; background: #FFF6EA; border: 1.5px dashed rgba(200, 130, 60, 0.42); }
+.ticket-daily-label { font-size: 13px; font-weight: 800; color: #6B3E14; }
+.ticket-daily-count { font-family: Jua, Pretendard, sans-serif; font-size: 16px; font-weight: 800; color: #3D2413; background: #FFCF56; border-radius: 999px; padding: 2px 10px; line-height: 1.3; }
+.ticket-cond-note { font-size: 11.5px; font-weight: 700; color: #8C6A4E; line-height: 1.5; margin: -4px 0 0; text-align: center; word-break: keep-all; }
 .ticket-section-label { font-size: 12.5px; font-weight: 800; color: #54453E; margin: 2px 0 -4px; }
 .ticket-redeem-row { display: flex; gap: 8px; }
 .ticket-input {
@@ -3381,6 +3385,10 @@ html.large-text .ticket-share-label { font-size: 12.5px; }
 html.large-text .ticket-stat-num { font-size: 25px; }
 html.large-text .ticket-stat-label { font-size: 13px; }
 html.large-text .ticket-note { font-size: 14px; line-height: 1.55; }
+html.large-text .ticket-daily-row { padding: 10px 12px; }
+html.large-text .ticket-daily-label { font-size: 15px; }
+html.large-text .ticket-daily-count { font-size: 18px; }
+html.large-text .ticket-cond-note { font-size: 13.5px; line-height: 1.55; }
 html.large-text .ticket-pack-note { font-size: 14px; }
 html.large-text .ticket-section-label { font-size: 15px; }
 html.large-text .ticket-input { font-size: 17px; }
@@ -3566,7 +3574,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
           <span class="ref-title" data-i18n="refTitle">별 나눠주기</span>
           <span class="ref-pill" id="ticketCountPill">보유 0개</span>
         </span>
-        <span class="ref-sub" data-i18n="refSub">친구 1명당 둘 다 ⭐ 별 1개! · 최대 5개</span>
+        <span class="ref-sub" data-i18n="refSub">친구 1명당 둘 다 ⭐ 별 1개! · 하루 최대 3명</span>
       </span>
       <span class="ref-arrow" aria-hidden="true">→</span>
     </button>
@@ -4330,6 +4338,11 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <div class="ticket-perk-line" data-i18n="refPerkLine">🎁 링크만 누르면 자동 적용! 둘 다 ⭐ 별 1개 무료</div>
         <div class="ticket-perk-code"><span data-i18n="refCodeLabel">내 초대 코드</span> <span class="ticket-code-mini-val" id="refCodeText">BB7K2Q</span></div>
       </div>
+      <div class="ticket-daily-row">
+        <span class="ticket-daily-label" data-i18n="refStatToday">오늘 초대</span>
+        <span class="ticket-daily-count" id="refTodayCount">0/3</span>
+      </div>
+      <p class="ticket-cond-note" data-i18n="refConditionNote">초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음</p>
       <div class="ticket-share-row" role="group" aria-label="카톡·SNS로 공유" data-i18n-aria="refShareRowAria">
         <button class="ticket-share-item" id="shareKakaoBtn" type="button">
           <span class="ticket-share-badge kakao" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#3B1A1A" d="M12 4.1c-4.75 0-8.6 3.02-8.6 6.75 0 2.35 1.53 4.43 3.86 5.62l-.97 3.28c-.08.26.2.49.44.34l3.92-2.6c.44.07.9.11 1.35.11 4.75 0 8.6-3.02 8.6-6.75S16.75 4.1 12 4.1z"/></svg></span>
@@ -4365,9 +4378,9 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
           <div class="ticket-stats">
             <div class="ticket-stat"><div class="ticket-stat-num" id="refSentCount">0</div><div class="ticket-stat-label" data-i18n="refStatSent">보낸 초대</div></div>
             <div class="ticket-stat"><div class="ticket-stat-num" id="refJoinedCount">0</div><div class="ticket-stat-label" data-i18n="refStatJoined">들어온 친구</div></div>
-            <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 별 · 적립 상한 5개</div></div>
+            <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 별</div></div>
           </div>
-          <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 적립 최대 5개)</p>
+          <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음)</p>
           <p class="ticket-pack-note" data-i18n="refPackNote">⭐ 별 충전팩 오픈 예정: 3개 2,900원 · 5개 4,500원 · 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!)</p>
           <div class="ticket-section-label" data-i18n="refRedeemLabel">초대 코드 직접 입력</div>
           <div class="ticket-redeem-row">
@@ -4771,7 +4784,9 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       switchSongeumAria: "별별손금으로 이동",
       switchAria: "별별 앱 전환",
       refTitle: "별 나눠주기",
-      refSub: "친구 1명당 둘 다 ⭐ 별 1개! · 최대 5개",
+      refSub: "친구 1명당 둘 다 ⭐ 별 1개! · 하루 최대 3명",
+      refConditionNote: "초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음",
+      refStatToday: "오늘 초대",
       refPillFmt: "보유 {n}개",
       refPillOne: "보유 1개",
       refSheetTitle: "별 나눠주기",
@@ -4793,8 +4808,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refShareBtn: "카톡·SNS로 별 보내기",
       refStatSent: "보낸 초대",
       refStatJoined: "들어온 친구",
-      refStatTickets: "내 별 · 적립 상한 5개",
-      refPreviewNote: "출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 적립 최대 5개)",
+      refStatTickets: "내 별",
+      refPreviewNote: "출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음)",
       refPackNote: "⭐ 별 충전팩 오픈 예정: 3개 2,900원 · 5개 4,500원 · 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!)",
       refRedeemLabel: "초대 코드 직접 입력",
       refCodePlaceholder: "예: BB7K2Q",
@@ -4806,7 +4821,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refToastLinkFail: "링크를 복사하지 못했어요",
       refToastShareCopied: "메시지가 복사됐어요! SNS에 붙여넣어 주세요",
       refToastRedeemed: "초대 코드 확인 완료! 별 1개를 받았어요 🎁",
-      refToastCapReached: "초대 적립은 최대 5개까지예요. 친구는 무료 별 1개를 받았어요!",
+      refToastCapReached: "오늘 초대 3명을 모두 채웠어요. 매일 자정에 다시 받을 수 있어요! 친구는 무료 별 1개를 받았어요!",
       refToastSelfCode: "내 초대 코드는 입력할 수 없어요",
       refToastAlreadyRedeemed: "이미 초대 코드를 사용했어요",
       refToastInvalidCode: "초대 코드를 정확히 입력해 주세요",
@@ -5083,7 +5098,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>7. 청약철회 및 환불 (전자상거래법 제17조 기준)</h3>
         <p><strong>① 미사용 유료 ⭐ 별</strong>: 구매 후 사용하지 않은 유료 ⭐ 별은 <strong>구매일로부터 7일 이내</strong> 전액 청약철회(환불)할 수 있습니다. 일부 사용 시에는 사용한 ⭐ 별을 제외한 <strong>잔여분을 결제 금액에 비례하여 환불</strong>합니다(예: 9,900원에 11개 구매 후 3개 사용 → 잔여 8개분 7,200원 환불).<br /><strong>② 이미 열람·제공이 개시된 디지털 콘텐츠</strong>: 제공(열람) 개시 후에는 원칙적으로 청약철회가 제한됩니다. 회사는 결제 전에 이 사실을 안내하고 동의를 받습니다. 시스템 오류 등 회사의 귀책사유로 정상 열람이 불가능한 경우 ⭐ 별 전액 복구 또는 결제 금액 100% 환불합니다. 풀이 시작 전이거나 생성 실패 시 ⭐ 별이 차감되지 않거나 전액 복구됩니다.<br /><strong>③ 요청 방법</strong>: <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>으로 구매 일시·결제 수단·사유를 보내 주세요. 영업일 기준 지체 없이 처리하며, 카드사·PG 사정에 따라 실제 반영 기간은 달라질 수 있습니다.</p>
         <h3>8. 부정 이용 및 초대 어뷰징 제한</h3>
-        <p>반복·중복 가입, 타인 명의, 허위·자기 초대, 동일 기기·자동화 프로그램을 통한 초대 코드 입력 등 부정한 방법으로 ⭐ 별을 적립·사용하거나 초대 혜택을 받을 수 없습니다. 초대 적립 한도(초대한 쪽 최대 5개 등)는 운영 정책에 따라 변경될 수 있습니다. 부정 이용 확인 시 부정 적립 ⭐ 별 회수, 계정 이용 제한, 이용 계약 해지가 가능하며, 중요한 조치는 원칙적으로 사전에, 긴급한 경우 사후에 통지합니다.</p>
+        <p>반복·중복 가입, 타인 명의, 허위·자기 초대, 동일 기기·자동화 프로그램을 통한 초대 코드 입력 등 부정한 방법으로 ⭐ 별을 적립·사용하거나 초대 혜택을 받을 수 없습니다. 초대 적립 한도(초대한 쪽 하루 최대 3명 등)는 운영 정책에 따라 변경될 수 있습니다. 부정 이용 확인 시 부정 적립 ⭐ 별 회수, 계정 이용 제한, 이용 계약 해지가 가능하며, 중요한 조치는 원칙적으로 사전에, 긴급한 경우 사후에 통지합니다.</p>
         <h3>9. 청소년 보호 및 성인 권장 콘텐츠</h3>
         <p>'🌶️ 빨간맛' 케미 궁합·'👵 사이다 할멈' 속마음 팩폭 타로 등 성숙한 연애·관계 주제 콘텐츠는 <strong>만 19세 이상 권장(19+)</strong>으로 이용 전 안내 화면을 표시합니다. 그 밖의 일부 콘텐츠는 <strong>만 15세 이상 권장(15+)</strong>으로 표시될 수 있으며 각 화면의 기준을 따릅니다. 빨간맛·사이다 할멈 콘텐츠는 직설적 연애 심리 표현을 포함하되 노골적인 성인·선정적 내용은 포함하지 않습니다. 위 등급은 법적 성인인증이 아닌 이용 안내이며, 회사는 주민등록번호 등 성인인증 정보를 수집하지 않습니다. 만 19세 미만 청소년은 법정대리인의 지도 아래 이용해 주시기 바랍니다.</p>
         <h3>10. 지식재산권 및 무단 복제 금지</h3>
@@ -5150,7 +5165,9 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       switchSongeumAria: "Go to Palm",
       switchAria: "Switch app",
       refTitle: "Share Stars",
-      refSub: "1 friend = 1 Star for both of you! · Max 5 Stars",
+      refSub: "1 Star for both of you! · Max 3/day",
+      refConditionNote: "New first-time login via link · Resets daily (KST) · No lifetime cap",
+      refStatToday: "Invited today",
       refPillFmt: "{n} Stars",
       refPillOne: "1 Star",
       refSheetTitle: "Share Stars",
@@ -5172,8 +5189,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refShareBtn: "Send Stars via Kakao · SNS",
       refStatSent: "Invites sent",
       refStatJoined: "Friends joined",
-      refStatTickets: "My Stars (cap 5)",
-      refPreviewNote: "Pre-launch preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch. (Referral rewards capped at 5 Stars.)",
+      refStatTickets: "My Stars",
+      refPreviewNote: "Pre-launch preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch. (New first-time login via link · Resets daily (KST) · No lifetime cap)",
       refPackNote: "⭐ Star packs coming soon: 3 Stars $2.90 · 5 Stars $4.50 · 10+1 Stars $9.90 (Buy 10, get 1 free · 11 total!)",
       refRedeemLabel: "Enter an invite code",
       refCodePlaceholder: "e.g. BB7K2Q",
@@ -5185,7 +5202,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refToastLinkFail: "Couldn't copy the link",
       refToastShareCopied: "Message copied! Paste it into any SNS app.",
       refToastRedeemed: "Invite code confirmed! You received 1 Star 🎁",
-      refToastCapReached: "Referral rewards are capped at 5 Stars. Your friend still received 1 free Star!",
+      refToastCapReached: "You've reached today's limit of 3 friends. It resets daily at midnight (KST)! Your friend still received 1 free Star.",
       refToastSelfCode: "You can't enter your own invite code",
       refToastAlreadyRedeemed: "An invite code has already been redeemed",
       refToastInvalidCode: "Enter the invite code exactly",
@@ -5462,7 +5479,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>7. Withdrawal of offer and refunds (Article 17 of the E-Commerce Act)</h3>
         <p><strong>(1) Unused paid Stars</strong>: You may withdraw your offer (full refund) within <strong>7 days of purchase</strong> if the Stars are unused. If some were used, we refund the <strong>unused balance in proportion to the amount paid</strong> (e.g. bought 11 Stars for 9,900 KRW, used 3 → refund 7,200 KRW for the remaining 8).<br /><strong>(2) Digital content already opened</strong>: <strong>Withdrawal is in principle restricted once provision (viewing) has begun</strong>. The Company informs you before payment and obtains your consent. If a system error or other fault of the Company prevents normal viewing, we restore all Stars or refund 100% of the payment. If the reading never started or generation failed, Stars are not deducted or are fully restored.<br /><strong>(3) How to request</strong>: Email <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> with the purchase time, payment method and reason. We process requests without delay within business days; the time for a refund to appear may vary by card issuer or payment gateway.</p>
         <h3>8. Fraud and invite abuse</h3>
-        <p>You may not earn or use Stars or receive invite rewards through fraudulent means such as repeated or duplicate sign-ups, using another person's identity, false or self-invites, or automated entry of invite codes. Invite limits (e.g. up to 5 for the inviter) may change. If abuse is confirmed, the Company may reclaim fraudulently earned Stars, restrict the account or terminate the agreement. We normally notify you beforehand and, in urgent cases, afterward.</p>
+        <p>You may not earn or use Stars or receive invite rewards through fraudulent means such as repeated or duplicate sign-ups, using another person's identity, false or self-invites, or automated entry of invite codes. Invite limits (e.g. up to 3 friends per day for the inviter) may change. If abuse is confirmed, the Company may reclaim fraudulently earned Stars, restrict the account or terminate the agreement. We normally notify you beforehand and, in urgent cases, afterward.</p>
         <h3>9. Youth protection and mature advisory content</h3>
         <p>Content dealing with mature romance or relationship themes, such as the "🌶️ Spicy" chemistry match and the "👵 Sassy Granny" inner-feelings tarot, is <strong>recommended for ages 19+ (19+)</strong> and shows a notice before use. Some other content may be marked <strong>recommended 15+ (15+)</strong>; follow the notice on each screen. Spicy and Sassy Granny content includes blunt romance-psychology expression but no explicit sexual content. These ratings are guidance, not legal age verification, and the Company does not collect resident registration numbers or other age-verification data. Users under 19 should use the Service under the guidance of a legal guardian.</p>
         <h3>10. Intellectual property and no unauthorized copying</h3>
@@ -5529,7 +5546,9 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       switchSongeumAria: "手相へ移動",
       switchAria: "アプリを切り替え",
       refTitle: "星をシェア",
-      refSub: "友だち1人につき二人とも ⭐ 星1個！・最大5個",
+      refSub: "1人ごとに両方 ⭐ 星1個！ · 1日最大3人",
+      refConditionNote: "新規初回ログイン完了時 · 毎日0時リセット · 累計上限なし",
+      refStatToday: "今日の招待",
       refPillFmt: "保有 {n}個",
       refPillOne: "保有 1個",
       refSheetTitle: "星をシェア",
@@ -5551,8 +5570,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refShareBtn: "Kakao・SNSで星を送る",
       refStatSent: "送った招待",
       refStatJoined: "参加した友だち",
-      refStatTickets: "私の星（上限5個）",
-      refPreviewNote: "リリース前のプレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。（招待での獲得は最大5枚）",
+      refStatTickets: "私の星",
+      refPreviewNote: "リリース前のプレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。（新規初回ログイン完了時 · 毎日0時リセット · 累計上限なし）",
       refPackNote: "⭐ 星パック公開予定：3個 ¥300・5個 ¥450・10+1個 ¥1,000（10個購入で1個サービス・合計11個！）",
       refRedeemLabel: "招待コードを直接入力",
       refCodePlaceholder: "例：BB7K2Q",
@@ -5564,7 +5583,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refToastLinkFail: "リンクをコピーできませんでした",
       refToastShareCopied: "メッセージをコピーしました！SNSに貼り付けてください。",
       refToastRedeemed: "招待コードを確認しました！星を1個受け取りました 🎁",
-      refToastCapReached: "招待ボーナスは最大5個までです。友だちには星が1個届きました！",
+      refToastCapReached: "今日の招待3人に達しました。毎日0時にリセットされます！友だちには星が1個届きました！",
       refToastSelfCode: "自分の招待コードは入力できません",
       refToastAlreadyRedeemed: "すでに招待コードを使っています",
       refToastInvalidCode: "招待コードを正しく入力してください",
@@ -5841,7 +5860,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>7. 申込撤回および返金（電子商取引法第17条基準）</h3>
         <p><strong>① 未使用の有料⭐星</strong>：購入後使っていない有料⭐星は<strong>購入日から7日以内</strong>に全額の申込撤回（返金）ができます。一部使用した場合は、使用した⭐星を除いた<strong>残高を支払額に比例して返金</strong>します（例：9,900ウォンで11個購入し3個使用 → 残り8個分の7,200ウォンを返金）。<br /><strong>② 閲覧・提供が開始されたデジタルコンテンツ</strong>：提供（閲覧）開始後は原則として申込撤回が制限されます。当社は決済前にこの旨を説明し同意を得ます。システムエラーなど当社の帰責事由で正常に閲覧できない場合は⭐星を全額復元するか決済額を100%返金します。鑑定開始前または生成失敗時は⭐星を差し引かないか全額復元します。<br /><strong>③ 請求方法</strong>：<a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> へ購入日時・決済手段・理由をお送りください。営業日基準ですみやかに処理し、カード会社・PGの事情により実際の反映には時間がかかることがあります。</p>
         <h3>8. 不正利用・招待あぶりの制限</h3>
-        <p>重複・反復登録、他人名義、虚偽・自己招待、同一端末・自動化プログラムによる招待コード入力など不正な方法で⭐星を獲得・使用したり招待特典を受けたりすることはできません。招待上限（招待した側は最大5個など）は運営方針により変更できます。不正確認時は不正獲得の⭐星を回収し、アカウント利用制限または契約解除ができます。重要な措置は原則として事前に、緊急時は事後に通知します。</p>
+        <p>重複・反復登録、他人名義、虚偽・自己招待、同一端末・自動化プログラムによる招待コード入力など不正な方法で⭐星を獲得・使用したり招待特典を受けたりすることはできません。招待上限（招待した側は1日最大3人など）は運営方針により変更できます。不正確認時は不正獲得の⭐星を回収し、アカウント利用制限または契約解除ができます。重要な措置は原則として事前に、緊急時は事後に通知します。</p>
         <h3>9. 青少年保護・成人向け推奨コンテンツ</h3>
         <p>「🌶️ レッド（빨간맛）」相性・「👵 辛口ばあちゃん」本音タロットなど成熟した恋愛・関係のテーマを扱うコンテンツは<strong>19歳以上推奨（19+）</strong>で、利用前に案内画面を表示します。その他の一部コンテンツは<strong>15歳以上推奨（15+）</strong>と表示される場合があり、各画面の基準に従います。レッド・辛口ばあちゃんコンテンツは率直な恋愛心理表現を含みますが、露骨な成人・性的内容は含みません。上記の等級は法的な年齢確認ではなく利用案内であり、当社は住民登録番号などの年齢確認情報を収集しません。19歳未満の青少年は法定代理人の指導のもとで利用してください。</p>
         <h3>10. 知的財産権および無断複製の禁止</h3>
@@ -5908,7 +5927,9 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       switchSongeumAria: "前往手相",
       switchAria: "切換應用",
       refTitle: "分享星星",
-      refSub: "每位朋友雙方各得 ⭐ 1顆星！・上限 5 顆",
+      refSub: "每邀1位雙方各得 ⭐ 1顆星！ · 每天最多3位",
+      refConditionNote: "透過邀請連結完成首次註冊登入 · 每日午夜重置 · 無累計上限",
+      refStatToday: "今日邀請",
       refPillFmt: "持有 {n} 顆",
       refPillOne: "持有 1 顆",
       refSheetTitle: "分享星星",
@@ -5930,8 +5951,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refShareBtn: "用 Kakao・SNS 傳送星星",
       refStatSent: "已送出的邀請",
       refStatJoined: "加入的朋友",
-      refStatTickets: "我的星星（上限5顆）",
-      refPreviewNote: "上市前預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。（邀請獎勵上限 5 張）",
+      refStatTickets: "我的星星",
+      refPreviewNote: "上市前預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。（透過邀請連結完成首次註冊登入 · 每日午夜重置 · 無累計上限）",
       refPackNote: "⭐ 星星儲值包即將上線：3顆 NT$90・5顆 NT$140・10+1顆 NT$300（買10送1・共11顆！）",
       refRedeemLabel: "直接輸入邀請碼",
       refCodePlaceholder: "例：BB7K2Q",
@@ -5943,7 +5964,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refToastLinkFail: "無法複製連結",
       refToastShareCopied: "已複製訊息！請貼到 SNS 傳送。",
       refToastRedeemed: "邀請碼確認完成！已獲得 1 顆星星 🎁",
-      refToastCapReached: "邀請獎勵上限為 5 顆。朋友仍可獲得 1 顆星星！",
+      refToastCapReached: "今天的3位邀請已達上限，每日午夜重置！朋友仍可獲得 1 顆星星。",
       refToastSelfCode: "不能輸入自己的邀請碼",
       refToastAlreadyRedeemed: "已經使用過邀請碼了",
       refToastInvalidCode: "請正確輸入邀請碼",
@@ -6220,7 +6241,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>7. 撤回申請及退款（依電子商務法第 17 條）</h3>
         <p><strong>① 未使用的付費 ⭐ 星星</strong>：購買後未使用的付費 ⭐ 星星，可於<strong>購買日起 7 日內</strong>申請全額撤回（退款）。若已部分使用，將就扣除已使用 ⭐ 星星後的<strong>剩餘部分依付款金額比例退款</strong>（例：以 9,900 韓元購買 11 顆並使用 3 顆 → 剩餘 8 顆部分退還 7,200 韓元）。<br /><strong>② 已開始閱覽・提供的數位內容</strong>：開始提供（閱覽）後原則上限制撤回申請。本公司於付款前告知並取得您的同意。若因系統錯誤等本公司歸責事由導致無法正常閱覽，將全額復原 ⭐ 星星或 100% 退還付款金額。解讀未開始或生成失敗時，將不扣除 ⭐ 星星或全額復原。<br /><strong>③ 申請方式</strong>：請將購買時間・付款方式・事由寄至 <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>。於營業日基準不延遲地處理；實際退款入帳時間可能因發卡行或 PG 而異。</p>
         <h3>8. 不當使用及邀請濫用限制</h3>
-        <p>不得以重複註冊、冒用他人名義、虛假或自我邀請、同裝置或自動化程式輸入邀請代碼等不當方式獲得・使用 ⭐ 星星或取得邀請獎勵。邀請上限（邀請方最多 5 顆等）得依營運政策變更。經確認有不當使用時，本公司得回收不當獲得的 ⭐ 星星、限制帳號使用或解除契約。重要措施原則上事先通知，緊急時事後通知。</p>
+        <p>不得以重複註冊、冒用他人名義、虛假或自我邀請、同裝置或自動化程式輸入邀請代碼等不當方式獲得・使用 ⭐ 星星或取得邀請獎勵。邀請上限（邀請方每天最多 3 位等）得依營運政策變更。經確認有不當使用時，本公司得回收不當獲得的 ⭐ 星星、限制帳號使用或解除契約。重要措施原則上事先通知，緊急時事後通知。</p>
         <h3>9. 青少年保護及成人建議內容</h3>
         <p>「🌶️ 紅辣（빨간맛）」合盤・「👵 毒舌阿嬤」真心塔羅等涉及成熟戀愛・關係主題的內容為<strong>建議年滿 19 歲（19+）</strong>，使用前會顯示告知畫面。其他部分內容可能標示<strong>建議年滿 15 歲（15+）</strong>，請依各畫面基準為準。紅辣・毒舌阿嬤內容包含直率的戀愛心理表達，但不含露骨的成人・色情內容。上述等級並非法律年齡驗證，僅為使用告知；本公司不蒐集身分證號等年齡驗證資訊。未滿 19 歲青少年請在法定代理人指導下使用。</p>
         <h3>10. 智慧財產權及禁止無權複製</h3>
@@ -9018,7 +9039,25 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 
   /* ---- 🎁 별 나눠주기 (referral) ---- */
   const REF_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // avoid confusing 0/O/1/I
-  const REFERRER_TICKET_CAP = 5; // referrer earns at most 5 referral tickets lifetime (same as SQL claim_referral)
+  const REFERRER_DAILY_CAP = 3; // referrer earns at most 3 referral tickets per day, KST 00:00 reset (same as SQL claim_referral)
+  const REFERRER_TICKET_CAP = REFERRER_DAILY_CAP; // backwards-compatible alias
+  function kstDateKey(now) {
+    const t = new Date((now ? now.getTime() : Date.now()) + 9 * 3600 * 1000);
+    return t.toISOString().slice(0, 10);
+  }
+  function getRefDaily() {
+    // local preview only — counts today's (KST) referrals for the daily 3-friend cap
+    try {
+      const raw = JSON.parse(localStorage.getItem("bbsaju_ref_daily") || "null");
+      if (raw && raw.date === kstDateKey() && Number.isFinite(Number(raw.count))) return Math.max(0, Number(raw.count));
+    } catch (e) {}
+    return 0;
+  }
+  function bumpRefDaily() {
+    const next = getRefDaily() + 1;
+    setVal("bbsaju_ref_daily", JSON.stringify({ date: kstDateKey(), count: next }));
+    return next;
+  }
   function getRefCode() {
     let code = "";
     try { code = localStorage.getItem("bbsaju_ref_code") || ""; } catch {}
@@ -9088,6 +9127,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
     if (jc) jc.textContent = String(getRefCount("bbsaju_ref_received"));
     const tc = document.getElementById("refTicketCount");
     if (tc) tc.textContent = String(tickets);
+    const dc = document.getElementById("refTodayCount");
+    if (dc) dc.textContent = getRefDaily() + "/" + REFERRER_DAILY_CAP;
     syncShareTargets();
   }
 
@@ -9258,11 +9299,12 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       return false;
     }
     // Local preview mirrors the DB rule: a referrer earns +1 per joined friend,
-    // capped at 5 referral tickets lifetime. Once the cap is reached, a new
-    // referral is still recorded (joined count) but no more tickets are added.
-    const joinedBefore = getRefCount("bbsaju_ref_received");
-    const referrerCapped = joinedBefore >= REFERRER_TICKET_CAP;
-    if (!referrerCapped) addTickets(1);
+    // capped at 3 referral tickets per day (KST 00:00 reset); no lifetime cap.
+    // Once today's cap is reached, a new referral is still recorded (joined
+    // count) but no more tickets are added until midnight KST.
+    const dailyBefore = getRefDaily();
+    const referrerCapped = dailyBefore >= REFERRER_DAILY_CAP;
+    if (!referrerCapped) { addTickets(1); bumpRefDaily(); }
     setVal("bbsaju_redeemed_ref", code);
     bumpRefCount("bbsaju_ref_received");
     refreshTicketUI();
@@ -9276,10 +9318,10 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
     try { refParam = new URLSearchParams(window.location.search).get("ref") || ""; } catch (e) {}
     const code = normalizeRefCode(refParam);
     if (code && !getRedeemedRef() && /^[A-Z0-9]{4,12}$/.test(code) && code !== getRefCode()) {
-      const joinedBefore = getRefCount("bbsaju_ref_received");
+      const dailyBefore = getRefDaily();
       const granted = redeemRefCode(code, { silent: true });
       const banner = document.getElementById("refWelcomeBanner");
-      if (granted && joinedBefore < REFERRER_TICKET_CAP && banner) banner.classList.add("show");
+      if (granted && dailyBefore < REFERRER_DAILY_CAP && banner) banner.classList.add("show");
     }
     refreshTicketUI();
   }
@@ -11498,7 +11540,7 @@ renderUpsellCorners();
 <!-- Supabase Auth (Google · Kakao · Email) + live 990원 ticket DB UI.
      Graceful fallback: if keys are placeholders OR the CDN is unreachable
      (e.g. offline embedded preview), nothing changes and the preview UI stays. -->
-<script src="auth-client-patch.js"></script>
+<script src="auth-client-patch.js?v=daily3"></script>
 
 <!-- ✨ Gemini AI 맞춤 문장 (Supabase Edge Function generate-reading) — 실패 시 조용히 기본 풀이로 폴백 -->
 <script src="ai-client-patch.js"></script>

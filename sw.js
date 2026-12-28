@@ -21,10 +21,11 @@
  *  • v15: 📲 '홈 화면에 앱으로 설치' 필 카드·2단계 안내 시트 개편(standalone 자동 숨김 · accepted 숨김+토스트 · dismissed 유지 · 4개 국어 KO·EN·JA·ZH) 배포에 맞춰 정적 캐시 이름 갱신.
  *  • v16: 📊 Google Analytics 4(GA4 · G-R2QB28SVJ1) 설치 — index·guide 6페이지 gtag.js + ga-init.js · CSP에 googletagmanager/google-analytics 최소 허용 · 개인정보처리방침 4개 국어 GA4 고지 반영 · ga-init.js 프리캐시.
  *  • v17: 👵 별별타로 간판 개명(빨간맛 → 사이다 할멈)에 맞춰 별별사주 업셀 교차 링크·약관 4개 국어의 타로 모드 이름 갱신(타로 `#spicy` 딥링크는 유지).
+ *  • v18: 🎁 친구초대 '하루 최대 3명' 개편 — 초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정(KST) 초기화 · 누적 제한 없음 · 초대 모달에 오늘 초대 N/3 카운터·조건 안내 · 4개 국어·약관·guide 반영 · auth-client-patch의 claim_referral 표시/오늘 카운트 갱신.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v17";
+const SW_VERSION = "bbsaju-sw-v18";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {

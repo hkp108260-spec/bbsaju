@@ -99,8 +99,8 @@
       welcomeBack: "환영해요, {name}님!",
       loginNote: "Google · 카카오 계정으로 안전하게 로그인할 수 있어요. 이메일은 로그인 링크로 전송돼요.",
       ticketLoginRequired: "로그인 후 확인",
-      ticketNoteLive: "로그인한 계정에 초대 기록과 990원 별이 안전하게 저장돼요. 친구가 내 링크로 가입하면 서로 1개씩 적립! 초대 적립은 최대 5개까지예요. (내 계정당 1회 등록)",
-      ticketNoteCapped: "초대 적립 5개를 모두 채웠어요! 내 링크로 새로 가입한 친구는 여전히 990원 별 1개를 받아요.",
+      ticketNoteLive: "로그인한 계정에 초대 기록과 990원 별이 안전하게 저장돼요. 친구가 내 링크로 처음 로그인하면 서로 1개씩 적립! 초대 링크로 신규 첫 로그인 완료 기준 · 하루 최대 3명 · 매일 자정 초기화 · 누적 제한 없음. (내 계정당 1회 등록)",
+      ticketNoteCapped: "오늘 초대 3명을 모두 채웠어요! 매일 자정에 다시 받을 수 있어요. 내 링크로 새로 로그인한 친구는 여전히 990원 별 1개를 받아요.",
       ticketLinkSignedOut: "로그인 후 내 초대 링크가 만들어져요",
       loginRequired: "로그인 후 이용할 수 있어요",
       naverSoon: "네이버 로그인은 준비 중이에요. 카카오나 Google로 로그인해 주세요.",
@@ -142,8 +142,8 @@
       welcomeBack: "Welcome, {name}!",
       loginNote: "Sign in safely with Google or Kakao. Email sign-in sends a login link to your inbox.",
       ticketLoginRequired: "Log in to view",
-      ticketNoteLive: "Your invites and $0.99 Stars are saved securely to your account. When a friend joins with your link, you both get 1 Star! Referral Stars are capped at 5 per account. (One claim per account.)",
-      ticketNoteCapped: "You've reached the 5-Star referral cap! Friends who join with your link still receive 1 free Star.",
+      ticketNoteLive: "Your invites and $0.99 Stars are saved securely to your account. When a friend logs in for the first time via your link, you both get 1 Star! New first-time login via link · Up to 3 friends/day · Resets daily (KST) · No lifetime cap. (One claim per account.)",
+      ticketNoteCapped: "You've reached today's limit of 3 friends! It resets daily at midnight (KST). Friends who log in via your link still receive 1 free Star.",
       ticketLinkSignedOut: "Your invite link appears after you log in",
       loginRequired: "Please log in first",
       naverSoon: "Naver login is coming soon. Please use Kakao or Google.",
@@ -185,8 +185,8 @@
       welcomeBack: "ようこそ、{name}さん！",
       loginNote: "Google・Kakaoアカウントで安全にログインできます。メールはログインリンクで送信されます。",
       ticketLoginRequired: "ログイン後に確認",
-      ticketNoteLive: "ログインしたアカウントに招待履歴と星が安全に保存されます。友だちがあなたのリンクで登録すると、お互いに1個ずつもらえます！招待での獲得は最大5個までです。（1アカウント1回まで）",
-      ticketNoteCapped: "招待ボーナスは上限の5個に達しました！リンクから新しく登録した友だちは、今も星を1個受け取れます。",
+      ticketNoteLive: "ログインしたアカウントに招待履歴と星が安全に保存されます。友だちがあなたのリンクで初めてログインすると、お互いに1個ずつもらえます！新規初回ログイン完了時 · 1日最大3人 · 毎日0時リセット · 累計上限なし。（1アカウント1回まで）",
+      ticketNoteCapped: "今日の招待3人に達しました！毎日0時にリセットされます。リンクから新しくログインした友だちは、今も星を1個受け取れます。",
       ticketLinkSignedOut: "ログイン後に招待リンクが表示されます",
       loginRequired: "ログインしてからご利用ください",
       naverSoon: "NAVERログインは準備中です。KakaoかGoogleでログインしてください。",
@@ -228,8 +228,8 @@
       welcomeBack: "歡迎，{name}！",
       loginNote: "可用 Google・Kakao 帳號安全登入。Email 會以登入連結寄送。",
       ticketLoginRequired: "登入後查看",
-      ticketNoteLive: "邀請紀錄與免費星星會安全儲存在你的帳號中。朋友用你的連結加入，雙方各得 ⭐ 1顆星！邀請獎勵最多 5 顆。（每個帳號限領一次）",
-      ticketNoteCapped: "已達到 5 顆邀請獎勵上限！用你的連結新加入的朋友仍可獲得 1 顆星星。",
+      ticketNoteLive: "邀請紀錄與免費星星會安全儲存在你的帳號中。朋友透過你的連結首次登入，雙方各得 ⭐ 1顆星！透過邀請連結完成首次註冊登入 · 每天最多3位 · 每日午夜重置 · 無累計上限。（每個帳號限領一次）",
+      ticketNoteCapped: "今天的3位邀請已達上限！每日午夜重置。用你的連結首次登入的朋友仍可獲得 1 顆星星。",
       ticketLinkSignedOut: "登入後就會產生你的邀請連結",
       loginRequired: "請先登入",
       naverSoon: "Naver 登入準備中，請使用 Kakao 或 Google。",
@@ -296,7 +296,16 @@
    * 3. Small helpers
    * ──────────────────────────────────────────────────────────────────────── */
   var REF_CODE_RE = /^BB[A-HJ-NP-Z2-9]{4}$/;   // same alphabet as public.generate_ref_code()
-  var REFERRAL_TICKET_CAP = 5;                 // referrer earns at most 5 referral tickets lifetime (same as SQL claim_referral)
+  var REFERRAL_DAILY_CAP = 3;                  // referrer earns at most 3 referral tickets per day, KST 00:00 reset (same as SQL claim_referral)
+  var REFERRAL_TICKET_CAP = REFERRAL_DAILY_CAP; // backwards-compatible alias
+  function kstDateKey(now) {
+    var t = new Date((now ? now.getTime() : Date.now()) + 9 * 3600 * 1000);
+    return t.toISOString().slice(0, 10);
+  }
+  function kstDayStartIso() {
+    // KST 00:00 today as a timestamptz string for Supabase filters
+    return kstDateKey() + "T00:00:00+09:00";
+  }
 
   /* ── 👑 대표자 무제한 무료 프리패스 ─────────────────────────────────────────
      신뢰 근거는 오직 Supabase 로그인 세션뿐이다.
@@ -412,7 +421,8 @@
   var client = null;
   var session = null;
   var profile = null;        // { id, display_name, avatar_url, ref_code, referred_by, tickets, invites_sent }
-  var joinedCount = 0;       // referrals where referrer_id = me
+  var joinedCount = 0;       // referrals where referrer_id = me (lifetime)
+  var joinedToday = 0;       // referrals where referrer_id = me since KST 00:00 today (daily cap)
   var applySeq = 0;
   var claimBusy = false;
   var injectedClient = (typeof window !== "undefined" && window.BBSAJU_SUPABASE_CLIENT) || null;
@@ -589,10 +599,10 @@
     if (naverBtn) naverBtn.style.display = "none";
 
     // Ticket modal: replace the old "preview" note with the live DB note.
-    // A signed-in referrer who already has 5 referrals sees the cap-reached note.
+    // A signed-in referrer who already has 3 referrals today sees the cap-reached note.
     var ticketNote = document.querySelector("#shareTicketSheet .ticket-note");
     if (ticketNote) {
-      var capped = isSignedIn() && (Number(joinedCount) || 0) >= REFERRAL_TICKET_CAP;
+      var capped = isSignedIn() && (Number(joinedToday) || 0) >= REFERRAL_DAILY_CAP;
       ticketNote.removeAttribute("data-i18n");
       ticketNote.textContent = capped ? tt("ticketNoteCapped") : tt("ticketNoteLive");
     }
@@ -677,6 +687,7 @@
     var sentEl = document.getElementById("refSentCount");
     var joinedEl = document.getElementById("refJoinedCount");
     var ticketEl = document.getElementById("refTicketCount");
+    var todayEl = document.getElementById("refTodayCount");
 
     if (!isSignedIn()) {
       if (pill) pill.textContent = tt("ticketLoginRequired");
@@ -685,6 +696,7 @@
       if (sentEl) sentEl.textContent = "–";
       if (joinedEl) joinedEl.textContent = "–";
       if (ticketEl) ticketEl.textContent = "–";
+      if (todayEl) todayEl.textContent = "0/" + REFERRAL_DAILY_CAP;
       syncShareTargets();
       return;
     }
@@ -697,6 +709,7 @@
       if (sentEl) sentEl.textContent = "–";
       if (joinedEl) joinedEl.textContent = "–";
       if (ticketEl) ticketEl.textContent = "–";
+      if (todayEl) todayEl.textContent = "–";
       syncShareTargets();
       return;
     }
@@ -712,6 +725,7 @@
     if (sentEl) sentEl.textContent = String(Number(profile.invites_sent) || 0);
     if (joinedEl) joinedEl.textContent = String(Number(joinedCount) || 0);
     if (ticketEl) ticketEl.textContent = String(n);
+    if (todayEl) todayEl.textContent = String(Number(joinedToday) || 0) + "/" + REFERRAL_DAILY_CAP;
     syncShareTargets();
   }
 
@@ -879,7 +893,7 @@
   function handleSignOut() {
     closeAccountMenu();
     var done = function () {
-      session = null; profile = null; joinedCount = 0; applySeq++;
+      session = null; profile = null; joinedCount = 0; joinedToday = 0; applySeq++;
       api.session = null;
       renderAllAuthUI();
       showToast(tt("signedOut"));
@@ -912,6 +926,15 @@
       .then(function (c) {
         if (seq !== applySeq || !c) return;
         joinedCount = (typeof c.count === "number") ? c.count : 0;
+        // Daily counter (KST 00:00 reset) for the 3-friends-a-day reward cap.
+        return client.from("referrals")
+          .select("id", { count: "exact", head: true })
+          .eq("referrer_id", uid)
+          .gte("created_at", kstDayStartIso());
+      })
+      .then(function (d) {
+        if (seq !== applySeq || !d) return;
+        joinedToday = (typeof d.count === "number") ? d.count : 0;
       })
       .catch(function (err) {
         console.warn("[bbsaju-auth] refreshProfile failed:", err);
@@ -924,7 +947,7 @@
     session = newSession || null;
     api.session = session;
     if (!session) {
-      profile = null; joinedCount = 0;
+      profile = null; joinedCount = 0; joinedToday = 0;
       renderAllAuthUI();
       return Promise.resolve();
     }
@@ -1421,7 +1444,7 @@
       setTimeout(function () {
         if (event === "SIGNED_OUT") {
           applySeq++;
-          session = null; profile = null; joinedCount = 0;
+          session = null; profile = null; joinedCount = 0; joinedToday = 0;
           api.session = null;
           renderAllAuthUI();
           return;
@@ -1479,6 +1502,7 @@
 
   // Small public surface for debugging / automated checks.
   api.REFERRAL_TICKET_CAP = REFERRAL_TICKET_CAP;
+  api.REFERRAL_DAILY_CAP = REFERRAL_DAILY_CAP;
   api.supabaseJsVersion = SUPABASE_JS_VERSION;
   api.supabaseJsCdn = SUPABASE_JS_CDN;
   api.supabaseJsSri = SUPABASE_JS_SRI;
