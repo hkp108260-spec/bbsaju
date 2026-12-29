@@ -20,7 +20,7 @@
   gtag('config', 'G-R2QB28SVJ1', { send_page_view: true });
 </script>
 <!-- 📊 익명 방문 카운터(실시간) — 개인정보 없음 · 하루마다 바뀌는 무작위 키 · 실패해도 조용히 무시 -->
-<script src="visit-beacon.js?v=1" defer></script>
+<script src="visit-beacon.js?v=2" defer></script>
 <title>별별사주</title>
 <meta name="description" content="오늘의 운세부터 2027 신년운세, 연애운, 궁합, 내 사주팔자까지 — 별별사주에서 무료로 확인해 보세요." />
 <meta name="theme-color" content="#FFF7EA" />
@@ -7451,8 +7451,38 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
   const elLabel = (e) => fmt(T().elFmt, { n: T().elNames[e], h: EL_HANJA[e] });
   const zodiacTag = (i) => T().animals[i] + T().zodiacSuffix;
 
-  let curLang = "ko";
-  try { curLang = localStorage.getItem("saju_lang") || "ko"; } catch {}
+  /* 🌐 언어 초기화 우선순위: ① URL ?lang= ② 저장된 선택(localStorage) ③ 브라우저 언어(첫 방문) ④ ko */
+  function normalizeLangValue(v) {
+    const s = String(v == null ? "" : v).trim().toLowerCase().replace(/_/g, "-");
+    if (!s) return "";
+    const base = s.split("-")[0];
+    if (base === "zh") return "zh";
+    if (base === "ko" || base === "ja" || base === "en") return base;
+    return "";
+  }
+  function detectBrowserLang() {
+    let list = [];
+    try {
+      if (navigator && Array.isArray(navigator.languages) && navigator.languages.length) list = navigator.languages.slice();
+      else if (navigator && navigator.language) list = [navigator.language];
+    } catch (e) {}
+    if (!list.length) return "ko";
+    for (let i = 0; i < list.length; i++) {
+      const m = normalizeLangValue(list[i]);
+      if (m) return m;
+    }
+    return "en";
+  }
+  function resolveBootLang() {
+    let urlLang = "";
+    try { urlLang = normalizeLangValue(new URLSearchParams(window.location.search).get("lang")); } catch (e) {}
+    if (urlLang && I18N[urlLang]) return urlLang;
+    let saved = "";
+    try { saved = normalizeLangValue(localStorage.getItem("saju_lang")); } catch (e) {}
+    if (saved && I18N[saved]) return saved;
+    return detectBrowserLang();
+  }
+  let curLang = resolveBootLang();
   if (!I18N[curLang]) curLang = "ko";
 
   function getVal(k) {
@@ -9628,9 +9658,10 @@ function upCrossList(topicKey) {
   return (tp.cross && tp.cross.length) ? tp.cross : (t.ui.crossDefault || []);
 }
 function upCrossHref(kind) {
-  if (kind === "saju") return "https://bbsaju.com";
-  if (kind === "spicy") return "https://tarot.bbsaju.com/#spicy";
-  return "https://tarot.bbsaju.com";
+  const q = sisterLangQuery();
+  if (kind === "saju") return "https://bbsaju.com" + q;
+  if (kind === "spicy") return "https://tarot.bbsaju.com/" + q + "#spicy";
+  return "https://tarot.bbsaju.com" + q;
 }
 function upCrossHTML(topicKey) {
   const t = upT(), u = t.ui;
@@ -11428,12 +11459,33 @@ renderUpsellCorners();
     langMenu.addEventListener("click", (e) => e.stopPropagation());
   }
 
+  /* 🌐 다른 별별 앱으로 이동할 때 현재 언어를 ?lang= 로 이어 준다 (ko 는 기본값이라 생략) */
+  function sisterLangQuery() {
+    return (curLang && curLang !== "ko") ? ("?lang=" + encodeURIComponent(curLang)) : "";
+  }
+  function syncSisterLinks() {
+    const q = sisterLangQuery();
+    const tarot = document.getElementById("tarotTabLink");
+    if (tarot) tarot.setAttribute("href", "https://tarot.bbsaju.com" + q);
+    const palm = document.getElementById("songeumTabLink");
+    if (palm) palm.setAttribute("href", "https://songeum.bbsaju.com" + q);
+  }
+  /* 사용자가 언어 메뉴에서 직접 바꾸면 주소의 ?lang= 는 치운다(다른 쿼리·해시는 유지) */
+  function dropUrlLangParam() {
+    try {
+      const u = new URL(window.location.href);
+      if (!u.searchParams.has("lang")) return;
+      u.searchParams.delete("lang");
+      window.history.replaceState(window.history.state, "", u.pathname + (u.search || "") + (u.hash || ""));
+    } catch (e) {}
+  }
   function applyLang(lang) {
     curLang = I18N[lang] ? lang : "ko";
     const t = I18N[curLang];
     syncNewYearUI();
     try { localStorage.setItem("saju_lang", curLang); } catch {}
     document.documentElement.lang = curLang === "zh" ? "zh-Hant" : curLang;
+    try { syncSisterLinks(); } catch (e) {}
     document.title = t.brand;
 
     document.querySelectorAll(".lang-option").forEach(b => b.classList.toggle("active", b.dataset.lang === curLang));
@@ -11527,7 +11579,7 @@ renderUpsellCorners();
   }
 
   document.querySelectorAll(".lang-option").forEach(btn => {
-    btn.addEventListener("click", (e) => { e.stopPropagation(); applyLang(btn.dataset.lang); });
+    btn.addEventListener("click", (e) => { e.stopPropagation(); applyLang(btn.dataset.lang); dropUrlLangParam(); });
   });
 
   vaultInit();

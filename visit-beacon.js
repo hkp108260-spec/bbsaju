@@ -77,6 +77,8 @@
 
     function detectLang() {
       var picked = "";
+      try { picked = normLang(new URLSearchParams(window.location.search).get("lang")); } catch (e) {}
+      if (picked) return picked;
       try { picked = normLang(window.localStorage.getItem(LANG_KEY)); } catch (e) {}
       if (picked) return picked;
       try { picked = normLang(document.documentElement.getAttribute("lang")); } catch (e) {}

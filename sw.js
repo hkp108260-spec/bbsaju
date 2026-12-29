@@ -23,10 +23,11 @@
  *  • v17: 👵 별별타로 간판 개명(빨간맛 → 사이다 할멈)에 맞춰 별별사주 업셀 교차 링크·약관 4개 국어의 타로 모드 이름 갱신(타로 `#spicy` 딥링크는 유지).
  *  • v18: 🎁 친구초대 '하루 최대 3명' 개편 — 초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정(KST) 초기화 · 누적 제한 없음 · 초대 모달에 오늘 초대 N/3 카운터·조건 안내 · 4개 국어·약관·guide 반영 · auth-client-patch의 claim_referral 표시/오늘 카운트 갱신.
  *  • v19: 📊 익명 방문 카운터(visit-beacon.js) 추가 — 페이지 열림 1회 익명 방문 1건을 별별스튜디오 Supabase record_visit RPC 로 전송(개인정보 없음 · 하루마다 바뀌는 무작위 키 bb_vk_d · 실패해도 조용히 무시) · 프리캐시에 visit-beacon.js 포함.
+ *  • v20: 🌐 언어 자동감지·?lang= 우선 적용 — 첫 방문 브라우저 언어(ko/ja/zh→해당 언어 · 그 외→en) · URL ?lang=(ko/en/ja/zh/zh-Hant/zh-TW/zh-HK/zh-MO, zh*→繁體中文) 최우선·localStorage 저장 · 상단 탭 교차 링크에 현재 언어 ?lang= 유지 · visit-beacon p_lang 반영(URL ?lang= 우선) · 프리캐시 visit-beacon.js?v=2.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v19";
+const SW_VERSION = "bbsaju-sw-v20";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
@@ -44,7 +45,7 @@ const PRECACHE = [
   "icons/tab-palm.png",
   "favicon.png",
   "ga-init.js",
-  "visit-beacon.js"
+  "visit-beacon.js?v=2"
 ];
 
 const DEFAULT_PUSH = {
