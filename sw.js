@@ -24,11 +24,12 @@
  *  • v18: 🎁 친구초대 '하루 최대 3명' 개편 — 초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정(KST) 초기화 · 누적 제한 없음 · 초대 모달에 오늘 초대 N/3 카운터·조건 안내 · 4개 국어·약관·guide 반영 · auth-client-patch의 claim_referral 표시/오늘 카운트 갱신.
  *  • v19: 📊 익명 방문 카운터(visit-beacon.js) 추가 — 페이지 열림 1회 익명 방문 1건을 별별스튜디오 Supabase record_visit RPC 로 전송(개인정보 없음 · 하루마다 바뀌는 무작위 키 bb_vk_d · 실패해도 조용히 무시) · 프리캐시에 visit-beacon.js 포함.
  *  • v20: 🌐 언어 자동감지·?lang= 우선 적용 — 첫 방문 브라우저 언어(ko/ja/zh→해당 언어 · 그 외→en) · URL ?lang=(ko/en/ja/zh/zh-Hant/zh-TW/zh-HK/zh-MO, zh*→繁體中文) 최우선·localStorage 저장 · 상단 탭 교차 링크에 현재 언어 ?lang= 유지 · visit-beacon p_lang 반영(URL ?lang= 우선) · 프리캐시 visit-beacon.js?v=2.
+ *  • v22: 🧱 하단 유틸리티 3카드 + 푸터 3개 앱 통일 (2026-12-30) — 푸터를 3줄(개인정보처리방침 · 이용약관 · 사주 가이드 / 문의 help.bbstudio@gmail.com / © 2026 별별사주 (bbsaju.com))로 정리(마지막 구분점 · 잔여 제거) · 보관함·별 나눠주기·아침 알림 카드 규격을 타로·손금과 동일하게 유지 · sw.js bbsaju-sw-v22.
  *  • v21: 🌍 언어별 공유 버튼·뒤로가기로 모달 닫기·외국어에서 카카오 로그인 숨김(2026-12-30) — 초대 모달 공유 행을 언어마다 다시 그림(ko KakaoTalk·Naver·SMS / en WhatsApp·Telegram·X / ja LINE·X·SMS / zh LINE·WhatsApp·FB + Copy·More, 5개로 More 잘림 해소) · 모달을 열면 history 엔트리를 쌓아 Back 이 앱을 나가지 않고 모달만 닫음 · EN/JA/ZH 로그인에서 카카오 버튼 숨김(Google 우선) · auth-client-patch.js?v=sharelang1 · sw.js bbsaju-sw-v21.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v21";
+const SW_VERSION = "bbsaju-sw-v22";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
