@@ -2104,6 +2104,10 @@ input.date-text[aria-invalid="true"] {
   border: 1.5px solid rgba(145, 110, 82, 0.28);
   box-shadow: none;
 }
+.ticket-share-badge.whatsapp { background: #25D366; }
+.ticket-share-badge.telegram { background: #229ED9; }
+.ticket-share-badge.x { background: #111111; }
+.ticket-share-badge.fb { background: #1877F2; }
 .ticket-share-badge svg { display: block; }
 .ticket-share-label {
   font-size: 10.5px;
@@ -4345,32 +4349,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <span class="ticket-daily-count" id="refTodayCount">0/3</span>
       </div>
       <p class="ticket-cond-note" data-i18n="refConditionNote">초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음</p>
-      <div class="ticket-share-row" role="group" aria-label="카톡·SNS로 공유" data-i18n-aria="refShareRowAria">
-        <button class="ticket-share-item" id="shareKakaoBtn" type="button">
-          <span class="ticket-share-badge kakao" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#3B1A1A" d="M12 4.1c-4.75 0-8.6 3.02-8.6 6.75 0 2.35 1.53 4.43 3.86 5.62l-.97 3.28c-.08.26.2.49.44.34l3.92-2.6c.44.07.9.11 1.35.11 4.75 0 8.6-3.02 8.6-6.75S16.75 4.1 12 4.1z"/></svg></span>
-          <span class="ticket-share-label" data-i18n="refChipKakao">카톡</span>
-        </button>
-        <a class="ticket-share-item" id="shareNaverBtn" href="#" target="_blank" rel="noopener noreferrer">
-          <span class="ticket-share-badge naver" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="#FFFFFF" d="M6.6 5h3.3l4.2 6.2V5h3.3v14h-3.3l-4.2-6.2V19H6.6z"/></svg></span>
-          <span class="ticket-share-label" data-i18n="refChipNaver">네이버</span>
-        </a>
-        <a class="ticket-share-item" id="shareLineBtn" href="#" target="_blank" rel="noopener noreferrer">
-          <span class="ticket-share-badge line" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M12 3.9c-4.8 0-8.7 3.05-8.7 6.8 0 3.36 3.02 6.18 7.1 6.7.28.06.65.19.75.43.1.22.06.56.03.78l-.13.77c-.04.23-.18.9.78.49 3.3-1.83 4.7-3.15 5.8-4.2 1.35-1.24 1.97-2.68 1.97-4.27 0-3.75-3.8-6.8-8.6-6.8z"/><text x="12" y="13.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.2" font-weight="900" fill="#06C755">LINE</text></svg></span>
-          <span class="ticket-share-label" data-i18n="refChipLine">라인</span>
-        </a>
-        <a class="ticket-share-item" id="shareSmsBtn" href="#" role="button">
-          <span class="ticket-share-badge sms" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="#FFFFFF" d="M4.3 5.4h15.4c.94 0 1.7.76 1.7 1.7v8c0 .94-.76 1.7-1.7 1.7h-6.9l-4.4 3.2c-.4.29-.9.01-.9-.48V16.8H4.3c-.94 0-1.7-.76-1.7-1.7v-8c0-.94.76-1.7 1.7-1.7z"/><path d="M7.2 9.4h9.6M7.2 12.4h6.4" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></span>
-          <span class="ticket-share-label" data-i18n="refChipSms">SMS</span>
-        </a>
-        <button class="ticket-share-item" id="copyRefLinkBtn" type="button">
-          <span class="ticket-share-badge copy" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.4 13.6a4 4 0 0 0 5.66 0l2.5-2.5a4 4 0 0 0-5.66-5.66l-1.3 1.3"/><path d="M13.6 10.4a4 4 0 0 0-5.66 0l-2.5 2.5a4 4 0 0 0 5.66 5.66l1.3-1.3"/></svg></span>
-          <span class="ticket-share-label" data-i18n="refChipCopy">복사</span>
-        </button>
-        <button class="ticket-share-item" id="shareTicketBtn" type="button">
-          <span class="ticket-share-badge more" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="6" cy="12" r="1.9" fill="#6B7280"/><circle cx="12" cy="12" r="1.9" fill="#6B7280"/><circle cx="18" cy="12" r="1.9" fill="#6B7280"/></svg></span>
-          <span class="ticket-share-label" data-i18n="refChipMore">더보기</span>
-        </button>
-      </div>
+      <div class="ticket-share-row" id="ticketShareRow" role="group" aria-label="카톡·SNS로 공유" data-i18n-aria="refShareRowAria"></div>
       <details class="ticket-more-panel">
         <summary data-i18n="refMoreToggle">초대 링크 · 현황 · 코드 직접 입력</summary>
         <div class="ticket-more-inner">
@@ -4800,6 +4779,10 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refChipKakao: "카톡",
       refChipNaver: "네이버",
       refChipLine: "라인",
+      refChipWhatsapp: "와츠앱",
+      refChipTelegram: "텔레그램",
+      refChipX: "X",
+      refChipFb: "페이스북",
       refChipSms: "SMS",
       refChipCopy: "복사",
       refChipMore: "더보기",
@@ -5142,7 +5125,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       subtabExam: "Exams",
       quickSaju: "My Four Pillars",
       quickZodiac: "Zodiac Today",
-      loginCta: "Sign in with Kakao · Naver · Google (Preview)",
+      loginCta: "Sign in with Google · Email (Preview)",
       loginTitle: "Welcome!",
       loginDesc: "Sign in to save your birth chart and daily readings.",
       loginSpeech: "Continue your reading with a Star!",
@@ -5177,10 +5160,14 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refLinkAria: "My invite link",
       refCopyLink: "Copy link",
       refPerkLine: "🎁 Just tap the link — applied automatically! You both get ⭐ 1 Star free",
-      refShareRowAria: "Share via KakaoTalk · SNS",
+      refShareRowAria: "Share via messaging apps",
       refChipKakao: "KakaoTalk",
       refChipNaver: "Naver",
       refChipLine: "LINE",
+      refChipWhatsapp: "WhatsApp",
+      refChipTelegram: "Telegram",
+      refChipX: "X",
+      refChipFb: "FB",
       refChipSms: "SMS",
       refChipCopy: "Copy",
       refChipMore: "More",
@@ -5188,7 +5175,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refCloseBtn: "Close",
       refToastKakaoCopied: "Message copied! Paste it into KakaoTalk.",
       refToastSmsCopied: "Message copied! Paste it into your messaging app.",
-      refShareBtn: "Send Stars via Kakao · SNS",
+      refShareBtn: "Share Stars",
       refStatSent: "Invites sent",
       refStatJoined: "Friends joined",
       refStatTickets: "My Stars",
@@ -5523,7 +5510,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       subtabExam: "合格運",
       quickSaju: "私の四柱命式",
       quickZodiac: "今日の干支占い",
-      loginCta: "カカオ・NAVER・Google かんたんログイン (試作)",
+      loginCta: "Google・メールでかんたんログイン (試作)",
       loginTitle: "ようこそ！",
       loginDesc: "ログインして毎日の無料運勢と命式を保存しましょう。",
       loginSpeech: "星で占いの続きを見ましょう！",
@@ -5558,10 +5545,14 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refLinkAria: "私の招待リンク",
       refCopyLink: "リンクをコピー",
       refPerkLine: "🎁 リンクを押すだけですぐ適用！二人とも ⭐ 星1個無料",
-      refShareRowAria: "Kakao・SNSで共有",
+      refShareRowAria: "アプリで共有",
       refChipKakao: "KakaoTalk",
       refChipNaver: "Naver",
       refChipLine: "LINE",
+      refChipWhatsapp: "WhatsApp",
+      refChipTelegram: "Telegram",
+      refChipX: "X",
+      refChipFb: "Facebook",
       refChipSms: "SMS",
       refChipCopy: "コピー",
       refChipMore: "その他",
@@ -5569,7 +5560,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refCloseBtn: "閉じる",
       refToastKakaoCopied: "メッセージをコピーしました！KakaoTalkに貼り付けてください。",
       refToastSmsCopied: "メッセージをコピーしました！メッセージアプリに貼り付けてください。",
-      refShareBtn: "Kakao・SNSで星を送る",
+      refShareBtn: "星をシェア",
       refStatSent: "送った招待",
       refStatJoined: "参加した友だち",
       refStatTickets: "私の星",
@@ -5904,7 +5895,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       subtabExam: "考運",
       quickSaju: "我的四柱八字",
       quickZodiac: "今日生肖運勢",
-      loginCta: "Kakao · Naver · Google 快速登入 (預覽)",
+      loginCta: "Google · Email 快速登入 (預覽)",
       loginTitle: "歡迎光臨！",
       loginDesc: "登入後即可保存命盤與每日免費運勢。",
       loginSpeech: "繼續查看八字解析！",
@@ -5939,10 +5930,14 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refLinkAria: "我的邀請連結",
       refCopyLink: "複製連結",
       refPerkLine: "🎁 點連結就自動套用！雙方各得 ⭐ 1顆星免費",
-      refShareRowAria: "透過 Kakao・SNS 分享",
+      refShareRowAria: "透過通訊軟體分享",
       refChipKakao: "KakaoTalk",
       refChipNaver: "Naver",
       refChipLine: "LINE",
+      refChipWhatsapp: "WhatsApp",
+      refChipTelegram: "Telegram",
+      refChipX: "X",
+      refChipFb: "FB",
       refChipSms: "SMS",
       refChipCopy: "複製",
       refChipMore: "更多",
@@ -5950,7 +5945,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refCloseBtn: "關閉",
       refToastKakaoCopied: "已複製訊息！請貼到 KakaoTalk 傳送。",
       refToastSmsCopied: "已複製訊息！請貼到簡訊 App 傳送。",
-      refShareBtn: "用 Kakao・SNS 傳送星星",
+      refShareBtn: "分享星星",
       refStatSent: "已送出的邀請",
       refStatJoined: "加入的朋友",
       refStatTickets: "我的星星",
@@ -8754,7 +8749,56 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
     goPage("home", { history: false });
   }
 
+  /* ================= 📱 모달 뒤로가기 (2026-12-30) — 모달이 열리면 history 엔트리를 하나 쌓고, Back 이 오면 앱 밖으로 나가지 않고 모달만 닫는다 ================= */
+  (function initModalBack() {
+    if (typeof MutationObserver === "undefined" || !document.body) return;
+    const MODAL_IDS = ["loginSheet", "privacyModal", "termsModal", "shareModal", "shareTicketSheet", "shareCardModal", "spicyNoticeModal", "profileSheet"];
+    const stack = [];
+    let selfPop = false;
+    function curState() { try { const st = window.history && window.history.state; return (st && typeof st === "object") ? st : {}; } catch (e) { return {}; } }
+    function isOpen(el) { return !!el && el.classList.contains("open"); }
+    function pushFor(id) {
+      try {
+        if (isAuthCallbackUrl()) return;
+        const st = Object.assign({}, curState(), { bbModal: id });
+        window.history.pushState(st, "");
+        stack.push(id);
+      } catch (e) {}
+    }
+    function onClosed(id) {
+      const idx = stack.lastIndexOf(id);
+      if (idx < 0) return;
+      stack.splice(idx, 1);
+      const st = curState();
+      if (st && st.bbModal === id) {
+        try { selfPop = true; window.history.back(); } catch (e) { selfPop = false; }
+        setTimeout(() => { selfPop = false; }, 600);
+      }
+    }
+    function handlePop(e) {
+      if (selfPop) { selfPop = false; return true; }
+      if (!stack.length) return false;
+      const id = stack.pop();
+      const el = document.getElementById(id);
+      if (isOpen(el)) el.classList.remove("open");
+      return true;
+    }
+    window.__bbModalBackHandle = handlePop;
+    const prev = {};
+    MODAL_IDS.forEach((id) => { prev[id] = isOpen(document.getElementById(id)); });
+    const obs = new MutationObserver(() => {
+      MODAL_IDS.forEach((id) => {
+        const now = isOpen(document.getElementById(id));
+        if (now === prev[id]) return;
+        prev[id] = now;
+        if (now) pushFor(id); else onClosed(id);
+      });
+    });
+    obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  })();
+
   function onHistoryPop(e) {
+    if (typeof window.__bbModalBackHandle === "function" && window.__bbModalBackHandle(e)) return;
     const popSt = (e && e.state) ? e.state : histState();
     // ✨ cross-sell: step back to the Home entry, then open the recommended page with clean history
     if (upsCrossPending) {
@@ -9091,6 +9135,11 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
     return next;
   }
   function getRefCode() {
+    try {
+      const a = window.BBSajuAuth;
+      const p = (a && a.activated && typeof a.getProfile === "function") ? a.getProfile() : null;
+      if (p && /^[A-Z0-9]{6}$/.test(p.ref_code || "")) return p.ref_code;
+    } catch (e) {}
     let code = "";
     try { code = localStorage.getItem("bbsaju_ref_code") || ""; } catch {}
     if (/^[A-Z0-9]{6}$/.test(code)) return code;
@@ -9222,24 +9271,69 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 
   function shareTargetUrls(payload) {
     const enc = encodeURIComponent;
+    const full = shareFullText(payload);
     return {
       naver: "https://share.naver.com/web/shareView?url=" + enc(payload.url) + "&title=" + enc(payload.title),
-      line: "https://social-plugins.line.me/lineit/share?url=" + enc(payload.url),
-      sms: "sms:?&body=" + enc(shareFullText(payload))
+      line: "https://line.me/R/msg/text/?" + enc(full),
+      sms: "sms:?&body=" + enc(full),
+      whatsapp: "https://wa.me/?text=" + enc(full),
+      telegram: "https://t.me/share/url?url=" + enc(payload.url) + "&text=" + enc(payload.text),
+      x: "https://twitter.com/intent/tweet?text=" + enc(payload.text) + "&url=" + enc(payload.url),
+      fb: "https://www.facebook.com/sharer/sharer.php?u=" + enc(payload.url)
     };
   }
 
-  function syncShareTargets() {
-    try {
-      const urls = shareTargetUrls(buildRefShare());
-      const naver = document.getElementById("shareNaverBtn");
-      if (naver) naver.setAttribute("href", urls.naver);
-      const line = document.getElementById("shareLineBtn");
-      if (line) line.setAttribute("href", urls.line);
-      const sms = document.getElementById("shareSmsBtn");
-      if (sms) sms.setAttribute("href", urls.sms);
-    } catch (e) {}
+  /* ==== 🌍 언어별 공유 버튼 (2026-12-30) — ko: KakaoTalk·Naver·SMS / en: WhatsApp·Telegram·X / ja: LINE·X·SMS / zh: LINE·WhatsApp·FB (+ Copy·More 공통) ==== */
+  const SHARE_ICONS = {
+    kakao: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#3B1A1A" d="M12 4.1c-4.75 0-8.6 3.02-8.6 6.75 0 2.35 1.53 4.43 3.86 5.62l-.97 3.28c-.08.26.2.49.44.34l3.92-2.6c.44.07.9.11 1.35.11 4.75 0 8.6-3.02 8.6-6.75S16.75 4.1 12 4.1z"/></svg>',
+    naver: '<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="#FFFFFF" d="M6.6 5h3.3l4.2 6.2V5h3.3v14h-3.3l-4.2-6.2V19H6.6z"/></svg>',
+    line: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M12 3.9c-4.8 0-8.7 3.05-8.7 6.8 0 3.36 3.02 6.18 7.1 6.7.28.06.65.19.75.43.1.22.06.56.03.78l-.13.77c-.04.23-.18.9.78.49 3.3-1.83 4.7-3.15 5.8-4.2 1.35-1.24 1.97-2.68 1.97-4.27 0-3.75-3.8-6.8-8.6-6.8z"/><text x="12" y="13.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.2" font-weight="900" fill="#06C755">LINE</text></svg>',
+    sms: '<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path fill="#FFFFFF" d="M4.3 5.4h15.4c.94 0 1.7.76 1.7 1.7v8c0 .94-.76 1.7-1.7 1.7h-6.9l-4.4 3.2c-.4.29-.9.01-.9-.48V16.8H4.3c-.94 0-1.7-.76-1.7-1.7v-8c0-.94.76-1.7 1.7-1.7z"/><path d="M7.2 9.4h9.6M7.2 12.4h6.4" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.4 13.6a4 4 0 0 0 5.66 0l2.5-2.5a4 4 0 0 0-5.66-5.66l-1.3 1.3"/><path d="M13.6 10.4a4 4 0 0 0-5.66 0l-2.5 2.5a4 4 0 0 0 5.66 5.66l1.3-1.3"/></svg>',
+    more: '<svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="6" cy="12" r="1.9" fill="#6B7280"/><circle cx="12" cy="12" r="1.9" fill="#6B7280"/><circle cx="18" cy="12" r="1.9" fill="#6B7280"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M12 2.2a9.8 9.8 0 0 0-8.43 14.8L2.2 21.8l4.93-1.34A9.8 9.8 0 1 0 12 2.2zm0 17.85c-1.45 0-2.9-.39-4.16-1.13l-.3-.18-2.93.8.79-2.85-.2-.3a8.05 8.05 0 1 1 6.8 3.66zm4.5-6.02c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.15.17-.29.19-.54.07-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.1-.51.12-.12.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.44.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.68 4.25 3.76.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M21.6 3.4 2.9 10.6c-1.1.4-1.1 1.1-.2 1.4l4.7 1.5 1.8 5.5c.2.6.4.8 1 .8.5 0 .8-.2 1.1-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.7l3-14c.3-1.2-.5-1.8-1.1-1.5zM9.5 13.5l8.9-5.6c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.2-1.8-4.4z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path fill="#FFFFFF" d="M17.7 3h3.3l-7.2 8.2L22 21h-6.6l-5.2-6.8L4.2 21H.9l7.7-8.8L.5 3h6.8l4.7 6.2L17.7 3zm-1.2 16h1.8L6.9 4.9H5L16.5 19z"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#FFFFFF" d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6V14h2.8v8h3.1z"/></svg>'
+  };
+  const SHARE_SETS = {
+    ko: ["kakao", "naver", "sms", "copy", "more"],
+    en: ["whatsapp", "telegram", "x", "copy", "more"],
+    ja: ["line", "x", "sms", "copy", "more"],
+    zh: ["line", "whatsapp", "fb", "copy", "more"]
+  };
+  const SHARE_I18N_KEYS = { kakao: "refChipKakao", naver: "refChipNaver", line: "refChipLine", sms: "refChipSms", copy: "refChipCopy", more: "refChipMore", whatsapp: "refChipWhatsapp", telegram: "refChipTelegram", x: "refChipX", fb: "refChipFb" };
+  const SHARE_LINK_KINDS = { naver: 1, line: 1, sms: 1, whatsapp: 1, telegram: 1, x: 1, fb: 1 };
+  function renderShareRow() {
+    const row = document.getElementById("ticketShareRow");
+    if (!row) return;
+    const t = T();
+    const lang = SHARE_SETS[curLang] ? curLang : "ko";
+    const kinds = SHARE_SETS[lang];
+    let payload = null;
+    try { payload = buildRefShare(); } catch (e) { payload = null; }
+    const urls = payload ? shareTargetUrls(payload) : {};
+    let focusKind = "";
+    try { const ae = document.activeElement; if (ae && row.contains(ae)) focusKind = ae.getAttribute("data-share") || ""; } catch (e) {}
+    row.innerHTML = kinds.map((kind) => {
+      const label = String(t[SHARE_I18N_KEYS[kind]] || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const badge = '<span class="ticket-share-badge ' + kind + '" aria-hidden="true">' + (SHARE_ICONS[kind] || "") + "</span>";
+      const lab = '<span class="ticket-share-label">' + label + "</span>";
+      if (SHARE_LINK_KINDS[kind]) {
+        const href = String(urls[kind] || "#").replace(/"/g, "&quot;");
+        const ext = kind !== "sms";
+        return '<a class="ticket-share-item" data-share="' + kind + '" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + badge + lab + "</a>";
+      }
+      return '<button class="ticket-share-item" data-share="' + kind + '" type="button">' + badge + lab + "</button>";
+    }).join("");
+    if (focusKind) {
+      try { const el = row.querySelector('[data-share="' + focusKind + '"]'); if (el) el.focus({ preventScroll: true }); } catch (e) {}
+    }
   }
+  function syncShareTargets() {
+    try { renderShareRow(); } catch (e) {}
+  }
+  try { window.BBShareRowSync = function () { try { renderShareRow(); } catch (e) {} }; } catch (e) {}
 
   function noteLocalShare() {
     bumpRefCount("bbsaju_invites_sent");
@@ -9363,12 +9457,17 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
     refreshTicketUI();
     if (ticketSheet) ticketSheet.classList.add("open");
   });
-  document.getElementById("copyRefLinkBtn")?.addEventListener("click", () => { copyRefLink(); });
-  document.getElementById("shareTicketBtn")?.addEventListener("click", () => { shareRefTicket(); });
-  document.getElementById("shareKakaoBtn")?.addEventListener("click", () => { shareKakao(); });
-  document.getElementById("shareSmsBtn")?.addEventListener("click", (e) => { shareSms(e); });
-  document.getElementById("shareNaverBtn")?.addEventListener("click", () => { noteLocalShare(); });
-  document.getElementById("shareLineBtn")?.addEventListener("click", () => { noteLocalShare(); });
+  document.getElementById("ticketShareRow")?.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-share]") : null;
+    if (!btn) return;
+    const kind = btn.getAttribute("data-share");
+    if (kind === "copy") { copyRefLink(); return; }
+    if (kind === "more") { shareRefTicket(); return; }
+    if (kind === "kakao") { shareKakao(); return; }
+    if (kind === "sms") { shareSms(e); return; }
+    // 외부 메신저 링크(네이버·라인·왓츠앱·텔레그램·X·FB) — 링크 이동은 그대로 두고 보낸 초대만 +1
+    noteLocalShare();
+  });
   document.getElementById("redeemRefBtn")?.addEventListener("click", () => {
     const inp = document.getElementById("refCodeInput");
     if (!inp) return;
@@ -11532,6 +11631,12 @@ renderUpsellCorners();
     document.querySelectorAll("[data-sns]").forEach((btn, i) => {
       if (t.sns[i]) btn.textContent = t.sns[i];
     });
+    // 🌍 외국어(EN·JA·ZH)에서는 카카오 로그인 버튼 숨김 — Google 이 맨 위, 이메일은 유지 (한국어만 카카오+Google)
+    document.querySelectorAll("#loginSheet .sns-kakao").forEach((btn) => {
+      btn.style.display = (curLang === "ko") ? "" : "none";
+    });
+    // 🌍 언어별 공유 버튼 즉시 갱신
+    try { renderShareRow(); } catch (e) {}
 
     // Share buttons
     document.querySelectorAll(".share-btn .share-label").forEach(el => { el.textContent = t.shareLabel; });
@@ -11594,7 +11699,7 @@ renderUpsellCorners();
 <!-- Supabase Auth (Google · Kakao · Email) + live 990원 ticket DB UI.
      Graceful fallback: if keys are placeholders OR the CDN is unreachable
      (e.g. offline embedded preview), nothing changes and the preview UI stays. -->
-<script src="auth-client-patch.js?v=daily3"></script>
+<script src="auth-client-patch.js?v=sharelang1"></script>
 
 <!-- ✨ Gemini AI 맞춤 문장 (Supabase Edge Function generate-reading) — 실패 시 조용히 기본 풀이로 폴백 -->
 <script src="ai-client-patch.js"></script>

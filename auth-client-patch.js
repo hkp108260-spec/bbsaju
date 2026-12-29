@@ -138,9 +138,9 @@
     },
     en: {
       loginBtn: "Log in",
-      loginCta: "Sign in with Kakao · Google",
+      loginCta: "Sign in with Google",
       welcomeBack: "Welcome, {name}!",
-      loginNote: "Sign in safely with Google or Kakao. Email sign-in sends a login link to your inbox.",
+      loginNote: "Sign in safely with Google. Email sign-in sends a login link to your inbox.",
       ticketLoginRequired: "Log in to view",
       ticketNoteLive: "Your invites and $0.99 Stars are saved securely to your account. When a friend logs in for the first time via your link, you both get 1 Star! New first-time login via link · Up to 3 friends/day · Resets daily (KST) · No lifetime cap. (One claim per account.)",
       ticketNoteCapped: "You've reached today's limit of 3 friends! It resets daily at midnight (KST). Friends who log in via your link still receive 1 free Star.",
@@ -181,9 +181,9 @@
     },
     ja: {
       loginBtn: "ログイン",
-      loginCta: "Kakao・Googleでログイン",
+      loginCta: "Googleでログイン",
       welcomeBack: "ようこそ、{name}さん！",
-      loginNote: "Google・Kakaoアカウントで安全にログインできます。メールはログインリンクで送信されます。",
+      loginNote: "Googleアカウントで安全にログインできます。メールはログインリンクで送信されます。",
       ticketLoginRequired: "ログイン後に確認",
       ticketNoteLive: "ログインしたアカウントに招待履歴と星が安全に保存されます。友だちがあなたのリンクで初めてログインすると、お互いに1個ずつもらえます！新規初回ログイン完了時 · 1日最大3人 · 毎日0時リセット · 累計上限なし。（1アカウント1回まで）",
       ticketNoteCapped: "今日の招待3人に達しました！毎日0時にリセットされます。リンクから新しくログインした友だちは、今も星を1個受け取れます。",
@@ -224,9 +224,9 @@
     },
     zh: {
       loginBtn: "登入",
-      loginCta: "使用 Kakao · Google 快速登入",
+      loginCta: "使用 Google 快速登入",
       welcomeBack: "歡迎，{name}！",
-      loginNote: "可用 Google・Kakao 帳號安全登入。Email 會以登入連結寄送。",
+      loginNote: "可用 Google 帳號安全登入。Email 會以登入連結寄送。",
       ticketLoginRequired: "登入後查看",
       ticketNoteLive: "邀請紀錄與免費星星會安全儲存在你的帳號中。朋友透過你的連結首次登入，雙方各得 ⭐ 1顆星！透過邀請連結完成首次註冊登入 · 每天最多3位 · 每日午夜重置 · 無累計上限。（每個帳號限領一次）",
       ticketNoteCapped: "今天的3位邀請已達上限！每日午夜重置。用你的連結首次登入的朋友仍可獲得 1 顆星星。",
@@ -1168,6 +1168,8 @@
     if (line) line.href = targets.url ? targets.line : "#";
     var sms = document.getElementById("shareSmsBtn");
     if (sms) sms.href = targets.url ? targets.sms : "#";
+    // 🌍 언어별 공유 행(2026-12-30): 사이트 스크립트가 현재 언어·로그인 상태의 초대 링크로 다시 그린다
+    if (typeof window !== "undefined" && typeof window.BBShareRowSync === "function") { try { window.BBShareRowSync(); } catch (e) {} }
   }
 
   function copyShareFallback(text, toastKey) {
@@ -1304,6 +1306,33 @@
     if (target.closest("#openShareTicketBtn")) {
       // Let the site open the modal, then overwrite its local preview values.
       setTimeout(renderTicketUI, 0);
+      return;
+    }
+
+    // 🌍 언어별 공유 버튼(data-share) — 사이트 공유 행이 언어마다 다시 그려지므로 여기서 capture 단계로 가로챈다
+    var shareChip = target.closest("#shareTicketSheet [data-share]");
+    if (shareChip) {
+      var chipKind = shareChip.getAttribute("data-share");
+      if (chipKind === "copy") { e.preventDefault(); e.stopPropagation(); handleCopyRef(); return; }
+      if (chipKind === "more") { e.preventDefault(); e.stopPropagation(); handleShareRef(); return; }
+      if (chipKind === "kakao") { e.preventDefault(); e.stopPropagation(); handleKakaoShare(); return; }
+      if (chipKind === "sms") {
+        if (!isSignedIn()) { e.preventDefault(); e.stopPropagation(); requireLogin(); return; }
+        e.stopPropagation();
+        if (isMobileDevice()) {
+          if (!inviteUrl()) { e.preventDefault(); showToast(tt("genericError")); return; }
+          bumpInvites();
+          return;
+        }
+        e.preventDefault();
+        handleSmsShare(e);
+        return;
+      }
+      // 외부 메신저 링크(네이버·라인·왓츠앱·텔레그램·X·FB)
+      if (!isSignedIn()) { e.preventDefault(); e.stopPropagation(); requireLogin(); return; }
+      if (!inviteUrl()) { e.preventDefault(); e.stopPropagation(); showToast(tt("genericError")); return; }
+      e.stopPropagation();
+      bumpInvites();
       return;
     }
 
