@@ -2282,6 +2282,27 @@ input.date-text[aria-invalid="true"] {
 .my-saju-bar[data-state="new"] .my-saju-edit,
 .my-saju-bar[data-state="saved"] .my-saju-btn { display: none; }
 
+/* 🔐 생년월일 미입력 게이트 — 새 방문자에게 하드코딩 생일 대신 안내 카드만 보여 준다 */
+.birth-gate { display: none; }
+html.no-birth .panel:not(#panel-home) > :not(.birth-gate) { display: none !important; }
+html.no-birth #subTabWrap { display: none !important; }
+html.no-birth .panel.active:not(#panel-home) > .birth-gate {
+  display: block;
+  margin: 6px 0 14px;
+  padding: 26px 20px 22px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(232, 120, 160, 0.26);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF4F2 100%);
+  box-shadow: 0 8px 20px rgba(200, 120, 110, 0.10);
+  text-align: center;
+}
+.birth-gate .bg-ico { font-size: 34px; line-height: 1; margin-bottom: 10px; }
+.birth-gate .bg-title { margin: 0 0 8px; font-family: Jua, Pretendard, sans-serif; font-size: 20px; color: #4A2B3A; line-height: 1.3; }
+.birth-gate .bg-desc { margin: 0 auto 4px; max-width: 330px; font-size: 13.5px; line-height: 1.6; color: #6E5C53; font-weight: 600; }
+.birth-gate .bg-btn { display: block; max-width: 330px; margin: 14px auto 0; }
+html.large-text .birth-gate .bg-title { font-size: 24px; }
+html.large-text .birth-gate .bg-desc { font-size: 16px; }
+
 @media (max-width: 430px) {
   .hero .top-login-btn.bbs-signed-in { max-width: 84px; padding: 0 6px 0 3px; gap: 3px; }
   .hero .top-login-btn .bbs-top-name { max-width: 38px; }
@@ -4364,7 +4385,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
             <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 별</div></div>
           </div>
           <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음)</p>
-          <p class="ticket-pack-note" data-i18n="refPackNote">⭐ 별 충전팩 오픈 예정: 3개 2,900원 · 5개 4,500원 · 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!)</p>
+          <p class="ticket-pack-note" data-i18n="refPackNote">⭐ 별 가격 (정식 오픈 시): ⭐ 별 1개 990원 · ⭐ 별 2개 1,900원 · ⭐ 별 3개 2,900원 · ⭐ 별 5개 4,500원 · ⭐ 별 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!)</p>
           <div class="ticket-section-label" data-i18n="refRedeemLabel">초대 코드 직접 입력</div>
           <div class="ticket-redeem-row">
             <input class="ticket-input" id="refCodeInput" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: BB7K2Q" data-i18n-placeholder="refCodePlaceholder" aria-label="초대 코드 직접 입력" data-i18n-aria="refRedeemLabel" />
@@ -4701,13 +4722,14 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
   }
 
   // Saved state (per key in localStorage — never overwrite defaults on load!)
+  // 🔐 개인 생년월일 기본값 없음 — 새 방문자에게는 빈 값으로 시작하고, 입력 전에는 '생년월일 입력' 안내 게이트를 보여 준다
   const DEFAULTS = {
-    saju_birth_date: "1973-02-07",
+    saju_birth_date: "",
     saju_birth_hour: "",
     saju_gender: "F",
     saju_city: "seoul",
     saju_use_tst: "1",
-    saju_partner_date: "1973-08-15",
+    saju_partner_date: "",
     saju_partner_hour: "",
   };
 
@@ -4797,7 +4819,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refStatJoined: "들어온 친구",
       refStatTickets: "내 별",
       refPreviewNote: "출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음)",
-      refPackNote: "⭐ 별 충전팩 오픈 예정: 3개 2,900원 · 5개 4,500원 · 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!)",
+      refPackNote: "⭐ 별 가격 (정식 오픈 시): ⭐ 별 1개 990원 · ⭐ 별 2개 1,900원 · ⭐ 별 3개 2,900원 · ⭐ 별 5개 4,500원 · ⭐ 별 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!)",
       refRedeemLabel: "초대 코드 직접 입력",
       refCodePlaceholder: "예: BB7K2Q",
       refRedeemBtn: "등록",
@@ -5077,11 +5099,11 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>3. 서비스의 성격 및 면책</h3>
         <p>본 서비스의 풀이는 <strong>생성형 AI 기반</strong>으로 제공됩니다. 모든 풀이는 전통 명리학·타로와 <strong>AI(Google Gemini API)·알고리즘으로 자동 생성되는 오락·자기 성찰·참고용 콘텐츠</strong>이며 인적 상담이 아닙니다. 의료·법률·투자·재무·세무·심리 상담 등 전문적 판단이 필요한 중대한 결정의 근거로 사용할 수 없으며, 중요한 결정은 전문가와 상담하시기 바랍니다. 회사는 이용자가 풀이를 신뢰하여 내린 결정이나 그에 따른 손해에 대해 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다. 다만 회사의 귀책사유로 인한 손해는 관련 법령에 따라 책임을 부담합니다.</p>
         <h3>4. 현재 제공 상태</h3>
-        <p>정식 출시 전 <strong>무료 미리보기</strong> 상태로, 현재 어떠한 결제도 청구되지 않습니다. 화면에 표시된 유료 상품(⭐ 별 1개 990원·⭐ 별 2개 1,900원·10+1개 9,900원 등)의 가격과 결제 연동은 정식 출시 시 적용되며, 유료 결제 도입 시점부터 아래 청약철회·환불 조항이 적용됩니다.</p>
+        <p>정식 출시 전 <strong>무료 미리보기</strong> 상태로, 현재 어떠한 결제도 청구되지 않습니다. 화면에 표시된 유료 상품(⭐ 별 1개 990원 · ⭐ 별 2개 1,900원 · ⭐ 별 3개 2,900원 · ⭐ 별 5개 4,500원 · ⭐ 별 10+1개 9,900원)의 가격과 결제 연동은 정식 출시 시 적용되며, 유료 결제 도입 시점부터 아래 청약철회·환불 조항이 적용됩니다.</p>
         <h3>5. 회원 가입·계정 관리</h3>
         <p>이메일·Google·카카오 간편 로그인으로 가입할 수 있으며, 만 14세 미만 아동은 법정대리인의 동의 없이 가입할 수 없습니다. 이용자는 계정을 안전하게 관리할 책임이 있고, 타인에게 양도·대여하거나 부정하게 사용할 수 없습니다.</p>
         <h3>6. ⭐ 별의 충전·사용</h3>
-        <p>⭐ 별은 별별사주·별별타로에서 함께 사용할 수 있습니다. 유료 ⭐ 별의 가격·구성(예: ⭐ 별 1개 990원, ⭐ 별 2개 1,900원, 10+1개 9,900원)은 결제 화면 표시를 따릅니다. 무상 지급 ⭐ 별(이벤트·친구 초대 보너스 등)은 환불 대상이 아니며, 환불 시 무상 지급분부터 우선 차감될 수 있습니다.</p>
+        <p>⭐ 별은 별별사주·별별타로에서 함께 사용할 수 있습니다. 유료 ⭐ 별의 가격·구성(⭐ 별 1개 990원 · ⭐ 별 2개 1,900원 · ⭐ 별 3개 2,900원 · ⭐ 별 5개 4,500원 · ⭐ 별 10+1개 9,900원)은 결제 화면 표시를 따릅니다. 무상 지급 ⭐ 별(이벤트·친구 초대 보너스 등)은 환불 대상이 아니며, 환불 시 무상 지급분부터 우선 차감될 수 있습니다.</p>
         <h3>7. 청약철회 및 환불 (전자상거래법 제17조 기준)</h3>
         <p><strong>① 미사용 유료 ⭐ 별</strong>: 구매 후 사용하지 않은 유료 ⭐ 별은 <strong>구매일로부터 7일 이내</strong> 전액 청약철회(환불)할 수 있습니다. 일부 사용 시에는 사용한 ⭐ 별을 제외한 <strong>잔여분을 결제 금액에 비례하여 환불</strong>합니다(예: 9,900원에 11개 구매 후 3개 사용 → 잔여 8개분 7,200원 환불).<br /><strong>② 이미 열람·제공이 개시된 디지털 콘텐츠</strong>: 제공(열람) 개시 후에는 원칙적으로 청약철회가 제한됩니다. 회사는 결제 전에 이 사실을 안내하고 동의를 받습니다. 시스템 오류 등 회사의 귀책사유로 정상 열람이 불가능한 경우 ⭐ 별 전액 복구 또는 결제 금액 100% 환불합니다. 풀이 시작 전이거나 생성 실패 시 ⭐ 별이 차감되지 않거나 전액 복구됩니다.<br /><strong>③ 요청 방법</strong>: <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>으로 구매 일시·결제 수단·사유를 보내 주세요. 영업일 기준 지체 없이 처리하며, 카드사·PG 사정에 따라 실제 반영 기간은 달라질 수 있습니다.</p>
         <h3>8. 부정 이용 및 초대 어뷰징 제한</h3>
@@ -5182,7 +5204,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refStatJoined: "Friends joined",
       refStatTickets: "My Stars",
       refPreviewNote: "Pre-launch preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch. (New first-time login via link · Resets daily (KST) · No lifetime cap)",
-      refPackNote: "⭐ Star packs coming soon: 3 Stars $2.90 · 5 Stars $4.50 · 10+1 Stars $9.90 (Buy 10, get 1 free · 11 total!)",
+      refPackNote: "⭐ Star pricing (at official launch): ⭐ 1 Star $0.99 · ⭐ 2 Stars $1.99 · ⭐ 3 Stars $2.90 · ⭐ 5 Stars $4.50 · ⭐ 10+1 Stars $9.90 (Buy 10, get 1 free · 11 total!)",
       refRedeemLabel: "Enter an invite code",
       refCodePlaceholder: "e.g. BB7K2Q",
       refRedeemBtn: "Redeem",
@@ -5462,11 +5484,11 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>3. Nature of the Service and disclaimer</h3>
         <p>The readings in this Service are provided on a <strong>generative AI basis</strong>. All readings are <strong>entertainment, self-reflection and reference content generated automatically by traditional saju/tarot studies, AI (Google Gemini API) and algorithms</strong>, not a human consultation. They cannot be used as a basis for major decisions requiring professional judgment in medicine, law, investment, finance, tax or psychological counseling; please consult the relevant professional. The Company is not liable for decisions or damages based on readings except in cases of intent or gross negligence, and remains liable for damages caused by its own fault under applicable law.</p>
         <h3>4. Current status</h3>
-        <p>Before official launch the Service is provided as a <strong>free preview</strong>; no payment is charged at present. Prices and payment integration for paid items shown (e.g. 1 Star 990 KRW, 2 Stars 1,900 KRW, 10+1 Stars 9,900 KRW) will apply at official launch, and the withdrawal and refund provisions below apply from the launch of paid payments.</p>
+        <p>Before official launch the Service is provided as a <strong>free preview</strong>; no payment is charged at present. Prices and payment integration for paid items shown (⭐ 1 Star $0.99 · ⭐ 2 Stars $1.99 · ⭐ 3 Stars $2.90 · ⭐ 5 Stars $4.50 · ⭐ 10+1 Stars $9.90) will apply at official launch, and the withdrawal and refund provisions below apply from the launch of paid payments.</p>
         <h3>5. Accounts</h3>
         <p>You may sign up with email, Google or Kakao. Children under 14 may not sign up without a legal guardian's consent. You are responsible for keeping your account safe and may not transfer, lend or fraudulently use it.</p>
         <h3>6. Stars: purchase and use</h3>
-        <p>Stars can be used on both StarSaju and Byeolbyeol Tarot. Prices and packs of paid Stars (e.g. 1 Star 990 KRW, 2 Stars 1,900 KRW, 10+1 Stars 9,900 KRW) follow the payment screen. Free Stars (events, invite bonuses) are not refundable, and the Company may deduct free Stars first when refunding.</p>
+        <p>Stars can be used on both StarSaju and Byeolbyeol Tarot. Prices and packs of paid Stars (⭐ 1 Star $0.99 · ⭐ 2 Stars $1.99 · ⭐ 3 Stars $2.90 · ⭐ 5 Stars $4.50 · ⭐ 10+1 Stars $9.90) follow the payment screen. Free Stars (events, invite bonuses) are not refundable, and the Company may deduct free Stars first when refunding.</p>
         <h3>7. Withdrawal of offer and refunds (Article 17 of the E-Commerce Act)</h3>
         <p><strong>(1) Unused paid Stars</strong>: You may withdraw your offer (full refund) within <strong>7 days of purchase</strong> if the Stars are unused. If some were used, we refund the <strong>unused balance in proportion to the amount paid</strong> (e.g. bought 11 Stars for 9,900 KRW, used 3 → refund 7,200 KRW for the remaining 8).<br /><strong>(2) Digital content already opened</strong>: <strong>Withdrawal is in principle restricted once provision (viewing) has begun</strong>. The Company informs you before payment and obtains your consent. If a system error or other fault of the Company prevents normal viewing, we restore all Stars or refund 100% of the payment. If the reading never started or generation failed, Stars are not deducted or are fully restored.<br /><strong>(3) How to request</strong>: Email <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> with the purchase time, payment method and reason. We process requests without delay within business days; the time for a refund to appear may vary by card issuer or payment gateway.</p>
         <h3>8. Fraud and invite abuse</h3>
@@ -5567,7 +5589,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refStatJoined: "参加した友だち",
       refStatTickets: "私の星",
       refPreviewNote: "リリース前のプレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。（新規初回ログイン完了時 · 毎日0時リセット · 累計上限なし）",
-      refPackNote: "⭐ 星パック公開予定：3個 ¥300・5個 ¥450・10+1個 ¥1,000（10個購入で1個サービス・合計11個！）",
+      refPackNote: "⭐ 星の価格（正式リリース時）：⭐ 星1個 ¥100・⭐ 星2個 ¥200・⭐ 星3個 ¥300・⭐ 星5個 ¥450・⭐ 星10+1個 ¥1,000（10個購入で1個サービス・合計11個！）",
       refRedeemLabel: "招待コードを直接入力",
       refCodePlaceholder: "例：BB7K2Q",
       refRedeemBtn: "登録",
@@ -5847,11 +5869,11 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>3. サービスの性質および免責</h3>
         <p>本サービスの鑑定は<strong>生成AIを基盤</strong>として提供されます。すべての鑑定は、伝統的な命理学・タロットと<strong>AI（Google Gemini API）・アルゴリズムにより自動生成される娯楽・自己省察・参考コンテンツ</strong>であり、人による相談ではありません。医療・法律・投資・財務・税務・心理相談など専門的な判断が必要な重大な決定の根拠として使用できず、重要な決定は専門家にご相談ください。当社は、鑑定を信頼して行った決定や損害について故意または重大な過失がない限り責任を負いません。ただし当社の帰責事由による損害は法令に従い責任を負います。</p>
         <h3>4. 現在の提供状況</h3>
-        <p>正式リリース前の<strong>無料プレビュー</strong>として提供され、現在はいかなる決済も請求されません。画面に表示される有料商品（⭐星1個 990ウォン・⭐星2個 1,900ウォン・10+1個 9,900ウォンなど）の価格と決済連携は正式リリース時に適用され、有料決済導入時から下記の申込撤回・返金規定が適用されます。</p>
+        <p>正式リリース前の<strong>無料プレビュー</strong>として提供され、現在はいかなる決済も請求されません。画面に表示される有料商品（⭐ 星1個 ¥100・⭐ 星2個 ¥200・⭐ 星3個 ¥300・⭐ 星5個 ¥450・⭐ 星10+1個 ¥1,000）の価格と決済連携は正式リリース時に適用され、有料決済導入時から下記の申込撤回・返金規定が適用されます。</p>
         <h3>5. 会員登録・アカウント管理</h3>
         <p>メール・Google・Kakaoログインで登録でき、14歳未満の児童は法定代理人の同意なしに登録できません。利用者はアカウントを安全に管理する責任があり、第三者への譲渡・貸与・不正利用はできません。</p>
         <h3>6. ⭐星の購入・使用</h3>
-        <p>⭐星は星々四柱・星々タロットで共通に使えます。有料⭐星の価格・構成（例：⭐星1個 990ウォン、⭐星2個 1,900ウォン、10+1個 9,900ウォン）は決済画面の表示に従います。無償付与の⭐星（イベント・友だち招待ボーナスなど）は返金対象外で、返金時は無償分から優先的に差し引くことがあります。</p>
+        <p>⭐星は星々四柱・星々タロットで共通に使えます。有料⭐星の価格・構成（⭐ 星1個 ¥100・⭐ 星2個 ¥200・⭐ 星3個 ¥300・⭐ 星5個 ¥450・⭐ 星10+1個 ¥1,000）は決済画面の表示に従います。無償付与の⭐星（イベント・友だち招待ボーナスなど）は返金対象外で、返金時は無償分から優先的に差し引くことがあります。</p>
         <h3>7. 申込撤回および返金（電子商取引法第17条基準）</h3>
         <p><strong>① 未使用の有料⭐星</strong>：購入後使っていない有料⭐星は<strong>購入日から7日以内</strong>に全額の申込撤回（返金）ができます。一部使用した場合は、使用した⭐星を除いた<strong>残高を支払額に比例して返金</strong>します（例：9,900ウォンで11個購入し3個使用 → 残り8個分の7,200ウォンを返金）。<br /><strong>② 閲覧・提供が開始されたデジタルコンテンツ</strong>：提供（閲覧）開始後は原則として申込撤回が制限されます。当社は決済前にこの旨を説明し同意を得ます。システムエラーなど当社の帰責事由で正常に閲覧できない場合は⭐星を全額復元するか決済額を100%返金します。鑑定開始前または生成失敗時は⭐星を差し引かないか全額復元します。<br /><strong>③ 請求方法</strong>：<a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a> へ購入日時・決済手段・理由をお送りください。営業日基準ですみやかに処理し、カード会社・PGの事情により実際の反映には時間がかかることがあります。</p>
         <h3>8. 不正利用・招待あぶりの制限</h3>
@@ -5952,7 +5974,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       refStatJoined: "加入的朋友",
       refStatTickets: "我的星星",
       refPreviewNote: "上市前預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。（透過邀請連結完成首次註冊登入 · 每日午夜重置 · 無累計上限）",
-      refPackNote: "⭐ 星星儲值包即將上線：3顆 NT$90・5顆 NT$140・10+1顆 NT$300（買10送1・共11顆！）",
+      refPackNote: "⭐ 星星價格（正式上市時）：⭐ 星星 1 顆 NT$30・⭐ 星星 2 顆 NT$60・⭐ 星星 3 顆 NT$90・⭐ 星星 5 顆 NT$140・⭐ 星星 10+1 顆 NT$300（買10送1・共11顆！）",
       refRedeemLabel: "直接輸入邀請碼",
       refCodePlaceholder: "例：BB7K2Q",
       refRedeemBtn: "兌換",
@@ -6232,11 +6254,11 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
         <h3>3. 服務性質及免責</h3>
         <p>本服務之解讀以<strong>生成式 AI 為基礎</strong>提供。所有解讀皆為<strong>以傳統命理・塔羅與 AI（Google Gemini API）・演算法自動生成的娛樂、自我省思與參考內容</strong>，並非人工諮詢。不得作為醫療、法律、投資、財務、稅務、心理諮商等需專業判斷之重大決定的依據；重要決定請諮詢專業人士。除故意或重大過失外，本公司對信任解讀結果所作的決定或損害不負責任；但因本公司歸責事由造成的損害，將依相關法令負責。</p>
         <h3>4. 目前提供狀態</h3>
-        <p>正式上市前以<strong>免費預覽</strong>狀態提供，目前不會收取任何款項。畫面上顯示的付費商品（⭐ 星星 1 顆 990 韓元・⭐ 星星 2 顆 1,900 韓元・10+1 顆 9,900 韓元等）之價格與付款串接將於正式上市時適用，導入付費付款時起適用下述撤回申請・退款規定。</p>
+        <p>正式上市前以<strong>免費預覽</strong>狀態提供，目前不會收取任何款項。畫面上顯示的付費商品（⭐ 星星 1 顆 NT$30・⭐ 星星 2 顆 NT$60・⭐ 星星 3 顆 NT$90・⭐ 星星 5 顆 NT$140・⭐ 星星 10+1 顆 NT$300）之價格與付款串接將於正式上市時適用，導入付費付款時起適用下述撤回申請・退款規定。</p>
         <h3>5. 會員註冊・帳號管理</h3>
         <p>可使用 Email・Google・Kakao 登入註冊，未滿 14 歲兒童須經法定代理人同意方得註冊。使用者有責任妥善管理帳號，不得轉讓、出借或非法使用。</p>
         <h3>6. ⭐ 星星的購買・使用</h3>
-        <p>⭐ 星星可於星辰八字・星辰塔羅共用。付費 ⭐ 星星的價格・組合（例：⭐ 星星 1 顆 990 韓元、⭐ 星星 2 顆 1,900 韓元、10+1 顆 9,900 韓元）依付款畫面顯示為準。免費發送的 ⭐ 星星（活動・邀請獎勵等）不在退款範圍內，退款時本公司得優先扣除免費部分。</p>
+        <p>⭐ 星星可於星辰八字・星辰塔羅共用。付費 ⭐ 星星的價格・組合（⭐ 星星 1 顆 NT$30・⭐ 星星 2 顆 NT$60・⭐ 星星 3 顆 NT$90・⭐ 星星 5 顆 NT$140・⭐ 星星 10+1 顆 NT$300）依付款畫面顯示為準。免費發送的 ⭐ 星星（活動・邀請獎勵等）不在退款範圍內，退款時本公司得優先扣除免費部分。</p>
         <h3>7. 撤回申請及退款（依電子商務法第 17 條）</h3>
         <p><strong>① 未使用的付費 ⭐ 星星</strong>：購買後未使用的付費 ⭐ 星星，可於<strong>購買日起 7 日內</strong>申請全額撤回（退款）。若已部分使用，將就扣除已使用 ⭐ 星星後的<strong>剩餘部分依付款金額比例退款</strong>（例：以 9,900 韓元購買 11 顆並使用 3 顆 → 剩餘 8 顆部分退還 7,200 韓元）。<br /><strong>② 已開始閱覽・提供的數位內容</strong>：開始提供（閱覽）後原則上限制撤回申請。本公司於付款前告知並取得您的同意。若因系統錯誤等本公司歸責事由導致無法正常閱覽，將全額復原 ⭐ 星星或 100% 退還付款金額。解讀未開始或生成失敗時，將不扣除 ⭐ 星星或全額復原。<br /><strong>③ 申請方式</strong>：請將購買時間・付款方式・事由寄至 <a href="mailto:help.bbstudio@gmail.com">help.bbstudio@gmail.com</a>。於營業日基準不延遲地處理；實際退款入帳時間可能因發卡行或 PG 而異。</p>
         <h3>8. 不當使用及邀請濫用限制</h3>
@@ -7427,7 +7449,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
   });
 
   /* ================= 🌶️ 빨간맛 케미 궁합 (spicychem) i18n ================= */
-  const CHEM_I18N = {"ko": {"spicyChemTitle": "🌶️ 빨간맛 케미 궁합", "spicyChemSub": "직설 팩폭 진찰 · 레드플래그 · 온도·주도권 그래프 · 상황 4탭", "spicyChemTag": "HOT · 15금 심리", "chemHeading": "🌶️ 빨간맛 케미 궁합 · 우리 사이 온도는?", "chemMeta": "⭐ 별 1개 상품 미리보기", "chemMeTitle": "내 정보", "chemPartnerTitle": "상대 정보", "chemBirthLabel": "생년월일 (양력)", "chemHourLabel": "태어난 시간", "chemCalcBtn": "케미 궁합 보기", "chemResultTitle": "케미 궁합 풀이", "chemScoreUnit": "케미 지수", "chemMeterAria": "케미 심리 지표", "chemTempLabel": "끌림 온도", "chemPowerLabel": "주도권 밸런스", "chemTensionLabel": "밀당 텐션", "chemPointsTitle": "케미 3가지 포인트", "chemToastPick": "두 사람의 생년월일을 먼저 입력해 주세요", "chemToastSaved": "케미 궁합을 새로 봤어요!", "pageTitle": "빨간맛 케미 궁합 · ⭐ 별 1개", "shareTitle": "별별사주 · 빨간맛 케미 궁합", "shareText": "우리 케미 {score}점 — {headline}", "datePlaceholder": "YYYY-MM-DD (예: 1990-05-15)", "dateErrInvalid": "날짜를 정확히 입력해 주세요 (예: 1990-05-15 · 1900~2035년)", "footerGuide": "사주 가이드", "spicyNoticeBadge": "만 19세 이상 권장", "spicyNoticeTitle": "🌶️ 빨간맛 케미 궁합 안내", "spicyNoticeBody": "직설 팩폭 · 레드플래그 진찰 · 현실 직설 진찰을 담은 연애 심리 콘텐츠로, 만 19세 이상 이용을 권장해요. 노골적인 성인·선정적 내용은 포함되지 않습니다.", "spicyNoticeCancel": "돌아가기", "spicyNoticeOk": "확인하고 계속 보기", "chem": {"relWords": {"gen": "상생", "same": "같은 기운", "ctrl": "긴장감 있는 조화", "neut": "느긋한 균형"}, "headlines": ["둘 사이 온도가 확 올라가는 케미!", "끌림이 서로를 자꾸 부르는 사이", "천천히 데우면 더 뜨거워지는 케미", "알수록 새로운 매력이 보이는 사이"], "summary": "내 일간 {dmA}({elA}) × 상대 일간 {dmB}({elB}) — {relWord}로 만나 케미 지수 {score}점이에요.", "tempFmt": "{lo}°C ~ {hi}°C", "powerFmt": "상대 {p}% · 나 {m}%", "pctFmt": "{n}%", "emptyHeadline": "두 사람의 케미가 궁금한가요?", "emptyHint": "내 생년월일과 상대 생년월일을 입력하면 끌림 온도·주도권·밀당 텐션까지 한눈에 볼 수 있어요.", "pointNames": ["설렘 온도의 결", "주도권의 흐름", "밀당·어장의 흐름"], "tempDescs": ["끌림 온도가 거의 끓어오르는 구간이에요. 눈이 마주치는 것만으로 공기가 데워지는 케미!", "뜨거운 관심이 오가요. 한 번 더 밀어붙이면 관계의 온도가 한층 올라가요.", "잔불 같은 끌림이 천천히 번지는 중이에요. 서두르지 않을수록 더 오래 타올라요."], "powerDescs": {"partner": "상대가 한 발 앞서 리드하는 구도예요. 반응을 살짝 늦추면 주도권이 내 쪽으로 넘어와요.", "me": "내가 판을 움직이는 구도예요. 너무 앞서가지 않고 한 박자 쉬어 주면 상대가 더 다가와요.", "even": "50 대 50, 팽팽한 기 싸움 구간이에요. 먼저 웃어 주는 쪽이 분위기를 가져가요."}, "tensionDescs": ["밀당 텐션이 최고조예요. 답장 타이밍 한 번이 관계의 방향을 바꿔요.", "적당히 팽팽한 긴장감이 흐르는 중이에요. 밀고 당기는 리듬이 지금 딱 재미있어요.", "편안하고 느긋한 텐션이에요. 장난스러운 한마디로 온도를 살짝 올려 보세요."]}, "spicySitTitle": "지금 우리 상황", "spicySitAria": "상황 선택", "spicySit": {"situationship": {"short": "썸·어장관리", "full": "썸 · 어장관리", "ico": "🎣"}, "pushpull": {"short": "밀당·권태기", "full": "밀당 · 권태기", "ico": "🔄"}, "latenight": {"short": "밤 연락·미련", "full": "밤 연락 · 미련", "ico": "🌙"}, "danger": {"short": "위험한 끌림", "full": "위험한 끌림", "ico": "⚡"}}, "spicyScoreAria": "빨간맛 팩폭 진찰 스코어카드", "spicyScoreHeading": "🌶️ 팩폭 진찰 스코어카드", "spicyScoreSitPrefix": "상황", "spicyTempLabel": "🔥 설렘 온도", "spicyPowerLabel": "👑 주도권 밸런스", "spicyBaitLabel": "🎣 밀당 · 어장 지수", "spicyFlagLabel": "🚩 위험 신호 (Red Flag)", "spicyPowerMe": "내가 리드", "spicyPowerThem": "상대가 리드", "spicyPowerFmt": "내가 리드 {m}% : {t}% 상대가 리드", "spicyTempFmt": "{lo}°C ~ {hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "안심 GREEN", "spicyFlagYellow": "주의 YELLOW", "spicyFlagRed": "위험 RED", "spicyVerdictTag": "팩폭 판정", "spicyRedTitle": "🚩 놓치면 후회할 위험 신호", "spicyScriptTitle": "💬 지금 바로 써먹는 한마디", "spicyAdviceTitle": "🧾 직설 팩폭 조언", "spicyReality": {"situationship": {"verdicts": ["솔직히 말할게요 — 지금 상대는 나보다 '편한 케미'에 더 기대고 있어요.", "이 케미, 상대에겐 여유이고 나에겐 숙제예요. 오행이 말하는 어장의 깊이는 얕아요.", "상대의 사주는 '가까운 사이'까지만 열려 있어요. 그다음 칸은 아직 비워 뒀어요."], "flags": ["상대 일간의 온기가 내 쪽으로 오지 않고 공기 중에 떠 있어요 — 반응은 빠른데 약속은 늘 다음이에요.", "내 일간이 상대를 받쳐 주는 관계 — 내가 챙겨 줄수록 상대는 편해지기만 해요.", "두 사람 사이에 '확신'의 기운이 비어 있어요 — 좋다는 말은 쉽지만 이름 붙이기는 어려워해요."], "scripts": ["나 이거 가볍게 넘길 사이는 아닌데, 너는 어디까지 생각해?", "주말에 시간 돼? 우리 진지하게 얘기하고 싶어."], "lens": "썸의 눈으로 다시 보면, 상대 사주의 기운은 '확신'보다 '구경'에 가까워요. 온기는 있지만 그 온기를 내 쪽으로 옮길 생각은 아직 없어 보여요.", "advice": "상대의 애매한 호감을 해석하느라 내 시간을 다 쓰지 마세요. 결론을 요구하기 전에, 내가 원하는 관계의 이름부터 정해 두세요."}, "pushpull": {"verdicts": ["밀고 당기는 게 재미인 건 상대이고, 애타는 건 나뿐이에요.", "권태기의 온도는 식은 게 아니라 '익숙함'이 오행을 잠깐 누른 거예요.", "답장 속도가 아니라 태도가 답이에요. 지금 상대는 편한 쪽을 고르고 있어요."], "flags": ["상대 일간이 편한 자리에만 머물러요 — 내가 다가가야만 움직이는 케미는 이미 한쪽으로 기울었어요.", "내 오행이 쏟아붓는 만큼 상대 오행은 가만히 있어요 — 기운의 기울기가 너무 한쪽이에요.", "불만을 말하면 '또 그 얘기야' — 피곤해하는 건 케미가 아니라 대화예요."], "scripts": ["요즘 우리 예전 같지 않은데, 나는 솔직하게 얘기하는 게 낫더라.", "밀당 지겹다. 나는 좋으면 좋다고 말하는 사람이야."], "lens": "권태기의 눈으로 다시 보면, 사주는 '끝'이 아니라 '정비'를 말해요. 다만 정비는 혼자 하는 게 아니라 둘이 같이 해야 하는 거예요.", "advice": "밀당의 리듬을 내가 맞추려 하지 마세요. 한 번은 솔직하게, 한 번은 조용히 거리를 두고 상대가 뭘 하는지 보세요."}, "latenight": {"verdicts": ["그 밤 연락, 그리움 반 · 심심함 반이에요.", "새벽의 '자니?'는 마음이 아니라 시간대가 만든 용기예요.", "그 사람이 찾는 건 나일 수도 있지만, 지금은 '혼자인 밤'일 가능성이 더 커요."], "flags": ["상대의 물기운은 밤에만 차올라요 — 낮에 보면 기운이 확 빠지는 케미는 진심이 아니에요.", "지나간 인연의 기억만 꺼내요 — 과거로만 연결되는 사주는 미래가 없어요.", "낮에 연락하면 묘하게 느린 답장 — 그 속도가 상대의 진심이에요."], "scripts": ["그 질문엔 낮에 답할게. 잠은 자고 얘기하자.", "새벽에 연락하는 건 반가운데, 낮에도 그랬으면 좋겠어."], "lens": "밤의 눈으로 다시 보면, 두 사주엔 '그리움'과 '익숙함'이 반씩 섞여 있어요. 그리움이 진짜라면 낮에도 나타나야 해요.", "advice": "새벽 두 시의 진심은 아침 여덟 시에 다시 물어보세요. 그때도 같은 말을 하면 진심, 사라지면 그냥 밤이에요."}, "danger": {"verdicts": ["이 끌림, 설레서가 아니라 위험해서 더 세게 당기는 거예요.", "상대의 매력은 진짜지만, 지금 내가 빠져 있는 건 '속도'예요.", "위험한 끌림일수록 첫 경고음은 늘 작게 울려요 — 지금 그 소리를 지나쳤어요."], "flags": ["같이 있을 때보다 떨어져 있을 때 더 불안하다면, 그건 사랑이 아니라 중독이에요.", "상대의 일정·관계를 알수록 내 사생활이 조금씩 줄어들고 있어요.", "충(沖)의 기운이 강하게 걸려요 — 확인·의심·달래기로 한 주가 다 지나가요."], "scripts": ["나 이 관계 천천히 가고 싶어. 속도는 내가 정할게.", "나를 불안하게 만드는 연락은 답장을 조금 늦게 할게."], "lens": "'위험'의 눈으로 다시 보면, 두 사주의 충(沖) 기운이 '멈추라'는 신호를 보내고 있어요. 지금 필요한 건 더 큰 설렘이 아니라 안전한 거리예요.", "advice": "끌림이 강할수록 내 하루가 건강해지는지부터 보세요. 불안·확인·달래기가 반복되면 그 관계는 쉼표가 필요해요."}}}, "en": {"spicyChemTitle": "🌶️ Spicy Chemistry Match", "spicyChemSub": "Blunt reality check · red flags · temp & power graph · 4 situations", "spicyChemTag": "HOT", "chemHeading": "🌶️ Spicy Chemistry Match · What's our temperature?", "chemMeta": "⭐ 1 Star reading preview", "chemMeTitle": "About me", "chemPartnerTitle": "About them", "chemBirthLabel": "Birth date (solar)", "chemHourLabel": "Birth time", "chemCalcBtn": "See chemistry match", "chemResultTitle": "Chemistry match reading", "chemScoreUnit": "Chemistry score", "chemMeterAria": "Chemistry meter", "chemTempLabel": "Attraction temp", "chemPowerLabel": "Power balance", "chemTensionLabel": "Push-pull tension", "chemPointsTitle": "Three chemistry points", "chemToastPick": "Please enter both birth dates first", "chemToastSaved": "Chemistry match updated!", "pageTitle": "Spicy Chemistry Match · ⭐ 1 Star", "shareTitle": "StarSaju · Spicy Chemistry Match", "shareText": "Our chemistry {score} — {headline}", "datePlaceholder": "YYYY-MM-DD (e.g. 1990-05-15)", "dateErrInvalid": "Please enter a valid date (e.g. 1990-05-15 · 1900–2035)", "footerGuide": "Saju Guide", "spicyNoticeBadge": "Recommended 19+", "spicyNoticeTitle": "🌶️ Spicy Chemistry Match Notice", "spicyNoticeBody": "This content offers blunt talk, red-flag checks and a straight reality check on romance psychology, and is recommended for adults 19+. No explicit or NSFW content is included.", "spicyNoticeCancel": "Go back", "spicyNoticeOk": "Continue", "chem": {"relWords": {"gen": "generating", "same": "like-minded", "ctrl": "sparking balance", "neut": "easy balance"}, "headlines": ["Sparks flying — your temperature is rising!", "A pull that keeps calling you both back", "Warm it slowly and it burns hotter", "The more you know, the more there is to like"], "summary": "My Day Master {dmA} ({elA}) × their Day Master {dmB} ({elB}) — a {relWord} match, chemistry score {score}.", "tempFmt": "{lo}°C ~ {hi}°C", "powerFmt": "Them {p}% · Me {m}%", "pctFmt": "{n}%", "emptyHeadline": "Curious about your chemistry?", "emptyHint": "Enter both birth dates to see attraction temperature, power balance and push-pull tension at a glance.", "pointNames": ["Spark temperature", "Who leads", "Push-pull & bait"], "tempDescs": ["The attraction is nearly boiling. One glance and the air between you heats up!", "Warm interest is flowing both ways. Push once more and the temperature climbs higher.", "A slow ember is spreading. The less you rush, the longer it burns."], "powerDescs": {"partner": "They are leading by a step. Delay your reply just a little and the lead slides to you.", "me": "You are the one steering the board. Hold back a beat and they lean in closer.", "even": "A 50-50 standoff. Whoever smiles first takes the mood."}, "tensionDescs": ["Push-pull tension is at its peak. One well-timed reply can flip the whole direction.", "A pleasantly taut thread runs between you. The give-and-take is fun right now.", "Relaxed, easy tension. A playful line will turn the heat up a notch."]}, "spicySitTitle": "What's your situation?", "spicySitAria": "Choose a situation", "spicySit": {"situationship": {"short": "Breadcrumbing", "full": "Situationship · Breadcrumbing", "ico": "🎣"}, "pushpull": {"short": "Push-Pull", "full": "Push-Pull · Cooling Off", "ico": "🔄"}, "latenight": {"short": "Late-Night", "full": "Late-Night Text · Lingering", "ico": "🌙"}, "danger": {"short": "Dangerous", "full": "Dangerous Chemistry", "ico": "⚡"}}, "spicyScoreAria": "Spicy reality-check scorecard", "spicyScoreHeading": "🌶️ Reality-Check Scorecard", "spicyScoreSitPrefix": "Situation", "spicyTempLabel": "🔥 Spark Temp", "spicyPowerLabel": "👑 Power Balance", "spicyBaitLabel": "🎣 Push-Pull · Bait Index", "spicyFlagLabel": "🚩 Red Flag", "spicyPowerMe": "I lead", "spicyPowerThem": "They lead", "spicyPowerFmt": "I lead {m}% : {t}% They lead", "spicyTempFmt": "{lo}°C ~ {hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "SAFE GREEN", "spicyFlagYellow": "CAUTION YELLOW", "spicyFlagRed": "DANGER RED", "spicyVerdictTag": "BLUNT VERDICT", "spicyRedTitle": "🚩 Red Flags You'll Regret Missing", "spicyScriptTitle": "💬 A Line You Can Use Right Now", "spicyAdviceTitle": "🧾 Blunt Reality-Check Advice", "spicyReality": {"situationship": {"verdicts": ["Honestly — right now they're leaning on 'easy chemistry' more than feelings for you.", "This chemistry is a breeze for them and homework for you. The five-element water isn't that deep.", "Their chart only opens as far as 'close'. The next slot is still empty."], "flags": ["Their warmth floats in the air, not toward you — fast replies, plans always 'next time'.", "Your day master keeps feeding theirs — the more you give, the more comfortable they get.", "The element of 'certainty' is missing between you — saying 'like' is easy, naming it isn't."], "scripts": ["I'm not treating this as casual. How far are you actually thinking?", "Are you free this weekend? I'd like to talk about us properly."], "lens": "Read through the situationship lens, their chart leans closer to 'browsing' than 'certain'. There's warmth, but no sign they plan to move it in your direction.", "advice": "Stop spending your time decoding their vague affection. Before you ask for a label, decide what kind of relationship you want first."}, "pushpull": {"verdicts": ["The push-pull is fun for them — the one left on edge is you.", "The cooling-off isn't that the fire died — it's 'comfort' pressing down on the elements.", "It's not their texting speed, it's their attitude. Right now they're choosing the easy side."], "flags": ["Their day master stays in its comfort spot — chemistry that only moves when you move is already one-sided.", "Your element pours in while theirs sits still — the energy balance leans way too far to one side.", "Bring up a complaint and it's 'this again' — they're tired of the talk, not the relationship."], "scripts": ["We haven't felt like us lately, and I'd rather talk about it honestly.", "I'm tired of games. I'm someone who says it when I like someone."], "lens": "Through the cooling-off lens, the chart doesn't say 'over' — it says 'tune-up'. But a tune-up takes two, not one.", "advice": "Stop trying to control the push-pull rhythm. Be honest once, then quietly step back once and watch what they do."}, "latenight": {"verdicts": ["That late-night text? Half missing you, half bored.", "A 2 a.m. 'you up?' isn't feelings — it's courage made by the hour.", "They might be looking for you — but right now 'a lonely night' is more likely."], "flags": ["Their water element only rises at night — chemistry that fades by daylight isn't sincere.", "They bring up memories, never plans — a chart linked only to your past has no future.", "Text them in daylight and the reply goes weirdly slow — that speed is their real feeling."], "scripts": ["I'll answer that in the daytime. Let's talk after some sleep.", "I like hearing from you at night — I'd like it in daylight too."], "lens": "Through the late-night lens, the two charts mix 'missing you' and 'habit' at fifty-fifty. If the missing is real, it shows up in daylight too.", "advice": "Ask their 2 a.m. sincerity again at 8 a.m. If the words are the same, it's real; if it vanishes, it was just the night."}, "danger": {"verdicts": ["This pull isn't racing because it's exciting — it's racing because it's risky.", "Their charm is real, but what you're hooked on right now is the speed.", "The more dangerous the pull, the quieter the first alarm — and you just walked past it."], "flags": ["If you're more anxious apart than together, that's not love — that's withdrawal.", "The more you know about their schedule and people, the smaller your own life gets.", "A strong clash (冲) sits between your charts — checking, doubting and soothing eat up the whole week."], "scripts": ["I want to take this slowly. I decide the pace.", "I'll answer messages that make me anxious a little later."], "lens": "Through the 'danger' lens, the clash (冲) between your charts is waving a stop sign. What you need isn't a bigger thrill — it's a safer distance.", "advice": "The stronger the pull, the more you should check whether your days are getting healthier. If anxiety, checking and soothing repeat, the relationship needs a pause."}}}, "ja": {"spicyChemTitle": "🌶️ 辛口・相性ケミ", "spicyChemSub": "直球ファクトチェック・レッドフラッグ・温度と主導権グラフ・4つの状況", "spicyChemTag": "HOT", "chemHeading": "🌶️ 辛口・相性ケミ · 二人の温度は？", "chemMeta": "⭐ 星1個 商品プレビュー", "chemMeTitle": "自分の情報", "chemPartnerTitle": "お相手の情報", "chemBirthLabel": "生年月日（陽暦）", "chemHourLabel": "出生時刻", "chemCalcBtn": "ケミ相性を見る", "chemResultTitle": "ケミ相性の読み解き", "chemScoreUnit": "ケミ指数", "chemMeterAria": "ケミ心理メーター", "chemTempLabel": "惹かれ温度", "chemPowerLabel": "主導権バランス", "chemTensionLabel": "駆け引きテンション", "chemPointsTitle": "ケミの3つのポイント", "chemToastPick": "まず二人の生年月日を入力してください", "chemToastSaved": "ケミ相性を新しく見ました！", "pageTitle": "辛口・相性ケミ · ⭐ 星1個", "shareTitle": "星々四柱 · 辛口・相性ケミ", "shareText": "二人のケミ{score}点 — {headline}", "datePlaceholder": "YYYY-MM-DD（例：1990-05-15）", "dateErrInvalid": "日付を正しく入力してください（例：1990-05-15・1900〜2035年）", "footerGuide": "四柱ガイド", "spicyNoticeBadge": "19歳以上おすすめ", "spicyNoticeTitle": "🌶️ 辛口・相性ケミのご案内", "spicyNoticeBody": "直球のファクトチェック・レッドフラッグ診断・現実直球のチェックを扱う恋愛心理コンテンツです。19歳以上のご利用をおすすめします。露骨な成人向け表現は含まれません。", "spicyNoticeCancel": "戻る", "spicyNoticeOk": "確認して続ける", "chem": {"relWords": {"gen": "相生", "same": "同じ気", "ctrl": "張りのある調和", "neut": "ゆるやかな均衡"}, "headlines": ["二人の温度がぐっと上がるケミ！", "惹かれ合いが互いを呼び戻す仲", "ゆっくり温めるほど熱くなるケミ", "知るほど新しい魅力が見えてくる仲"], "summary": "あなたの日干 {dmA}（{elA}）× 相手の日干 {dmB}（{elB}）——{relWord}で巡り合い、ケミ指数は{score}点です。", "tempFmt": "{lo}°C〜{hi}°C", "powerFmt": "相手 {p}%・わたし {m}%", "pctFmt": "{n}%", "emptyHeadline": "二人のケミが気になりますか？", "emptyHint": "自分の生年月日と相手の生年月日を入力すると、惹かれ温度・主導権・駆け引きテンションまで一目でわかります。", "pointNames": ["ときめき温度の質", "主導権の流れ", "駆け引き・キープの流れ"], "tempDescs": ["惹かれ温度がほとんど沸騰寸前。目が合うだけで空気が熱くなるケミです！", "熱い関心が行き来しています。もう一押しすれば関係の温度が一段上がります。", "炭火のような惹かれがゆっくり広がり中。急がないほど長く燃え続けます。"], "powerDescs": {"partner": "相手が一歩先にリードしている構図です。返信を少し遅らせると主導権がこちらへ傾きます。", "me": "あなたが盤面を動かしている構図です。先走らず一呼吸置くと相手がもっと近づいてきます。", "even": "50対50の張り合う局面です。先に笑ったほうが雰囲気を手にします。"}, "tensionDescs": ["駆け引きテンションが最高潮。返信のタイミング一つで関係の向きが変わります。", "ほどよく張り詰めた緊張感が流れています。押して引くリズムが今いちばん楽しい時です。", "穏やかでゆったりしたテンションです。冗談めいたひと言で温度を少し上げてみましょう。"]}, "spicySitTitle": "今の二人の状況", "spicySitAria": "状況を選択", "spicySit": {"situationship": {"short": "曖昧・キープ", "full": "曖昧 · キープ", "ico": "🎣"}, "pushpull": {"short": "押し引き・倦怠期", "full": "押し引き · 倦怠期", "ico": "🔄"}, "latenight": {"short": "深夜連絡・未練", "full": "深夜連絡 · 未練", "ico": "🌙"}, "danger": {"short": "危険な惹かれ", "full": "危険な惹かれ", "ico": "⚡"}}, "spicyScoreAria": "辛口・現実診断スコアカード", "spicyScoreHeading": "🌶️ 辛口・現実診断スコアカード", "spicyScoreSitPrefix": "状況", "spicyTempLabel": "🔥 ときめき温度", "spicyPowerLabel": "👑 主導権バランス", "spicyBaitLabel": "🎣 駆け引き・キープ指数", "spicyFlagLabel": "🚩 危険信号（Red Flag）", "spicyPowerMe": "私がリード", "spicyPowerThem": "相手がリード", "spicyPowerFmt": "私がリード {m}% : {t}% 相手がリード", "spicyTempFmt": "{lo}°C〜{hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "安心 GREEN", "spicyFlagYellow": "注意 YELLOW", "spicyFlagRed": "危険 RED", "spicyVerdictTag": "辛口判定", "spicyRedTitle": "🚩 見逃すと後悔する危険信号", "spicyScriptTitle": "💬 今すぐ使えるひと言", "spicyAdviceTitle": "🧾 直球ファクトチェック", "spicyReality": {"situationship": {"verdicts": ["正直に言うと——今の相手は気持ちより『楽なケミ』に寄りかかってます。", "このケミ、相手には余裕で、あなたには宿題。五行が語るキープの水は浅いです。", "相手の四柱は『近い関係』までしか開いていません。その次の枠はまだ空いたままです。"], "flags": ["相手の温かさが宙に浮いています——返信は早いのに約束はいつも『また今度』。", "あなたの日干が相手を支える関係——尽くすほど相手は楽になるだけです。", "二人の間に『確信』の気が空いています——好きとは言いやすいのに、名前を付けるのは苦手なようです。"], "scripts": ["私はこれを軽く流せる関係だとは思ってない。あなたはどこまで考えてる？", "週末空いてる？ちゃんと話がしたい。"], "lens": "曖昧のレンズで見直すと、相手の四柱は『確信』より『物色』に近いです。温かさはあるけれど、それをあなたのほうへ動かす気配はまだありません。", "advice": "相手の曖昧な好意を読み解くのに時間を使いすぎないで。結論を求める前に、自分が望む関係の名前を先に決めておきましょう。"}, "pushpull": {"verdicts": ["押して引くのが楽しいのは相手で、ヤキモキしてるのはあなただけです。", "倦怠期の温度は冷めたのではなく、『慣れ』が五行を少し押さえただけです。", "返信速度ではなく態度が答え。今の相手は楽なほうを選んでいます。"], "flags": ["相手の日干は楽な位置にだけ留まっています——あなたが動かなければ動かないケミはすでに片側通行です。", "あなたの五行が注ぐだけ、相手の五行はじっとしています——気の傾きが一方に寄りすぎです。", "不満を言うと『またその話』——疲れているのはケミではなく会話のほうです。"], "scripts": ["最近の私たち、前みたいじゃない。私は正直に話すほうがいい。", "駆け引きはもういい。私は好きなら好きって言う人だから。"], "lens": "倦怠期のレンズで見直すと、四柱は『終わり』ではなく『調整』を指しています。ただし調整は一人でやるものではなく、二人でやるものです。", "advice": "駆け引きのリズムを自分で作ろうとしないで。一度は正直に、一度は静かに距離を置いて、相手がどう動くか見てみましょう。"}, "latenight": {"verdicts": ["その深夜の連絡、未練が半分で退屈が半分です。", "深夜の『寝てる？』は気持ちではなく、時間帯が作った勇気です。", "相手が探しているのがあなたかもしれない。でも今は『ひとりの夜』の可能性のほうが大きいです。"], "flags": ["相手の水の気は夜にだけ満ちます——昼に見ると急にしぼむケミは本気ではありません。", "過去の思い出ばかり持ち出す——過去だけでつながる四柱に未来はありません。", "昼に送ると妙に遅い返信——その速さが相手の本音です。"], "scripts": ["その質問は昼に答えるね。寝てから話そう。", "深夜の連絡は嬉しいけど、昼間にもしてほしいな。"], "lens": "夜のレンズで見直すと、二人の四柱には『未練』と『慣れ』が半分ずつ混ざっています。未練が本物なら、昼にも現れるはずです。", "advice": "深夜二時の本音は、朝八時にもう一度聞いてみて。それでも同じ言葉なら本音、消えるならただの夜です。"}, "danger": {"verdicts": ["この惹かれ、ときめきではなく危ないからこそ強く引っ張るんです。", "相手の魅力は本物。でも今あなたがハマっているのは『速さ』のほうです。", "危険な惹かれほど最初の警告音は小さく鳴る——今、その音を越えてしまいました。"], "flags": ["一緒にいるより離れているときのほうが不安なら、それは愛ではなく依存です。", "相手の予定や人間関係を知るほど、あなたの私生活が少しずつ縮んでいます。", "二人の四柱に強い沖の気がかかっています——確認・疑い・なだめで一週間が終わります。"], "scripts": ["この関係、ゆっくり進めたい。ペースは私が決める。", "不安にさせる連絡には、返信を少し遅らせるね。"], "lens": "『危険』のレンズで見直すと、二人の四柱の沖の気が『止まれ』のサインを出しています。今必要なのはもっと大きなときめきではなく、安全な距離です。", "advice": "惹かれが強いほど、自分の毎日が健康になっていくかを見て。不安・確認・なだめが繰り返されるなら、その関係には一旦休符が必要です。"}}}, "zh": {"spicyChemTitle": "🌶️ 辛辣曖昧合盤", "spicyChemSub": "直球現實診斷・紅旗警訊・溫度與主導權圖表・4 種狀況", "spicyChemTag": "HOT", "chemHeading": "🌶️ 辛辣曖昧合盤 · 我們的溫度是多少？", "chemMeta": "⭐ 1顆星 商品預覽", "chemMeTitle": "我的資料", "chemPartnerTitle": "對方資料", "chemBirthLabel": "出生日期（陽曆）", "chemHourLabel": "出生時間", "chemCalcBtn": "看曖昧合盤", "chemResultTitle": "合盤解析", "chemScoreUnit": "曖昧指數", "chemMeterAria": "曖昧心理指標", "chemTempLabel": "吸引力溫度", "chemPowerLabel": "主導權平衡", "chemTensionLabel": "拉鋸張力", "chemPointsTitle": "曖昧合盤 3 大重點", "chemToastPick": "請先輸入雙方的出生日期", "chemToastSaved": "曖昧合盤已更新！", "pageTitle": "辛辣曖昧合盤 · ⭐ 1顆星", "shareTitle": "星辰八字 · 辛辣曖昧合盤", "shareText": "我們的曖昧指數 {score} 分 — {headline}", "datePlaceholder": "YYYY-MM-DD（例：1990-05-15）", "dateErrInvalid": "請輸入正確日期（例：1990-05-15 · 1900～2035 年）", "footerGuide": "八字指南", "spicyNoticeBadge": "建議年滿 19 歲", "spicyNoticeTitle": "🌶️ 辛辣曖昧合盤提醒", "spicyNoticeBody": "本內容以直球實話、紅旗警訊與現實直球診斷解析戀愛心理，建議年滿 19 歲閱讀。不含露骨或成人內容。", "spicyNoticeCancel": "返回", "spicyNoticeOk": "確認並繼續", "chem": {"relWords": {"gen": "相生", "same": "同氣", "ctrl": "帶張力的調和", "neut": "輕鬆的平衡"}, "headlines": ["你們的溫度正快速升溫！", "這股吸引力總是互相呼喚", "慢慢加熱會更燙的曖昧", "越了解越發現新魅力的關係"], "summary": "我的日主 {dmA}（{elA}）× 對方的日主 {dmB}（{elB}）——以{relWord}相遇，曖昧指數 {score} 分。", "tempFmt": "{lo}°C～{hi}°C", "powerFmt": "對方 {p}% · 我 {m}%", "pctFmt": "{n}%", "emptyHeadline": "想知道你們的曖昧指數嗎？", "emptyHint": "輸入雙方出生日期，就能一眼看見吸引力溫度、主導權平衡與拉鋸張力。", "pointNames": ["心動溫度的質地", "主導權流向", "拉扯・備胎的流向"], "tempDescs": ["吸引力溫度幾乎快要沸騰。光是對上眼，空氣就整個熱起來！", "熱切的關注正在你來我往。再推一把，關係溫度就會更高。", "像炭火般的吸引力正慢慢擴散。越不著急，燒得越久。"], "powerDescs": {"partner": "對方領先一步主導局勢。回應稍微慢半拍，主導權就會滑向你這邊。", "me": "是你正在帶動局面。別衝太快，留一拍給對方，對方反而更靠近。", "even": "五五波的拉鋸局面。先笑的人就能掌握氣氛。"}, "tensionDescs": ["拉鋸張力來到最高點。一次回應的時機就能改變關係方向。", "恰到好處的緊張感正在流動。一推一拉的節奏現在正有趣。", "氣氛輕鬆舒展。用一句俏皮話把溫度稍微調高看看吧。"]}, "spicySitTitle": "現在的我們是什麼狀況？", "spicySitAria": "選擇狀況", "spicySit": {"situationship": {"short": "曖昧・備胎", "full": "曖昧 · 備胎", "ico": "🎣"}, "pushpull": {"short": "拉扯・冷淡期", "full": "拉扯 · 冷淡期", "ico": "🔄"}, "latenight": {"short": "深夜訊息・餘情", "full": "深夜訊息 · 餘情", "ico": "🌙"}, "danger": {"short": "危險的吸引", "full": "危險的吸引", "ico": "⚡"}}, "spicyScoreAria": "辛辣現實診斷評分卡", "spicyScoreHeading": "🌶️ 辛辣現實診斷評分卡", "spicyScoreSitPrefix": "狀況", "spicyTempLabel": "🔥 心動溫度", "spicyPowerLabel": "👑 主導權平衡", "spicyBaitLabel": "🎣 拉扯・備胎指數", "spicyFlagLabel": "🚩 危險信號（Red Flag）", "spicyPowerMe": "我主導", "spicyPowerThem": "對方主導", "spicyPowerFmt": "我主導 {m}% : {t}% 對方主導", "spicyTempFmt": "{lo}°C～{hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "安心 GREEN", "spicyFlagYellow": "注意 YELLOW", "spicyFlagRed": "危險 RED", "spicyVerdictTag": "辛辣判定", "spicyRedTitle": "🚩 錯過會後悔的危險信號", "spicyScriptTitle": "💬 現在就能派上用場的一句話", "spicyAdviceTitle": "🧾 直球現實建議", "spicyReality": {"situationship": {"verdicts": ["老實說——現在對方靠的是『輕鬆的默契』，比對你的心意還多一點。", "這段曖昧對對方是輕鬆，對你是功課。五行說的備胎水很淺。", "對方的八字只開到『很靠近的關係』，下一格還空著。"], "flags": ["對方的溫度飄在空中，沒有朝你過來——回得快，約會卻總是『下次』。", "你的日主一直在生扶對方——你越照顧，對方越只是舒服。", "兩人之間少了『確定』的氣——說喜歡很容易，給名字卻很難。"], "scripts": ["我沒有把這段當隨便。你到底想到哪一步？", "這週末有空嗎？我想好好談談我們。"], "lens": "用曖昧的視角再看，對方的八字更接近『觀望』而不是『確定』。有溫度，但沒有把溫度移向你這邊的打算。", "advice": "別再花時間解讀對方模糊的好感。在要求一個名分之前，先決定你自己想要什麼樣的關係。"}, "pushpull": {"verdicts": ["推拉好玩的是對方，懸著心的只有你。", "冷淡期的降溫不是熄滅，只是『習慣』暫時壓住五行。", "答案不是回訊息的速度，而是態度。現在對方挑了輕鬆的那邊。"], "flags": ["對方的日主只停在舒服的位置——你不動就不動的默契，早就只剩單向。", "你的五行一直往外灌，對方的五行卻靜止不動——能量歪得太過頭。", "說出委屈就變成『又來了』——累的不是曖昧，是對話。"], "scripts": ["最近我們不太像以前了，我覺得坦白說比較好。", "拉扯很累。我是喜歡就會直接說的人。"], "lens": "用冷淡期的視角再看，八字說的不是『結束』而是『調整』。但調整需要兩個人一起做，不是一個人。", "advice": "別急著自己主導推拉的節奏。先誠實一次，再安靜退一步，看看對方怎麼做。"}, "latenight": {"verdicts": ["那通深夜訊息，一半是想你，一半是無聊。", "半夜的『睡了嗎』不是心意，是時間給的勇氣。", "對方找的可能是你，但現在更可能是『一個人的夜』。"], "flags": ["對方的水氣只在夜裡漲潮——白天一看就退潮的曖昧不是真心。", "只提回憶、不提約見——只跟過去連著的八字沒有未來。", "白天回得莫名很慢——那個速度就是對方的真心。"], "scripts": ["那個問題我白天再回你。睡一覺再聊。", "你深夜找我很開心，白天也這樣就好了。"], "lens": "用深夜的視角再看，兩個八字裡『想你』和『習慣』各佔一半。想念如果是真的，白天也會出現。", "advice": "凌晨兩點的真話，早上八點再問一次。答案一樣就是真心，消失的就只是夜色。"}, "danger": {"verdicts": ["這股吸引不是因為心動才拉扯，是因為危險才拉得更緊。", "對方的魅力是真的，但你現在上頭的是『速度』。", "越危險的吸引，第一聲警報越輕——而你剛剛走過去了。"], "flags": ["分開時比在一起時更不安，那不是愛，是成癮。", "越了解對方的行程和人際，你自己的生活就越來越小。", "兩個人的八字沖氣很重——確認、懷疑、安撫佔滿一整週。"], "scripts": ["這段關係我想慢慢來。速度我來定。", "會讓我焦慮的訊息，我會晚一點再回。"], "lens": "用『危險』的視角再看，兩個八字的沖氣正舉起『停』的牌子。現在需要的不是更大的心動，而是安全的距離。", "advice": "吸引越強，越要先看你的日子有沒有變得更健康。如果不安、確認、安撫一直重複，這段關係需要一個休止符。"}}}};
+  const CHEM_I18N = {"ko": {"spicyChemTitle": "🌶️ 빨간맛 케미 궁합", "spicyChemSub": "직설 팩폭 진찰 · 레드플래그 · 온도·주도권 그래프 · 상황 4탭", "spicyChemTag": "HOT · 15금 심리", "chemHeading": "🌶️ 빨간맛 케미 궁합 · 우리 사이 온도는?", "chemMeta": "⭐ 별 1개 상품 미리보기", "chemMeTitle": "내 정보", "chemPartnerTitle": "상대 정보", "chemBirthLabel": "생년월일 (양력)", "chemHourLabel": "태어난 시간", "chemCalcBtn": "케미 궁합 보기", "chemResultTitle": "케미 궁합 풀이", "chemScoreUnit": "케미 지수", "chemMeterAria": "케미 심리 지표", "chemTempLabel": "끌림 온도", "chemPowerLabel": "주도권 밸런스", "chemTensionLabel": "밀당 텐션", "chemPointsTitle": "케미 3가지 포인트", "chemToastPick": "두 사람의 생년월일을 먼저 입력해 주세요", "chemToastSaved": "케미 궁합을 새로 봤어요!", "pageTitle": "빨간맛 케미 궁합 · ⭐ 별 1개", "shareTitle": "별별사주 · 빨간맛 케미 궁합", "shareText": "우리 케미 {score}점 — {headline}", "datePlaceholder": "YYYY-MM-DD (예: 1990-05-15)", "dateErrInvalid": "날짜를 정확히 입력해 주세요 (예: 1990-05-15 · 1900~2035년)", "footerGuide": "사주 가이드", "spicyNoticeBadge": "만 19세 이상 권장", "spicyNoticeTitle": "🌶️ 빨간맛 케미 궁합 안내", "spicyNoticeBody": "직설 팩폭 · 레드플래그 진찰 · 현실 직설 진찰을 담은 연애 심리 콘텐츠로, 만 19세 이상 이용을 권장해요. 노골적인 성인·선정적 내용은 포함되지 않습니다.", "spicyNoticeCancel": "돌아가기", "spicyNoticeOk": "확인하고 계속 보기", "chem": {"relWords": {"gen": "상생", "same": "같은 기운", "ctrl": "긴장감 있는 조화", "neut": "느긋한 균형"}, "headlines": ["둘 사이 온도가 확 올라가는 케미!", "끌림이 서로를 자꾸 부르는 사이", "천천히 데우면 더 뜨거워지는 케미", "알수록 새로운 매력이 보이는 사이"], "summary": "내 일간 {dmA}({elA}) × 상대 일간 {dmB}({elB}) — {relWord}로 만나 케미 지수 {score}점이에요.", "tempFmt": "{lo}°C ~ {hi}°C", "powerFmt": "상대 {p}% · 나 {m}%", "pctFmt": "{n}%", "emptyHeadline": "두 사람의 케미가 궁금한가요?", "emptyHint": "내 생년월일과 상대 생년월일을 입력하면 끌림 온도·주도권·밀당 텐션까지 한눈에 볼 수 있어요.", "pointNames": ["설렘 온도의 결", "주도권의 흐름", "밀당·어장의 흐름"], "tempDescs": ["끌림 온도가 거의 끓어오르는 구간이에요. 눈이 마주치는 것만으로 공기가 데워지는 케미!", "뜨거운 관심이 오가요. 한 번 더 밀어붙이면 관계의 온도가 한층 올라가요.", "잔불 같은 끌림이 천천히 번지는 중이에요. 서두르지 않을수록 더 오래 타올라요."], "powerDescs": {"partner": "상대가 한 발 앞서 리드하는 구도예요. 반응을 살짝 늦추면 주도권이 내 쪽으로 넘어와요.", "me": "내가 판을 움직이는 구도예요. 너무 앞서가지 않고 한 박자 쉬어 주면 상대가 더 다가와요.", "even": "50 대 50, 팽팽한 기 싸움 구간이에요. 먼저 웃어 주는 쪽이 분위기를 가져가요."}, "tensionDescs": ["밀당 텐션이 최고조예요. 답장 타이밍 한 번이 관계의 방향을 바꿔요.", "적당히 팽팽한 긴장감이 흐르는 중이에요. 밀고 당기는 리듬이 지금 딱 재미있어요.", "편안하고 느긋한 텐션이에요. 장난스러운 한마디로 온도를 살짝 올려 보세요."]}, "spicySitTitle": "지금 우리 상황", "spicySitAria": "상황 선택", "spicySit": {"situationship": {"short": "썸·어장관리", "full": "썸 · 어장관리", "ico": "🎣"}, "pushpull": {"short": "밀당·권태기", "full": "밀당 · 권태기", "ico": "🔄"}, "latenight": {"short": "밤 연락·미련", "full": "밤 연락 · 미련", "ico": "🌙"}, "danger": {"short": "위험한 끌림", "full": "위험한 끌림", "ico": "⚡"}}, "spicyScoreAria": "빨간맛 팩폭 진찰 스코어카드", "spicyScoreHeading": "🌶️ 팩폭 진찰 스코어카드", "spicyScoreSitPrefix": "상황", "spicyTempLabel": "🔥 설렘 온도", "spicyPowerLabel": "👑 주도권 밸런스", "spicyBaitLabel": "🎣 밀당 · 어장 지수", "spicyFlagLabel": "🚩 위험 신호 (Red Flag)", "spicyPowerMe": "내가 리드", "spicyPowerThem": "상대가 리드", "spicyPowerFmt": "내가 리드 {m}% : {t}% 상대가 리드", "spicyTempFmt": "{lo}°C ~ {hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "안심 GREEN", "spicyFlagYellow": "주의 YELLOW", "spicyFlagRed": "위험 RED", "spicyVerdictTag": "팩폭 판정", "spicyRedTitle": "🚩 놓치면 후회할 위험 신호", "spicyScriptTitle": "💬 지금 바로 써먹는 한마디", "spicyAdviceTitle": "🧾 직설 팩폭 조언", "spicyReality": {"situationship": {"verdicts": ["솔직히 말할게요 — 지금 상대는 나보다 '편한 케미'에 더 기대고 있어요.", "이 케미, 상대에겐 여유이고 나에겐 숙제예요. 오행이 말하는 어장의 깊이는 얕아요.", "상대의 사주는 '가까운 사이'까지만 열려 있어요. 그다음 칸은 아직 비워 뒀어요."], "flags": ["상대 일간의 온기가 내 쪽으로 오지 않고 공기 중에 떠 있어요 — 반응은 빠른데 약속은 늘 다음이에요.", "내 일간이 상대를 받쳐 주는 관계 — 내가 챙겨 줄수록 상대는 편해지기만 해요.", "두 사람 사이에 '확신'의 기운이 비어 있어요 — 좋다는 말은 쉽지만 이름 붙이기는 어려워해요."], "scripts": ["나 이거 가볍게 넘길 사이는 아닌데, 너는 어디까지 생각해?", "주말에 시간 돼? 우리 진지하게 얘기하고 싶어."], "lens": "썸의 눈으로 다시 보면, 상대 사주의 기운은 '확신'보다 '구경'에 가까워요. 온기는 있지만 그 온기를 내 쪽으로 옮길 생각은 아직 없어 보여요.", "advice": "상대의 애매한 호감을 해석하느라 내 시간을 다 쓰지 마세요. 결론을 요구하기 전에, 내가 원하는 관계의 이름부터 정해 두세요."}, "pushpull": {"verdicts": ["밀고 당기는 게 재미인 건 상대이고, 애타는 건 나뿐이에요.", "권태기의 온도는 식은 게 아니라 '익숙함'이 오행을 잠깐 누른 거예요.", "답장 속도가 아니라 태도가 답이에요. 지금 상대는 편한 쪽을 고르고 있어요."], "flags": ["상대 일간이 편한 자리에만 머물러요 — 내가 다가가야만 움직이는 케미는 이미 한쪽으로 기울었어요.", "내 오행이 쏟아붓는 만큼 상대 오행은 가만히 있어요 — 기운의 기울기가 너무 한쪽이에요.", "불만을 말하면 '또 그 얘기야' — 피곤해하는 건 케미가 아니라 대화예요."], "scripts": ["요즘 우리 예전 같지 않은데, 나는 솔직하게 얘기하는 게 낫더라.", "밀당 지겹다. 나는 좋으면 좋다고 말하는 사람이야."], "lens": "권태기의 눈으로 다시 보면, 사주는 '끝'이 아니라 '정비'를 말해요. 다만 정비는 혼자 하는 게 아니라 둘이 같이 해야 하는 거예요.", "advice": "밀당의 리듬을 내가 맞추려 하지 마세요. 한 번은 솔직하게, 한 번은 조용히 거리를 두고 상대가 뭘 하는지 보세요."}, "latenight": {"verdicts": ["그 밤 연락, 그리움 반 · 심심함 반이에요.", "새벽의 '자니?'는 마음이 아니라 시간대가 만든 용기예요.", "그 사람이 찾는 건 나일 수도 있지만, 지금은 '혼자인 밤'일 가능성이 더 커요."], "flags": ["상대의 물기운은 밤에만 차올라요 — 낮에 보면 기운이 확 빠지는 케미는 진심이 아니에요.", "지나간 인연의 기억만 꺼내요 — 과거로만 연결되는 사주는 미래가 없어요.", "낮에 연락하면 묘하게 느린 답장 — 그 속도가 상대의 진심이에요."], "scripts": ["그 질문엔 낮에 답할게. 잠은 자고 얘기하자.", "새벽에 연락하는 건 반가운데, 낮에도 그랬으면 좋겠어."], "lens": "밤의 눈으로 다시 보면, 두 사주엔 '그리움'과 '익숙함'이 반씩 섞여 있어요. 그리움이 진짜라면 낮에도 나타나야 해요.", "advice": "새벽 두 시의 진심은 아침 여덟 시에 다시 물어보세요. 그때도 같은 말을 하면 진심, 사라지면 그냥 밤이에요."}, "danger": {"verdicts": ["이 끌림, 설레서가 아니라 위험해서 더 세게 당기는 거예요.", "상대의 매력은 진짜지만, 지금 내가 빠져 있는 건 '속도'예요.", "위험한 끌림일수록 첫 경고음은 늘 작게 울려요 — 지금 그 소리를 지나쳤어요."], "flags": ["같이 있을 때보다 떨어져 있을 때 더 불안하다면, 그건 사랑이 아니라 중독이에요.", "상대의 일정·관계를 알수록 내 사생활이 조금씩 줄어들고 있어요.", "충(沖)의 기운이 강하게 걸려요 — 확인·의심·달래기로 한 주가 다 지나가요."], "scripts": ["나 이 관계 천천히 가고 싶어. 속도는 내가 정할게.", "나를 불안하게 만드는 연락은 답장을 조금 늦게 할게."], "lens": "'위험'의 눈으로 다시 보면, 두 사주의 충(沖) 기운이 '멈추라'는 신호를 보내고 있어요. 지금 필요한 건 더 큰 설렘이 아니라 안전한 거리예요.", "advice": "끌림이 강할수록 내 하루가 건강해지는지부터 보세요. 불안·확인·달래기가 반복되면 그 관계는 쉼표가 필요해요."}}}, "en": {"spicyChemTitle": "🌶️ Spicy Chemistry Match", "spicyChemSub": "Blunt reality check · red flags · temp & power graph · 4 situations", "spicyChemTag": "HOT", "chemHeading": "🌶️ Spicy Chemistry Match · What's our temperature?", "chemMeta": "⭐ 1 Star reading preview", "chemMeTitle": "About me", "chemPartnerTitle": "About them", "chemBirthLabel": "Birth date (solar)", "chemHourLabel": "Birth time", "chemCalcBtn": "See chemistry match", "chemResultTitle": "Chemistry match reading", "chemScoreUnit": "Chemistry score", "chemMeterAria": "Chemistry meter", "chemTempLabel": "Attraction temp", "chemPowerLabel": "Power balance", "chemTensionLabel": "Push-pull tension", "chemPointsTitle": "Three chemistry points", "chemToastPick": "Please enter both birth dates first", "chemToastSaved": "Chemistry match updated!", "pageTitle": "Spicy Chemistry Match · ⭐ 1 Star", "shareTitle": "StarSaju · Spicy Chemistry Match", "shareText": "Our chemistry {score} — {headline}", "datePlaceholder": "YYYY-MM-DD (e.g. 1990-05-15)", "dateErrInvalid": "Please enter a valid date (e.g. 1990-05-15 · 1900–2035)", "footerGuide": "Saju Guide (Korean)", "spicyNoticeBadge": "Recommended 19+", "spicyNoticeTitle": "🌶️ Spicy Chemistry Match Notice", "spicyNoticeBody": "This content offers blunt talk, red-flag checks and a straight reality check on romance psychology, and is recommended for adults 19+. No explicit or NSFW content is included.", "spicyNoticeCancel": "Go back", "spicyNoticeOk": "Continue", "chem": {"relWords": {"gen": "generating", "same": "like-minded", "ctrl": "sparking balance", "neut": "easy balance"}, "headlines": ["Sparks flying — your temperature is rising!", "A pull that keeps calling you both back", "Warm it slowly and it burns hotter", "The more you know, the more there is to like"], "summary": "My Day Master {dmA} ({elA}) × their Day Master {dmB} ({elB}) — a {relWord} match, chemistry score {score}.", "tempFmt": "{lo}°C ~ {hi}°C", "powerFmt": "Them {p}% · Me {m}%", "pctFmt": "{n}%", "emptyHeadline": "Curious about your chemistry?", "emptyHint": "Enter both birth dates to see attraction temperature, power balance and push-pull tension at a glance.", "pointNames": ["Spark temperature", "Who leads", "Push-pull & bait"], "tempDescs": ["The attraction is nearly boiling. One glance and the air between you heats up!", "Warm interest is flowing both ways. Push once more and the temperature climbs higher.", "A slow ember is spreading. The less you rush, the longer it burns."], "powerDescs": {"partner": "They are leading by a step. Delay your reply just a little and the lead slides to you.", "me": "You are the one steering the board. Hold back a beat and they lean in closer.", "even": "A 50-50 standoff. Whoever smiles first takes the mood."}, "tensionDescs": ["Push-pull tension is at its peak. One well-timed reply can flip the whole direction.", "A pleasantly taut thread runs between you. The give-and-take is fun right now.", "Relaxed, easy tension. A playful line will turn the heat up a notch."]}, "spicySitTitle": "What's your situation?", "spicySitAria": "Choose a situation", "spicySit": {"situationship": {"short": "Breadcrumbing", "full": "Situationship · Breadcrumbing", "ico": "🎣"}, "pushpull": {"short": "Push-Pull", "full": "Push-Pull · Cooling Off", "ico": "🔄"}, "latenight": {"short": "Late-Night", "full": "Late-Night Text · Lingering", "ico": "🌙"}, "danger": {"short": "Dangerous", "full": "Dangerous Chemistry", "ico": "⚡"}}, "spicyScoreAria": "Spicy reality-check scorecard", "spicyScoreHeading": "🌶️ Reality-Check Scorecard", "spicyScoreSitPrefix": "Situation", "spicyTempLabel": "🔥 Spark Temp", "spicyPowerLabel": "👑 Power Balance", "spicyBaitLabel": "🎣 Push-Pull · Bait Index", "spicyFlagLabel": "🚩 Red Flag", "spicyPowerMe": "I lead", "spicyPowerThem": "They lead", "spicyPowerFmt": "I lead {m}% : {t}% They lead", "spicyTempFmt": "{lo}°C ~ {hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "SAFE GREEN", "spicyFlagYellow": "CAUTION YELLOW", "spicyFlagRed": "DANGER RED", "spicyVerdictTag": "BLUNT VERDICT", "spicyRedTitle": "🚩 Red Flags You'll Regret Missing", "spicyScriptTitle": "💬 A Line You Can Use Right Now", "spicyAdviceTitle": "🧾 Blunt Reality-Check Advice", "spicyReality": {"situationship": {"verdicts": ["Honestly — right now they're leaning on 'easy chemistry' more than feelings for you.", "This chemistry is a breeze for them and homework for you. The five-element water isn't that deep.", "Their chart only opens as far as 'close'. The next slot is still empty."], "flags": ["Their warmth floats in the air, not toward you — fast replies, plans always 'next time'.", "Your day master keeps feeding theirs — the more you give, the more comfortable they get.", "The element of 'certainty' is missing between you — saying 'like' is easy, naming it isn't."], "scripts": ["I'm not treating this as casual. How far are you actually thinking?", "Are you free this weekend? I'd like to talk about us properly."], "lens": "Read through the situationship lens, their chart leans closer to 'browsing' than 'certain'. There's warmth, but no sign they plan to move it in your direction.", "advice": "Stop spending your time decoding their vague affection. Before you ask for a label, decide what kind of relationship you want first."}, "pushpull": {"verdicts": ["The push-pull is fun for them — the one left on edge is you.", "The cooling-off isn't that the fire died — it's 'comfort' pressing down on the elements.", "It's not their texting speed, it's their attitude. Right now they're choosing the easy side."], "flags": ["Their day master stays in its comfort spot — chemistry that only moves when you move is already one-sided.", "Your element pours in while theirs sits still — the energy balance leans way too far to one side.", "Bring up a complaint and it's 'this again' — they're tired of the talk, not the relationship."], "scripts": ["We haven't felt like us lately, and I'd rather talk about it honestly.", "I'm tired of games. I'm someone who says it when I like someone."], "lens": "Through the cooling-off lens, the chart doesn't say 'over' — it says 'tune-up'. But a tune-up takes two, not one.", "advice": "Stop trying to control the push-pull rhythm. Be honest once, then quietly step back once and watch what they do."}, "latenight": {"verdicts": ["That late-night text? Half missing you, half bored.", "A 2 a.m. 'you up?' isn't feelings — it's courage made by the hour.", "They might be looking for you — but right now 'a lonely night' is more likely."], "flags": ["Their water element only rises at night — chemistry that fades by daylight isn't sincere.", "They bring up memories, never plans — a chart linked only to your past has no future.", "Text them in daylight and the reply goes weirdly slow — that speed is their real feeling."], "scripts": ["I'll answer that in the daytime. Let's talk after some sleep.", "I like hearing from you at night — I'd like it in daylight too."], "lens": "Through the late-night lens, the two charts mix 'missing you' and 'habit' at fifty-fifty. If the missing is real, it shows up in daylight too.", "advice": "Ask their 2 a.m. sincerity again at 8 a.m. If the words are the same, it's real; if it vanishes, it was just the night."}, "danger": {"verdicts": ["This pull isn't racing because it's exciting — it's racing because it's risky.", "Their charm is real, but what you're hooked on right now is the speed.", "The more dangerous the pull, the quieter the first alarm — and you just walked past it."], "flags": ["If you're more anxious apart than together, that's not love — that's withdrawal.", "The more you know about their schedule and people, the smaller your own life gets.", "A strong clash (冲) sits between your charts — checking, doubting and soothing eat up the whole week."], "scripts": ["I want to take this slowly. I decide the pace.", "I'll answer messages that make me anxious a little later."], "lens": "Through the 'danger' lens, the clash (冲) between your charts is waving a stop sign. What you need isn't a bigger thrill — it's a safer distance.", "advice": "The stronger the pull, the more you should check whether your days are getting healthier. If anxiety, checking and soothing repeat, the relationship needs a pause."}}}, "ja": {"spicyChemTitle": "🌶️ 辛口・相性ケミ", "spicyChemSub": "直球ファクトチェック・レッドフラッグ・温度と主導権グラフ・4つの状況", "spicyChemTag": "HOT", "chemHeading": "🌶️ 辛口・相性ケミ · 二人の温度は？", "chemMeta": "⭐ 星1個 商品プレビュー", "chemMeTitle": "自分の情報", "chemPartnerTitle": "お相手の情報", "chemBirthLabel": "生年月日（陽暦）", "chemHourLabel": "出生時刻", "chemCalcBtn": "ケミ相性を見る", "chemResultTitle": "ケミ相性の読み解き", "chemScoreUnit": "ケミ指数", "chemMeterAria": "ケミ心理メーター", "chemTempLabel": "惹かれ温度", "chemPowerLabel": "主導権バランス", "chemTensionLabel": "駆け引きテンション", "chemPointsTitle": "ケミの3つのポイント", "chemToastPick": "まず二人の生年月日を入力してください", "chemToastSaved": "ケミ相性を新しく見ました！", "pageTitle": "辛口・相性ケミ · ⭐ 星1個", "shareTitle": "星々四柱 · 辛口・相性ケミ", "shareText": "二人のケミ{score}点 — {headline}", "datePlaceholder": "YYYY-MM-DD（例：1990-05-15）", "dateErrInvalid": "日付を正しく入力してください（例：1990-05-15・1900〜2035年）", "footerGuide": "四柱ガイド（韓国語）", "spicyNoticeBadge": "19歳以上おすすめ", "spicyNoticeTitle": "🌶️ 辛口・相性ケミのご案内", "spicyNoticeBody": "直球のファクトチェック・レッドフラッグ診断・現実直球のチェックを扱う恋愛心理コンテンツです。19歳以上のご利用をおすすめします。露骨な成人向け表現は含まれません。", "spicyNoticeCancel": "戻る", "spicyNoticeOk": "確認して続ける", "chem": {"relWords": {"gen": "相生", "same": "同じ気", "ctrl": "張りのある調和", "neut": "ゆるやかな均衡"}, "headlines": ["二人の温度がぐっと上がるケミ！", "惹かれ合いが互いを呼び戻す仲", "ゆっくり温めるほど熱くなるケミ", "知るほど新しい魅力が見えてくる仲"], "summary": "あなたの日干 {dmA}（{elA}）× 相手の日干 {dmB}（{elB}）——{relWord}で巡り合い、ケミ指数は{score}点です。", "tempFmt": "{lo}°C〜{hi}°C", "powerFmt": "相手 {p}%・わたし {m}%", "pctFmt": "{n}%", "emptyHeadline": "二人のケミが気になりますか？", "emptyHint": "自分の生年月日と相手の生年月日を入力すると、惹かれ温度・主導権・駆け引きテンションまで一目でわかります。", "pointNames": ["ときめき温度の質", "主導権の流れ", "駆け引き・キープの流れ"], "tempDescs": ["惹かれ温度がほとんど沸騰寸前。目が合うだけで空気が熱くなるケミです！", "熱い関心が行き来しています。もう一押しすれば関係の温度が一段上がります。", "炭火のような惹かれがゆっくり広がり中。急がないほど長く燃え続けます。"], "powerDescs": {"partner": "相手が一歩先にリードしている構図です。返信を少し遅らせると主導権がこちらへ傾きます。", "me": "あなたが盤面を動かしている構図です。先走らず一呼吸置くと相手がもっと近づいてきます。", "even": "50対50の張り合う局面です。先に笑ったほうが雰囲気を手にします。"}, "tensionDescs": ["駆け引きテンションが最高潮。返信のタイミング一つで関係の向きが変わります。", "ほどよく張り詰めた緊張感が流れています。押して引くリズムが今いちばん楽しい時です。", "穏やかでゆったりしたテンションです。冗談めいたひと言で温度を少し上げてみましょう。"]}, "spicySitTitle": "今の二人の状況", "spicySitAria": "状況を選択", "spicySit": {"situationship": {"short": "曖昧・キープ", "full": "曖昧 · キープ", "ico": "🎣"}, "pushpull": {"short": "押し引き・倦怠期", "full": "押し引き · 倦怠期", "ico": "🔄"}, "latenight": {"short": "深夜連絡・未練", "full": "深夜連絡 · 未練", "ico": "🌙"}, "danger": {"short": "危険な惹かれ", "full": "危険な惹かれ", "ico": "⚡"}}, "spicyScoreAria": "辛口・現実診断スコアカード", "spicyScoreHeading": "🌶️ 辛口・現実診断スコアカード", "spicyScoreSitPrefix": "状況", "spicyTempLabel": "🔥 ときめき温度", "spicyPowerLabel": "👑 主導権バランス", "spicyBaitLabel": "🎣 駆け引き・キープ指数", "spicyFlagLabel": "🚩 危険信号（Red Flag）", "spicyPowerMe": "私がリード", "spicyPowerThem": "相手がリード", "spicyPowerFmt": "私がリード {m}% : {t}% 相手がリード", "spicyTempFmt": "{lo}°C〜{hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "安心 GREEN", "spicyFlagYellow": "注意 YELLOW", "spicyFlagRed": "危険 RED", "spicyVerdictTag": "辛口判定", "spicyRedTitle": "🚩 見逃すと後悔する危険信号", "spicyScriptTitle": "💬 今すぐ使えるひと言", "spicyAdviceTitle": "🧾 直球ファクトチェック", "spicyReality": {"situationship": {"verdicts": ["正直に言うと——今の相手は気持ちより『楽なケミ』に寄りかかってます。", "このケミ、相手には余裕で、あなたには宿題。五行が語るキープの水は浅いです。", "相手の四柱は『近い関係』までしか開いていません。その次の枠はまだ空いたままです。"], "flags": ["相手の温かさが宙に浮いています——返信は早いのに約束はいつも『また今度』。", "あなたの日干が相手を支える関係——尽くすほど相手は楽になるだけです。", "二人の間に『確信』の気が空いています——好きとは言いやすいのに、名前を付けるのは苦手なようです。"], "scripts": ["私はこれを軽く流せる関係だとは思ってない。あなたはどこまで考えてる？", "週末空いてる？ちゃんと話がしたい。"], "lens": "曖昧のレンズで見直すと、相手の四柱は『確信』より『物色』に近いです。温かさはあるけれど、それをあなたのほうへ動かす気配はまだありません。", "advice": "相手の曖昧な好意を読み解くのに時間を使いすぎないで。結論を求める前に、自分が望む関係の名前を先に決めておきましょう。"}, "pushpull": {"verdicts": ["押して引くのが楽しいのは相手で、ヤキモキしてるのはあなただけです。", "倦怠期の温度は冷めたのではなく、『慣れ』が五行を少し押さえただけです。", "返信速度ではなく態度が答え。今の相手は楽なほうを選んでいます。"], "flags": ["相手の日干は楽な位置にだけ留まっています——あなたが動かなければ動かないケミはすでに片側通行です。", "あなたの五行が注ぐだけ、相手の五行はじっとしています——気の傾きが一方に寄りすぎです。", "不満を言うと『またその話』——疲れているのはケミではなく会話のほうです。"], "scripts": ["最近の私たち、前みたいじゃない。私は正直に話すほうがいい。", "駆け引きはもういい。私は好きなら好きって言う人だから。"], "lens": "倦怠期のレンズで見直すと、四柱は『終わり』ではなく『調整』を指しています。ただし調整は一人でやるものではなく、二人でやるものです。", "advice": "駆け引きのリズムを自分で作ろうとしないで。一度は正直に、一度は静かに距離を置いて、相手がどう動くか見てみましょう。"}, "latenight": {"verdicts": ["その深夜の連絡、未練が半分で退屈が半分です。", "深夜の『寝てる？』は気持ちではなく、時間帯が作った勇気です。", "相手が探しているのがあなたかもしれない。でも今は『ひとりの夜』の可能性のほうが大きいです。"], "flags": ["相手の水の気は夜にだけ満ちます——昼に見ると急にしぼむケミは本気ではありません。", "過去の思い出ばかり持ち出す——過去だけでつながる四柱に未来はありません。", "昼に送ると妙に遅い返信——その速さが相手の本音です。"], "scripts": ["その質問は昼に答えるね。寝てから話そう。", "深夜の連絡は嬉しいけど、昼間にもしてほしいな。"], "lens": "夜のレンズで見直すと、二人の四柱には『未練』と『慣れ』が半分ずつ混ざっています。未練が本物なら、昼にも現れるはずです。", "advice": "深夜二時の本音は、朝八時にもう一度聞いてみて。それでも同じ言葉なら本音、消えるならただの夜です。"}, "danger": {"verdicts": ["この惹かれ、ときめきではなく危ないからこそ強く引っ張るんです。", "相手の魅力は本物。でも今あなたがハマっているのは『速さ』のほうです。", "危険な惹かれほど最初の警告音は小さく鳴る——今、その音を越えてしまいました。"], "flags": ["一緒にいるより離れているときのほうが不安なら、それは愛ではなく依存です。", "相手の予定や人間関係を知るほど、あなたの私生活が少しずつ縮んでいます。", "二人の四柱に強い沖の気がかかっています——確認・疑い・なだめで一週間が終わります。"], "scripts": ["この関係、ゆっくり進めたい。ペースは私が決める。", "不安にさせる連絡には、返信を少し遅らせるね。"], "lens": "『危険』のレンズで見直すと、二人の四柱の沖の気が『止まれ』のサインを出しています。今必要なのはもっと大きなときめきではなく、安全な距離です。", "advice": "惹かれが強いほど、自分の毎日が健康になっていくかを見て。不安・確認・なだめが繰り返されるなら、その関係には一旦休符が必要です。"}}}, "zh": {"spicyChemTitle": "🌶️ 辛辣曖昧合盤", "spicyChemSub": "直球現實診斷・紅旗警訊・溫度與主導權圖表・4 種狀況", "spicyChemTag": "HOT", "chemHeading": "🌶️ 辛辣曖昧合盤 · 我們的溫度是多少？", "chemMeta": "⭐ 1顆星 商品預覽", "chemMeTitle": "我的資料", "chemPartnerTitle": "對方資料", "chemBirthLabel": "出生日期（陽曆）", "chemHourLabel": "出生時間", "chemCalcBtn": "看曖昧合盤", "chemResultTitle": "合盤解析", "chemScoreUnit": "曖昧指數", "chemMeterAria": "曖昧心理指標", "chemTempLabel": "吸引力溫度", "chemPowerLabel": "主導權平衡", "chemTensionLabel": "拉鋸張力", "chemPointsTitle": "曖昧合盤 3 大重點", "chemToastPick": "請先輸入雙方的出生日期", "chemToastSaved": "曖昧合盤已更新！", "pageTitle": "辛辣曖昧合盤 · ⭐ 1顆星", "shareTitle": "星辰八字 · 辛辣曖昧合盤", "shareText": "我們的曖昧指數 {score} 分 — {headline}", "datePlaceholder": "YYYY-MM-DD（例：1990-05-15）", "dateErrInvalid": "請輸入正確日期（例：1990-05-15 · 1900～2035 年）", "footerGuide": "八字指南（韓文）", "spicyNoticeBadge": "建議年滿 19 歲", "spicyNoticeTitle": "🌶️ 辛辣曖昧合盤提醒", "spicyNoticeBody": "本內容以直球實話、紅旗警訊與現實直球診斷解析戀愛心理，建議年滿 19 歲閱讀。不含露骨或成人內容。", "spicyNoticeCancel": "返回", "spicyNoticeOk": "確認並繼續", "chem": {"relWords": {"gen": "相生", "same": "同氣", "ctrl": "帶張力的調和", "neut": "輕鬆的平衡"}, "headlines": ["你們的溫度正快速升溫！", "這股吸引力總是互相呼喚", "慢慢加熱會更燙的曖昧", "越了解越發現新魅力的關係"], "summary": "我的日主 {dmA}（{elA}）× 對方的日主 {dmB}（{elB}）——以{relWord}相遇，曖昧指數 {score} 分。", "tempFmt": "{lo}°C～{hi}°C", "powerFmt": "對方 {p}% · 我 {m}%", "pctFmt": "{n}%", "emptyHeadline": "想知道你們的曖昧指數嗎？", "emptyHint": "輸入雙方出生日期，就能一眼看見吸引力溫度、主導權平衡與拉鋸張力。", "pointNames": ["心動溫度的質地", "主導權流向", "拉扯・備胎的流向"], "tempDescs": ["吸引力溫度幾乎快要沸騰。光是對上眼，空氣就整個熱起來！", "熱切的關注正在你來我往。再推一把，關係溫度就會更高。", "像炭火般的吸引力正慢慢擴散。越不著急，燒得越久。"], "powerDescs": {"partner": "對方領先一步主導局勢。回應稍微慢半拍，主導權就會滑向你這邊。", "me": "是你正在帶動局面。別衝太快，留一拍給對方，對方反而更靠近。", "even": "五五波的拉鋸局面。先笑的人就能掌握氣氛。"}, "tensionDescs": ["拉鋸張力來到最高點。一次回應的時機就能改變關係方向。", "恰到好處的緊張感正在流動。一推一拉的節奏現在正有趣。", "氣氛輕鬆舒展。用一句俏皮話把溫度稍微調高看看吧。"]}, "spicySitTitle": "現在的我們是什麼狀況？", "spicySitAria": "選擇狀況", "spicySit": {"situationship": {"short": "曖昧・備胎", "full": "曖昧 · 備胎", "ico": "🎣"}, "pushpull": {"short": "拉扯・冷淡期", "full": "拉扯 · 冷淡期", "ico": "🔄"}, "latenight": {"short": "深夜訊息・餘情", "full": "深夜訊息 · 餘情", "ico": "🌙"}, "danger": {"short": "危險的吸引", "full": "危險的吸引", "ico": "⚡"}}, "spicyScoreAria": "辛辣現實診斷評分卡", "spicyScoreHeading": "🌶️ 辛辣現實診斷評分卡", "spicyScoreSitPrefix": "狀況", "spicyTempLabel": "🔥 心動溫度", "spicyPowerLabel": "👑 主導權平衡", "spicyBaitLabel": "🎣 拉扯・備胎指數", "spicyFlagLabel": "🚩 危險信號（Red Flag）", "spicyPowerMe": "我主導", "spicyPowerThem": "對方主導", "spicyPowerFmt": "我主導 {m}% : {t}% 對方主導", "spicyTempFmt": "{lo}°C～{hi}°C", "spicyPctFmt": "{n}%", "spicyFlagGreen": "安心 GREEN", "spicyFlagYellow": "注意 YELLOW", "spicyFlagRed": "危險 RED", "spicyVerdictTag": "辛辣判定", "spicyRedTitle": "🚩 錯過會後悔的危險信號", "spicyScriptTitle": "💬 現在就能派上用場的一句話", "spicyAdviceTitle": "🧾 直球現實建議", "spicyReality": {"situationship": {"verdicts": ["老實說——現在對方靠的是『輕鬆的默契』，比對你的心意還多一點。", "這段曖昧對對方是輕鬆，對你是功課。五行說的備胎水很淺。", "對方的八字只開到『很靠近的關係』，下一格還空著。"], "flags": ["對方的溫度飄在空中，沒有朝你過來——回得快，約會卻總是『下次』。", "你的日主一直在生扶對方——你越照顧，對方越只是舒服。", "兩人之間少了『確定』的氣——說喜歡很容易，給名字卻很難。"], "scripts": ["我沒有把這段當隨便。你到底想到哪一步？", "這週末有空嗎？我想好好談談我們。"], "lens": "用曖昧的視角再看，對方的八字更接近『觀望』而不是『確定』。有溫度，但沒有把溫度移向你這邊的打算。", "advice": "別再花時間解讀對方模糊的好感。在要求一個名分之前，先決定你自己想要什麼樣的關係。"}, "pushpull": {"verdicts": ["推拉好玩的是對方，懸著心的只有你。", "冷淡期的降溫不是熄滅，只是『習慣』暫時壓住五行。", "答案不是回訊息的速度，而是態度。現在對方挑了輕鬆的那邊。"], "flags": ["對方的日主只停在舒服的位置——你不動就不動的默契，早就只剩單向。", "你的五行一直往外灌，對方的五行卻靜止不動——能量歪得太過頭。", "說出委屈就變成『又來了』——累的不是曖昧，是對話。"], "scripts": ["最近我們不太像以前了，我覺得坦白說比較好。", "拉扯很累。我是喜歡就會直接說的人。"], "lens": "用冷淡期的視角再看，八字說的不是『結束』而是『調整』。但調整需要兩個人一起做，不是一個人。", "advice": "別急著自己主導推拉的節奏。先誠實一次，再安靜退一步，看看對方怎麼做。"}, "latenight": {"verdicts": ["那通深夜訊息，一半是想你，一半是無聊。", "半夜的『睡了嗎』不是心意，是時間給的勇氣。", "對方找的可能是你，但現在更可能是『一個人的夜』。"], "flags": ["對方的水氣只在夜裡漲潮——白天一看就退潮的曖昧不是真心。", "只提回憶、不提約見——只跟過去連著的八字沒有未來。", "白天回得莫名很慢——那個速度就是對方的真心。"], "scripts": ["那個問題我白天再回你。睡一覺再聊。", "你深夜找我很開心，白天也這樣就好了。"], "lens": "用深夜的視角再看，兩個八字裡『想你』和『習慣』各佔一半。想念如果是真的，白天也會出現。", "advice": "凌晨兩點的真話，早上八點再問一次。答案一樣就是真心，消失的就只是夜色。"}, "danger": {"verdicts": ["這股吸引不是因為心動才拉扯，是因為危險才拉得更緊。", "對方的魅力是真的，但你現在上頭的是『速度』。", "越危險的吸引，第一聲警報越輕——而你剛剛走過去了。"], "flags": ["分開時比在一起時更不安，那不是愛，是成癮。", "越了解對方的行程和人際，你自己的生活就越來越小。", "兩個人的八字沖氣很重——確認、懷疑、安撫佔滿一整週。"], "scripts": ["這段關係我想慢慢來。速度我來定。", "會讓我焦慮的訊息，我會晚一點再回。"], "lens": "用『危險』的視角再看，兩個八字的沖氣正舉起『停』的牌子。現在需要的不是更大的心動，而是安全的距離。", "advice": "吸引越強，越要先看你的日子有沒有變得更健康。如果不安、確認、安撫一直重複，這段關係需要一個休止符。"}}}};
   Object.keys(CHEM_I18N).forEach(lang => {
     const ex = CHEM_I18N[lang];
     const base = I18N[lang];
@@ -7447,6 +7469,90 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
   const pillarName = (si, bi) => T().stems[si] + T().branchesLow[bi];
   const elLabel = (e) => fmt(T().elFmt, { n: T().elNames[e], h: EL_HANJA[e] });
   const zodiacTag = (i) => T().animals[i] + T().zodiacSuffix;
+
+  /* 🔐 생년월일 미입력 게이트 · 궁합 상대 미입력 안내 (4개 국어) */
+  const BIRTH_GATE_I18N = {
+    ko: {
+      birthGateTitle: "생년월일을 입력해 주세요",
+      birthGateDesc: "생년월일을 입력하면 오늘의 운세·사주팔자·궁합까지 나에게 맞춰 풀어 드려요.",
+      matchPickPartner: "상대방 생년월일을 입력해 주세요"
+    },
+    en: {
+      birthGateTitle: "Please enter your birth date",
+      birthGateDesc: "Enter your birth date to see your daily fortune, Saju chart and compatibility readings tailored to you.",
+      matchPickPartner: "Please enter the other person's birth date"
+    },
+    ja: {
+      birthGateTitle: "生年月日を入力してください",
+      birthGateDesc: "生年月日を入力すると、今日の運勢から四柱推命・相性まで、あなたに合わせて鑑定します。",
+      matchPickPartner: "相手の生年月日を入力してください"
+    },
+    zh: {
+      birthGateTitle: "請輸入您的出生日期",
+      birthGateDesc: "輸入出生日期後，即可查看為您量身解讀的今日運勢、八字命盤與合盤。",
+      matchPickPartner: "請輸入對方的出生日期"
+    }
+  };
+  Object.keys(BIRTH_GATE_I18N).forEach((k) => { if (I18N[k]) Object.assign(I18N[k], BIRTH_GATE_I18N[k]); });
+
+  /* 🔗 언어별 페이지 메타 (document.title · meta description · og:/twitter: 카드) — 정적 HTML 은 한국어 기본값 그대로 두고, 언어가 바뀔 때마다 맞춰 준다 */
+  const META_I18N = {
+    ko: {
+      docTitle: "별별사주",
+      ogTitle: "별별사주 — 오늘의 운세 · 사주팔자 · 궁합",
+      desc: "오늘의 운세부터 2027 신년운세, 연애운, 궁합, 내 사주팔자까지 — 별별사주에서 무료로 확인해 보세요.",
+      ogDesc: "오늘의 운세부터 2027 신년운세, 연애운, 궁합, 내 사주팔자까지 무료로 확인해 보세요.",
+      locale: "ko_KR",
+      siteName: "별별사주",
+      imageAlt: "별별사주 — 오늘의 운세 · 사주팔자 · 궁합"
+    },
+    en: {
+      docTitle: "StarSaju — Daily Fortune · Saju · Compatibility",
+      ogTitle: "StarSaju — Daily Fortune · Saju · Compatibility",
+      desc: "Check today's fortune, 2027 New Year outlook, love, compatibility and your own Saju chart — free on StarSaju.",
+      ogDesc: "Check today's fortune, 2027 New Year outlook, love, compatibility and your own Saju chart — free on StarSaju.",
+      locale: "en_US",
+      siteName: "StarSaju",
+      imageAlt: "StarSaju — Daily Fortune · Saju · Compatibility"
+    },
+    ja: {
+      docTitle: "星々四柱 — 今日の運勢・四柱推命・相性",
+      ogTitle: "星々四柱 — 今日の運勢・四柱推命・相性",
+      desc: "今日の運勢から2027年の運勢、恋愛運、相性、自分の四柱推命まで — 星々四柱で無料でチェック。",
+      ogDesc: "今日の運勢から2027年の運勢、恋愛運、相性、自分の四柱推命まで — 星々四柱で無料でチェック。",
+      locale: "ja_JP",
+      siteName: "星々四柱",
+      imageAlt: "星々四柱 — 今日の運勢・四柱推命・相性"
+    },
+    zh: {
+      docTitle: "星辰八字 — 今日運勢・八字命盤・合盤",
+      ogTitle: "星辰八字 — 今日運勢・八字命盤・合盤",
+      desc: "從今日運勢到 2027 年運勢、戀愛運、合盤、自己的八字命盤 — 在星辰八字免費查看。",
+      ogDesc: "從今日運勢到 2027 年運勢、戀愛運、合盤、自己的八字命盤 — 在星辰八字免費查看。",
+      locale: "zh_TW",
+      siteName: "星辰八字",
+      imageAlt: "星辰八字 — 今日運勢・八字命盤・合盤"
+    }
+  };
+  function setMetaContent(sel, val) {
+    try {
+      const el = document.head.querySelector(sel);
+      if (el && typeof val === "string") el.setAttribute("content", val);
+    } catch (e) {}
+  }
+  function applyPageMeta(lang) {
+    const m = META_I18N[lang] || META_I18N.ko;
+    document.title = m.docTitle;
+    setMetaContent('meta[name="description"]', m.desc);
+    setMetaContent('meta[property="og:title"]', m.ogTitle);
+    setMetaContent('meta[property="og:description"]', m.ogDesc);
+    setMetaContent('meta[property="og:site_name"]', m.siteName);
+    setMetaContent('meta[property="og:locale"]', m.locale);
+    setMetaContent('meta[property="og:image:alt"]', m.imageAlt);
+    setMetaContent('meta[name="twitter:title"]', m.ogTitle);
+    setMetaContent('meta[name="twitter:description"]', m.ogDesc);
+    setMetaContent('meta[name="apple-mobile-web-app-title"]', m.siteName);
+  }
 
   /* 🌐 언어 초기화 우선순위: ① URL ?lang= ② 저장된 선택(localStorage) ③ 브라우저 언어(첫 방문) ④ ko */
   function normalizeLangValue(v) {
@@ -7559,6 +7665,34 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
   function birthDateDisplay() {
     return hasSavedBirth() ? getVal("saju_birth_date").replaceAll("-", ".") : T().birthDateUnset;
   }
+  /* ---- 🔐 생년월일 미입력 게이트 — 새 방문자에게는 어떤 생일도 기본값으로 보여 주지 않는다 ---- */
+  function ensureBirthGates() {
+    document.querySelectorAll(".panel:not(#panel-home)").forEach((p) => {
+      if (p.querySelector(":scope > .birth-gate")) return;
+      const g = document.createElement("div");
+      g.className = "birth-gate";
+      g.setAttribute("data-birth-gate", "");
+      g.innerHTML = '<div class="bg-ico" aria-hidden="true">✨</div>' +
+        '<h2 class="bg-title"></h2>' +
+        '<p class="bg-desc"></p>' +
+        '<button class="btn-primary bg-btn" type="button" data-birth-gate-btn></button>';
+      p.insertBefore(g, p.firstChild);
+    });
+  }
+  function syncBirthGate() {
+    const on = !hasSavedBirth();
+    document.documentElement.classList.toggle("no-birth", on);
+    const t = T();
+    const guest = mySajuState() === "guest";
+    document.querySelectorAll("[data-birth-gate]").forEach((g) => {
+      const ti = g.querySelector(".bg-title");
+      const de = g.querySelector(".bg-desc");
+      const bt = g.querySelector("[data-birth-gate-btn]");
+      if (ti) ti.textContent = t.birthGateTitle || "";
+      if (de) de.textContent = t.birthGateDesc || "";
+      if (bt) bt.textContent = guest ? (t.mySajuGuestCta || "") : (t.mySajuNewCta || "");
+    });
+  }
   function renderMySajuBar() {
     const bar = document.getElementById("mySajuBar");
     if (!bar) return;
@@ -7591,12 +7725,16 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       });
       if (edit) edit.textContent = t.editInfo;
     }
+    syncBirthGate();
   }
   if (typeof window !== "undefined") window.BBSajuUpdateMySajuBar = renderMySajuBar;
 
   /* ================= Renderers ================= */
   function renderAll() {
     const t = T();
+    renderMySajuBar();
+    // 🔐 생년월일이 아직 없으면 풀이를 계산하지 않고 안내 게이트만 보여 준다 (NaN·가짜 생일 계산 방지)
+    if (!hasSavedBirth()) return;
     const birthDate = getVal("saju_birth_date");
     const birthHour = getVal("saju_birth_hour");
     const gender = getVal("saju_gender");
@@ -7604,7 +7742,6 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
     const useTst = getVal("saju_use_tst") !== "0";
 
     const chart = computeChart(birthDate, birthHour, useTst, city);
-    renderMySajuBar();
 
     // Pillars
     document.getElementById("chartMeta").textContent = fmt(t.chartMetaFmt, {
@@ -7779,6 +7916,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 
   function renderMatch() {
     const t = T();
+    if (!hasSavedBirth()) { syncBirthGate(); return; }
     const md = t.matchDetails;
     const myDate = getVal("saju_birth_date");
     const myHour = getVal("saju_birth_hour");
@@ -7787,7 +7925,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
     const pRes = readDateField("partnerDate");
     let pDate;
     if (pRes.ok && !pRes.empty) pDate = pRes.value;
-    else if (pRes.empty) pDate = DEFAULTS.saju_partner_date;
+    else if (pRes.empty) { showToast(t.matchPickPartner || t.toastPickDate || ""); return; }
     else { showToast(T().dateErrInvalid || ""); return; }
     const pHour = document.getElementById("partnerHour").value;
     setVal("saju_partner_date", pDate);
@@ -7871,7 +8009,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 
   function renderLove() {
     const t = T();
-    const dStr = getVal("saju_birth_date") || "1973-02-07";
+    if (!hasSavedBirth()) return;
+    const dStr = getVal("saju_birth_date");
     const [yy, mm, dd] = dStr.split("-").map(Number);
     const seed = Math.abs((yy * 37 + mm * 17 + dd * 11 + new Date().getDate() * 7) % 100);
     const score = 68 + (seed % 28);
@@ -7904,7 +8043,8 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 
   /* ---- 4 new fortune menus: dynamic saju / day-master / five-element readings ---- */
   function catBaseData() {
-    const birthDate = getVal("saju_birth_date") || DEFAULTS.saju_birth_date;
+    const birthDate = getVal("saju_birth_date");
+    if (!birthDate) return null; // 🔐 생년월일 미입력 — 게이트가 대신 표시된다
     const birthHour = getVal("saju_birth_hour");
     const city = getVal("saju_city");
     const useTst = getVal("saju_use_tst") !== "0";
@@ -7920,9 +8060,11 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 
   function renderCategory(key) {
     const t = T();
+    if (!hasSavedBirth()) return;
     const c = t.cats && t.cats[key];
     if (!c) return;
     const b = catBaseData();
+    if (!b) return;
     const chart = b.chart;
     const counts = chart.counts;
     const dmEl = stemEl(chart.day.stem);
@@ -8129,6 +8271,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
   }
   function renderPet() {
     const t = T();
+    if (!hasSavedBirth()) return;
     const p = t.pet;
     if (!p) return;
     const saved = syncPetForm();
@@ -8914,6 +9057,13 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
   }
   document.getElementById("openProfileBtn")?.addEventListener("click", openProfileSheet);
   document.getElementById("mySajuBtn")?.addEventListener("click", () => {
+    if (mySajuState() === "guest") openLogin(T().loginSpeechSave);
+    else openProfileSheet();
+  });
+  // 🔐 게이트 안내 카드의 버튼 — 로그인 전이면 로그인, 아니면 출생 정보 입력 시트
+  document.addEventListener("click", (e) => {
+    const gb = e.target && e.target.closest ? e.target.closest("[data-birth-gate-btn]") : null;
+    if (!gb) return;
     if (mySajuState() === "guest") openLogin(T().loginSpeechSave);
     else openProfileSheet();
   });
@@ -9922,7 +10072,7 @@ function upsSheetEl() { return document.getElementById("upsellSheet"); }
 
 function upsTopicInfo(key) {
   const t = T();
-  const birthDate = getVal("saju_birth_date") || DEFAULTS.saju_birth_date;
+  const birthDate = getVal("saju_birth_date") || "";
   const parts = String(birthDate).split("-").map(Number);
   const birthEpoch = epochDay(parts[0], parts[1], parts[2]);
   const idx = Math.max(0, UPS_TOPICS.indexOf(key));
@@ -10055,7 +10205,7 @@ if (typeof window !== "undefined") {
           const cs = loadChemSaved();
           pDate = cs.pDate || ""; pHour = cs.pHour || "";
         } else {
-          pDate = getVal("saju_partner_date") || DEFAULTS.saju_partner_date;
+          pDate = getVal("saju_partner_date") || "";
           pHour = getVal("saju_partner_hour") || "";
         }
         if (pDate) {
@@ -11587,7 +11737,7 @@ renderUpsellCorners();
     try { localStorage.setItem("saju_lang", curLang); } catch {}
     document.documentElement.lang = curLang === "zh" ? "zh-Hant" : curLang;
     try { syncSisterLinks(); } catch (e) {}
-    document.title = t.brand;
+    try { applyPageMeta(curLang); } catch (e) {}
 
     document.querySelectorAll(".lang-option").forEach(b => b.classList.toggle("active", b.dataset.lang === curLang));
     if (langLabel) langLabel.textContent = LANG_LABELS[curLang] || "한국어";
@@ -11693,6 +11843,7 @@ renderUpsellCorners();
   initPageHistory();
   nyLocalizeDicts([I18N, UPSELL, CORE990]);
   scInitShareCard();
+  ensureBirthGates();
   applyLang(curLang);
   initReferral();
 })();

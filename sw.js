@@ -26,10 +26,11 @@
  *  • v20: 🌐 언어 자동감지·?lang= 우선 적용 — 첫 방문 브라우저 언어(ko/ja/zh→해당 언어 · 그 외→en) · URL ?lang=(ko/en/ja/zh/zh-Hant/zh-TW/zh-HK/zh-MO, zh*→繁體中文) 최우선·localStorage 저장 · 상단 탭 교차 링크에 현재 언어 ?lang= 유지 · visit-beacon p_lang 반영(URL ?lang= 우선) · 프리캐시 visit-beacon.js?v=2.
  *  • v22: 🧱 하단 유틸리티 3카드 + 푸터 3개 앱 통일 (2026-12-30) — 푸터를 3줄(개인정보처리방침 · 이용약관 · 사주 가이드 / 문의 help.bbstudio@gmail.com / © 2026 별별사주 (bbsaju.com))로 정리(마지막 구분점 · 잔여 제거) · 보관함·별 나눠주기·아침 알림 카드 규격을 타로·손금과 동일하게 유지 · sw.js bbsaju-sw-v22.
  *  • v21: 🌍 언어별 공유 버튼·뒤로가기로 모달 닫기·외국어에서 카카오 로그인 숨김(2026-12-30) — 초대 모달 공유 행을 언어마다 다시 그림(ko KakaoTalk·Naver·SMS / en WhatsApp·Telegram·X / ja LINE·X·SMS / zh LINE·WhatsApp·FB + Copy·More, 5개로 More 잘림 해소) · 모달을 열면 history 엔트리를 쌓아 Back 이 앱을 나가지 않고 모달만 닫음 · EN/JA/ZH 로그인에서 카카오 버튼 숨김(Google 우선) · auth-client-patch.js?v=sharelang1 · sw.js bbsaju-sw-v21.
+ *  • v23: 🔐 공개 페이지 점검 1·2·3번 수정 (2026-12-30) — 생년월일 기본값(실제 생일) 삭제·미입력 게이트(.birth-gate) · guide FAQ↔개인정보처리방침 문구 일치(Gemini API 전송) · 언어별 동적 meta/og·외국어 푸터 가이드 라벨·약관·충전팩 별 가격 5종 표기 통일.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v22";
+const SW_VERSION = "bbsaju-sw-v23";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
