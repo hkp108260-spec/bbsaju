@@ -3452,6 +3452,70 @@ html.large-text .bbs-push-denied-box { font-size: 15.5px; }
 html.large-text .bbs-push-install-note, html.large-text .bbs-push-foot { font-size: 14px; }
 html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
 
+/* ===== 📱 좁은 화면 줄바꿈 보정 (360·390px · KO/EN/JA/ZH-Hant) — 2026-12-30 =====
+   · 제목·배지·칩에서 단어/단위(⭐ 별 1개 · ⭐ 1 Star · ⭐ 星1個 · ⭐ 1顆星)가 쪼개지거나
+     한 글자만 다음 줄로 떨어지지 않게 한다. (가로 넘침 0 유지 · 줄바꿈만 정리) */
+.card-title { flex-wrap: wrap; row-gap: 4px; }
+.card-title > span { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+.card-title .meta { flex: 0 0 auto; max-width: 100%; white-space: nowrap; }
+html[lang="ko"] .card-title > span { word-break: keep-all; }
+html[lang="ja"] .card-title > span, html[lang="ja"] .reading-head { word-break: auto-phrase; line-break: strict; }
+html[lang="zh-Hant"] .card-title > span, html[lang="zh-Hant"] .reading-head { word-break: normal; line-break: strict; }
+
+.reading-head { overflow-wrap: break-word; text-wrap: balance; }
+html[lang="ko"] .reading-head { word-break: keep-all; }
+
+/* 서브페이지 상단바 — 홈 버튼·제목 배지 한 줄 유지, 좁으면 양옆 여백이 먼저 줄어듦 */
+.sub-nav .back-btn { flex: 0 0 auto; white-space: nowrap; }
+.sub-nav-balance { flex: 0 1 68px; width: 68px; min-width: 0; }
+.sub-title-badge {
+  flex: 1 0 auto;
+  text-align: center;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  line-height: 1.25;
+  font-size: clamp(15px, 4.55vw, 19px);
+}
+html.large-text .sub-title-badge {
+  flex: 1 0 auto;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: clamp(15px, 4.55vw, 19px);
+}
+
+/* 홈 배너·보관함·알림 카드 부제 · 미리보기 안내 — 단어 단위로 줄바꿈 + 줄 균형 */
+.spicy-banner .sb-sub, .vault-card-sub, .bbs-push-sub, .bbs-install-pill-sub, .ref-sub, .preview-note {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  line-break: strict;
+}
+html[lang="ko"] .spicy-banner .sb-title, html[lang="ko"] .spicy-banner .sb-sub,
+html[lang="ko"] .vault-card-sub, html[lang="ko"] .bbs-push-sub, html[lang="ko"] .bbs-install-pill-sub,
+html[lang="ko"] .ref-sub, html[lang="ko"] .preview-note { word-break: keep-all; }
+html[lang="ja"] .spicy-banner .sb-title, html[lang="ja"] .spicy-banner .sb-sub,
+html[lang="ja"] .vault-card-sub, html[lang="ja"] .bbs-push-sub, html[lang="ja"] .bbs-install-pill-sub,
+html[lang="ja"] .ref-sub, html[lang="ja"] .preview-note { word-break: auto-phrase; line-break: strict; }
+html[lang="zh-Hant"] .ref-sub, html[lang="zh-Hant"] .preview-note { word-break: keep-all; }
+
+/* 작은 라벨·칩 (행운 라벨·띠 배지·기둥 라벨·상황 탭·업셀 목록) */
+.lucky-cell .k, .p-god, .p-label, .z-badge small, .up-list li, .spicy-sit-tab .sst-t {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  line-break: strict;
+}
+html[lang="ja"] .p-god, html[lang="ja"] .up-list li { word-break: auto-phrase; }
+.z-badge { overflow-wrap: break-word; text-wrap: balance; }
+html[lang="ja"] .z-item { grid-template-columns: 66px 1fr auto; gap: 10px; }
+html[lang="ja"] .z-badge { font-size: 15px; word-break: keep-all; white-space: nowrap; }
+html.large-text[lang="ja"] .z-item { grid-template-columns: 80px 1fr auto; gap: 8px; }
+html.large-text[lang="ja"] .z-badge { font-size: 19px; }
+html[lang="zh-Hant"] .z-item { grid-template-columns: 70px 1fr auto; gap: 10px; }
+html[lang="zh-Hant"] .z-badge small { white-space: nowrap; }
+html.large-text[lang="zh-Hant"] .z-item { grid-template-columns: 80px 1fr auto; gap: 8px; }
+html[lang="en"] .spicy-sit-tab { font-size: clamp(9.2px, 2.6vw, 11px); }
+html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
+
 </style>
 </head>
 <body>
@@ -3512,7 +3576,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
   <div class="sub-nav" id="subNav">
     <button class="back-btn" id="backHomeBtn" type="button" data-i18n="back">← 홈</button>
     <span class="sub-title-badge" id="subTitleBadge">오늘의 운세</span>
-    <span style="width:68px;"></span>
+    <span class="sub-nav-balance" aria-hidden="true"></span>
   </div>
 
   <!-- Merged tile sub-tabs (연애·궁합 / 재물·직장) — shown only on merged panels -->
@@ -4256,7 +4320,7 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       <button class="sns-btn sns-naver" data-sns="네이버" type="button">N 네이버 로그인</button>
       <button class="sns-btn sns-google" data-sns="Google" type="button">G Google 로그인</button>
       <button class="sns-btn sns-email" data-sns="이메일" type="button">이메일 로그인</button>
-      <div class="login-demo-note" data-i18n="loginDemoNote">출시 전 화면 미리보기 · 정식 도메인 연결 후 실제 OAuth 연동 예정</div>
+      <div class="login-demo-note" data-i18n="loginDemoNote">Google · 카카오 계정으로 안전하게 로그인할 수 있어요. 이메일은 로그인 링크로 전송돼요.</div>
     </div>
   </div>
 
@@ -4764,12 +4828,12 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       subtabExam: "합격운",
       quickSaju: "내 사주팔자",
       quickZodiac: "오늘 띠별운세",
-      loginCta: "카카오 · 네이버 · Google 간편 로그인 미리보기",
+      loginCta: "카카오 · Google 간편 로그인",
       loginTitle: "환영해요!",
       loginDesc: "간편 로그인하고 매일 무료 운세와 사주를 이어 보세요.",
       loginSpeech: "⭐ 별 1개로 사주 이어서 볼게요!",
       loginSpeechSave: "로그인하고 내 사주 저장할게요!",
-      loginDemoNote: "출시 전 화면 미리보기 · 정식 도메인 연결 후 실제 OAuth 연동 예정",
+      loginDemoNote: "Google · 카카오 계정으로 안전하게 로그인할 수 있어요. 이메일은 로그인 링크로 전송돼요.",
       sns: ["카카오 로그인", "N 네이버 로그인", "G Google 로그인", "이메일 로그인"],
       snsNames: ["카카오", "네이버", "Google", "이메일"],
       pageTitles: {
@@ -5149,12 +5213,12 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       subtabExam: "Exams",
       quickSaju: "My Four Pillars",
       quickZodiac: "Zodiac Today",
-      loginCta: "Sign in with Google · Email (Preview)",
+      loginCta: "Sign in with Google",
       loginTitle: "Welcome!",
       loginDesc: "Sign in to save your birth chart and daily readings.",
       loginSpeech: "Continue your reading with a Star!",
       loginSpeechSave: "Log in to save my saju!",
-      loginDemoNote: "Pre-launch preview · real OAuth sign-in will be connected after the domain goes live",
+      loginDemoNote: "Sign in safely with Google. Email sign-in sends a login link to your inbox.",
       sns: ["Continue with Kakao", "Continue with Naver", "Continue with Google", "Continue with Email"],
       snsNames: ["Kakao", "Naver", "Google", "Email"],
       pageTitles: {
@@ -5534,12 +5598,12 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       subtabExam: "合格運",
       quickSaju: "私の四柱命式",
       quickZodiac: "今日の干支占い",
-      loginCta: "Google・メールでかんたんログイン (試作)",
+      loginCta: "Googleでログイン",
       loginTitle: "ようこそ！",
       loginDesc: "ログインして毎日の無料運勢と命式を保存しましょう。",
       loginSpeech: "星で占いの続きを見ましょう！",
       loginSpeechSave: "ログインして命式を保存します！",
-      loginDemoNote: "リリース前の画面プレビュー・正式ドメイン接続後に実際のOAuth連携を予定",
+      loginDemoNote: "Googleアカウントで安全にログインできます。メールはログインリンクで送信されます。",
       sns: ["Kakaoでログイン", "NAVERでログイン", "Googleでログイン", "メールでログイン"],
       snsNames: ["Kakao", "NAVER", "Google", "メール"],
       pageTitles: {
@@ -5919,12 +5983,12 @@ html.large-text .bbs-push-sheet-actions .bbs-push-mini-btn { font-size: 16px; }
       subtabExam: "考運",
       quickSaju: "我的四柱八字",
       quickZodiac: "今日生肖運勢",
-      loginCta: "Google · Email 快速登入 (預覽)",
+      loginCta: "使用 Google 快速登入",
       loginTitle: "歡迎光臨！",
       loginDesc: "登入後即可保存命盤與每日免費運勢。",
       loginSpeech: "繼續查看八字解析！",
       loginSpeechSave: "登入並保存我的八字！",
-      loginDemoNote: "上市前畫面預覽 · 正式網域啟用後將串接實際 OAuth 登入",
+      loginDemoNote: "可用 Google 帳號安全登入。Email 會以登入連結寄送。",
       sns: ["Kakao 登入", "Naver 登入", "Google 登入", "Email 登入"],
       snsNames: ["Kakao", "Naver", "Google", "Email"],
       pageTitles: {

@@ -27,10 +27,11 @@
  *  • v22: 🧱 하단 유틸리티 3카드 + 푸터 3개 앱 통일 (2026-12-30) — 푸터를 3줄(개인정보처리방침 · 이용약관 · 사주 가이드 / 문의 help.bbstudio@gmail.com / © 2026 별별사주 (bbsaju.com))로 정리(마지막 구분점 · 잔여 제거) · 보관함·별 나눠주기·아침 알림 카드 규격을 타로·손금과 동일하게 유지 · sw.js bbsaju-sw-v22.
  *  • v21: 🌍 언어별 공유 버튼·뒤로가기로 모달 닫기·외국어에서 카카오 로그인 숨김(2026-12-30) — 초대 모달 공유 행을 언어마다 다시 그림(ko KakaoTalk·Naver·SMS / en WhatsApp·Telegram·X / ja LINE·X·SMS / zh LINE·WhatsApp·FB + Copy·More, 5개로 More 잘림 해소) · 모달을 열면 history 엔트리를 쌓아 Back 이 앱을 나가지 않고 모달만 닫음 · EN/JA/ZH 로그인에서 카카오 버튼 숨김(Google 우선) · auth-client-patch.js?v=sharelang1 · sw.js bbsaju-sw-v21.
  *  • v23: 🔐 공개 페이지 점검 1·2·3번 수정 (2026-12-30) — 생년월일 기본값(실제 생일) 삭제·미입력 게이트(.birth-gate) · guide FAQ↔개인정보처리방침 문구 일치(Gemini API 전송) · 언어별 동적 meta/og·외국어 푸터 가이드 라벨·약관·충전팩 별 가격 5종 표기 통일.
+ *  • v24: 📱 좁은 화면 줄바꿈 보정 + 로그인 안내문 정리 (2026-12-30) — 제목(.card-title)·서브페이지 제목 배지(#subTitleBadge)·배너·칩의 단어/별 단위(⭐ 별 1개 · ⭐ 1 Star · ⭐ 星1個 · ⭐ 1顆星) 줄바꿈 보정(한국어 keep-all · 일본어 auto-phrase · 줄 균형, 360·390px 가로 넘침 0) · 로그인 시트 안내문을 실제 라이브 상태(Google·카카오 로그인·이메일 로그인 링크)에 맞게 4개 국어로 갱신.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v23";
+const SW_VERSION = "bbsaju-sw-v24";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
