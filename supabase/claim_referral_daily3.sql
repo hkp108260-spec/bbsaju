@@ -1,3 +1,6 @@
+-- ⚠️ SUPERSEDED (2026-12-31) — 이 파일은 실행하지 마세요.
+--    사용자 요청으로 별초대 상한이 '하루 최대 3명' → '하루 최대 5명'으로 바뀌었습니다.
+--    대신 같은 폴더의 claim_referral_daily5.sql (= patch_daily_5.sql) 을 Supabase SQL Editor에서 실행하세요. (이 파일은 기록용으로만 보존)
 -- ============================================================================
 --  별별사주 · 별별타로 · 별별손금 (bbsaju / tarot / songeum) — 🎁 친구초대 '하루 최대 3명' hot patch
 --  Project : gawrhizkwnisbppgazfl (https://gawrhizkwnisbppgazfl.supabase.co)

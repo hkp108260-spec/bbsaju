@@ -16,7 +16,7 @@
 - 하단 `별별타로` 배너는 상단 전환 탭으로 일원화해 제거(⭐ 별 나눠주기 배너·바로가기는 유지)
 - **뒤로가기(Android Back)** — 홈→운세/사주 하위 화면 진입 시 `history.pushState({ view:'page', page:<name> }, '', '#<name>')`, `popstate`에서 모달/시트가 열려 있으면 먼저 닫고(현재 화면 유지), 아니면 첫 화면(홈)으로 복귀합니다. `← 홈`은 `history.back()`을 사용하며, 로드 시 `replaceState({ view:'home' })`·`#page` 딥링크를 처리합니다(샌드박스 iframe에서도 try/catch로 안전).
 - **로그인 리다이렉트 콜백 보호** — Supabase OAuth·매직링크 복귀 URL의 해시(`#access_token=…`, `#refresh_token=…`, `#error=…`)나 PKCE 쿼리(`?code=…`)가 남아 있으면 시작 라우터가 `replaceState`/`pushState`로 URL을 덮어쓰지 않고, supabase-js(`auth-client-patch.js`)가 토큰을 읽어 세션을 만든 뒤에 `cleanUrl()` → `BBSajuAfterAuthUrlClean()`으로 정리합니다.
-- ⭐ 별 나눠주기(초대 링크·코드, 친구 1명당 둘 다 ⭐ 별 1개 · 초대 링크로 신규 첫 로그인 완료 기준 하루 최대 3명·매일 자정 초기화·누적 제한 없음(서버 RPC claim_referral + 로컬 preview 동일) · 별 충전팩 3개 2,900원·5개 4,500원·10+1개 9,900원 오픈 예정 안내) · Supabase 간편 로그인(`auth-client-patch.js`)
+- ⭐ 별 나눠주기(초대 링크·코드, 친구 1명당 둘 다 ⭐ 별 1개 · 초대 링크로 신규 첫 로그인 완료 기준 하루 최대 5명·매일 자정 초기화·누적 제한 없음(서버 RPC claim_referral + 로컬 preview 동일) · 별 충전팩 3개 2,900원·5개 4,500원·10+1개 9,900원 오픈 예정 안내) · Supabase 간편 로그인(`auth-client-patch.js`)
 - 하단 푸터: 개인정보처리방침 · 이용약관(모달) · 문의 `help.bbstudio@gmail.com` · `© 2026 별별사주 (bbsaju.com)`
 - SNS·검색 미리보기용 `og-image.png`(1200×630) · `favicon.png`(192×192) · GitHub Pages 커스텀 도메인용 `CNAME` 포함
 - 정적 파일 구성(`index.html`, `og-image.png`, `favicon.png`, `CNAME`, `img/`)이라 GitHub Pages 등에 그대로 올려 링크 하나로 배포 가능
