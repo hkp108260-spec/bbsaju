@@ -433,6 +433,8 @@ td em { font-style: normal; color: var(--subtle); font-size: 12.5px; display: bl
 }
 .footer-sep { color: #B7A69B; }
 .footer-copy { margin: 8px 0 0; font-size: 11.5px; color: var(--subtle); }
+.footer-contact { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.footer-contact a { color: inherit; }
 
 .disclaimer {
   margin-top: 18px;
