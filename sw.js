@@ -32,10 +32,11 @@
  *  • v26: 🆓 무료 즉시 체험·로그인 시트 신뢰 정리·해외 출생지 (2026-12-31) — 비로그인 게스트도 생년월일 입력 시트에서 바로 무료 오늘의 운세 체험(타일·게이트 버튼 → 생년월일 시트, 로그인 유도는 결과 하단 저장 배너·헤더·초대에서만) · 로그인 시트 3줄 혜택(하루 최대 5명 유지)·개인정보처리방침/이용약관 링크·안심 문구 · EN StarSaju → ByeolByeol Saju · 출생지 '해외 / 모름' 옵션 + 해외 언어(en·ja·zh) 기본값(진태양시 OFF) · auth-client-patch.js?v=v26 · sw.js bbsaju-sw-v26.
  *  • v27: 📚 영어권 Saju Guide(/guide/en/) 추가 (2026-12-31) — ByeolByeol Saju 영문 사주사전 허브(사주팔자 기초·천간 10·지지 12·오행·일간·2027 Fire Goat Year 丁未·FAQ·Article/FAQPage JSON-LD·og-en.png·hreflang ko↔en) + 영문 Privacy Policy/Terms · 메인 앱 푸터 가이드 링크를 언어별로 연결(ko /guide/ · en·ja·zh /guide/en/, 기준 '(Korean)' 제거·(EN) 표시) · sitemap.xml에 /guide/en/ 추가 · sw.js bbsaju-sw-v27.
  *  • v28: 💵 해외 3개 언어(EN·JA·ZH) 별(⭐) 가격 표기 현지 통화 통일 (2026-12-31) — EN $0.99/$1.99/$2.99/$4.99/$9.99 · JA ¥150/¥300/¥450/¥750/¥1,500 · ZH NT$30/NT$60/NT$90/NT$150/NT$300 (4개 국어 초대 모달 가격 안내·약관·guide/en FAQ·환불 예시·UP_PRICES · ko 원화 가격은 그대로) · 생년월일 입력 시트(profileSheet)에 4개 국어 개인정보 안심 문구 추가(🔒 로그인하지 않으면 생년월일은 서버에 저장되지 않아요 · 내 기기에서만 계산) · sw.js bbsaju-sw-v28.
+ *  • v29: 🖥️ PC 3열 홈 (2026-12-31) — 1120px 이상 + 홈(#panel-home) 활성일 때만 왼쪽 별별타로(라벤더)·가운데 별별사주(기존 홈·헤더·푸터 그대로, 골드 테두리·글로우)·오른쪽 별별손금(민트) 3열 표시 · 리딩·심층분석 진입 시 좌·우 패널 숨김 → 가운데 1열 집중 모드(기존 520px) · ← 홈 복귀 시 3열 · 모바일·태블릿(<1120px)은 기존 1열과 동일(좌·우 display:none) · 4개 국어(KO·EN·JA·ZH, 현지 통화 $0.99/¥150·¥300/NT$30·NT$60) · 좌·우 열기 버튼 현재 언어 ?lang= 유지 · 상태 토글 JS 클래스(html.bb-home-3col) + CSS :has(#panel-home.active) 이중 안전장치 · sw.js bbsaju-sw-v29.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v28";
+const SW_VERSION = "bbsaju-sw-v29";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {

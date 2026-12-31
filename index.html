@@ -3607,6 +3607,270 @@ html.large-text[lang="zh-Hant"] .z-item { grid-template-columns: 80px 1fr auto; 
 html[lang="en"] .spicy-sit-tab { font-size: clamp(9.2px, 2.6vw, 11px); }
 html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
 
+
+/* ==========================================================================
+   🖥️ PC 3열 홈 (v29 · 2026-12-31) — @media (min-width:1120px) + 홈(#panel-home) 활성일 때만
+   [왼쪽 별별타로 · 라벤더]  [가운데 별별사주 · 골드 테두리·글로우]  [오른쪽 별별손금 · 민트]
+   · 홈을 벗어나 리딩·심층분석으로 들어가면 좌·우 패널이 숨고 가운데 1열 집중 모드(기존 520px 그대로)
+   · 상태 토글 이중 안전장치: JS 클래스(html.bb-home-3col) + CSS :has(#panel-home.active)
+     → 둘 다 같은 CSS 변수(--bb3-*)만 켠다. 구형 브라우저는 :has() 규칙만 무시하고 JS 클래스로 동작.
+   · 1120px 미만에서는 모든 변수가 기본값(1열)이라 기존 모바일 화면과 1px도 다르지 않다. */
+:root {
+  --bb3-maxw: 520px;
+  --bb3-pad: 14px 16px 28px;
+  --bb3-display: block;
+  --bb3-cols: minmax(0, 1fr);
+  --bb3-gap: 0px;
+  --bb3-side-display: none;
+  --bb3-foot-display: none;
+  --bb3-center-bg: transparent;
+  --bb3-center-border: 0;
+  --bb3-center-shadow: none;
+  --bb3-center-pad: 0px;
+  --bb3-center-radius: 0px;
+}
+@media (min-width: 1120px) {
+  /* 상태 ON ① JS 클래스 토글 (showPage → html.bb-home-3col) */
+  html.bb-home-3col {
+    --bb3-maxw: 1360px;
+    --bb3-pad: 14px 20px 28px;
+    --bb3-display: grid;
+    --bb3-cols: minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 1fr);
+    --bb3-gap: 20px;
+    --bb3-side-display: flex;
+    --bb3-foot-display: block;
+    --bb3-center-bg:
+      radial-gradient(520px 280px at 50% 0%, rgba(255, 222, 150, 0.5) 0%, transparent 72%),
+      linear-gradient(180deg, #FFFEF9 0%, #FFF8EC 100%);
+    --bb3-center-border: 2.5px solid rgba(224, 142, 59, 0.55);
+    --bb3-center-shadow: 0 24px 52px rgba(150, 100, 50, 0.20), 0 0 0 6px rgba(255, 214, 140, 0.22);
+    --bb3-center-pad: 20px 22px 20px;
+    --bb3-center-radius: 28px;
+  }
+  /* 상태 ON ② CSS :has() — JS 클래스가 어떤 이유로든 빠져도 홈이면 3열 (:has 미지원 브라우저는 이 규칙만 무시) */
+  html:has(#panel-home.active) {
+    --bb3-maxw: 1360px;
+    --bb3-pad: 14px 20px 28px;
+    --bb3-display: grid;
+    --bb3-cols: minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 1fr);
+    --bb3-gap: 20px;
+    --bb3-side-display: flex;
+    --bb3-foot-display: block;
+    --bb3-center-bg:
+      radial-gradient(520px 280px at 50% 0%, rgba(255, 222, 150, 0.5) 0%, transparent 72%),
+      linear-gradient(180deg, #FFFEF9 0%, #FFF8EC 100%);
+    --bb3-center-border: 2.5px solid rgba(224, 142, 59, 0.55);
+    --bb3-center-shadow: 0 24px 52px rgba(150, 100, 50, 0.20), 0 0 0 6px rgba(255, 214, 140, 0.22);
+    --bb3-center-pad: 20px 22px 20px;
+    --bb3-center-radius: 28px;
+  }
+}
+
+.wrap {
+  max-width: var(--bb3-maxw) !important;
+  padding: var(--bb3-pad) !important;
+}
+
+/* ── 좌·우 사이드 패널 (기본은 숨김 — 1120px 이상 홈에서만 표시) ───────────── */
+.pc-side {
+  display: none;
+  position: relative;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: 28px;
+  padding: 22px 22px 20px;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #3A2622;
+  text-align: left;
+  line-height: 1.5;
+}
+.pc-side * { box-sizing: border-box; }
+.pc-side.pc-tarot {
+  background:
+    radial-gradient(460px 260px at 100% 0%, rgba(186, 168, 255, 0.45) 0%, transparent 68%),
+    linear-gradient(168deg, #FAF8FF 0%, #F0ECFF 52%, #E8E2FF 100%);
+  border: 1.5px solid rgba(120, 102, 210, 0.28);
+  box-shadow: 0 20px 46px rgba(96, 78, 170, 0.15);
+}
+.pc-side.pc-tarot::after {
+  content: "✦"; position: absolute; right: 18px; top: 8px; font-size: 54px; line-height: 1;
+  color: rgba(120, 102, 210, 0.13); pointer-events: none;
+}
+.pc-side.pc-palm {
+  background:
+    radial-gradient(460px 260px at 100% 0%, rgba(150, 226, 205, 0.5) 0%, transparent 68%),
+    linear-gradient(168deg, #F7FDFB 0%, #ECF9F4 52%, #E0F4ED 100%);
+  border: 1.5px solid rgba(15, 118, 110, 0.24);
+  box-shadow: 0 20px 46px rgba(11, 90, 80, 0.13);
+}
+.pc-side.pc-palm::after {
+  content: "✦"; position: absolute; right: 18px; top: 8px; font-size: 54px; line-height: 1;
+  color: rgba(15, 118, 110, 0.11); pointer-events: none;
+}
+.pc-side-top { display: flex; flex-direction: column; }
+.pc-side-bottom { margin-top: auto; padding-top: 16px; }
+
+/* 배지 */
+.pc-badge-row { display: flex; align-items: center; margin-bottom: 13px; position: relative; z-index: 1; }
+.pc-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 27px; padding: 0 12px;
+  border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+}
+.pc-badge.pc-tarot-badge { background: linear-gradient(135deg, #EFEAFF 0%, #DCD2FF 100%); color: #563BA8; border: 1.5px solid rgba(120, 102, 210, 0.3); box-shadow: 0 4px 12px rgba(100, 80, 190, 0.12); }
+.pc-badge.pc-palm-badge { background: linear-gradient(135deg, #E1F6EE 0%, #D2EFE6 100%); color: #0A5C52; border: 1.5px solid rgba(15, 118, 110, 0.24); box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1); }
+
+/* 앱 헤더 */
+.pc-app-head { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.pc-app-ico { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 15px; overflow: hidden; display: block; background: #fff; box-shadow: 0 5px 14px rgba(80, 60, 40, 0.18); }
+.pc-app-ico img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.pc-app-name-row { display: flex; align-items: center; gap: 8px; }
+.pc-app-name { font-family: Jua, Pretendard, sans-serif; font-weight: 400; margin: 0; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
+.pc-tarot .pc-app-name { font-size: 26px; color: #3E2E7A; }
+.pc-palm .pc-app-name { font-size: 26px; color: #0B3B36; }
+.pc-app-domain { font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; margin-top: 3px; }
+.pc-tarot .pc-app-domain { color: #7A6FA8; }
+.pc-palm .pc-app-domain { color: #5D8C84; }
+.pc-tagline { margin: 10px 2px 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; position: relative; z-index: 1; }
+.pc-tarot .pc-tagline { color: #6E6299; }
+.pc-palm .pc-tagline { color: #3E776E; }
+
+/* 대표 기능 미니 타일 2×2 */
+.pc-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; position: relative; z-index: 1; }
+.pc-mini {
+  position: relative; border-radius: 18px; padding: 11px 12px 16px; min-height: 114px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  border: 1.5px solid transparent; box-shadow: 0 5px 14px rgba(90, 70, 50, 0.07); overflow: hidden; text-align: left;
+}
+.pc-mt-ico { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 12px; background: rgba(255, 255, 255, 0.84); display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; box-shadow: 0 3px 8px rgba(90, 70, 50, 0.1); margin-bottom: 5px; }
+.pc-mt-title { font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.26; word-break: keep-all; overflow-wrap: anywhere; }
+.pc-mt-sub { font-size: 10.8px; font-weight: 650; line-height: 1.36; color: #7B6A78; word-break: keep-all; overflow-wrap: anywhere; }
+.pc-mt-pill { margin-top: auto; padding: 2px 8px; border-radius: 999px; font-size: 10.3px; font-weight: 800; line-height: 1.5; white-space: nowrap; background: rgba(255, 253, 246, 0.9); color: #8A5A14; box-shadow: 0 1px 3px rgba(170, 110, 50, 0.1); }
+
+/* 타일 색 — 실제 home-mode 팔레트 */
+.pc-mini.c-sky { background: linear-gradient(160deg, #F5FAFF 0%, #C9E4FF 100%); border-color: rgba(90, 160, 224, 0.34); }
+.pc-mini.c-sky .pc-mt-title { color: #1E4470; }
+.pc-mini.c-sky .pc-mt-sub { color: #4A6A8C; }
+.pc-mini.c-sky .pc-mt-pill { background: #E3F4FF; color: #1E5F8C; }
+.pc-mini.c-lav { background: linear-gradient(160deg, #F8F6FF 0%, #DDD4FF 100%); border-color: rgba(142, 120, 220, 0.34); }
+.pc-mini.c-lav .pc-mt-title { color: #40318A; }
+.pc-mini.c-lav .pc-mt-sub { color: #6C5F9C; }
+.pc-mini.c-lav .pc-mt-pill { background: rgba(255, 255, 255, 0.84); color: #4A3C96; }
+.pc-mini.c-peri { background: linear-gradient(160deg, #F4F6FF 0%, #CBD6FF 100%); border-color: rgba(100, 120, 220, 0.36); }
+.pc-mini.c-peri .pc-mt-title { color: #2C3C84; }
+.pc-mini.c-peri .pc-mt-sub { color: #5B679E; }
+.pc-mini.c-peri .pc-mt-pill { background: rgba(255, 255, 255, 0.84); color: #3B4A9A; }
+.pc-mini.spicy-tile {
+  background: linear-gradient(160deg, #FFE9F1 0%, #F7C2D8 52%, #DCC9F2 100%);
+  border-color: rgba(178, 62, 112, 0.42); box-shadow: 0 6px 16px rgba(140, 40, 90, 0.18);
+}
+.pc-mini.spicy-tile .pc-mt-title { color: #6E1D42; }
+.pc-mini.spicy-tile .pc-mt-sub { color: #8E2A56; }
+.pc-mini.spicy-tile .pc-mt-pill { background: linear-gradient(135deg, #B8386C 0%, #8E4FB0 100%); color: #FFFFFF; box-shadow: 0 2px 7px rgba(120, 40, 100, 0.26); }
+
+/* 손금 타일 색 — 실제 별별손금 팔레트 */
+.pc-mini.p-blue { background: linear-gradient(150deg, #F7FBFF 0%, #DFEEFF 100%); border-color: rgba(59, 130, 246, 0.22); }
+.pc-mini.p-blue .pc-mt-title { color: #17385C; }
+.pc-mini.p-blue .pc-mt-sub { color: #4A6486; }
+.pc-mini.p-cream { background: linear-gradient(150deg, #FFFDF6 0%, #FFEFC6 100%); border-color: rgba(217, 119, 6, 0.25); }
+.pc-mini.p-cream .pc-mt-title { color: #5E3F0C; }
+.pc-mini.p-cream .pc-mt-sub { color: #7A6032; }
+.pc-mini.p-rose { background: linear-gradient(150deg, #FFFBF9 0%, #FFE3D7 100%); border-color: rgba(194, 96, 76, 0.22); }
+.pc-mini.p-rose .pc-mt-title { color: #7A3526; }
+.pc-mini.p-rose .pc-mt-sub { color: #805446; }
+.pc-mini.p-mint {
+  background: radial-gradient(circle at 88% 10%, rgba(247, 201, 92, 0.30) 0%, transparent 48%), linear-gradient(150deg, #F5FBF3 0%, #D9EEE3 100%);
+  border-color: rgba(15, 118, 110, 0.24);
+}
+.pc-mini.p-mint .pc-mt-title { color: #0B3B36; }
+.pc-mini.p-mint .pc-mt-sub { color: #4C6B5F; }
+.pc-mini.p-blue .pc-mt-pill, .pc-mini.p-cream .pc-mt-pill, .pc-mini.p-rose .pc-mt-pill, .pc-mini.p-mint .pc-mt-pill { background: rgba(255, 253, 244, 0.94); color: #8A5A14; }
+
+/* 7덱 박스 (타로) */
+.pc-deck-box {
+  margin-top: 12px; border-radius: 16px; padding: 10px 12px 11px;
+  background: rgba(255, 255, 255, 0.58); border: 1.5px solid rgba(120, 102, 210, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); position: relative; z-index: 1;
+}
+.pc-deck-label { font-size: 10.5px; font-weight: 800; color: #7A6FA8; letter-spacing: 0.02em; margin-bottom: 6px; }
+.pc-deck-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.pc-deck-chips span {
+  font-size: 10.3px; font-weight: 800; line-height: 1.25; padding: 3px 7px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86); color: #3F4E8E; border: 1px solid rgba(110, 130, 200, 0.32); white-space: nowrap;
+}
+.pc-side-note { margin: 10px 2px 0; font-size: 11.3px; font-weight: 700; line-height: 1.4; color: #6E6299; }
+.pc-palm .pc-side-note { color: #3E776E; }
+
+/* 사진 저장 안 함 안심 박스 (손금) */
+.pc-privacy-box {
+  margin-top: 12px; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(223, 246, 239, 0.9) 100%);
+  border: 1.5px solid rgba(15, 118, 110, 0.2); box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08); position: relative; z-index: 1;
+}
+.pc-pb-ico { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.1); }
+.pc-pb-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.pc-pb-copy strong { font-size: 12px; font-weight: 800; color: #0B4C44; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+.pc-pb-copy small { font-size: 10.5px; font-weight: 650; color: #4C7A72; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 열기 버튼 */
+.pc-open-btn {
+  width: 100%; height: 52px; border: 0; border-radius: 17px; cursor: pointer;
+  font-family: inherit; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em;
+  display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 1;
+  text-decoration: none;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.pc-open-btn:hover { filter: brightness(1.05); }
+.pc-open-btn:active { transform: scale(0.985); }
+.pc-open-btn:focus-visible { outline: 2.5px solid rgba(224, 120, 150, 0.85); outline-offset: 2px; }
+.pc-ob-arrow { font-size: 17px; font-weight: 800; }
+.pc-tarot .pc-open-btn { background: linear-gradient(135deg, #7A68DC 0%, #6250C4 100%); color: #FFFFFF; box-shadow: 0 10px 22px rgba(98, 80, 196, 0.32); }
+.pc-palm .pc-open-btn { background: linear-gradient(135deg, #12897F 0%, #0B665E 100%); color: #FFFFFF; box-shadow: 0 10px 22px rgba(11, 102, 94, 0.28); }
+
+/* 하단 안내 한 줄 (PC 홈에서만) */
+.pc-foot-note { display: none; margin: 0; text-align: center; font-size: 12px; font-weight: 650; color: #8C7A71; line-height: 1.4; letter-spacing: -0.005em; }
+
+/* 다국어 미세 조정 */
+html[lang="en"] .pc-tarot .pc-app-name, html[lang="en"] .pc-palm .pc-app-name { font-size: 24px; }
+html[lang="en"] .pc-mt-title { font-size: 13.6px; }
+html[lang="en"] .pc-mt-sub { font-size: 10.4px; }
+html[lang="ja"] .pc-tarot .pc-app-name, html[lang="ja"] .pc-palm .pc-app-name,
+html[lang="zh-Hant"] .pc-tarot .pc-app-name, html[lang="zh-Hant"] .pc-palm .pc-app-name { font-size: 24px; }
+html[lang="ja"] .pc-mt-title, html[lang="zh-Hant"] .pc-mt-title { font-size: 13.6px; }
+html[lang="ja"] .pc-mt-sub, html[lang="zh-Hant"] .pc-mt-sub { font-size: 10.4px; }
+html.large-text .pc-side { font-size: 15px; }
+
+@keyframes pcSideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 1120px) {
+  .wrap {
+    display: var(--bb3-display);
+    grid-template-columns: var(--bb3-cols);
+    column-gap: var(--bb3-gap);
+    row-gap: 13px;
+    align-items: start;
+  }
+  .bb-center {
+    min-width: 0;
+    background: var(--bb3-center-bg);
+    border: var(--bb3-center-border);
+    box-shadow: var(--bb3-center-shadow);
+    border-radius: var(--bb3-center-radius);
+    padding: var(--bb3-center-pad);
+  }
+  .pc-side {
+    display: var(--bb3-side-display);
+    align-self: start;
+    animation: pcSideIn 0.28s ease both;
+  }
+  .pc-foot-note {
+    display: var(--bb3-foot-display);
+    grid-column: 1 / -1;
+  }
+}
 </style>
 </head>
 <body>
@@ -3620,6 +3884,68 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
 </svg>
 
 <div class="wrap">
+  <!-- 🖥️ PC 3열 홈(v29) 왼쪽 패널 · 별별타로 — 1120px 이상 + 홈(#panel-home) 활성일 때만 표시. 모바일·리딩 진입 시 display:none -->
+  <aside class="pc-side pc-tarot" id="pcSideTarot" aria-label="별별타로 미리보기" data-i18n-aria="pcTarotAsideAria">
+    <div class="pc-side-top">
+      <div class="pc-badge-row">
+        <span class="pc-badge pc-tarot-badge" data-i18n="pcTarotBadge">🃏 7모드 7덱 감성 타로</span>
+      </div>
+      <div class="pc-app-head">
+        <span class="pc-app-ico"><img src="icons/tab-tarot.png" alt="" width="46" height="46" decoding="async" /></span>
+        <div>
+          <div class="pc-app-name-row"><h2 class="pc-app-name" data-i18n="pcTarotName">별별타로</h2></div>
+          <div class="pc-app-domain">tarot.bbsaju.com</div>
+        </div>
+      </div>
+      <p class="pc-tagline" data-i18n="pcTarotTagline">정통 타로 78장 · 정·역 156가지 풀이</p>
+
+      <div class="pc-mini-grid">
+        <div class="pc-mini c-sky">
+          <span class="pc-mt-ico" aria-hidden="true">🌙</span>
+          <span class="pc-mt-title" data-i18n="pcTarotDailyTitle">오늘의 1장</span>
+          <span class="pc-mt-sub" data-i18n="pcTarotDailySub">오늘의 메시지</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotFree">무료</span>
+        </div>
+        <div class="pc-mini spicy-tile">
+          <span class="pc-mt-ico" aria-hidden="true">🌶️</span>
+          <span class="pc-mt-title" data-i18n="pcTarotSpicyTitle">사이다 할멈</span>
+          <span class="pc-mt-sub" data-i18n="pcTarotSpicySub">속마음 팩폭</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개</span>
+        </div>
+        <div class="pc-mini c-lav">
+          <span class="pc-mt-ico" aria-hidden="true">🃏</span>
+          <span class="pc-mt-title" data-i18n="pcTarotRwsTitle">정통 RWS 78장</span>
+          <span class="pc-mt-sub" data-i18n="pcTarotRwsSub">정·역 156가지 풀이</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotRwsPill">정통 덱</span>
+        </div>
+        <div class="pc-mini c-peri">
+          <span class="pc-mt-ico" aria-hidden="true">🐎</span>
+          <span class="pc-mt-title" data-i18n="pcTarotLenTitle">레노먼드 36장</span>
+          <span class="pc-mt-sub" data-i18n="pcTarotLenSub">연애 속마음</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotLenPill">빈티지 덱</span>
+        </div>
+      </div>
+
+      <div class="pc-deck-box">
+        <div class="pc-deck-label" data-i18n="pcTarotDeckLabel">7덱 전체</div>
+        <div class="pc-deck-chips">
+          <span data-i18n="pcDeckRws">정통 RWS 78</span>
+          <span data-i18n="pcDeckLen">레노먼드 36</span>
+          <span data-i18n="pcDeckKipper">키퍼 36</span>
+          <span data-i18n="pcDeckRunes">룬 25</span>
+          <span data-i18n="pcDeckOracle">오라클 44</span>
+          <span data-i18n="pcDeckSibilla">시빌라 52</span>
+          <span data-i18n="pcDeckIching">주역 64</span>
+        </div>
+      </div>
+      <p class="pc-side-note" data-i18n="pcTarotNote">오늘의 1장은 무료 · 나머지 6모드는 ⭐ 별 1개</p>
+    </div>
+    <div class="pc-side-bottom">
+      <a class="pc-open-btn" id="pcSideTarotOpen" href="https://tarot.bbsaju.com"><span data-i18n="pcTarotOpen">별별타로 열기</span><span class="pc-ob-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+
+  <div class="bb-center" id="bbCenter">
   <header class="hero fam-head">
     <nav class="fam-tabs app-switch" aria-label="별별 앱 전환" data-i18n-aria="switchAria">
       <div class="app-tab app-tab-active" aria-current="page"><img class="app-tab-ico" src="icons/tab-saju.png" alt="" width="20" height="20" decoding="async" /><h1 data-i18n="switchSaju">별별사주</h1></div>
@@ -4345,6 +4671,65 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
     <p class="footer-contact"><a class="footer-link" id="footerContact" href="mailto:help.bbstudio@gmail.com" data-i18n="contact">문의 help.bbstudio@gmail.com</a></p>
     <p class="footer-copy" data-i18n="copyright">© 2026 별별사주 (bbsaju.com)</p>
   </footer>
+  </div><!-- /.bb-center -->
+
+  <!-- 🖥️ PC 3열 홈(v29) 오른쪽 패널 · 별별손금 — 1120px 이상 + 홈(#panel-home) 활성일 때만 표시. 모바일·리딩 진입 시 display:none -->
+  <aside class="pc-side pc-palm" id="pcSidePalm" aria-label="별별손금 미리보기" data-i18n-aria="pcPalmAsideAria">
+    <div class="pc-side-top">
+      <div class="pc-badge-row">
+        <span class="pc-badge pc-palm-badge" data-i18n="pcPalmBadge">🔒 사진 저장 안 함</span>
+      </div>
+      <div class="pc-app-head">
+        <span class="pc-app-ico"><img src="icons/tab-palm.png" alt="" width="46" height="46" decoding="async" /></span>
+        <div>
+          <div class="pc-app-name-row"><h2 class="pc-app-name" data-i18n="pcPalmName">별별손금</h2></div>
+          <div class="pc-app-domain">songeum.bbsaju.com</div>
+        </div>
+      </div>
+      <p class="pc-tagline" data-i18n="pcPalmTagline">손바닥에 적힌 나만의 별</p>
+
+      <div class="pc-mini-grid">
+        <div class="pc-mini p-blue">
+          <span class="pc-mt-ico" aria-hidden="true">✋</span>
+          <span class="pc-mt-title" data-i18n="pcPalmPrecTitle">정밀 손금</span>
+          <span class="pc-mt-sub" data-i18n="pcPalmPrecSub">생명선·재물선·두뇌선·감정선</span>
+          <span class="pc-mt-pill" data-i18n="pcPalmPrecPill">⭐ 별 1개 · 990원</span>
+        </div>
+        <div class="pc-mini p-cream">
+          <span class="pc-mt-ico" aria-hidden="true">📖</span>
+          <span class="pc-mt-title" data-i18n="pcPalmDeepTitle">4선 심층</span>
+          <span class="pc-mt-sub" data-i18n="pcPalmDeepSub">생명·두뇌·감정·운명</span>
+          <span class="pc-mt-pill" data-i18n="pcPalmStar1">⭐ 별 1개</span>
+        </div>
+        <div class="pc-mini p-rose">
+          <span class="pc-mt-ico" aria-hidden="true">💞</span>
+          <span class="pc-mt-title" data-i18n="pcPalmMatchTitle">손금 궁합</span>
+          <span class="pc-mt-sub" data-i18n="pcPalmMatchSub">두 사람의 손금 비교</span>
+          <span class="pc-mt-pill" data-i18n="pcPalmStar2">⭐ 별 2개 · 1,900원</span>
+        </div>
+        <div class="pc-mini p-mint">
+          <span class="pc-mt-ico" aria-hidden="true">🐑</span>
+          <span class="pc-mt-title" data-i18n="pcPalmY2027Title">2027 손금 운세</span>
+          <span class="pc-mt-sub" data-i18n="pcPalmY2027Sub">내 손금 4선 × 2027 정미년</span>
+          <span class="pc-mt-pill" data-i18n="pcPalmStar1">⭐ 별 1개</span>
+        </div>
+      </div>
+
+      <div class="pc-privacy-box">
+        <span class="pc-pb-ico" aria-hidden="true">🔒</span>
+        <span class="pc-pb-copy">
+          <strong data-i18n="pcPalmPrivacyStrong">손금 사진은 분석 직후 바로 사라져요</strong>
+          <small data-i18n="pcPalmPrivacySmall">서버 저장 0 · 사진은 보관하지 않아요</small>
+        </span>
+      </div>
+      <p class="pc-side-note" data-i18n="pcPalmNote">4선 심층 선별 ⭐ 별 1개 · 전체 묶음 ⭐ 별 2개</p>
+    </div>
+    <div class="pc-side-bottom">
+      <a class="pc-open-btn" id="pcSidePalmOpen" href="https://songeum.bbsaju.com"><span data-i18n="pcPalmOpen">별별손금 열기</span><span class="pc-ob-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+
+  <p class="pc-foot-note" data-i18n="pcFootNote">※ PC 홈 화면에서만 3열로 보이며, 리딩·심층분석 진입 시 가운데 1열 집중 모드로 전환됩니다. (모바일은 기존 1열 그대로)</p>
 </div>
 
 <!-- Bottom Tabs -->
@@ -7675,6 +8060,203 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
   };
   Object.keys(BIRTH_GATE_I18N).forEach((k) => { if (I18N[k]) Object.assign(I18N[k], BIRTH_GATE_I18N[k]); });
 
+  /* 🖥️ v29: PC 3열 홈 좌(별별타로)·우(별별손금) 패널 (4개 국어) — 가격·문구는 라이브 3개 앱과 동일 */
+  const PCSIDE_I18N = {
+    ko: {
+      pcTarotAsideAria: "별별타로 미리보기",
+      pcTarotBadge: "🃏 7모드 7덱 감성 타로",
+      pcTarotName: "별별타로",
+      pcTarotTagline: "정통 타로 78장 · 정·역 156가지 풀이",
+      pcTarotDailyTitle: "오늘의 1장",
+      pcTarotDailySub: "오늘의 메시지",
+      pcTarotFree: "무료",
+      pcTarotSpicyTitle: "사이다 할멈",
+      pcTarotSpicySub: "속마음 팩폭",
+      pcTarotStar1: "⭐ 별 1개",
+      pcTarotRwsTitle: "정통 RWS 78장",
+      pcTarotRwsSub: "정·역 156가지 풀이",
+      pcTarotRwsPill: "정통 덱",
+      pcTarotLenTitle: "레노먼드 36장",
+      pcTarotLenSub: "연애 속마음",
+      pcTarotLenPill: "빈티지 덱",
+      pcTarotDeckLabel: "7덱 전체",
+      pcDeckRws: "정통 RWS 78",
+      pcDeckLen: "레노먼드 36",
+      pcDeckKipper: "키퍼 36",
+      pcDeckRunes: "룬 25",
+      pcDeckOracle: "오라클 44",
+      pcDeckSibilla: "시빌라 52",
+      pcDeckIching: "주역 64",
+      pcTarotNote: "오늘의 1장은 무료 · 나머지 6모드는 ⭐ 별 1개",
+      pcTarotOpen: "별별타로 열기",
+      pcPalmAsideAria: "별별손금 미리보기",
+      pcPalmBadge: "🔒 사진 저장 안 함",
+      pcPalmName: "별별손금",
+      pcPalmTagline: "손바닥에 적힌 나만의 별",
+      pcPalmPrecTitle: "정밀 손금",
+      pcPalmPrecSub: "생명선·재물선·두뇌선·감정선",
+      pcPalmPrecPill: "⭐ 별 1개 · 990원",
+      pcPalmDeepTitle: "4선 심층",
+      pcPalmDeepSub: "생명·두뇌·감정·운명",
+      pcPalmStar1: "⭐ 별 1개",
+      pcPalmMatchTitle: "손금 궁합",
+      pcPalmMatchSub: "두 사람의 손금 비교",
+      pcPalmStar2: "⭐ 별 2개 · 1,900원",
+      pcPalmY2027Title: "2027 손금 운세",
+      pcPalmY2027Sub: "내 손금 4선 × 2027 정미년",
+      pcPalmPrivacyStrong: "손금 사진은 분석 직후 바로 사라져요",
+      pcPalmPrivacySmall: "서버 저장 0 · 사진은 보관하지 않아요",
+      pcPalmNote: "4선 심층 선별 ⭐ 별 1개 · 전체 묶음 ⭐ 별 2개",
+      pcPalmOpen: "별별손금 열기",
+      pcFootNote: "※ PC 홈 화면에서만 3열로 보이며, 리딩·심층분석 진입 시 가운데 1열 집중 모드로 전환됩니다. (모바일은 기존 1열 그대로)"
+    },
+    en: {
+      pcTarotAsideAria: "ByeolByeol Tarot preview",
+      pcTarotBadge: "🃏 7 modes · 7 decks · Soft tarot",
+      pcTarotName: "ByeolByeol Tarot",
+      pcTarotTagline: "Classic 78-card tarot · 156 upright & reversed",
+      pcTarotDailyTitle: "Today's 1 Card",
+      pcTarotDailySub: "Today's message",
+      pcTarotFree: "Free",
+      pcTarotSpicyTitle: "Sassy Granny",
+      pcTarotSpicySub: "Brutal crush truth",
+      pcTarotStar1: "⭐ 1 Star",
+      pcTarotRwsTitle: "Classic RWS 78",
+      pcTarotRwsSub: "156 upright & reversed",
+      pcTarotRwsPill: "Classic deck",
+      pcTarotLenTitle: "Lenormand 36",
+      pcTarotLenSub: "Love & feelings",
+      pcTarotLenPill: "Vintage deck",
+      pcTarotDeckLabel: "All 7 decks",
+      pcDeckRws: "RWS 78",
+      pcDeckLen: "Lenormand 36",
+      pcDeckKipper: "Kipper 36",
+      pcDeckRunes: "Runes 25",
+      pcDeckOracle: "Oracle 44",
+      pcDeckSibilla: "Sibilla 52",
+      pcDeckIching: "I Ching 64",
+      pcTarotNote: "Today's 1 Card is free · other 6 modes ⭐ 1 Star",
+      pcTarotOpen: "Open ByeolByeol Tarot",
+      pcPalmAsideAria: "ByeolByeol Palm preview",
+      pcPalmBadge: "🔒 No photos saved",
+      pcPalmName: "ByeolByeol Palm",
+      pcPalmTagline: "Your own star, written in your palm",
+      pcPalmPrecTitle: "Precision Palm",
+      pcPalmPrecSub: "Life · wealth · mind · heart",
+      pcPalmPrecPill: "⭐ 1 Star · $0.99",
+      pcPalmDeepTitle: "4-Line Deep Reading",
+      pcPalmDeepSub: "Life · Mind · Heart · Destiny",
+      pcPalmStar1: "⭐ 1 Star",
+      pcPalmMatchTitle: "Palm Match",
+      pcPalmMatchSub: "Compare two palms",
+      pcPalmStar2: "⭐ 2 Stars · $1.99",
+      pcPalmY2027Title: "2027 Palm Fortune",
+      pcPalmY2027Sub: "Your 4 lines × 2027",
+      pcPalmPrivacyStrong: "Palm photos vanish right after analysis",
+      pcPalmPrivacySmall: "0 stored on our servers · no photos kept",
+      pcPalmNote: "Deep reading ⭐ 1 Star per line · all 4 for ⭐ 2 Stars",
+      pcPalmOpen: "Open ByeolByeol Palm",
+      pcFootNote: "※ The 3-column view appears on the PC home screen only. Entering a reading or deep analysis switches to a single-column focus mode. (Mobile stays 1 column as before.)"
+    },
+    ja: {
+      pcTarotAsideAria: "星々タロットのプレビュー",
+      pcTarotBadge: "🃏 7モード・7デッキのやさしいタロット",
+      pcTarotName: "星々タロット",
+      pcTarotTagline: "正統タロット78枚・正逆156通りの読み",
+      pcTarotDailyTitle: "今日のタロット",
+      pcTarotDailySub: "今日のメッセージ",
+      pcTarotFree: "無料",
+      pcTarotSpicyTitle: "辛口ばあちゃん",
+      pcTarotSpicySub: "本音の辛口診断",
+      pcTarotStar1: "⭐ 星1個",
+      pcTarotRwsTitle: "正統RWS78枚",
+      pcTarotRwsSub: "正逆156通りの読み",
+      pcTarotRwsPill: "正統デッキ",
+      pcTarotLenTitle: "ルノルマン36枚",
+      pcTarotLenSub: "恋の本音",
+      pcTarotLenPill: "ヴィンテージデッキ",
+      pcTarotDeckLabel: "7デッキ全部",
+      pcDeckRws: "正統RWS78",
+      pcDeckLen: "ルノルマン36",
+      pcDeckKipper: "キッパー36",
+      pcDeckRunes: "ルーン25",
+      pcDeckOracle: "オラクル44",
+      pcDeckSibilla: "シビラ52",
+      pcDeckIching: "易経64",
+      pcTarotNote: "今日のタロットは無料・残り6モードは ⭐ 星1個",
+      pcTarotOpen: "星々タロットを開く",
+      pcPalmAsideAria: "星々手相のプレビュー",
+      pcPalmBadge: "🔒 写真は保存しません",
+      pcPalmName: "星々手相",
+      pcPalmTagline: "手のひらに書かれた わたしだけの星",
+      pcPalmPrecTitle: "精密手相",
+      pcPalmPrecSub: "生命線・財運線・頭脳線・感情線",
+      pcPalmPrecPill: "⭐ 星1個 · ¥150",
+      pcPalmDeepTitle: "4本の深掘り分析",
+      pcPalmDeepSub: "生命・頭脳・感情・運命",
+      pcPalmStar1: "⭐ 星1個",
+      pcPalmMatchTitle: "手相相性",
+      pcPalmMatchSub: "ふたりの手相を見比べる",
+      pcPalmStar2: "⭐ 星2個 · ¥300",
+      pcPalmY2027Title: "2027 手相運勢",
+      pcPalmY2027Sub: "自分の手相4本線 × 2027 丁未年",
+      pcPalmPrivacyStrong: "手相写真は分析後すぐに消えます",
+      pcPalmPrivacySmall: "サーバー保存0・写真は保管しません",
+      pcPalmNote: "4本の深掘りは1本ごとに ⭐ 星1個・4本セット ⭐ 星2個",
+      pcPalmOpen: "星々手相を開く",
+      pcFootNote: "※ 3列表示はPCのホーム画面のみです。リーディング・深掘り分析に入ると中央1列の集中モードに切り替わります。（モバイルは従来どおり1列）"
+    },
+    zh: {
+      pcTarotAsideAria: "星辰塔羅預覽",
+      pcTarotBadge: "🃏 7 種模式・7 副牌・溫柔塔羅",
+      pcTarotName: "星辰塔羅",
+      pcTarotTagline: "正統塔羅 78 張 · 正逆 156 種解讀",
+      pcTarotDailyTitle: "今日塔羅",
+      pcTarotDailySub: "今日訊息",
+      pcTarotFree: "免費",
+      pcTarotSpicyTitle: "毒舌阿嬤",
+      pcTarotSpicySub: "真心毒舌爆擊",
+      pcTarotStar1: "⭐ 星星 1 顆",
+      pcTarotRwsTitle: "正統RWS 78張",
+      pcTarotRwsSub: "正逆 156 種解讀",
+      pcTarotRwsPill: "正統牌組",
+      pcTarotLenTitle: "雷諾曼 36 張",
+      pcTarotLenSub: "戀愛真心",
+      pcTarotLenPill: "復古牌組",
+      pcTarotDeckLabel: "全部 7 副牌",
+      pcDeckRws: "正統RWS78",
+      pcDeckLen: "雷諾曼36",
+      pcDeckKipper: "基伯36",
+      pcDeckRunes: "符文25",
+      pcDeckOracle: "神諭44",
+      pcDeckSibilla: "西比拉52",
+      pcDeckIching: "易經64",
+      pcTarotNote: "今日塔羅免費・其餘 6 種模式 ⭐ 星星 1 顆",
+      pcTarotOpen: "開啟星辰塔羅",
+      pcPalmAsideAria: "星辰手相預覽",
+      pcPalmBadge: "🔒 不儲存照片",
+      pcPalmName: "星辰手相",
+      pcPalmTagline: "手心上寫著屬於我的星",
+      pcPalmPrecTitle: "精密手相",
+      pcPalmPrecSub: "生命線・財運線・頭腦線・感情線",
+      pcPalmPrecPill: "⭐ 星星 1 顆 · NT$30",
+      pcPalmDeepTitle: "4 線深度分析",
+      pcPalmDeepSub: "生命・頭腦・感情・命運",
+      pcPalmStar1: "⭐ 星星 1 顆",
+      pcPalmMatchTitle: "手相速配",
+      pcPalmMatchSub: "比較兩個人的手相",
+      pcPalmStar2: "⭐ 星星 2 顆 · NT$60",
+      pcPalmY2027Title: "2027 手相運勢",
+      pcPalmY2027Sub: "我的手相 4 線 × 2027 丁未年",
+      pcPalmPrivacyStrong: "手相照片分析後立即消失",
+      pcPalmPrivacySmall: "伺服器存放 0・不保留照片",
+      pcPalmNote: "4 線深度分析每線 ⭐ 星星 1 顆・四線合購 ⭐ 星星 2 顆",
+      pcPalmOpen: "開啟星辰手相",
+      pcFootNote: "※ 三欄檢視僅在電腦版首頁顯示。進入解讀或深度分析時會切換為中央單欄專注模式。（行動裝置維持原本單欄）"
+    }
+  };
+  Object.keys(PCSIDE_I18N).forEach((k) => { if (I18N[k]) Object.assign(I18N[k], PCSIDE_I18N[k]); });
+
   /* 🆓 v26: 무료 즉시 체험 · 로그인 시트 신뢰 문구 · 해외 출생지 (4개 국어) */
   const FREE_I18N = {
     ko: {
@@ -9110,6 +9692,10 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
     const target = document.getElementById("panel-" + name);
     if (target) target.classList.add("active");
+    /* 🖥️ PC 3열 홈(v29) — 홈(#panel-home) 활성일 때만 html.bb-home-3col (CSS 변수 --bb3-* ON → 1120px 이상 3열 · 리딩 진입 시 1열 집중 모드) */
+    try {
+      document.documentElement.classList.toggle("bb-home-3col", name === "home" && !!document.getElementById("panel-home"));
+    } catch (e) {}
     syncSubTabs(name);
     const subNav = document.getElementById("subNav");
     const badge = document.getElementById("subTitleBadge");
@@ -12015,6 +12601,11 @@ renderUpsellCorners();
     if (tarot) tarot.setAttribute("href", "https://tarot.bbsaju.com" + q);
     const palm = document.getElementById("songeumTabLink");
     if (palm) palm.setAttribute("href", "https://songeum.bbsaju.com" + q);
+    /* 🖥️ PC 3열 홈(v29) 좌(별별타로)·우(별별손금) 패널 열기 버튼 — 현재 언어 ?lang= 이어 가기 */
+    const pcTarotOpen = document.getElementById("pcSideTarotOpen");
+    if (pcTarotOpen) pcTarotOpen.setAttribute("href", "https://tarot.bbsaju.com" + q);
+    const pcPalmOpen = document.getElementById("pcSidePalmOpen");
+    if (pcPalmOpen) pcPalmOpen.setAttribute("href", "https://songeum.bbsaju.com" + q);
     const guide = document.getElementById("footerGuideLink");
     if (guide) guide.setAttribute("href", curLang === "ko" ? "https://bbsaju.com/guide/" : "https://bbsaju.com/guide/en/");
   }
