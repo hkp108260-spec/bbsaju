@@ -136,7 +136,7 @@
       hours: { 7: "오전 7:00", 8: "오전 8:00", 9: "오전 9:00", 10: "오전 10:00", 12: "낮 12:00", 18: "오후 6:00", 20: "오후 8:00", 21: "오후 9:00" }
     },
     en: {
-      brand: "StarSaju",
+      brand: "ByeolByeol Saju",
       cardTitle: "Morning Fortune Alert",
       pillOn: "ON",
       pillOff: "OFF",
@@ -175,7 +175,7 @@
       iosTitle: "How to turn on alerts on iPhone",
       ios1: "Tap the Share button (□↑) at the bottom of Safari",
       ios2: "Choose 'Add to Home Screen'",
-      ios3: "Open StarSaju from your Home Screen and turn alerts on",
+      ios3: "Open ByeolByeol Saju from your Home Screen and turn alerts on",
       installTitle: "Install App on Home Screen",
       installSub: "Open in one tap — no app store needed",
       installBtn: "📲 Install App on Home Screen",
@@ -208,7 +208,7 @@
       deniedTitle: "Turn alerts back on",
       deniedGuide: "Set notifications to 'Allow' in your browser settings, then try again.",
       testTitle: "Your daily fortune has arrived ☀️",
-      testBody: "Check today's fortune on StarSaju (test notification)",
+      testBody: "Check today's fortune on ByeolByeol Saju (test notification)",
       closeLabel: "Close",
       acctLabel: "Morning fortune alert",
       timeLabel: "Alert time",

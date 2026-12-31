@@ -29,10 +29,11 @@
  *  • v23: 🔐 공개 페이지 점검 1·2·3번 수정 (2026-12-30) — 생년월일 기본값(실제 생일) 삭제·미입력 게이트(.birth-gate) · guide FAQ↔개인정보처리방침 문구 일치(Gemini API 전송) · 언어별 동적 meta/og·외국어 푸터 가이드 라벨·약관·충전팩 별 가격 5종 표기 통일.
  *  • v24: 📱 좁은 화면 줄바꿈 보정 + 로그인 안내문 정리 (2026-12-30) — 제목(.card-title)·서브페이지 제목 배지(#subTitleBadge)·배너·칩의 단어/별 단위(⭐ 별 1개 · ⭐ 1 Star · ⭐ 星1個 · ⭐ 1顆星) 줄바꿈 보정(한국어 keep-all · 일본어 auto-phrase · 줄 균형, 360·390px 가로 넘침 0) · 로그인 시트 안내문을 실제 라이브 상태(Google·카카오 로그인·이메일 로그인 링크)에 맞게 4개 국어로 갱신.
  *  • v25: 🎁 별 초대 '하루 최대 5명' 확대 (2026-12-31) — 하루 최대 3명 → 5명 (4개 국어 초대 모달·토스트·약관·guide·README·auth-client-patch 문구 · 오늘 초대 N/5 카운터 · REFERRER_DAILY_CAP 5) · auth-client-patch.js?v=daily5 · sw.js bbsaju-sw-v25.
+ *  • v26: 🆓 무료 즉시 체험·로그인 시트 신뢰 정리·해외 출생지 (2026-12-31) — 비로그인 게스트도 생년월일 입력 시트에서 바로 무료 오늘의 운세 체험(타일·게이트 버튼 → 생년월일 시트, 로그인 유도는 결과 하단 저장 배너·헤더·초대에서만) · 로그인 시트 3줄 혜택(하루 최대 5명 유지)·개인정보처리방침/이용약관 링크·안심 문구 · EN StarSaju → ByeolByeol Saju · 출생지 '해외 / 모름' 옵션 + 해외 언어(en·ja·zh) 기본값(진태양시 OFF) · auth-client-patch.js?v=v26 · sw.js bbsaju-sw-v26.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v25";
+const SW_VERSION = "bbsaju-sw-v26";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
