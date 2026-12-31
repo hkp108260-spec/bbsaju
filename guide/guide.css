@@ -288,7 +288,7 @@ table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 
 .table-wrap.compact table { min-width: 0; }
 .table-wrap.fit th, .table-wrap.fit td { padding: 8px 5px; }
 .table-wrap.fit th { white-space: normal; }
-@media (max-width: 420px) { .table-wrap.fit th, .table-wrap.fit td { font-size: 12px; } }
+@media (max-width: 420px) { .table-wrap.fit th, .table-wrap.fit td { font-size: 12px; padding: 8px 4px; } }
 th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); }
 th { background: #FFF4E4; color: #6B4318; font-weight: 800; white-space: nowrap; }
 .table-wrap a { overflow-wrap: anywhere; word-break: break-word; }
