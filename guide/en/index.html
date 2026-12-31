@@ -90,12 +90,12 @@
         {
           "@type": "Question",
           "name": "What do I need to enter to see my chart?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Your birth date (solar), birth time, gender and birth region. If you don't know your birth time, choose 'Unknown time (3-pillar reading)'. Pick your birth region and you can optionally turn on true solar time correction to get closer to the actual sun time. Your inputs are saved in your browser; they are sent to the Google Gemini API only when you use an AI personalized reading." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Your birth date (solar), birth time and gender. If you don't know your birth time, choose 'Unknown time (3-pillar reading)'. ByeolByeol Saju calculates your chart from the standard clock time you enter. Your inputs are saved in your browser; they are sent to the Google Gemini API only when you use an AI personalized reading." }
         },
         {
           "@type": "Question",
-          "name": "Do I need true solar time correction?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not always. Korea Standard Time is based on 135°E, so a place such as Seoul (around 127°E) can differ from actual solar time by about 20–30 minutes. Turn it on if your birth time sits close to a boundary between hour pillars or you want more precision. If you were born outside Korea, choose 'Outside Korea / Not sure' as your birth region — true solar time correction is off by default." }
+          "name": "Do you correct for true solar time?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. ByeolByeol Saju calculates your chart using the standard clock time you enter, without a separate true solar time correction. If your birth time sits close to a boundary between hour pillars, actual solar time can differ by about 20–30 minutes, so keep that in mind." }
         },
         {
           "@type": "Question",
@@ -105,7 +105,7 @@
         {
           "@type": "Question",
           "name": "Where is my birth info stored?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Birth date, birth time, gender and birth region are stored in your browser's localStorage. When you use an AI personalized reading, those inputs (birth date, birth time, gender, city) are sent over HTTPS to the Google Gemini API to generate the text, and the company does not store the transferred values separately. If you do not use the AI feature or the request fails, nothing is sent and a standard reading is shown. If you sign in, your account email, nickname, profile and Star balance are stored in your account (Supabase). Clearing your browser's site data also clears your inputs." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Birth date, birth time and gender are stored in your browser's localStorage (without signing in, nothing is saved to our server). When you use an AI personalized reading, those inputs (birth date, birth time, gender) are sent over HTTPS to the Google Gemini API to generate the text, and the company does not store the transferred values separately. If you do not use the AI feature or the request fails, nothing is sent and a standard reading is shown. If you sign in, your account email, nickname, profile and Star balance are stored in your account (Supabase). Clearing your browser's site data also clears your inputs." }
         },
         {
           "@type": "Question",
@@ -191,7 +191,7 @@
     <strong>Good to know before you enter a birth date</strong>
     ByeolByeol Saju takes <strong>solar (Gregorian) dates</strong>. If your birthday is lunar, convert it to the solar date first. Traditionally a saju year begins at <em>Ipchun</em> (Start of Spring, around February 4), not January 1, so a birth in January or the first days of February may belong to the previous year’s animal. The app accounts for the solar terms when it builds your chart.
   </div>
-  <p>Born outside Korea? Choose <strong>“Outside Korea / Not sure”</strong> as your birth region — true solar time correction is off by default for that choice, so your chart uses the clock time you enter.</p>
+  <p>Born outside Korea? No problem — ByeolByeol Saju builds your chart from the date and clock time you enter, wherever you were born.</p>
   <p>Saju is less a fixed verdict than a mirror: a picture of the tendencies and energy balance you were born with. Two people born in the same year can carry completely different charts — the season, the day and the hour change everything.</p>
 </section>
 
@@ -457,11 +457,11 @@
     </details>
     <details>
       <summary>What do I need to enter to see my chart?</summary>
-      <div class="faq-a"><p>Your birth date (solar), birth time, gender and birth region. If you don’t know your birth time, choose “Unknown time (3-pillar reading)”. Pick your birth region and you can optionally turn on true solar time correction to get closer to the actual sun time. Your inputs are saved in your browser; they are sent to the Google Gemini API only when you use an AI personalized reading.</p></div>
+      <div class="faq-a"><p>Your birth date (solar), birth time and gender. If you don’t know your birth time, choose “Unknown time (3-pillar reading)”. ByeolByeol Saju calculates your chart from the standard clock time you enter. Your inputs are saved in your browser; they are sent to the Google Gemini API only when you use an AI personalized reading.</p></div>
     </details>
     <details>
-      <summary>Do I need true solar time correction?</summary>
-      <div class="faq-a"><p>Not always. Korea Standard Time is based on 135°E, so a place such as Seoul (around 127°E) can differ from actual solar time by about 20–30 minutes. Turn it on if your birth time sits close to a boundary between hour pillars or you want more precision. If you were born outside Korea, choose “Outside Korea / Not sure” as your birth region — true solar time correction is off by default.</p></div>
+      <summary>Do you correct for true solar time?</summary>
+      <div class="faq-a"><p>No. ByeolByeol Saju calculates your chart using the standard clock time you enter, without a separate true solar time correction. If your birth time sits close to a boundary between hour pillars, actual solar time can differ by about 20–30 minutes, so keep that in mind.</p></div>
     </details>
     <details>
       <summary>My birthday is lunar — how do I enter it?</summary>
@@ -469,7 +469,7 @@
     </details>
     <details>
       <summary>Where is my birth info stored?</summary>
-      <div class="faq-a"><p>Birth date, birth time, gender and birth region are stored in your browser’s localStorage. When you use an AI personalized reading, those inputs (birth date, birth time, gender, city) are sent over HTTPS to the Google Gemini API to generate the text, and the company does not store the transferred values separately. If you do not use the AI feature or the request fails, nothing is sent and a standard reading is shown. If you sign in, your account email, nickname, profile and Star balance are stored in your account (Supabase). Clearing your browser’s site data also clears your inputs.</p></div>
+      <div class="faq-a"><p>Birth date, birth time and gender are stored in your browser’s localStorage (without signing in, nothing is saved to our server). When you use an AI personalized reading, those inputs (birth date, birth time, gender) are sent over HTTPS to the Google Gemini API to generate the text, and the company does not store the transferred values separately. If you do not use the AI feature or the request fails, nothing is sent and a standard reading is shown. If you sign in, your account email, nickname, profile and Star balance are stored in your account (Supabase). Clearing your browser’s site data also clears your inputs.</p></div>
     </details>
     <details>
       <summary>How does a saju reading work?</summary>

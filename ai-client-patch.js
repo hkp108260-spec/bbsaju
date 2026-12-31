@@ -17,7 +17,7 @@
  *      <script>
  *        window.BBSajuAI.generate({
  *          app: "saju", tier: 2, lang: "ko", mode: "love",
- *          data: { pillars: {...}, dayMaster: "甲", elements: {...}, score: 78, city: {...} }
+ *          data: { pillars: {...}, dayMaster: "甲", elements: {...}, score: 78 }
  *        }).then(function (res) {
  *          if (res && res.ok && res.reading) {
  *            // res.reading.headline / sub / sections[{id,title,body}] / advice[] / closing

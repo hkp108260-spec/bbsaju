@@ -34,10 +34,11 @@
  *  • v28: 💵 해외 3개 언어(EN·JA·ZH) 별(⭐) 가격 표기 현지 통화 통일 (2026-12-31) — EN $0.99/$1.99/$2.99/$4.99/$9.99 · JA ¥150/¥300/¥450/¥750/¥1,500 · ZH NT$30/NT$60/NT$90/NT$150/NT$300 (4개 국어 초대 모달 가격 안내·약관·guide/en FAQ·환불 예시·UP_PRICES · ko 원화 가격은 그대로) · 생년월일 입력 시트(profileSheet)에 4개 국어 개인정보 안심 문구 추가(🔒 로그인하지 않으면 생년월일은 서버에 저장되지 않아요 · 내 기기에서만 계산) · sw.js bbsaju-sw-v28.
  *  • v30: ✂️ 출생 지역·진태양시 보정 제거 + 🔗 PC 3열 미니 타일 클릭 연결 (2026-12-31) — 프로필 시트(profileSheet) 4개 국어에서 출생 지역 드롭다운·진태양시 보정 체크박스 제거(생년월일·태어난 시간·성별 + 🔒 안심 문구 + 저장 버튼만) · 계산은 항상 표준시 기준(보정 0분) · 요약 바 "{date} · {gender}" · 예전 localStorage(saju_city·saju_use_tst) 정리 · AI 풀이에 city 미전송 · 좌·우 패널 미니 타일 8개 `<a>` 링크(타로 #daily·#spicy·#love / 손금 #palm·#compat·#2027, 현재 언어 ?lang= 유지 · syncSisterLinks 동기화 · 호버 리프트 효과) · sw.js bbsaju-sw-v30.
  *  • v29: 🖥️ PC 3열 홈 (2026-12-31) — 1120px 이상 + 홈(#panel-home) 활성일 때만 왼쪽 별별타로(라벤더)·가운데 별별사주(기존 홈·헤더·푸터 그대로, 골드 테두리·글로우)·오른쪽 별별손금(민트) 3열 표시 · 리딩·심층분석 진입 시 좌·우 패널 숨김 → 가운데 1열 집중 모드(기존 520px) · ← 홈 복귀 시 3열 · 모바일·태블릿(<1120px)은 기존 1열과 동일(좌·우 display:none) · 4개 국어(KO·EN·JA·ZH, 현지 통화 $0.99/¥150·¥300/NT$30·NT$60) · 좌·우 열기 버튼 현재 언어 ?lang= 유지 · 상태 토글 JS 클래스(html.bb-home-3col) + CSS :has(#panel-home.active) 이중 안전장치 · sw.js bbsaju-sw-v29.
+ *  • v31: 🧹 FAQ·개인정보처리방침 출생 지역 옛 문구 정리 (2026-12-31) — guide/index.html·guide/en/index.html FAQ(JSON-LD 포함)·본문에서 출생 지역 선택·진태양시 보정 기능 설명 제거(입력한 표준시 그대로 계산·진태양시 보정은 하지 않음 안내) · guide/saju-basics.html은 진태양시 개념 설명만 남기고 별별사주 UI 언급 삭제 · index.html 개인정보처리방침 모달 4개 국어(KO·EN·JA·ZH)와 guide/privacy.html·guide/en/privacy.html 수집 항목을 생년월일(양력)·태어난 시간·성별로 통일(출생 지역(도시)·Gemini 전송 도시 제거) · guide/five-elements.html·guide/zodiac-2027.html '출생 지역' 문구 제거 · sw.js bbsaju-sw-v31.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v30";
+const SW_VERSION = "bbsaju-sw-v31";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
