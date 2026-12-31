@@ -3741,6 +3741,22 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
   position: relative; border-radius: 18px; padding: 11px 12px 16px; min-height: 114px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
   border: 1.5px solid transparent; box-shadow: 0 5px 14px rgba(90, 70, 50, 0.07); overflow: hidden; text-align: left;
+  cursor: pointer; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+/* 🔗 v30: PC 미니 타일 클릭 가능 — 호버·포커스 시 부드럽게 살짝 떠오르는 효과 */
+.pc-mini:hover, .pc-mini:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 24px rgba(90, 70, 50, 0.17);
+  filter: brightness(1.015);
+}
+.pc-mini:active { transform: translateY(0); box-shadow: 0 4px 10px rgba(90, 70, 50, 0.12); }
+.pc-mini:focus-visible { outline: 2.5px solid rgba(214, 150, 60, 0.85); outline-offset: 2px; }
+.pc-tarot .pc-mini:focus-visible { outline-color: rgba(120, 102, 210, 0.85); }
+.pc-palm .pc-mini:focus-visible { outline-color: rgba(18, 137, 127, 0.85); }
+@media (prefers-reduced-motion: reduce) {
+  .pc-mini { transition: none; }
+  .pc-mini:hover, .pc-mini:focus-visible, .pc-mini:active { transform: none; }
 }
 .pc-mt-ico { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 12px; background: rgba(255, 255, 255, 0.84); display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; box-shadow: 0 3px 8px rgba(90, 70, 50, 0.1); margin-bottom: 5px; }
 .pc-mt-title { font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.26; word-break: keep-all; overflow-wrap: anywhere; }
@@ -3900,30 +3916,30 @@ html.large-text .pc-side { font-size: 15px; }
       <p class="pc-tagline" data-i18n="pcTarotTagline">정통 타로 78장 · 정·역 156가지 풀이</p>
 
       <div class="pc-mini-grid">
-        <div class="pc-mini c-sky">
+        <a class="pc-mini c-sky" id="pcTileTarotDaily" href="https://tarot.bbsaju.com" data-lang-hash="#daily">
           <span class="pc-mt-ico" aria-hidden="true">🌙</span>
           <span class="pc-mt-title" data-i18n="pcTarotDailyTitle">오늘의 1장</span>
           <span class="pc-mt-sub" data-i18n="pcTarotDailySub">오늘의 메시지</span>
           <span class="pc-mt-pill" data-i18n="pcTarotFree">무료</span>
-        </div>
-        <div class="pc-mini spicy-tile">
+        </a>
+        <a class="pc-mini spicy-tile" id="pcTileTarotSpicy" href="https://tarot.bbsaju.com" data-lang-hash="#spicy">
           <span class="pc-mt-ico" aria-hidden="true">🌶️</span>
           <span class="pc-mt-title" data-i18n="pcTarotSpicyTitle">사이다 할멈</span>
           <span class="pc-mt-sub" data-i18n="pcTarotSpicySub">속마음 팩폭</span>
           <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개</span>
-        </div>
-        <div class="pc-mini c-lav">
+        </a>
+        <a class="pc-mini c-lav" id="pcTileTarotRws" href="https://tarot.bbsaju.com">
           <span class="pc-mt-ico" aria-hidden="true">🃏</span>
           <span class="pc-mt-title" data-i18n="pcTarotRwsTitle">정통 RWS 78장</span>
           <span class="pc-mt-sub" data-i18n="pcTarotRwsSub">정·역 156가지 풀이</span>
           <span class="pc-mt-pill" data-i18n="pcTarotRwsPill">정통 덱</span>
-        </div>
-        <div class="pc-mini c-peri">
+        </a>
+        <a class="pc-mini c-peri" id="pcTileTarotLen" href="https://tarot.bbsaju.com" data-lang-hash="#love">
           <span class="pc-mt-ico" aria-hidden="true">🐎</span>
           <span class="pc-mt-title" data-i18n="pcTarotLenTitle">레노먼드 36장</span>
           <span class="pc-mt-sub" data-i18n="pcTarotLenSub">연애 속마음</span>
           <span class="pc-mt-pill" data-i18n="pcTarotLenPill">빈티지 덱</span>
-        </div>
+        </a>
       </div>
 
       <div class="pc-deck-box">
@@ -4689,30 +4705,30 @@ html.large-text .pc-side { font-size: 15px; }
       <p class="pc-tagline" data-i18n="pcPalmTagline">손바닥에 적힌 나만의 별</p>
 
       <div class="pc-mini-grid">
-        <div class="pc-mini p-blue">
+        <a class="pc-mini p-blue" id="pcTilePalmPrec" href="https://songeum.bbsaju.com" data-lang-hash="#palm">
           <span class="pc-mt-ico" aria-hidden="true">✋</span>
           <span class="pc-mt-title" data-i18n="pcPalmPrecTitle">정밀 손금</span>
           <span class="pc-mt-sub" data-i18n="pcPalmPrecSub">생명선·재물선·두뇌선·감정선</span>
           <span class="pc-mt-pill" data-i18n="pcPalmPrecPill">⭐ 별 1개 · 990원</span>
-        </div>
-        <div class="pc-mini p-cream">
+        </a>
+        <a class="pc-mini p-cream" id="pcTilePalmDeep" href="https://songeum.bbsaju.com">
           <span class="pc-mt-ico" aria-hidden="true">📖</span>
           <span class="pc-mt-title" data-i18n="pcPalmDeepTitle">4선 심층</span>
           <span class="pc-mt-sub" data-i18n="pcPalmDeepSub">생명·두뇌·감정·운명</span>
           <span class="pc-mt-pill" data-i18n="pcPalmStar1">⭐ 별 1개</span>
-        </div>
-        <div class="pc-mini p-rose">
+        </a>
+        <a class="pc-mini p-rose" id="pcTilePalmMatch" href="https://songeum.bbsaju.com" data-lang-hash="#compat">
           <span class="pc-mt-ico" aria-hidden="true">💞</span>
           <span class="pc-mt-title" data-i18n="pcPalmMatchTitle">손금 궁합</span>
           <span class="pc-mt-sub" data-i18n="pcPalmMatchSub">두 사람의 손금 비교</span>
           <span class="pc-mt-pill" data-i18n="pcPalmStar2">⭐ 별 2개 · 1,900원</span>
-        </div>
-        <div class="pc-mini p-mint">
+        </a>
+        <a class="pc-mini p-mint" id="pcTilePalmY2027" href="https://songeum.bbsaju.com" data-lang-hash="#2027">
           <span class="pc-mt-ico" aria-hidden="true">🐑</span>
           <span class="pc-mt-title" data-i18n="pcPalmY2027Title">2027 손금 운세</span>
           <span class="pc-mt-sub" data-i18n="pcPalmY2027Sub">내 손금 4선 × 2027 정미년</span>
           <span class="pc-mt-pill" data-i18n="pcPalmStar1">⭐ 별 1개</span>
-        </div>
+        </a>
       </div>
 
       <div class="pc-privacy-box">
@@ -4767,16 +4783,6 @@ html.large-text .pc-side { font-size: 15px; }
           <button type="button" class="seg-btn" id="genderF" data-i18n="female">여성</button>
           <button type="button" class="seg-btn" id="genderM" data-i18n="male">남성</button>
         </div>
-      </div>
-      <div class="field full">
-        <label for="inputCity" data-i18n="cityLabel">출생 지역 (진태양시 경도 보정)</label>
-        <select id="inputCity"></select>
-      </div>
-      <div class="field full">
-        <label class="check-row">
-          <input type="checkbox" id="inputUseTst" />
-          <span data-i18n="useTstLabel">진태양시 보정 적용 (한국 표준시 동경 135° 오차 보정)</span>
-        </label>
       </div>
     </div>
 
@@ -5001,16 +5007,7 @@ html.large-text .pc-side { font-size: 15px; }
   const EL_HANJA = { WOOD:"木", FIRE:"火", EARTH:"土", METAL:"金", WATER:"水" };
   const BRANCH_EL = ["WATER","EARTH","WOOD","WOOD","EARTH","FIRE","FIRE","EARTH","METAL","METAL","EARTH","WATER"];
 
-  const CITIES = [
-    { key: "seoul", lon: 126.98 },
-    { key: "daejeon", lon: 127.38 },
-    { key: "gwangju", lon: 126.85 },
-    { key: "daegu", lon: 128.60 },
-    { key: "busan", lon: 129.07 },
-    { key: "gangneung", lon: 128.90 },
-    { key: "jeju", lon: 126.53 },
-    { key: "outside", lon: 135.0 }, // 🆓 해외 / 모름 — 경도 135° 기준(보정 0분)
-  ];
+  // ✂️ v30: 출생 지역·진태양시 보정 제거 — 계산은 항상 표준시 기준(보정 0분)
 
   const DAY_MASTER_UNIT = { ko: "일간", en: " Day Master", ja: "日主", zh: "日主" };
 
@@ -5178,17 +5175,17 @@ html.large-text .pc-side { font-size: 15px; }
     return mod(trueLon - 0.00569 - 0.00478 * Math.sin(omega), 360);
   }
 
-  function applyTrueSolarTime(y, m, d, hour, minute, useTst, lonDeg) {
+  function applyTrueSolarTime(y, m, d, hour, minute) {
+    // ✂️ v30: 출생 지역·진태양시 보정 제거 — 보정 0분(표준시 그대로)
     if (hour === null || hour === undefined) return { y, m, d, hour: null, minute: 0, offsetMin: 0 };
-    const offsetMin = useTst ? Math.round((lonDeg - 135.0) * 4) : 0;
-    const dt = new Date(Date.UTC(y, m - 1, d, hour, minute + offsetMin));
+    const dt = new Date(Date.UTC(y, m - 1, d, hour, minute));
     return {
       y: dt.getUTCFullYear(),
       m: dt.getUTCMonth() + 1,
       d: dt.getUTCDate(),
       hour: dt.getUTCHours(),
       minute: dt.getUTCMinutes(),
-      offsetMin,
+      offsetMin: 0,
     };
   }
 
@@ -5202,11 +5199,10 @@ html.large-text .pc-side { font-size: 15px; }
     return { stem: idx % 10, branch: idx % 12 };
   }
 
-  function computeChart(dateStr, hourVal, useTst, cityKey) {
+  function computeChart(dateStr, hourVal) {
     const [y0, m0, d0] = dateStr.split("-").map(Number);
-    const city = CITIES.find(c => c.key === cityKey) || CITIES[0];
     const hourNum = hourVal === "" || hourVal === null || hourVal === undefined ? null : Number(hourVal);
-    const adj = applyTrueSolarTime(y0, m0, d0, hourNum, 0, useTst, city.lon);
+    const adj = applyTrueSolarTime(y0, m0, d0, hourNum, 0);
 
     const calcLon = solarLongitude(
       adj.y, adj.m, adj.d,
@@ -5248,7 +5244,7 @@ html.large-text .pc-side { font-size: 15px; }
       counts[BRANCH_EL[p.branch]]++;
     });
 
-    return { year: yearP, month: monthP, day: dayP, hour: hourP, counts, adj, city, lonDeg: calcLon, rawDate: dateStr };
+    return { year: yearP, month: monthP, day: dayP, hour: hourP, counts, adj, lonDeg: calcLon, rawDate: dateStr };
   }
 
   // Returns a Korean key; display name comes from I18N[curLang].tenGods
@@ -5288,8 +5284,6 @@ html.large-text .pc-side { font-size: 15px; }
     saju_birth_date: "",
     saju_birth_hour: "",
     saju_gender: "F",
-    saju_city: "seoul",
-    saju_use_tst: "1",
     saju_partner_date: "",
     saju_partner_hour: "",
   };
@@ -5477,8 +5471,6 @@ html.large-text .pc-side { font-size: 15px; }
       genderLabel: "성별",
       female: "여성",
       male: "남성",
-      cityLabel: "출생 지역 (진태양시 경도 보정)",
-      useTstLabel: "진태양시 보정 적용 (한국 표준시 동경 135° 오차 보정)",
       saveProfileBtn: "저장하고 다시 보기",
       profilePrivacyNote: "🔒 로그인하지 않으면 생년월일은 서버에 저장되지 않아요 (내 기기에서만 계산)",
       toastPickDate: "생년월일을 선택해 주세요",
@@ -5509,25 +5501,12 @@ html.large-text .pc-side { font-size: 15px; }
       balanceBalanced: "균형 좋은 편",
       balanceStrong: "특정 기운 강조",
       lonNote: "태양 황경 {deg}° 기준",
-      tstApplied: "진태양시 {min}분 보정 → {hh}:{mm}",
-      tstOff: "진태양시 미적용",
       tstPrompt: "출생시간을 넣으면 시주까지 계산돼요",
       chartMetaFmt: "{animal}띠 · {stem}일간",
-      heroSubFmt: "{date} · {gender} · {city}",
+      heroSubFmt: "{date} · {gender}",
       mySajuGuestCta: "생년월일 입력하고 무료 운세 보기",
       mySajuNewCta: "내 사주 입력하기",
       birthDateUnset: "미입력",
-      cities: {
-        seoul: { label: "서울 / 인천 (-32분)", short: "서울" },
-        daejeon: { label: "대전 / 충청 (-30분)", short: "대전" },
-        gwangju: { label: "광주 / 전라 (-32분)", short: "광주" },
-        daegu: { label: "대구 / 경북 (-26분)", short: "대구" },
-        busan: { label: "부산 / 울산 (-24분)", short: "부산" },
-        gangneung: { label: "강릉 / 강원 (-25분)", short: "강릉" },
-        jeju: { label: "제주 (-34분)", short: "제주" }
-      },
-      adjSuffix: " 보정",
-      stdTime: "표준시",
       stems: ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"],
       branches: ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"],
       branchesLow: ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"],
@@ -5863,8 +5842,6 @@ html.large-text .pc-side { font-size: 15px; }
       genderLabel: "Gender",
       female: "Female",
       male: "Male",
-      cityLabel: "Birth region (true solar time correction)",
-      useTstLabel: "Apply true solar time correction (fixes Korea's 135°E standard meridian offset)",
       saveProfileBtn: "Save & refresh",
       profilePrivacyNote: "🔒 Without logging in, your birth date is never saved to our server (calculated only on your device)",
       toastPickDate: "Please choose your birth date",
@@ -5895,25 +5872,12 @@ html.large-text .pc-side { font-size: 15px; }
       balanceBalanced: "Well balanced",
       balanceStrong: "One element stands out",
       lonNote: "Based on solar longitude {deg}°",
-      tstApplied: "True solar time {min} min → {hh}:{mm}",
-      tstOff: "True solar time: off",
       tstPrompt: "Add your birth time to calculate the hour pillar",
       chartMetaFmt: "{animal} · {stem} Day Master",
-      heroSubFmt: "{date} · {gender} · {city}",
+      heroSubFmt: "{date} · {gender}",
       mySajuGuestCta: "Enter birth info for your free reading",
       mySajuNewCta: "Enter my birth info",
       birthDateUnset: "(not set)",
-      cities: {
-        seoul: { label: "Seoul / Incheon (-32 min)", short: "Seoul" },
-        daejeon: { label: "Daejeon / Chungcheong (-30 min)", short: "Daejeon" },
-        gwangju: { label: "Gwangju / Jeolla (-32 min)", short: "Gwangju" },
-        daegu: { label: "Daegu / Gyeongbuk (-26 min)", short: "Daegu" },
-        busan: { label: "Busan / Ulsan (-24 min)", short: "Busan" },
-        gangneung: { label: "Gangneung / Gangwon (-25 min)", short: "Gangneung" },
-        jeju: { label: "Jeju (-34 min)", short: "Jeju" }
-      },
-      adjSuffix: " (true solar)",
-      stdTime: "Standard time",
       stems: ["Gap", "Eul", "Byeong", "Jeong", "Mu", "Gi", "Gyeong", "Sin", "Im", "Gye"],
       branches: ["Ja", "Chuk", "In", "Myo", "Jin", "Sa", "O", "Mi", "Sin", "Yu", "Sul", "Hae"],
       branchesLow: ["ja", "chuk", "in", "myo", "jin", "sa", "o", "mi", "sin", "yu", "sul", "hae"],
@@ -6249,8 +6213,6 @@ html.large-text .pc-side { font-size: 15px; }
       genderLabel: "性別",
       female: "女性",
       male: "男性",
-      cityLabel: "出生地域（真太陽時経度補正）",
-      useTstLabel: "真太陽時補正を適用（韓国標準時 東経135°の誤差を補正）",
       saveProfileBtn: "保存して再表示",
       profilePrivacyNote: "🔒 ログインしない場合、生年月日はサーバーに保存されません（端末内のみで計算）",
       toastPickDate: "生年月日を選択してください",
@@ -6281,25 +6243,12 @@ html.large-text .pc-side { font-size: 15px; }
       balanceBalanced: "バランス良好",
       balanceStrong: "特定の気が強め",
       lonNote: "太陽黄経 {deg}° 基準",
-      tstApplied: "真太陽時 {min}分補正 → {hh}:{mm}",
-      tstOff: "真太陽時補正なし",
       tstPrompt: "出生時刻を入れると時柱まで計算できます",
       chartMetaFmt: "{animal}年 · {stem}日主",
-      heroSubFmt: "{date} · {gender} · {city}",
+      heroSubFmt: "{date} · {gender}",
       mySajuGuestCta: "生年月日を入力して無料運勢を見る",
       mySajuNewCta: "生年月日を入力",
       birthDateUnset: "未入力",
-      cities: {
-        seoul: { label: "ソウル / 仁川 (-32分)", short: "ソウル" },
-        daejeon: { label: "大田 / 忠清 (-30分)", short: "大田" },
-        gwangju: { label: "光州 / 全羅 (-32分)", short: "光州" },
-        daegu: { label: "大邱 / 慶北 (-26分)", short: "大邱" },
-        busan: { label: "釜山 / 蔚山 (-24分)", short: "釜山" },
-        gangneung: { label: "江陵 / 江原 (-25分)", short: "江陵" },
-        jeju: { label: "済州 (-34分)", short: "済州" }
-      },
-      adjSuffix: " 補正",
-      stdTime: "標準時",
       stems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
       branches: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
       branchesLow: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
@@ -6635,8 +6584,6 @@ html.large-text .pc-side { font-size: 15px; }
       genderLabel: "性別",
       female: "女性",
       male: "男性",
-      cityLabel: "出生地區（真太陽時經度校正）",
-      useTstLabel: "套用真太陽時校正（校正韓國標準時東經 135° 誤差）",
       saveProfileBtn: "儲存並重新查看",
       profilePrivacyNote: "🔒 未登入時，出生日期不會儲存在伺服器（僅在您的裝置上計算）",
       toastPickDate: "請選擇出生日期",
@@ -6667,25 +6614,12 @@ html.large-text .pc-side { font-size: 15px; }
       balanceBalanced: "相當均衡",
       balanceStrong: "特定能量突出",
       lonNote: "太陽黃經 {deg}°",
-      tstApplied: "真太陽時校正 {min} 分 → {hh}:{mm}",
-      tstOff: "未套用真太陽時校正",
       tstPrompt: "填入出生時間即可計算時柱",
       chartMetaFmt: "{animal}年 · {stem}日主",
-      heroSubFmt: "{date} · {gender} · {city}",
+      heroSubFmt: "{date} · {gender}",
       mySajuGuestCta: "輸入生日，免費看運勢",
       mySajuNewCta: "輸入我的生日資訊",
       birthDateUnset: "未輸入",
-      cities: {
-        seoul: { label: "首爾 / 仁川 (-32分鐘)", short: "首爾" },
-        daejeon: { label: "大田 / 忠清 (-30分鐘)", short: "大田" },
-        gwangju: { label: "光州 / 全羅 (-32分鐘)", short: "光州" },
-        daegu: { label: "大邱 / 慶北 (-26分鐘)", short: "大邱" },
-        busan: { label: "釜山 / 蔚山 (-24分鐘)", short: "釜山" },
-        gangneung: { label: "江陵 / 江原 (-25分鐘)", short: "江陵" },
-        jeju: { label: "濟州 (-34分鐘)", short: "濟州" }
-      },
-      adjSuffix: " 校正",
-      stdTime: "標準時",
       stems: ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
       branches: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
       branchesLow: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
@@ -8268,8 +8202,7 @@ html.large-text .pc-side { font-size: 15px; }
       mascotAlt: "별별사주 캐릭터",
       tabBarAria: "메뉴",
       birthGateCta: "생년월일 입력하고 무료 운세 보기",
-      guestSaveBannerText: "💾 이 무료 운세 저장하고 아침 알림도 받아보세요 →",
-      cityOutside: { label: "해외 / 모름", short: "해외" }
+      guestSaveBannerText: "💾 이 무료 운세 저장하고 아침 알림도 받아보세요 →"
     },
     en: {
       homePreviewNote: "Free preview before launch — everything is free right now",
@@ -8280,8 +8213,7 @@ html.large-text .pc-side { font-size: 15px; }
       mascotAlt: "ByeolByeol Saju mascot",
       tabBarAria: "Menu",
       birthGateCta: "Enter birth info for your free reading",
-      guestSaveBannerText: "💾 Save this free reading & get morning alerts →",
-      cityOutside: { label: "Outside Korea / Not sure", short: "Outside Korea" }
+      guestSaveBannerText: "💾 Save this free reading & get morning alerts →"
     },
     ja: {
       homePreviewNote: "リリース前の無料プレビュー — 今はすべて無料で見られます",
@@ -8292,8 +8224,7 @@ html.large-text .pc-side { font-size: 15px; }
       mascotAlt: "星々四柱のマスコット",
       tabBarAria: "メニュー",
       birthGateCta: "生年月日を入力して無料運勢を見る",
-      guestSaveBannerText: "💾 この無料運勢を保存して朝の通知も受け取る →",
-      cityOutside: { label: "海外 / 不明", short: "海外" }
+      guestSaveBannerText: "💾 この無料運勢を保存して朝の通知も受け取る →"
     },
     zh: {
       homePreviewNote: "上市前免費預覽 — 現在所有運勢都免費看",
@@ -8304,8 +8235,7 @@ html.large-text .pc-side { font-size: 15px; }
       mascotAlt: "星辰八字吉祥物",
       tabBarAria: "選單",
       birthGateCta: "輸入生日，免費看運勢",
-      guestSaveBannerText: "💾 儲存這份免費運勢，還能收到早晨提醒 →",
-      cityOutside: { label: "海外 / 不詳", short: "海外" }
+      guestSaveBannerText: "💾 儲存這份免費運勢，還能收到早晨提醒 →"
     }
   };
   Object.keys(FREE_I18N).forEach((k) => {
@@ -8313,7 +8243,6 @@ html.large-text .pc-side { font-size: 15px; }
     const base = I18N[k];
     if (!base) return;
     Object.keys(ex).forEach((key) => {
-      if (key === "cityOutside") { base.cities.outside = ex.cityOutside; return; }
       base[key] = ex[key];
     });
   });
@@ -8412,9 +8341,6 @@ html.large-text .pc-side { font-size: 15px; }
   if (!I18N[curLang]) curLang = "ko";
 
   function defaultFor(k) {
-    // 🆓 생년월일 첫 진입 기본값 — 한국어는 서울 + 진태양시 보정 ON, 해외 언어(en·ja·zh)는 '해외 / 모름' + 보정 OFF
-    if (k === "saju_city") return curLang === "ko" ? "seoul" : "outside";
-    if (k === "saju_use_tst") return curLang === "ko" ? "1" : "0";
     return DEFAULTS[k];
   }
   function getVal(k) {
@@ -8427,6 +8353,12 @@ html.large-text .pc-side { font-size: 15px; }
   function setVal(k, v) {
     try { localStorage.setItem(k, String(v)); } catch {}
   }
+
+  // ✂️ v30: 예전 버전이 남긴 출생 지역·진태양시 보정 저장값 정리
+  try {
+    localStorage.removeItem("saju_city");
+    localStorage.removeItem("saju_use_tst");
+  } catch (e) {}
 
   function fillHourSelect(el) {
     if (!el) return;
@@ -8441,21 +8373,6 @@ html.large-text .pc-side { font-size: 15px; }
       el.appendChild(opt);
     }
     if (prev !== null && prev !== undefined) el.value = prev;
-  }
-
-  function fillCitySelect(el) {
-    if (!el) return;
-    const t = T();
-    const prev = el.value;
-    el.innerHTML = "";
-    CITIES.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c.key;
-      opt.textContent = (t.cities[c.key] && t.cities[c.key].label) || c.key;
-      el.appendChild(opt);
-    });
-    const want = prev || getVal("saju_city") || "seoul";
-    el.value = CITIES.some(c => c.key === want) ? want : "seoul";
   }
 
   function showToast(msg) {
@@ -8553,14 +8470,9 @@ html.large-text .pc-side { font-size: 15px; }
     } else {
       const birthDate = getVal("saju_birth_date");
       const gender = getVal("saju_gender");
-      const city = getVal("saju_city");
-      const useTst = getVal("saju_use_tst") !== "0";
-      const cityObj = CITIES.find(c => c.key === city) || CITIES[0];
-      const cityI18n = t.cities[cityObj.key] || { label: cityObj.key, short: cityObj.key };
       if (info) info.textContent = fmt(t.heroSubFmt, {
         date: birthDate.replaceAll("-", "."),
-        gender: gender === "F" ? t.female : t.male,
-        city: city === "outside" ? cityI18n.short : (useTst ? cityI18n.short + t.adjSuffix : t.stdTime)
+        gender: gender === "F" ? t.female : t.male
       });
       if (edit) edit.textContent = t.editInfo;
     }
@@ -8581,10 +8493,8 @@ html.large-text .pc-side { font-size: 15px; }
     const birthDate = getVal("saju_birth_date");
     const birthHour = getVal("saju_birth_hour");
     const gender = getVal("saju_gender");
-    const city = getVal("saju_city");
-    const useTst = getVal("saju_use_tst") !== "0";
 
-    const chart = computeChart(birthDate, birthHour, useTst, city);
+    const chart = computeChart(birthDate, birthHour);
 
     // Pillars
     document.getElementById("chartMeta").textContent = fmt(t.chartMetaFmt, {
@@ -8613,13 +8523,10 @@ html.large-text .pc-side { font-size: 15px; }
       </div>`;
     }).join("");
 
-    const hh = chart.hour ? String(chart.adj.hour).padStart(2, "0") : "";
-    const mm = chart.hour ? String(chart.adj.minute).padStart(2, "0") : "";
+    // ✂️ v30: 진태양시 보정 문구 제거 — 태양 황경 기준만 표시
     document.getElementById("tstNote").innerHTML =
       `<span>${fmt(t.lonNote, { deg: chart.lonDeg.toFixed(1) })}</span>` +
-      (chart.hour
-        ? `<span>${useTst ? fmt(t.tstApplied, { min: chart.adj.offsetMin, hh, mm }) : t.tstOff}</span>`
-        : `<span>${t.tstPrompt}</span>`);
+      (chart.hour ? "" : `<span>${t.tstPrompt}</span>`);
 
     // Elements
     const total = Math.max(1, Object.values(chart.counts).reduce((a, b) => a + b, 0));
@@ -8763,8 +8670,6 @@ html.large-text .pc-side { font-size: 15px; }
     const md = t.matchDetails;
     const myDate = getVal("saju_birth_date");
     const myHour = getVal("saju_birth_hour");
-    const city = getVal("saju_city");
-    const useTst = getVal("saju_use_tst") !== "0";
     const pRes = readDateField("partnerDate");
     let pDate;
     if (pRes.ok && !pRes.empty) pDate = pRes.value;
@@ -8774,8 +8679,8 @@ html.large-text .pc-side { font-size: 15px; }
     setVal("saju_partner_date", pDate);
     setVal("saju_partner_hour", pHour);
 
-    const a = computeChart(myDate, myHour, useTst, city);
-    const b = computeChart(pDate, pHour, useTst, city);
+    const a = computeChart(myDate, myHour);
+    const b = computeChart(pDate, pHour);
 
     let score = 55;
     const details = [];
@@ -8889,9 +8794,7 @@ html.large-text .pc-side { font-size: 15px; }
     const birthDate = getVal("saju_birth_date");
     if (!birthDate) return null; // 🔐 생년월일 미입력 — 게이트가 대신 표시된다
     const birthHour = getVal("saju_birth_hour");
-    const city = getVal("saju_city");
-    const useTst = getVal("saju_use_tst") !== "0";
-    const chart = computeChart(birthDate, birthHour, useTst, city);
+    const chart = computeChart(birthDate, birthHour);
     const now = new Date();
     const ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
     const todayEpoch = epochDay(ty, tm, td);
@@ -9130,7 +9033,7 @@ html.large-text .pc-side { font-size: 15px; }
     let petEl, petBranch;
     const hasDate = !!saved.date;
     if (hasDate) {
-      const pc = computeChart(saved.date, "", false, chart.city.key);
+      const pc = computeChart(saved.date, "");
       petEl = stemEl(pc.day.stem);
       petBranch = pc.day.branch;
     } else {
@@ -9433,10 +9336,8 @@ html.large-text .pc-side { font-size: 15px; }
       '<div class="sc-verdict"><span class="sc-verdict-tag">' + vaultEsc(t.spicyVerdictTag) + '</span><p class="sc-verdict-text" id="chemHeadline">' + vaultEsc(v.verdict) + '</p></div>';
   }
   function chemCompute(myDate, myHour, pDate, pHour) {
-    const city = getVal("saju_city");
-    const useTst = getVal("saju_use_tst") !== "0";
-    const a = computeChart(myDate, myHour, useTst, city);
-    const b = computeChart(pDate, pHour, useTst, city);
+    const a = computeChart(myDate, myHour);
+    const b = computeChart(pDate, pHour);
     const am = myDate.split("-").map(Number), pm = pDate.split("-").map(Number);
     const seedA = epochDay(am[0], am[1], am[2]);
     const seedB = epochDay(pm[0], pm[1], pm[2]);
@@ -9898,15 +9799,6 @@ html.large-text .pc-side { font-size: 15px; }
     document.getElementById("inputDate").value = saved ? getVal("saju_birth_date") : "";
     dateShowError(document.getElementById("inputDate"), "");
     document.getElementById("inputHour").value = saved ? getVal("saju_birth_hour") : "";
-    const citySel = document.getElementById("inputCity");
-    const tstBox = document.getElementById("inputUseTst");
-    const cityVal = getVal("saju_city") || "seoul";
-    if (citySel) citySel.value = cityVal;
-    const outside = cityVal === "outside";
-    if (tstBox) {
-      tstBox.checked = !outside && getVal("saju_use_tst") !== "0";
-      tstBox.disabled = outside;
-    }
     draftGender = getVal("saju_gender") || "F";
     syncGenderBtns();
     if (sheet) sheet.classList.add("open");
@@ -9920,14 +9812,6 @@ html.large-text .pc-side { font-size: 15px; }
     if (!gb) return;
     openProfileSheet();
   });
-  // 🆓 출생 지역을 '해외 / 모름'으로 바꾸면 진태양시 보정을 끄고 잠근다 (한국 도시를 고르면 다시 켤 수 있음)
-  document.getElementById("inputCity")?.addEventListener("change", (e) => {
-    const tstBox = document.getElementById("inputUseTst");
-    if (!tstBox) return;
-    if (e.target.value === "outside") { tstBox.checked = false; tstBox.disabled = true; }
-    else { tstBox.disabled = false; tstBox.checked = true; }
-  });
-
   document.getElementById("closeProfileBtn")?.addEventListener("click", () => sheet && sheet.classList.remove("open"));
   sheet?.addEventListener("click", (e) => { if (e.target === sheet) sheet.classList.remove("open"); });
   document.getElementById("genderF")?.addEventListener("click", () => { draftGender = "F"; syncGenderBtns(); });
@@ -9941,10 +9825,8 @@ html.large-text .pc-side { font-size: 15px; }
     setVal("saju_birth_date", d);
     setVal("saju_birth_hour", document.getElementById("inputHour").value);
     setVal("saju_gender", draftGender);
-    const savedCity = document.getElementById("inputCity").value || "seoul";
-    setVal("saju_city", savedCity);
-    const savedTstBox = document.getElementById("inputUseTst");
-    setVal("saju_use_tst", (savedCity !== "outside" && savedTstBox && savedTstBox.checked) ? "1" : "0");
+    // ✂️ v30: 출생 지역·진태양시 보정 저장 안 함 — 예전 저장값도 정리
+    try { localStorage.removeItem("saju_city"); localStorage.removeItem("saju_use_tst"); } catch (e) {}
     if (sheet) sheet.classList.remove("open");
     renderAll();
     renderLove();
@@ -11050,29 +10932,19 @@ if (typeof window !== "undefined") {
     try {
       const b = catBaseData();
       const chart = b.chart;
-      const t = T();
-      const cityKey = (chart.city && chart.city.key) || getVal("saju_city") || "seoul";
-      const cityObj = chart.city || CITIES.find(function (c) { return c.key === cityKey; }) || CITIES[0];
-      const useTst = getVal("saju_use_tst") !== "0";
+      // ✂️ v30: 출생 지역·진태양시 보정 정보는 AI 풀이로 보내지 않는다
       const hourVal = getVal("saju_birth_hour");
       const mk = function (p) { return { stem: p.stem, branch: p.branch }; };
       const data = {
         birthDate: b.birthDate,
         birthHour: (hourVal === null || hourVal === undefined) ? "" : String(hourVal),
         gender: getVal("saju_gender") || "",
-        city: {
-          key: cityKey,
-          label: (t.cities && t.cities[cityKey] && (t.cities[cityKey].short || t.cities[cityKey].label)) || cityKey,
-          longitude: cityObj.lon,
-          trueSolarTime: !!useTst
-        },
         pillars: { year: mk(chart.year), month: mk(chart.month), day: mk(chart.day) },
         dayMaster: { stem: chart.day.stem, element: stemEl(chart.day.stem) },
         elements: { WOOD: chart.counts.WOOD, FIRE: chart.counts.FIRE, EARTH: chart.counts.EARTH, METAL: chart.counts.METAL, WATER: chart.counts.WATER },
         score: info && info.score ? info.score : 0
       };
       if (chart.hour) data.pillars.hour = mk(chart.hour);
-      if (chart.adj && Number.isFinite(Number(chart.adj.offsetMin))) data.city.offsetMin = Number(chart.adj.offsetMin);
       if (topic === "year2027") {
         const nyt = nyTokens(curLang);
         data.targetYear = NY_TARGET_YEAR;
@@ -11090,7 +10962,7 @@ if (typeof window !== "undefined") {
           pHour = getVal("saju_partner_hour") || "";
         }
         if (pDate) {
-          const pc = computeChart(pDate, pHour, useTst, cityKey);
+          const pc = computeChart(pDate, pHour);
           data.partner = {
             birthDate: pDate,
             pillars: { year: mk(pc.year), month: mk(pc.month), day: mk(pc.day) },
@@ -11106,7 +10978,7 @@ if (typeof window !== "undefined") {
           const pName = (saved && saved.name) || state.petName || "";
           const petObj = { name: pName, type: (saved && saved.type) || "dog" };
           if (saved && saved.date) {
-            const pc = computeChart(saved.date, "", false, cityKey);
+            const pc = computeChart(saved.date, "");
             petObj.element = stemEl(pc.day.stem);
           }
           if (pName || petObj.element) data.pet = petObj;
@@ -11451,7 +11323,7 @@ renderUpsellCorners();
     const pHourEl = document.getElementById("partnerHour");
     const pDate = (pDateEl && pDateEl.value) || getVal("saju_partner_date");
     const pHour = (pHourEl && pHourEl.value) || getVal("saju_partner_hour");
-    const parts = [getVal("saju_birth_date"), getVal("saju_birth_hour"), getVal("saju_gender"), getVal("saju_city"), getVal("saju_use_tst")];
+    const parts = [getVal("saju_birth_date"), getVal("saju_birth_hour"), getVal("saju_gender")];
     if (key === "match") parts.push(pDate, pHour);
     if (pet) parts.push(pet.type, pet.name, pet.date);
     if (key === "spicychem") {
@@ -12606,6 +12478,12 @@ renderUpsellCorners();
     if (pcTarotOpen) pcTarotOpen.setAttribute("href", "https://tarot.bbsaju.com" + q);
     const pcPalmOpen = document.getElementById("pcSidePalmOpen");
     if (pcPalmOpen) pcPalmOpen.setAttribute("href", "https://songeum.bbsaju.com" + q);
+    /* 🔗 v30: PC 3열 홈 좌·우 패널 미니 타일 8개 — 앱 기본 URL + 현재 언어 ?lang= + (지원하는 해시만) */
+    document.querySelectorAll(".pc-side .pc-mini[href]").forEach((tile) => {
+      const base = (tile.getAttribute("href") || "").split("#")[0].split("?")[0];
+      const hash = tile.getAttribute("data-lang-hash") || "";
+      tile.setAttribute("href", base + q + hash);
+    });
     const guide = document.getElementById("footerGuideLink");
     if (guide) guide.setAttribute("href", curLang === "ko" ? "https://bbsaju.com/guide/" : "https://bbsaju.com/guide/en/");
   }
@@ -12689,22 +12567,11 @@ renderUpsellCorners();
     const ls = document.getElementById("loginSpeech");
     if (ls) ls.textContent = t.loginSpeech;
 
-    // Select option texts (hours / cities)
+    // Select option texts (hours)
     fillHourSelect(document.getElementById("inputHour"));
     fillHourSelect(document.getElementById("partnerHour"));
     fillHourSelect(document.getElementById("chemMyHour"));
     fillHourSelect(document.getElementById("chemPartnerHour"));
-    fillCitySelect(document.getElementById("inputCity"));
-    // 🆓 저장된 값이 없을 때만: 해외 언어(en·ja·zh) ↔ 한국어 전환에 맞춰 기본 출생지·진태양시 보정을 다시 맞춘다
-    try {
-      if (!hasSavedBirth() && localStorage.getItem("saju_city") === null) {
-        const cs = document.getElementById("inputCity");
-        const csVal = getVal("saju_city");
-        if (cs && CITIES.some(c => c.key === csVal)) cs.value = csVal;
-        const tb = document.getElementById("inputUseTst");
-        if (tb) { tb.checked = getVal("saju_use_tst") !== "0"; tb.disabled = csVal === "outside"; }
-      }
-    } catch (e) {}
 
     // Subpage title badge
     const activePanel = document.querySelector(".panel.active");
