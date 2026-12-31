@@ -31,10 +31,11 @@
  *  • v25: 🎁 별 초대 '하루 최대 5명' 확대 (2026-12-31) — 하루 최대 3명 → 5명 (4개 국어 초대 모달·토스트·약관·guide·README·auth-client-patch 문구 · 오늘 초대 N/5 카운터 · REFERRER_DAILY_CAP 5) · auth-client-patch.js?v=daily5 · sw.js bbsaju-sw-v25.
  *  • v26: 🆓 무료 즉시 체험·로그인 시트 신뢰 정리·해외 출생지 (2026-12-31) — 비로그인 게스트도 생년월일 입력 시트에서 바로 무료 오늘의 운세 체험(타일·게이트 버튼 → 생년월일 시트, 로그인 유도는 결과 하단 저장 배너·헤더·초대에서만) · 로그인 시트 3줄 혜택(하루 최대 5명 유지)·개인정보처리방침/이용약관 링크·안심 문구 · EN StarSaju → ByeolByeol Saju · 출생지 '해외 / 모름' 옵션 + 해외 언어(en·ja·zh) 기본값(진태양시 OFF) · auth-client-patch.js?v=v26 · sw.js bbsaju-sw-v26.
  *  • v27: 📚 영어권 Saju Guide(/guide/en/) 추가 (2026-12-31) — ByeolByeol Saju 영문 사주사전 허브(사주팔자 기초·천간 10·지지 12·오행·일간·2027 Fire Goat Year 丁未·FAQ·Article/FAQPage JSON-LD·og-en.png·hreflang ko↔en) + 영문 Privacy Policy/Terms · 메인 앱 푸터 가이드 링크를 언어별로 연결(ko /guide/ · en·ja·zh /guide/en/, 기준 '(Korean)' 제거·(EN) 표시) · sitemap.xml에 /guide/en/ 추가 · sw.js bbsaju-sw-v27.
+ *  • v28: 💵 해외 3개 언어(EN·JA·ZH) 별(⭐) 가격 표기 현지 통화 통일 (2026-12-31) — EN $0.99/$1.99/$2.99/$4.99/$9.99 · JA ¥150/¥300/¥450/¥750/¥1,500 · ZH NT$30/NT$60/NT$90/NT$150/NT$300 (4개 국어 초대 모달 가격 안내·약관·guide/en FAQ·환불 예시·UP_PRICES · ko 원화 가격은 그대로) · sw.js bbsaju-sw-v28.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v27";
+const SW_VERSION = "bbsaju-sw-v28";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
