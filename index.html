@@ -634,6 +634,20 @@ input, select {
 
 .btn-primary:active { transform: scale(0.985); }
 
+.profile-privacy-note {
+  margin: 14px 0 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #EEF7F1;
+  border: 1px solid rgba(38, 120, 78, 0.16);
+  color: #26784E;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
 .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -3336,6 +3350,7 @@ html.large-text .pet-label { font-size: 15px; }
 html.large-text .tst-note { font-size: 15px; line-height: 1.55; }
 html.large-text .disclaimer { font-size: 14px; line-height: 1.55; }
 html.large-text .btn-primary { font-size: 18px; min-height: 50px; }
+html.large-text .profile-privacy-note { font-size: 15px; line-height: 1.55; }
 html.large-text .btn-ghost { font-size: 16.5px; }
 html.large-text .share-btn { font-size: 16px; }
 html.large-text .share-card-act { font-size: 17px; }
@@ -4380,6 +4395,7 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
       </div>
     </div>
 
+    <p class="profile-privacy-note" id="profilePrivacyNote" data-i18n="profilePrivacyNote">🔒 로그인하지 않으면 생년월일은 서버에 저장되지 않아요 (내 기기에서만 계산)</p>
     <button class="btn-primary" id="saveProfileBtn" type="button" data-i18n="saveProfileBtn">저장하고 다시 보기</button>
   </div>
 </div>
@@ -5079,6 +5095,7 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
       cityLabel: "출생 지역 (진태양시 경도 보정)",
       useTstLabel: "진태양시 보정 적용 (한국 표준시 동경 135° 오차 보정)",
       saveProfileBtn: "저장하고 다시 보기",
+      profilePrivacyNote: "🔒 로그인하지 않으면 생년월일은 서버에 저장되지 않아요 (내 기기에서만 계산)",
       toastPickDate: "생년월일을 선택해 주세요",
       toastSaved: "출생 정보를 저장했어요",
       toastSns: "{sns} 로그인 화면 미리보기예요 (출시 시 실제 연동)",
@@ -5464,6 +5481,7 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
       cityLabel: "Birth region (true solar time correction)",
       useTstLabel: "Apply true solar time correction (fixes Korea's 135°E standard meridian offset)",
       saveProfileBtn: "Save & refresh",
+      profilePrivacyNote: "🔒 Without logging in, your birth date is never saved to our server (calculated only on your device)",
       toastPickDate: "Please choose your birth date",
       toastSaved: "Birth details saved",
       toastSns: "{sns} sign-in screen is a preview (real sign-in at launch)",
@@ -5849,6 +5867,7 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
       cityLabel: "出生地域（真太陽時経度補正）",
       useTstLabel: "真太陽時補正を適用（韓国標準時 東経135°の誤差を補正）",
       saveProfileBtn: "保存して再表示",
+      profilePrivacyNote: "🔒 ログインしない場合、生年月日はサーバーに保存されません（端末内のみで計算）",
       toastPickDate: "生年月日を選択してください",
       toastSaved: "出生情報を保存しました",
       toastSns: "{sns}ログイン画面のプレビューです（正式リリース時に実連携）",
@@ -6234,6 +6253,7 @@ html[lang="en"] .spicy-sit-tab .sst-t { letter-spacing: -0.03em; }
       cityLabel: "出生地區（真太陽時經度校正）",
       useTstLabel: "套用真太陽時校正（校正韓國標準時東經 135° 誤差）",
       saveProfileBtn: "儲存並重新查看",
+      profilePrivacyNote: "🔒 未登入時，出生日期不會儲存在伺服器（僅在您的裝置上計算）",
       toastPickDate: "請選擇出生日期",
       toastSaved: "已儲存出生資訊",
       toastSns: "{sns} 登入畫面為預覽（正式上市時實際串接）",
