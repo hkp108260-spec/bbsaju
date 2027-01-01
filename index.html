@@ -4814,29 +4814,30 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       <p class="pc-tagline" data-i18n="pcPalmTagline">손바닥에 적힌 나만의 별</p>
 
       <div class="pc-mini-grid">
-        <a class="pc-mini p-blue" id="pcTilePalmPrec" href="https://songeum.bbsaju.com" data-lang-hash="#palm">
-          <span class="pc-mt-ico" aria-hidden="true">✋</span>
-          <span class="pc-mt-title" data-i18n="pcPalmPrecTitle">정밀 손금</span>
-          <span class="pc-mt-sub" data-i18n="pcPalmPrecSub">생명선·재물선·두뇌선·감정선</span>
-          <span class="pc-mt-pill" data-i18n="pcPalmPrecPill">⭐ 별 1개 · 990원</span>
+        <!-- 🎨 v33: 실제 songeum.bbsaju.com 홈 4타일과 같은 구성·순서·가격·아이콘 (✨ 오늘의 손금 기운 → ✋ 내 손금 정밀 풀이 → 💞 손금 궁합 → 🐑 2027 정미년 운 흐름) -->
+        <a class="pc-mini p-blue" id="pcTilePalmDaily" href="https://songeum.bbsaju.com" data-lang-hash="#daily">
+          <span class="pc-mt-ico" aria-hidden="true">✨</span>
+          <span class="pc-mt-title" data-i18n="pcPalmDailyTitle">오늘의 손금 기운</span>
+          <span class="pc-mt-sub" data-i18n="pcPalmDailySub">월~일 × 손바닥 7대 행성 언덕 · 오늘의 손금 기운 무료</span>
+          <span class="pc-mt-pill" data-i18n="pcPalmFree">무료</span>
         </a>
-        <a class="pc-mini p-cream" id="pcTilePalmDeep" href="https://songeum.bbsaju.com">
-          <span class="pc-mt-ico" aria-hidden="true">📖</span>
-          <span class="pc-mt-title" data-i18n="pcPalmDeepTitle">4선 심층</span>
-          <span class="pc-mt-sub" data-i18n="pcPalmDeepSub">생명·두뇌·감정·운명</span>
-          <span class="pc-mt-pill" data-i18n="pcPalmStar1">⭐ 별 1개</span>
+        <a class="pc-mini p-cream" id="pcTilePalmPrec" href="https://songeum.bbsaju.com" data-lang-hash="#palm">
+          <span class="pc-mt-ico" aria-hidden="true">✋</span>
+          <span class="pc-mt-title" data-i18n="pcPalmPrecTitle">내 손금 정밀 풀이</span>
+          <span class="pc-mt-sub" data-i18n="pcPalmPrecSub">생명선·재물선·두뇌선·감정선 4선 정밀 풀이</span>
+          <span class="pc-mt-pill" data-i18n="pcPalmPrecPill">⭐ 별 1개 · 990원</span>
         </a>
         <a class="pc-mini p-rose" id="pcTilePalmMatch" href="https://songeum.bbsaju.com" data-lang-hash="#compat">
           <span class="pc-mt-ico" aria-hidden="true">💞</span>
           <span class="pc-mt-title" data-i18n="pcPalmMatchTitle">손금 궁합</span>
-          <span class="pc-mt-sub" data-i18n="pcPalmMatchSub">두 사람의 손금 비교</span>
+          <span class="pc-mt-sub" data-i18n="pcPalmMatchSub">두 사람의 손금으로 보는 케미</span>
           <span class="pc-mt-pill" data-i18n="pcPalmStar2">⭐ 별 2개 · 1,900원</span>
         </a>
         <a class="pc-mini p-mint" id="pcTilePalmY2027" href="https://songeum.bbsaju.com" data-lang-hash="#2027">
           <span class="pc-mt-ico" aria-hidden="true">🐑</span>
-          <span class="pc-mt-title" data-i18n="pcPalmY2027Title">2027 손금 운세</span>
-          <span class="pc-mt-sub" data-i18n="pcPalmY2027Sub">내 손금 4선 × 2027 정미년</span>
-          <span class="pc-mt-pill" data-i18n="pcPalmStar1">⭐ 별 1개</span>
+          <span class="pc-mt-title" data-i18n="pcPalmY2027Title">2027 정미년 운 흐름</span>
+          <span class="pc-mt-sub" data-i18n="pcPalmY2027Sub">내 손금 × 2027 정미년(火·土)</span>
+          <span class="pc-mt-pill" data-i18n="pcPalmStar1">⭐ 별 1개 · 990원</span>
         </a>
       </div>
 
@@ -4847,7 +4848,7 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
           <small data-i18n="pcPalmPrivacySmall">서버 저장 0 · 사진은 보관하지 않아요</small>
         </span>
       </div>
-      <p class="pc-side-note" data-i18n="pcPalmNote">4선 심층 선별 ⭐ 별 1개 · 전체 묶음 ⭐ 별 2개</p>
+      <p class="pc-side-note" data-i18n="pcPalmNote">오늘의 손금 기운은 무료 · 정밀 풀이·손금 궁합·2027 운 흐름은 ⭐ 별로 열려요</p>
     </div>
     <div class="pc-side-bottom">
       <a class="pc-open-btn" id="pcSidePalmOpen" href="https://songeum.bbsaju.com"><span data-i18n="pcPalmOpen">별별손금 열기</span><span class="pc-ob-arrow" aria-hidden="true">→</span></a>
@@ -8150,20 +8151,23 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcPalmBadge: "🔒 사진 저장 안 함",
       pcPalmName: "별별손금",
       pcPalmTagline: "손바닥에 적힌 나만의 별",
-      pcPalmPrecTitle: "정밀 손금",
-      pcPalmPrecSub: "생명선·재물선·두뇌선·감정선",
+      pcPalmDailyTitle: "오늘의 손금 기운",
+      pcPalmDailySub: "월~일 × 손바닥 7대 행성 언덕 · 오늘의 손금 기운 무료",
+      pcPalmFree: "무료",
+      pcPalmPrecTitle: "내 손금 정밀 풀이",
+      pcPalmPrecSub: "생명선·재물선·두뇌선·감정선 4선 정밀 풀이",
       pcPalmPrecPill: "⭐ 별 1개 · 990원",
       pcPalmDeepTitle: "4선 심층",
       pcPalmDeepSub: "생명·두뇌·감정·운명",
-      pcPalmStar1: "⭐ 별 1개",
+      pcPalmStar1: "⭐ 별 1개 · 990원",
       pcPalmMatchTitle: "손금 궁합",
-      pcPalmMatchSub: "두 사람의 손금 비교",
+      pcPalmMatchSub: "두 사람의 손금으로 보는 케미",
       pcPalmStar2: "⭐ 별 2개 · 1,900원",
-      pcPalmY2027Title: "2027 손금 운세",
-      pcPalmY2027Sub: "내 손금 4선 × 2027 정미년",
+      pcPalmY2027Title: "2027 정미년 운 흐름",
+      pcPalmY2027Sub: "내 손금 × 2027 정미년(火·土)",
       pcPalmPrivacyStrong: "손금 사진은 분석 직후 바로 사라져요",
       pcPalmPrivacySmall: "서버 저장 0 · 사진은 보관하지 않아요",
-      pcPalmNote: "4선 심층 선별 ⭐ 별 1개 · 전체 묶음 ⭐ 별 2개",
+      pcPalmNote: "오늘의 손금 기운은 무료 · 정밀 풀이·손금 궁합·2027 운 흐름은 ⭐ 별로 열려요",
       pcPalmOpen: "별별손금 열기",
       pcFootNote: "※ PC 홈 화면에서만 3열로 보이며, 리딩·심층분석 진입 시 가운데 1열 집중 모드로 전환됩니다. (모바일은 기존 1열 그대로)",
       pcTarotShortcut: "바탕화면 바로가기",
@@ -8204,20 +8208,23 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcPalmBadge: "🔒 No photos saved",
       pcPalmName: "ByeolByeol Palm",
       pcPalmTagline: "Your own star, written in your palm",
-      pcPalmPrecTitle: "Precision Palm",
-      pcPalmPrecSub: "Life · wealth · mind · heart",
+      pcPalmDailyTitle: "Today’s Palm Energy",
+      pcPalmDailySub: "Mon–Sun × the 7 planetary mounts · free daily palm energy",
+      pcPalmFree: "Free",
+      pcPalmPrecTitle: "My Precision Palm Reading",
+      pcPalmPrecSub: "Life · Wealth · Head · Heart lines in detail",
       pcPalmPrecPill: "⭐ 1 Star · $0.99",
       pcPalmDeepTitle: "4-Line Deep Reading",
       pcPalmDeepSub: "Life · Mind · Heart · Destiny",
-      pcPalmStar1: "⭐ 1 Star",
+      pcPalmStar1: "⭐ 1 Star · $0.99",
       pcPalmMatchTitle: "Palm Match",
-      pcPalmMatchSub: "Compare two palms",
+      pcPalmMatchSub: "Chemistry read from two palms",
       pcPalmStar2: "⭐ 2 Stars · $1.99",
-      pcPalmY2027Title: "2027 Palm Fortune",
-      pcPalmY2027Sub: "Your 4 lines × 2027",
+      pcPalmY2027Title: "2027 · Year of the Goat Flow",
+      pcPalmY2027Sub: "My Palm × 2027 Jeongmi (火·土)",
       pcPalmPrivacyStrong: "Palm photos vanish right after analysis",
       pcPalmPrivacySmall: "0 stored on our servers · no photos kept",
-      pcPalmNote: "Deep reading ⭐ 1 Star per line · all 4 for ⭐ 2 Stars",
+      pcPalmNote: "Today’s Palm Energy is free · the other three open with ⭐ Stars",
       pcPalmOpen: "Open ByeolByeol Palm",
       pcFootNote: "※ The 3-column view appears on the PC home screen only. Entering a reading or deep analysis switches to a single-column focus mode. (Mobile stays 1 column as before.)",
       pcTarotShortcut: "Add Shortcut",
@@ -8258,20 +8265,23 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcPalmBadge: "🔒 写真は保存しません",
       pcPalmName: "星々手相",
       pcPalmTagline: "手のひらに書かれた わたしだけの星",
-      pcPalmPrecTitle: "精密手相",
-      pcPalmPrecSub: "生命線・財運線・頭脳線・感情線",
+      pcPalmDailyTitle: "今日の手相エネルギー",
+      pcPalmDailySub: "月〜日 × 手のひら7大惑星の丘 · 今日の手相エネルギー無料",
+      pcPalmFree: "無料",
+      pcPalmPrecTitle: "自分の手相を精密鑑定",
+      pcPalmPrecSub: "生命線・財運線・頭脳線・感情線の4本を精密に",
       pcPalmPrecPill: "⭐ 星1個 · ¥150",
       pcPalmDeepTitle: "4本の深掘り分析",
       pcPalmDeepSub: "生命・頭脳・感情・運命",
-      pcPalmStar1: "⭐ 星1個",
+      pcPalmStar1: "⭐ 星1個 · ¥150",
       pcPalmMatchTitle: "手相相性",
-      pcPalmMatchSub: "ふたりの手相を見比べる",
+      pcPalmMatchSub: "二人の手相で見る相性",
       pcPalmStar2: "⭐ 星2個 · ¥300",
-      pcPalmY2027Title: "2027 手相運勢",
-      pcPalmY2027Sub: "自分の手相4本線 × 2027 丁未年",
+      pcPalmY2027Title: "2027 丁未年 運の流れ",
+      pcPalmY2027Sub: "わたしの手相 × 2027 丁未年（火·土）",
       pcPalmPrivacyStrong: "手相写真は分析後すぐに消えます",
       pcPalmPrivacySmall: "サーバー保存0・写真は保管しません",
-      pcPalmNote: "4本の深掘りは1本ごとに ⭐ 星1個・4本セット ⭐ 星2個",
+      pcPalmNote: "今日の手相エネルギーは無料・残り3つは ⭐ で開けます",
       pcPalmOpen: "星々手相を開く",
       pcFootNote: "※ 3列表示はPCのホーム画面のみです。リーディング・深掘り分析に入ると中央1列の集中モードに切り替わります。（モバイルは従来どおり1列）",
       pcTarotShortcut: "ショートカット",
@@ -8312,20 +8322,23 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcPalmBadge: "🔒 不儲存照片",
       pcPalmName: "星辰手相",
       pcPalmTagline: "手心上寫著屬於我的星",
-      pcPalmPrecTitle: "精密手相",
-      pcPalmPrecSub: "生命線・財運線・頭腦線・感情線",
+      pcPalmDailyTitle: "今日手相能量",
+      pcPalmDailySub: "週一～週日 × 手掌七大行星丘 · 免費今日手相能量",
+      pcPalmFree: "免費",
+      pcPalmPrecTitle: "我的精密手相解讀",
+      pcPalmPrecSub: "生命線・財運線・頭腦線・感情線 4 線精密解讀",
       pcPalmPrecPill: "⭐ 星星 1 顆 · NT$30",
       pcPalmDeepTitle: "4 線深度分析",
       pcPalmDeepSub: "生命・頭腦・感情・命運",
-      pcPalmStar1: "⭐ 星星 1 顆",
+      pcPalmStar1: "⭐ 星星 1 顆 · NT$30",
       pcPalmMatchTitle: "手相速配",
-      pcPalmMatchSub: "比較兩個人的手相",
+      pcPalmMatchSub: "從兩個人的手相看默契",
       pcPalmStar2: "⭐ 星星 2 顆 · NT$60",
-      pcPalmY2027Title: "2027 手相運勢",
-      pcPalmY2027Sub: "我的手相 4 線 × 2027 丁未年",
+      pcPalmY2027Title: "2027 丁未年 運勢走向",
+      pcPalmY2027Sub: "我的手相 × 2027 丁未年（火·土）",
       pcPalmPrivacyStrong: "手相照片分析後立即消失",
       pcPalmPrivacySmall: "伺服器存放 0・不保留照片",
-      pcPalmNote: "4 線深度分析每線 ⭐ 星星 1 顆・四線合購 ⭐ 星星 2 顆",
+      pcPalmNote: "今日手相能量免費・其餘 3 項以 ⭐ 開啟",
       pcPalmOpen: "開啟星辰手相",
       pcFootNote: "※ 三欄檢視僅在電腦版首頁顯示。進入解讀或深度分析時會切換為中央單欄專注模式。（行動裝置維持原本單欄）",
       pcTarotShortcut: "新增捷徑",
