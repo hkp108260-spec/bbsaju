@@ -3889,6 +3889,98 @@ html.large-text .pc-side { font-size: 15px; }
     grid-column: 1 / -1;
   }
 }
+
+/* ==========================================================================
+   🎨 v33 (2027-01-01) — PC 3열 홈 상·하단 일직선 정렬 + 별별사주 헤더/열기 버튼 + 공통 푸터
+   · ≥1120px + 홈(html.bb-home-3col / html:has(#panel-home.active))에서만 켜진다. 모바일(<1120px)은 그대로.
+   ========================================================================== */
+/* PC 3열 홈 전용 요소는 기본 숨김 (모바일·세부 화면 0px 영향) */
+.pc-saju-badgerow, .pc-saju-head, .pc-saju-open, .bb3-footer { display: none; }
+.pc-badge.pc-saju-badge { background: linear-gradient(135deg, #FFFDF4 0%, #FFE9B0 100%); color: #7A4A12; border: 1.5px solid rgba(214, 150, 60, 0.42); box-shadow: 0 4px 12px rgba(200, 140, 70, 0.14); }
+.pc-saju-head .pc-app-name { font-size: 26px; color: #5B3210; }
+.pc-saju-head .pc-app-domain { color: #9A7A45; }
+html[lang="en"] .pc-saju-head .pc-app-name,
+html[lang="ja"] .pc-saju-head .pc-app-name,
+html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
+
+/* 🎨 v33: 별별타로 미니 타일 — RWS(💰 금전)·레노먼드(💖 하트) 배지를 '사이다 할멈'과 같은 알찬 ⭐ 별 1개 배지(진한 그라데이션 + 흰 글씨)로 통일 */
+.pc-mini.c-lav .pc-mt-pill { background: linear-gradient(135deg, #6E5AE0 0%, #5443B8 100%); color: #FFFFFF; box-shadow: 0 2px 7px rgba(84, 67, 184, 0.26); }
+.pc-mini.c-peri .pc-mt-pill { background: linear-gradient(135deg, #5566D8 0%, #3D4CB0 100%); color: #FFFFFF; box-shadow: 0 2px 7px rgba(61, 76, 176, 0.26); }
+
+/* 📲 별별타로 타이틀 오른쪽 '바탕화면 바로가기' 버튼 */
+.pc-shortcut-btn {
+  flex: 0 0 auto; align-self: flex-start; margin-left: auto;
+  display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px;
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+  color: #4A3C96; background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(120, 102, 210, 0.36); box-shadow: 0 3px 9px rgba(100, 80, 190, 0.14);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.pc-shortcut-btn:hover { background: #FFFFFF; }
+.pc-shortcut-btn:active { transform: scale(0.96); }
+.pc-shortcut-btn:focus-visible { outline: 2.5px solid rgba(120, 102, 210, 0.85); outline-offset: 2px; }
+.pc-sc-ico { font-size: 13px; line-height: 1; }
+
+/* 🧾 PC 3열 홈 공통 푸터 (3개 카드 아래 전체 너비) */
+.bb3-footer {
+  grid-column: 1 / -1;
+  margin-top: 2px; padding: 16px 8px 4px;
+  border-top: 1px solid rgba(145, 110, 82, 0.16);
+  text-align: center; font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #6E5C53; line-height: 1.5;
+}
+.bb3-ai-note {
+  display: inline-block; margin: 0 0 8px; padding: 8px 16px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; color: #5A4638; line-height: 1.45;
+  background: rgba(255, 252, 245, 0.9); border: 1px solid rgba(214, 150, 60, 0.30);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.bb3-biz { margin: 8px 0 0; font-size: 11.5px; color: #8C7A71; word-break: keep-all; overflow-wrap: anywhere; }
+.bb3-footer .pc-foot-note { margin-top: 8px; }
+
+@media (min-width: 1120px) {
+  /* ① 3열을 같은 너비로 — 카드 3개의 폭과 하단 버튼 너비가 픽셀까지 같아진다 */
+  html.bb-home-3col, html:has(#panel-home.active) {
+    --bb3-cols: repeat(3, minmax(0, 1fr));
+    --bb3-center-pad: 21px 21px 19px; /* 좌우 카드(테두리 1.5 + 패딩 22 = 23.5px)와 같은 안쪽 여백: 2.5 + 21 = 23.5px */
+  }
+  html.bb-home-3col .wrap, html:has(#panel-home.active) .wrap { align-items: stretch; }
+  html.bb-home-3col .pc-side, html:has(#panel-home.active) .pc-side { align-self: stretch; }
+
+  /* ② 가운데 카드: 세로 flex — 맨 아래 '별별사주 열기 →' 버튼을 좌우 버튼과 같은 높이에 고정 */
+  html.bb-home-3col .bb-center, html:has(#panel-home.active) .bb-center { display: flex; flex-direction: column; }
+  html.bb-home-3col #panel-home.active, html:has(#panel-home.active) #panel-home.active { display: flex; flex-direction: column; flex: 1 1 auto; }
+
+  /* ③ 상단 헤더 — 좌·우 카드와 같은 배지 행(27px + 13px) + 타이틀 헤더 높이 */
+  html.bb-home-3col .pc-saju-badgerow, html:has(#panel-home.active) .pc-saju-badgerow { display: flex; align-items: center; margin-bottom: 13px; position: relative; z-index: 1; }
+  html.bb-home-3col .fam-head, html:has(#panel-home.active) .fam-head { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 0; }
+  html.bb-home-3col .fam-head .fam-tabs, html:has(#panel-home.active) .fam-head .fam-tabs { display: none; }
+  html.bb-home-3col .fam-head .pc-saju-head, html:has(#panel-home.active) .fam-head .pc-saju-head { display: flex; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 0; }
+  html.bb-home-3col .fam-head .top-util, html:has(#panel-home.active) .fam-head .top-util { width: auto; margin: 0; flex: 0 0 auto; gap: 6px; }
+  html.bb-home-3col .fam-head .top-util .large-text-toggle, html:has(#panel-home.active) .fam-head .top-util .large-text-toggle { display: none; }
+
+  /* ④ 태그라인 행 높이 통일(36px) → 세 카드의 타일 그리드가 같은 높이에서 시작 */
+  html.bb-home-3col .pc-side .pc-tagline, html:has(#panel-home.active) .pc-side .pc-tagline { min-height: 36px; display: flex; align-items: center; }
+  html.bb-home-3col .my-saju-bar, html:has(#panel-home.active) .my-saju-bar { margin: 10px 2px 12px; }
+  html.bb-home-3col .menu-grid, html:has(#panel-home.active) .menu-grid { margin-top: 2px; }
+
+  /* ⑤ 가운데 카드에서 PC 첫화면에만 숨기는 블록 (모바일·세부 화면은 그대로 노출) */
+  html.bb-home-3col #spicyChemBanner, html.bb-home-3col #openVaultBtn, html.bb-home-3col #openShareTicketBtn,
+  html.bb-home-3col #bbsPushHomeCard, html.bb-home-3col #bbsPushHomeInstallRow,
+  html:has(#panel-home.active) #spicyChemBanner, html:has(#panel-home.active) #openVaultBtn, html:has(#panel-home.active) #openShareTicketBtn,
+  html:has(#panel-home.active) #bbsPushHomeCard, html:has(#panel-home.active) #bbsPushHomeInstallRow { display: none !important; }
+
+  /* ⑥ 맨 아래 버튼 라인 — 좌우 카드와 같은 높이·너비·위치 */
+  html.bb-home-3col .quick-links, html:has(#panel-home.active) .quick-links { margin-top: auto; }
+  html.bb-home-3col .pc-saju-open, html:has(#panel-home.active) .pc-saju-open { display: flex; margin-top: 10px; }
+  .pc-saju-open { background: linear-gradient(135deg, #E9A23F 0%, #D97E2B 100%); color: #FFFFFF; box-shadow: 0 10px 22px rgba(190, 110, 40, 0.30); }
+
+  /* ⑦ 공통 푸터 — 카드 안 푸터·안내문은 숨기고 3열 아래 전체 너비 푸터로 */
+  html.bb-home-3col .bb3-footer, html:has(#panel-home.active) .bb3-footer { display: block; }
+  html.bb-home-3col .site-footer, html:has(#panel-home.active) .site-footer { display: none; }
+  html.bb-home-3col .bb-center > .disclaimer, html:has(#panel-home.active) .bb-center > .disclaimer { display: none; }
+}
 </style>
 </head>
 <body>
@@ -3908,12 +4000,14 @@ html.large-text .pc-side { font-size: 15px; }
       <div class="pc-badge-row">
         <span class="pc-badge pc-tarot-badge" data-i18n="pcTarotBadge">🃏 7모드 7덱 감성 타로</span>
       </div>
-      <div class="pc-app-head">
+      <div class="pc-app-head pc-tarot-head">
         <span class="pc-app-ico"><img src="icons/tab-tarot.png" alt="" width="46" height="46" decoding="async" /></span>
         <div>
           <div class="pc-app-name-row"><h2 class="pc-app-name" data-i18n="pcTarotName">별별타로</h2></div>
           <div class="pc-app-domain">tarot.bbsaju.com</div>
         </div>
+        <!-- 📲 v33: 타이틀 오른쪽 빈 공간에 바탕화면 바로가기(PWA 설치) 버튼 — 클릭 시 기존 beforeinstallprompt/설치 안내 시트 연결 -->
+        <button class="pc-shortcut-btn" id="pcTarotShortcut" type="button" aria-label="바탕화면 바로가기" data-i18n-aria="pcTarotShortcut"><span class="pc-sc-ico" aria-hidden="true">📲</span><span data-i18n="pcTarotShortcut">바탕화면 바로가기</span></button>
       </div>
       <p class="pc-tagline" data-i18n="pcTarotTagline">정통 타로 78장 · 정·역 156가지 풀이</p>
 
@@ -3921,7 +4015,7 @@ html.large-text .pc-side { font-size: 15px; }
         <a class="pc-mini c-sky" id="pcTileTarotDaily" href="https://tarot.bbsaju.com" data-lang-hash="#daily">
           <span class="pc-mt-ico" aria-hidden="true">🌙</span>
           <span class="pc-mt-title" data-i18n="pcTarotDailyTitle">오늘의 1장</span>
-          <span class="pc-mt-sub" data-i18n="pcTarotDailySub">오늘의 메시지</span>
+          <span class="pc-mt-sub" data-i18n="pcTarotDailySub">정통타로 78장</span>
           <span class="pc-mt-pill" data-i18n="pcTarotFree">무료</span>
         </a>
         <a class="pc-mini spicy-tile" id="pcTileTarotSpicy" href="https://tarot.bbsaju.com" data-lang-hash="#spicy">
@@ -3931,16 +4025,16 @@ html.large-text .pc-side { font-size: 15px; }
           <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개</span>
         </a>
         <a class="pc-mini c-lav" id="pcTileTarotRws" href="https://tarot.bbsaju.com">
-          <span class="pc-mt-ico" aria-hidden="true">🃏</span>
+          <span class="pc-mt-ico" aria-hidden="true">💰</span>
           <span class="pc-mt-title" data-i18n="pcTarotRwsTitle">정통 RWS 78장</span>
           <span class="pc-mt-sub" data-i18n="pcTarotRwsSub">정·역 156가지 풀이</span>
-          <span class="pc-mt-pill" data-i18n="pcTarotRwsPill">정통 덱</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개</span>
         </a>
         <a class="pc-mini c-peri" id="pcTileTarotLen" href="https://tarot.bbsaju.com" data-lang-hash="#love">
-          <span class="pc-mt-ico" aria-hidden="true">🐎</span>
+          <span class="pc-mt-ico" aria-hidden="true">💖</span>
           <span class="pc-mt-title" data-i18n="pcTarotLenTitle">레노먼드 36장</span>
           <span class="pc-mt-sub" data-i18n="pcTarotLenSub">연애 속마음</span>
-          <span class="pc-mt-pill" data-i18n="pcTarotLenPill">빈티지 덱</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개</span>
         </a>
       </div>
 
@@ -3964,7 +4058,17 @@ html.large-text .pc-side { font-size: 15px; }
   </aside>
 
   <div class="bb-center" id="bbCenter">
+  <!-- 🖥️ v33: PC 3열 홈에서만 보이는 별별사주 배지 행 — 좌(별별타로)·우(별별손금) 카드의 배지 행과 같은 높이(27px + 13px) -->
+  <div class="pc-badge-row pc-saju-badgerow" id="pcSajuBadgeRow"><span class="pc-badge pc-saju-badge" data-i18n="pcSajuBadge">✨ 6가지 운세 · 무료 미리보기</span></div>
   <header class="hero fam-head">
+    <!-- 🖥️ v33: PC 3열 홈 전용 별별사주 타이틀 (좌·우 카드와 같은 높이·기준선) — 이때만 탭·큰 글씨 줄을 숨기고 언어·로그인만 타이틀 오른쪽에 둔다 -->
+    <div class="pc-saju-head" id="pcSajuHead">
+      <span class="pc-app-ico"><img src="icons/tab-saju.png" alt="" width="46" height="46" decoding="async" /></span>
+      <div>
+        <div class="pc-app-name-row"><h2 class="pc-app-name" data-i18n="pcSajuName">별별사주</h2></div>
+        <div class="pc-app-domain">bbsaju.com</div>
+      </div>
+    </div>
     <nav class="fam-tabs app-switch" aria-label="별별 앱 전환" data-i18n-aria="switchAria">
       <div class="app-tab app-tab-active" aria-current="page"><img class="app-tab-ico" src="icons/tab-saju.png" alt="" width="20" height="20" decoding="async" /><h1 data-i18n="switchSaju">별별사주</h1></div>
       <a class="app-tab app-tab-sister" id="tarotTabLink" href="https://tarot.bbsaju.com" aria-label="별별타로로 이동" data-i18n-aria="switchTarotAria"><img class="app-tab-ico" src="icons/tab-tarot.png" alt="" width="20" height="20" decoding="async" /><span data-i18n="switchTarot">별별타로</span></a>
@@ -4117,6 +4221,9 @@ html.large-text .pc-side { font-size: 15px; }
         <span data-i18n="quickZodiac">오늘 띠별운세</span><span>→</span>
       </button>
     </div>
+
+    <!-- 🖥️ v33: PC 3열 홈 전용 — 좌(별별타로 열기)·우(별별손금 열기) 버튼과 같은 위치·높이·너비로 맨 아래에 놓는 별별사주 열기 버튼 (클릭 → 오늘의 운세/생년월일 입력) -->
+    <button class="pc-open-btn pc-saju-open" id="pcSajuOpenBtn" type="button" data-go="today"><span data-i18n="pcSajuOpen">별별사주 열기</span><span class="pc-ob-arrow" aria-hidden="true">→</span></button>
   </section>
 
   <!-- LOVE PANEL -->
@@ -4747,7 +4854,21 @@ html.large-text .pc-side { font-size: 15px; }
     </div>
   </aside>
 
-  <p class="pc-foot-note" data-i18n="pcFootNote">※ PC 홈 화면에서만 3열로 보이며, 리딩·심층분석 진입 시 가운데 1열 집중 모드로 전환됩니다. (모바일은 기존 1열 그대로)</p>
+  <!-- 🧾 v33: PC 3열 홈(≥1120px) 공통 푸터 — 3개 카드 아래 전체 너비. 모바일·세부 화면에서는 카드 안 기존 푸터(.site-footer)를 그대로 쓴다 -->
+  <footer class="bb3-footer" id="bb3Footer">
+    <p class="bb3-ai-note" data-i18n="pcCommonAiNote">🤖 본 사주·타로·손금 풀이는 AI 기반의 참고용 콘텐츠이며, 중요한 결정의 근거로 사용하지 마세요.</p>
+    <div class="footer-links">
+      <button class="footer-link" id="pcFooterPrivacyBtn" type="button" data-i18n="privacyBtn">개인정보처리방침</button>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <button class="footer-link" id="pcFooterTermsBtn" type="button" data-i18n="termsBtn">이용약관</button>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" id="pcFooterGuideLink" href="https://bbsaju.com/guide/" data-i18n="footerGuide">사주 가이드</a>
+    </div>
+    <p class="footer-contact"><a class="footer-link" id="pcFooterContact" href="mailto:help.bbstudio@gmail.com" data-i18n="contact">문의 help.bbstudio@gmail.com</a></p>
+    <p class="bb3-biz" data-i18n="pcCommonBiz">별별스튜디오 · 사업자등록번호 882-25-02271 · 인천광역시 연수구 앵고개로 262, 801호/802호(동춘동, 동경프라자) · 고객센터 010-8082-9466</p>
+    <p class="footer-copy" data-i18n="copyright">© 2026 별별사주 (bbsaju.com)</p>
+    <p class="pc-foot-note" data-i18n="pcFootNote">※ PC 홈 화면에서만 3열로 보이며, 리딩·심층분석 진입 시 가운데 1열 집중 모드로 전환됩니다. (모바일은 기존 1열 그대로)</p>
+  </footer>
 </div>
 
 <!-- Bottom Tabs -->
@@ -8004,7 +8125,7 @@ html.large-text .pc-side { font-size: 15px; }
       pcTarotName: "별별타로",
       pcTarotTagline: "정통 타로 78장 · 정·역 156가지 풀이",
       pcTarotDailyTitle: "오늘의 1장",
-      pcTarotDailySub: "오늘의 메시지",
+      pcTarotDailySub: "정통타로 78장",
       pcTarotFree: "무료",
       pcTarotSpicyTitle: "사이다 할멈",
       pcTarotSpicySub: "속마음 팩폭",
@@ -8044,7 +8165,13 @@ html.large-text .pc-side { font-size: 15px; }
       pcPalmPrivacySmall: "서버 저장 0 · 사진은 보관하지 않아요",
       pcPalmNote: "4선 심층 선별 ⭐ 별 1개 · 전체 묶음 ⭐ 별 2개",
       pcPalmOpen: "별별손금 열기",
-      pcFootNote: "※ PC 홈 화면에서만 3열로 보이며, 리딩·심층분석 진입 시 가운데 1열 집중 모드로 전환됩니다. (모바일은 기존 1열 그대로)"
+      pcFootNote: "※ PC 홈 화면에서만 3열로 보이며, 리딩·심층분석 진입 시 가운데 1열 집중 모드로 전환됩니다. (모바일은 기존 1열 그대로)",
+      pcTarotShortcut: "바탕화면 바로가기",
+      pcSajuBadge: "✨ 6가지 운세 · 무료 미리보기",
+      pcSajuName: "별별사주",
+      pcSajuOpen: "별별사주 열기",
+      pcCommonAiNote: "🤖 본 사주·타로·손금 풀이는 AI 기반의 참고용 콘텐츠이며, 중요한 결정의 근거로 사용하지 마세요.",
+      pcCommonBiz: "별별스튜디오 · 사업자등록번호 882-25-02271 · 인천광역시 연수구 앵고개로 262, 801호/802호(동춘동, 동경프라자) · 고객센터 010-8082-9466"
     },
     en: {
       pcTarotAsideAria: "ByeolByeol Tarot preview",
@@ -8052,7 +8179,7 @@ html.large-text .pc-side { font-size: 15px; }
       pcTarotName: "ByeolByeol Tarot",
       pcTarotTagline: "Classic 78-card tarot · 156 upright & reversed",
       pcTarotDailyTitle: "Today's 1 Card",
-      pcTarotDailySub: "Today's message",
+      pcTarotDailySub: "Classic RWS 78",
       pcTarotFree: "Free",
       pcTarotSpicyTitle: "Sassy Granny",
       pcTarotSpicySub: "Brutal crush truth",
@@ -8092,7 +8219,13 @@ html.large-text .pc-side { font-size: 15px; }
       pcPalmPrivacySmall: "0 stored on our servers · no photos kept",
       pcPalmNote: "Deep reading ⭐ 1 Star per line · all 4 for ⭐ 2 Stars",
       pcPalmOpen: "Open ByeolByeol Palm",
-      pcFootNote: "※ The 3-column view appears on the PC home screen only. Entering a reading or deep analysis switches to a single-column focus mode. (Mobile stays 1 column as before.)"
+      pcFootNote: "※ The 3-column view appears on the PC home screen only. Entering a reading or deep analysis switches to a single-column focus mode. (Mobile stays 1 column as before.)",
+      pcTarotShortcut: "Add Shortcut",
+      pcSajuBadge: "✨ 6 fortunes · Free preview",
+      pcSajuName: "ByeolByeol Saju",
+      pcSajuOpen: "Open ByeolByeol Saju",
+      pcCommonAiNote: "🤖 Saju, tarot and palm readings here are AI-generated content for reference only. Please do not rely on them for important decisions.",
+      pcCommonBiz: "Byeolbyeol Studio · Business Registration No. 882-25-02271 · 801/802, Donggyeong Plaza, 262 Aenggogae-ro, Yeonsu-gu, Incheon, Korea · Customer center +82-10-8082-9466"
     },
     ja: {
       pcTarotAsideAria: "星々タロットのプレビュー",
@@ -8100,7 +8233,7 @@ html.large-text .pc-side { font-size: 15px; }
       pcTarotName: "星々タロット",
       pcTarotTagline: "正統タロット78枚・正逆156通りの読み",
       pcTarotDailyTitle: "今日のタロット",
-      pcTarotDailySub: "今日のメッセージ",
+      pcTarotDailySub: "正統タロット78枚",
       pcTarotFree: "無料",
       pcTarotSpicyTitle: "辛口ばあちゃん",
       pcTarotSpicySub: "本音の辛口診断",
@@ -8140,7 +8273,13 @@ html.large-text .pc-side { font-size: 15px; }
       pcPalmPrivacySmall: "サーバー保存0・写真は保管しません",
       pcPalmNote: "4本の深掘りは1本ごとに ⭐ 星1個・4本セット ⭐ 星2個",
       pcPalmOpen: "星々手相を開く",
-      pcFootNote: "※ 3列表示はPCのホーム画面のみです。リーディング・深掘り分析に入ると中央1列の集中モードに切り替わります。（モバイルは従来どおり1列）"
+      pcFootNote: "※ 3列表示はPCのホーム画面のみです。リーディング・深掘り分析に入ると中央1列の集中モードに切り替わります。（モバイルは従来どおり1列）",
+      pcTarotShortcut: "ショートカット",
+      pcSajuBadge: "✨ 6つの運勢・無料プレビュー",
+      pcSajuName: "星々四柱",
+      pcSajuOpen: "星々四柱を開く",
+      pcCommonAiNote: "🤖 本サイトの四柱推命・タロット・手相の鑑定はAIによる参考コンテンツです。大切な決断の根拠にはしないでください。",
+      pcCommonBiz: "별별스튜디오 · 事業者登録番号 882-25-02271 · 仁川広域市延寿区エンゴゲロ262 東慶プラザ 801号/802号 · カスタマーセンター +82-10-8082-9466"
     },
     zh: {
       pcTarotAsideAria: "星辰塔羅預覽",
@@ -8148,7 +8287,7 @@ html.large-text .pc-side { font-size: 15px; }
       pcTarotName: "星辰塔羅",
       pcTarotTagline: "正統塔羅 78 張 · 正逆 156 種解讀",
       pcTarotDailyTitle: "今日塔羅",
-      pcTarotDailySub: "今日訊息",
+      pcTarotDailySub: "正統塔羅78張",
       pcTarotFree: "免費",
       pcTarotSpicyTitle: "毒舌阿嬤",
       pcTarotSpicySub: "真心毒舌爆擊",
@@ -8188,7 +8327,13 @@ html.large-text .pc-side { font-size: 15px; }
       pcPalmPrivacySmall: "伺服器存放 0・不保留照片",
       pcPalmNote: "4 線深度分析每線 ⭐ 星星 1 顆・四線合購 ⭐ 星星 2 顆",
       pcPalmOpen: "開啟星辰手相",
-      pcFootNote: "※ 三欄檢視僅在電腦版首頁顯示。進入解讀或深度分析時會切換為中央單欄專注模式。（行動裝置維持原本單欄）"
+      pcFootNote: "※ 三欄檢視僅在電腦版首頁顯示。進入解讀或深度分析時會切換為中央單欄專注模式。（行動裝置維持原本單欄）",
+      pcTarotShortcut: "新增捷徑",
+      pcSajuBadge: "✨ 6 種運勢・免費預覽",
+      pcSajuName: "星辰八字",
+      pcSajuOpen: "開啟星辰八字",
+      pcCommonAiNote: "🤖 本站的八字・塔羅・手相解讀為 AI 生成的參考內容，請勿作為重要決定的依據。",
+      pcCommonBiz: "별별스튜디오 · 商業登記號碼 882-25-02271 · 仁川廣域市延壽區鸚哥蓋路262 東慶廣場 801室/802室 · 客服中心 +82-10-8082-9466"
     }
   };
   Object.keys(PCSIDE_I18N).forEach((k) => { if (I18N[k]) Object.assign(I18N[k], PCSIDE_I18N[k]); });
@@ -10005,6 +10150,22 @@ html.large-text .pc-side { font-size: 15px; }
     e.preventDefault();
     const m = document.getElementById("termsModal");
     if (m) m.classList.add("open");
+  });
+  /* 🧾 v33: PC 3열 홈 공통 푸터의 개인정보처리방침·이용약관 — 카드 안 푸터와 같은 모달을 연다 */
+  document.getElementById("pcFooterPrivacyBtn")?.addEventListener("click", () => {
+    const m = document.getElementById("privacyModal");
+    if (m) m.classList.add("open");
+  });
+  document.getElementById("pcFooterTermsBtn")?.addEventListener("click", () => {
+    const m = document.getElementById("termsModal");
+    if (m) m.classList.add("open");
+  });
+  /* 📲 v33: 별별타로 패널 '바탕화면 바로가기' — 기존 PWA 설치 프롬프트(beforeinstallprompt) 또는 설치 안내 시트 연결 */
+  document.getElementById("pcTarotShortcut")?.addEventListener("click", () => {
+    try {
+      if (window.BBSajuPush && typeof window.BBSajuPush.installClick === "function") { window.BBSajuPush.installClick(); return; }
+      document.getElementById("bbsPushHomeInstallBtn")?.click();
+    } catch (e) {}
   });
   // 🆓 게스트 결과 하단 저장·알림 배너 → 로그인 시트
   document.getElementById("guestSaveBanner")?.addEventListener("click", () => openLogin(T().loginSpeech));
@@ -12465,9 +12626,10 @@ renderUpsellCorners();
     langMenu.addEventListener("click", (e) => e.stopPropagation());
   }
 
-  /* 🌐 다른 별별 앱으로 이동할 때 현재 언어를 ?lang= 로 이어 준다 (ko 는 기본값이라 생략) */
+  /* 🌐 다른 별별 앱으로 이동할 때 현재 언어를 ?lang= 로 이어 준다
+     v33: ko 도 절대 생략하지 않고 항상 명시한다 — PC 첫화면에서 한국어로 바꿔 들어가도 타로·손금에 저장된 옛 언어(예: zh)를 ?lang=ko 가 덮어쓴다 */
   function sisterLangQuery() {
-    return (curLang && curLang !== "ko") ? ("?lang=" + encodeURIComponent(curLang)) : "";
+    return "?lang=" + encodeURIComponent(curLang || "ko");
   }
   function syncSisterLinks() {
     const q = sisterLangQuery();
@@ -12488,6 +12650,9 @@ renderUpsellCorners();
     });
     const guide = document.getElementById("footerGuideLink");
     if (guide) guide.setAttribute("href", curLang === "ko" ? "https://bbsaju.com/guide/" : "https://bbsaju.com/guide/en/");
+    /* 🧾 v33: PC 3열 홈 공통 푸터의 사주 가이드 링크도 같은 언어로 */
+    const pcGuide = document.getElementById("pcFooterGuideLink");
+    if (pcGuide) pcGuide.setAttribute("href", curLang === "ko" ? "https://bbsaju.com/guide/" : "https://bbsaju.com/guide/en/");
   }
   /* 사용자가 언어 메뉴에서 직접 바꾸면 주소의 ?lang= 는 치운다(다른 쿼리·해시는 유지) */
   function dropUrlLangParam() {
