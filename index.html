@@ -4005,7 +4005,111 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
   html.bb-home-3col .site-footer, html:has(#panel-home.active) .site-footer { display: none; }
   html.bb-home-3col .bb-center > .disclaimer, html:has(#panel-home.active) .bb-center > .disclaimer { display: none; }
 }
+
+/* ===== 🔒 v36: 블러 결제 게이트 (기본 OFF · 스위치 ON 또는 ?preview_paywall=1 에서만 표시) =====
+   · 점수·타이틀·첫 요약 1~2줄은 선명하게, 그 아래는 blur(6px) + 그라데이션 페이드 + 자물쇠 오버레이 카드 + 하단 고정 CTA 바 */
+html.bb-paywall-on .bb-pw-clamp {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden !important;
+}
+html.bb-paywall-on .bb-pw-blur,
+html.bb-paywall-on .bb-pw-lockzone > *:not(.bb-pw-lock) {
+  filter: blur(6px) !important;
+  -webkit-filter: blur(6px) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  pointer-events: none !important;
+  opacity: 0.58;
+}
+.bb-pw-lockzone { position: relative; border-radius: 18px; }
+.bb-pw-lockzone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 250, 243, 0.97) 0%, rgba(255, 248, 240, 0.86) 30%, rgba(255, 246, 240, 0.46) 64%, rgba(255, 246, 240, 0.08) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+.bb-pw-lock {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  right: 12px;
+  max-width: 420px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 0 auto;
+  padding: 16px 16px 15px;
+  border: 1.5px solid rgba(217, 134, 50, 0.42);
+  border-radius: 20px;
+  background: linear-gradient(165deg, #FFFFFF 0%, #FFF6E9 56%, #FFF0F5 100%);
+  box-shadow: 0 10px 24px rgba(120, 88, 60, 0.16);
+  color: #2C2320;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease;
+}
+.bb-pw-lock:active { transform: scale(0.985); }
+.bb-pw-lock-ico { font-size: 25px; line-height: 1.1; }
+.bb-pw-lock-title { font-family: Jua, Pretendard, sans-serif; font-size: 17px; font-weight: 700; line-height: 1.32; color: #3E261C; word-break: keep-all; overflow-wrap: anywhere; }
+.bb-pw-lock-price { margin-top: 5px; display: inline-flex; align-items: center; justify-content: center; padding: 5px 13px; border-radius: 999px; background: #FFF0DC; border: 1px solid rgba(217, 134, 50, 0.30); font-size: 13px; font-weight: 800; color: #B45E14; white-space: nowrap; }
+.bb-pw-lock-sub { margin-top: 5px; font-size: 12px; line-height: 1.5; color: #7A655B; word-break: keep-all; overflow-wrap: anywhere; }
+
+.bb-pw-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  display: none;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(255, 250, 243, 0.88) 0%, rgba(255, 248, 240, 0.99) 55%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(217, 134, 50, 0.24);
+  box-shadow: 0 -6px 18px rgba(120, 88, 60, 0.10);
+}
+.bb-pw-bar.show { display: block; }
+.bb-pw-bar-inner { max-width: 492px; margin: 0 auto; }
+.bb-pw-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFD97A 0%, #FF9EBB 100%);
+  color: #4A2418;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  box-shadow: 0 6px 16px rgba(224, 106, 154, 0.28);
+  cursor: pointer;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease;
+}
+.bb-pw-cta:active { transform: scale(0.985); }
+body.bb-pw-bar-on { padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important; }
 </style>
+<!-- 🔒 v36: bbsaju.com 블러 결제 게이트 중앙 스위치 (기본 OFF) — 결제 열릴 때 이 값만 true 로 바꾸면 즉시 라이브 ON.
+     QA·미리보기: 주소에 ?preview_paywall=1 또는 localStorage.bb_preview_paywall='1' (기본 방문자에겐 절대 노출 X) -->
+<script>
+  window.BB_PAYWALL_BLUR_ENABLED = false;
+</script>
 </head>
 <body>
 
@@ -9004,6 +9108,7 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       core990Render("match", { seed: seedHash(score, epochDay(...myDate.split("-").map(Number)), 903), tokens: { dm: t.stems[a.day.stem], dmEl: t.elNames[stemEl(a.day.stem)], strong: elLabel(_mx), weak: elLabel(_mn), sn: _cx[_mx], wn: _cx[_mn], score: score, partnerDm: t.stems[b.day.stem], partnerDmEl: t.elNames[stemEl(b.day.stem)] } });
     } catch (e) {}
     renderUpsellCorners();
+    try { paywallSync(); } catch (e) {}
   }
 
   function renderLove() {
@@ -9863,6 +9968,7 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
     }
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
     try { syncGuestSaveBanner(); } catch (e) {}
+    try { paywallSync(); } catch (e) {}
     if (!opts.noScroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -12878,10 +12984,179 @@ renderUpsellCorners();
     try { vaultOnLangChange(); } catch (e) {}
     try { scSyncModalLang(); } catch (e) {}
     try { syncLargeTextUI(); } catch (e) {}
+    try { paywallSync(); } catch (e) {}
   }
 
   document.querySelectorAll(".lang-option").forEach(btn => {
     btn.addEventListener("click", (e) => { e.stopPropagation(); applyLang(btn.dataset.lang); dropUrlLangParam(); });
+  });
+
+  /* ================= 🔒 v36: 블러 결제 게이트 (중앙 스위치 · 기본 OFF) =================
+     · 라이브 ON: <head>의 window.BB_PAYWALL_BLUR_ENABLED = true (한 곳만 바꾸면 즉시 활성화)
+     · QA 미리보기: 주소 ?preview_paywall=1 또는 localStorage.bb_preview_paywall = '1' (기본 방문자에게는 절대 노출 X)
+     · 무료 탭 오늘의 운세(today)·내 사주팔자(saju)·오늘의 띠별운세(zodiac)는 절대 잠그지 않는다.
+     · 점수·한 줄 타이틀·첫 요약 1~2줄은 선명하게, 그 아래(행운 박스·상세 풀이·심층 분석·공유)는 blur(6px) + 자물쇠 오버레이 + 하단 고정 CTA 바. */
+  const PAYWALL_PAID_PAGES = ["year2027", "love", "match", "wealth", "career", "exam", "health", "pet"];
+  const PAYWALL_I18N = {
+    ko: {
+      title: "⭐ 별 1개로 전체 풀이 열기",
+      price: "⭐ 별 1개 · 990원",
+      sub: "점수와 한 줄 요약까지는 무료예요. 자세한 풀이는 별 1개로 열려요.",
+      cta: "⭐ 별 1개(990원)로 전체 보기 →",
+      aria: "별 1개로 전체 풀이 보기"
+    },
+    en: {
+      title: "⭐ Unlock the full reading with 1 Star",
+      price: "⭐ 1 Star · $0.99",
+      sub: "Your score and one-line summary are free. Unlock the full reading with 1 Star.",
+      cta: "⭐ Unlock full reading · $0.99 →",
+      aria: "Unlock the full reading with 1 Star"
+    },
+    ja: {
+      title: "⭐ 星1個で全文を読む",
+      price: "⭐ 星1個 · ¥150",
+      sub: "スコアと一言概要までは無料。詳しい鑑定は星1個で読めます。",
+      cta: "⭐ 星1個(¥150)で全文を見る →",
+      aria: "星1個で全文を見る"
+    },
+    zh: {
+      title: "⭐ 星星 1 顆解鎖全文",
+      price: "⭐ 星星 1 顆 · NT$30",
+      sub: "分數與一行摘要免費，完整解析用 1 顆星就能解鎖。",
+      cta: "⭐ 星星 1 顆(NT$30) 解鎖全文 →",
+      aria: "用 1 顆星解鎖全文"
+    }
+  };
+  function paywallPreviewOn() {
+    try {
+      const q = new URLSearchParams(location.search || "");
+      if (q.get("preview_paywall") === "1") return true;
+      if (localStorage.getItem("bb_preview_paywall") === "1") return true;
+    } catch (e) {}
+    return false;
+  }
+  function paywallOn() {
+    if (typeof window !== "undefined" && window.BB_PAYWALL_BLUR_ENABLED === true) return true;
+    return paywallPreviewOn();
+  }
+  function paywallT() { return PAYWALL_I18N[curLang] || PAYWALL_I18N.ko; }
+
+  /* 🔒 자물쇠 오버레이 안내 카드 — 잠금 영역(lockzone) 첫 자식으로 1회 삽입, 언어 바뀌면 문구만 갱신 */
+  function paywallLockCard(zone, key) {
+    let lock = zone.querySelector(":scope > .bb-pw-lock");
+    if (!lock) {
+      lock = document.createElement("button");
+      lock.type = "button";
+      lock.className = "bb-pw-lock";
+      lock.setAttribute("data-bb-pw-cta", key);
+      lock.innerHTML =
+        '<span class="bb-pw-lock-ico" aria-hidden="true">🔒</span>' +
+        '<span class="bb-pw-lock-title"></span>' +
+        '<span class="bb-pw-lock-price"></span>' +
+        '<span class="bb-pw-lock-sub"></span>';
+      zone.insertBefore(lock, zone.firstChild);
+    }
+    const lt = paywallT();
+    const setTx = function (sel, val) { const n = lock.querySelector(sel); if (n) n.textContent = val; };
+    setTx(".bb-pw-lock-title", lt.title);
+    setTx(".bb-pw-lock-price", lt.price);
+    setTx(".bb-pw-lock-sub", lt.sub);
+    lock.setAttribute("aria-label", lt.aria);
+    return lock;
+  }
+
+  /* 유료 탭 한 곳을 잠금 구조로 변환 (최초 1회 DOM 이동 — 스위치 OFF 인 일반 방문자에게는 아무것도 바꾸지 않는다) */
+  function paywallApplyPanel(key) {
+    const panel = document.getElementById("panel-" + key);
+    if (!panel) return;
+    const isMatch = key === "match";
+    const topCard = isMatch ? document.getElementById("matchResultCard") : panel.querySelector(":scope > .card.gold-ring");
+    if (!topCard) return;
+    const scoreBox = topCard.querySelector(".score-box");
+    if (!scoreBox) return;
+    /* ① 요약 문단은 1~2줄까지만 선명하게 */
+    scoreBox.querySelectorAll(".reading-body").forEach(function (el) { el.classList.add("bb-pw-clamp"); });
+    /* ② 잠금 영역(lockzone) — 점수 박스 아래 모든 상세 콘텐츠를 이 안으로 모은다 */
+    let zone;
+    if (isMatch) {
+      zone = topCard.querySelector(":scope > .bb-pw-lockzone");
+      if (!zone) {
+        zone = document.createElement("div");
+        zone.className = "bb-pw-lockzone";
+        zone.setAttribute("data-bb-pw-lockzone", key);
+        let n = scoreBox.nextSibling;
+        while (n) { const next = n.nextSibling; zone.appendChild(n); n = next; }
+        scoreBox.parentNode.insertBefore(zone, scoreBox.nextSibling);
+      }
+    } else {
+      zone = topCard.nextElementSibling;
+      if (!(zone && zone.classList && zone.classList.contains("bb-pw-lockzone"))) {
+        zone = document.createElement("div");
+        zone.className = "bb-pw-lockzone";
+        zone.setAttribute("data-bb-pw-lockzone", key);
+        let n = topCard.nextSibling;
+        while (n) { const next = n.nextSibling; zone.appendChild(n); n = next; }
+        topCard.parentNode.insertBefore(zone, topCard.nextSibling);
+      }
+    }
+    /* ③ 상단 카드 안에서 점수 박스 아래에 남는 행운 박스 등 → 블러 */
+    let s = scoreBox.nextElementSibling;
+    while (s) { if (s !== zone) s.classList.add("bb-pw-blur"); s = s.nextElementSibling; }
+    /* ④ 자물쇠 🔒 오버레이 안내 카드 (언어 반영) */
+    paywallLockCard(zone, key);
+  }
+
+  function paywallEnsureBar() {
+    let bar = document.getElementById("bbPaywallBar");
+    if (bar) return bar;
+    bar = document.createElement("div");
+    bar.id = "bbPaywallBar";
+    bar.className = "bb-pw-bar";
+    bar.innerHTML = '<div class="bb-pw-bar-inner"><button class="bb-pw-cta" id="bbPaywallCta" type="button"></button></div>';
+    document.body.appendChild(bar);
+    return bar;
+  }
+
+  function paywallSync() {
+    const on = paywallOn();
+    try { document.documentElement.classList.toggle("bb-paywall-on", on); } catch (e) {}
+    if (!on) {
+      try { document.body.classList.remove("bb-pw-bar-on"); } catch (e) {}
+      const old = document.getElementById("bbPaywallBar");
+      if (old) old.classList.remove("show");
+      return;
+    }
+    PAYWALL_PAID_PAGES.forEach(function (k) { try { paywallApplyPanel(k); } catch (e) {} });
+    const bar = paywallEnsureBar();
+    const lt = paywallT();
+    const btn = document.getElementById("bbPaywallCta");
+    if (btn) { btn.textContent = lt.cta; btn.setAttribute("aria-label", lt.aria); }
+    const page = activePageName();
+    let active = PAYWALL_PAID_PAGES.indexOf(page) !== -1 && hasSavedBirth();
+    if (active && page === "match") {
+      const mrc = document.getElementById("matchResultCard");
+      if (!mrc || mrc.style.display === "none") active = false;
+    }
+    bar.classList.toggle("show", active);
+    document.body.classList.toggle("bb-pw-bar-on", active);
+  }
+
+  /* 하단 고정 CTA·자물쇠 카드 클릭 → 기존 로그인/별 충전 안내 모달 연결 (결제 심사 전이라 안전한 기존 시트만 호출) */
+  function paywallCtaGo() {
+    try {
+      const A = window.BBSajuAuth;
+      const session = (A && typeof A.getSession === "function") ? A.getSession() : null;
+      if (!session) { try { openLogin(T().loginSpeech); } catch (e) {} return; }
+      try { upsOpenTicket(); } catch (e) { openLogin(T().loginSpeech); }
+    } catch (e) {
+      try { openLogin(T().loginSpeech); } catch (e2) {}
+    }
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target || !e.target.closest) return;
+    if (!e.target.closest("#bbPaywallCta, [data-bb-pw-cta]")) return;
+    e.preventDefault();
+    paywallCtaGo();
   });
 
   vaultInit();
