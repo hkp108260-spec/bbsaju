@@ -3922,6 +3922,22 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
 .pc-shortcut-btn:focus-visible { outline: 2.5px solid rgba(120, 102, 210, 0.85); outline-offset: 2px; }
 .pc-sc-ico { font-size: 13px; line-height: 1; }
 
+/* 🖥️ v35: 별별사주 PC 전용 — '그 외 운세' 콤팩트 알약 박스(기본 숨김 → PC 3열 홈에서만 표시) · 가격 접미사는 PC에서만 */
+.pc-saju-more { display: none; }
+.pc-saju-more-label { font-size: 10.5px; font-weight: 800; color: #9A7A45; letter-spacing: 0.02em; margin-bottom: 6px; }
+.pc-saju-more-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-saju-chip {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-family: inherit;
+  font-size: 10.8px; font-weight: 800; line-height: 1.25; padding: 4px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9); color: #6B4410; border: 1px solid rgba(214, 150, 60, 0.4);
+  white-space: nowrap; box-shadow: 0 1px 3px rgba(170, 110, 50, 0.1); -webkit-tap-highlight-color: transparent;
+}
+.pc-saju-chip:hover { background: #FFFFFF; }
+.pc-saju-chip:active { transform: scale(0.97); }
+.pc-saju-chip:focus-visible { outline: 2.5px solid rgba(214, 150, 60, 0.85); outline-offset: 2px; }
+.pc-saju-chip-price { font-size: 10px; font-weight: 800; color: #8A5A14; }
+.pc-price-suffix { display: none; }
+
 /* 🧾 PC 3열 홈 공통 푸터 (3개 카드 아래 전체 너비) */
 .bb3-footer {
   grid-column: 1 / -1;
@@ -3976,6 +3992,14 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
   html.bb-home-3col .pc-saju-open, html:has(#panel-home.active) .pc-saju-open { display: flex; margin-top: 10px; }
   .pc-saju-open { background: linear-gradient(135deg, #E9A23F 0%, #D97E2B 100%); color: #FFFFFF; box-shadow: 0 10px 22px rgba(190, 110, 40, 0.30); }
 
+  /* 🖥️ v35: 별별사주 첫화면 타일 2×2 + 나머지(건강운·펫궁합) 콤팩트 알약 + 가격 표기(별별타로·별별손금과 동일 형식) */
+  html.bb-home-3col .menu-grid, html:has(#panel-home.active) .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html.bb-home-3col .menu-card[data-go="health"], html.bb-home-3col .menu-card[data-go="pet"],
+  html:has(#panel-home.active) .menu-card[data-go="health"], html:has(#panel-home.active) .menu-card[data-go="pet"] { display: none; }
+  html.bb-home-3col .menu-card, html:has(#panel-home.active) .menu-card { min-height: 108px; }
+  html.bb-home-3col .price-pill .pc-price-suffix, html:has(#panel-home.active) .price-pill .pc-price-suffix { display: inline; }
+  html.bb-home-3col .pc-saju-more, html:has(#panel-home.active) .pc-saju-more { display: block; margin-top: 10px; border-radius: 16px; padding: 10px 12px 11px; background: rgba(255, 255, 255, 0.58); border: 1.5px solid rgba(214, 150, 60, 0.28); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); position: relative; z-index: 1; }
+
   /* ⑦ 공통 푸터 — 카드 안 푸터·안내문은 숨기고 3열 아래 전체 너비 푸터로 */
   html.bb-home-3col .bb3-footer, html:has(#panel-home.active) .bb3-footer { display: block; }
   html.bb-home-3col .site-footer, html:has(#panel-home.active) .site-footer { display: none; }
@@ -4022,19 +4046,19 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
           <span class="pc-mt-ico" aria-hidden="true">🌶️</span>
           <span class="pc-mt-title" data-i18n="pcTarotSpicyTitle">사이다 할멈</span>
           <span class="pc-mt-sub" data-i18n="pcTarotSpicySub">속마음 팩폭</span>
-          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개 · 990원</span>
         </a>
         <a class="pc-mini c-lav" id="pcTileTarotRws" href="https://tarot.bbsaju.com">
           <span class="pc-mt-ico" aria-hidden="true">💰</span>
           <span class="pc-mt-title" data-i18n="pcTarotRwsTitle">정통 RWS 78장</span>
           <span class="pc-mt-sub" data-i18n="pcTarotRwsSub">정·역 156가지 풀이</span>
-          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개 · 990원</span>
         </a>
         <a class="pc-mini c-peri" id="pcTileTarotLen" href="https://tarot.bbsaju.com" data-lang-hash="#love">
           <span class="pc-mt-ico" aria-hidden="true">💖</span>
           <span class="pc-mt-title" data-i18n="pcTarotLenTitle">레노먼드 36장</span>
           <span class="pc-mt-sub" data-i18n="pcTarotLenSub">연애 속마음</span>
-          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개</span>
+          <span class="pc-mt-pill" data-i18n="pcTarotStar1">⭐ 별 1개 · 990원</span>
         </a>
       </div>
 
@@ -4171,6 +4195,14 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
         <span class="price-pill">⭐ 별 1개</span>
       </button>
 
+    </div>
+    <!-- 🖥️ v35: PC 3열 홈에서만 — 별별사주 타일은 2×2(4칸)로 줄이고 나머지 건강운·펫궁합은 좌측 타로 '7덱 전체' 박스처럼 콤팩트 알약 버튼 2개로 남긴다 (클릭 시 해당 탭 진입) -->
+    <div class="pc-saju-more" id="pcSajuMore">
+      <div class="pc-saju-more-label" data-i18n="pcSajuMoreLabel">그 외 운세</div>
+      <div class="pc-saju-more-chips">
+        <button class="pc-saju-chip" type="button" data-go="health"><span class="pc-saju-chip-name" data-i18n="pcSajuHealthChip">🍀 건강운</span><span class="pc-saju-chip-price" data-i18n="pcSajuChipPrice">⭐ 별 1개 · 990원</span></button>
+        <button class="pc-saju-chip" type="button" data-go="pet"><span class="pc-saju-chip-name" data-i18n="pcSajuPetChip">🐾 펫궁합</span><span class="pc-saju-chip-price" data-i18n="pcSajuChipPrice">⭐ 별 1개 · 990원</span></button>
+      </div>
     </div>
     <p class="home-preview-note" data-i18n="homePreviewNote">출시 전 무료 미리보기 — 지금은 ⭐ 별 없이 무료로 볼 수 있어요</p>
 
@@ -6542,10 +6574,10 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       editInfo: "編輯資訊",
       cards: [
         ["今日運勢", "免費", "今日專屬好運指南"],
-        ["{nyYear}年運勢", "⭐ 1顆星", "{nyYear}年好運大開"],
-        ["戀愛・合盤", "⭐ 1顆星", "戀愛運勢・八字合盤"],
-        ["財運・職場", "⭐ 1顆星", "財運・職場・考運"],
-        ["健康運", "⭐ 1顆星", "活力與五行平衡"]
+        ["{nyYear}年運勢", "⭐ 星星 1 顆", "{nyYear}年好運大開"],
+        ["戀愛・合盤", "⭐ 星星 1 顆", "戀愛運勢・八字合盤"],
+        ["財運・職場", "⭐ 星星 1 顆", "財運・職場・考運"],
+        ["健康運", "⭐ 星星 1 顆", "活力與五行平衡"]
       ],
       cardAlts: ["今日運勢圖示", "{nyYear}年運勢圖示", "戀愛・合盤圖示", "財運・職場圖示", "健康運圖示"],
       subTabAria: "選擇細項運勢",
@@ -7987,7 +8019,7 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       }
     },
     zh: {
-      card: ["毛孩合盤", "⭐ 1顆星", "我和毛孩的緣分"],
+      card: ["毛孩合盤", "⭐ 星星 1 顆", "我和毛孩的緣分"],
       cardAlt: "毛孩合盤圖示",
       pageTitle: "毛孩合盤 · ⭐ 1顆星",
       shareTitle: "星辰八字 · 毛孩合盤",
@@ -8130,7 +8162,7 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcTarotFree: "무료",
       pcTarotSpicyTitle: "사이다 할멈",
       pcTarotSpicySub: "속마음 팩폭",
-      pcTarotStar1: "⭐ 별 1개",
+      pcTarotStar1: "⭐ 별 1개 · 990원",
       pcTarotRwsTitle: "정통 RWS 78장",
       pcTarotRwsSub: "정·역 156가지 풀이",
       pcTarotRwsPill: "정통 덱",
@@ -8174,6 +8206,11 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcSajuBadge: "✨ 6가지 운세 · 무료 미리보기",
       pcSajuName: "별별사주",
       pcSajuOpen: "별별사주 열기",
+      pcCardPriceSuffix: " · 990원",
+      pcSajuMoreLabel: "그 외 운세",
+      pcSajuHealthChip: "🍀 건강운",
+      pcSajuPetChip: "🐾 펫궁합",
+      pcSajuChipPrice: "⭐ 별 1개 · 990원",
       pcCommonAiNote: "🤖 본 사주·타로·손금 풀이는 AI 기반의 참고용 콘텐츠이며, 중요한 결정의 근거로 사용하지 마세요.",
       pcCommonBiz: "별별스튜디오 · 사업자등록번호 882-25-02271 · 인천광역시 연수구 앵고개로 262, 801호/802호(동춘동, 동경프라자) · 고객센터 010-8082-9466"
     },
@@ -8187,7 +8224,7 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcTarotFree: "Free",
       pcTarotSpicyTitle: "Sassy Granny",
       pcTarotSpicySub: "Brutal crush truth",
-      pcTarotStar1: "⭐ 1 Star",
+      pcTarotStar1: "⭐ 1 Star · $0.99",
       pcTarotRwsTitle: "Classic RWS 78",
       pcTarotRwsSub: "156 upright & reversed",
       pcTarotRwsPill: "Classic deck",
@@ -8231,6 +8268,11 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcSajuBadge: "✨ 6 fortunes · Free preview",
       pcSajuName: "ByeolByeol Saju",
       pcSajuOpen: "Open ByeolByeol Saju",
+      pcCardPriceSuffix: " · $0.99",
+      pcSajuMoreLabel: "More fortunes",
+      pcSajuHealthChip: "🍀 Health",
+      pcSajuPetChip: "🐾 Pet Match",
+      pcSajuChipPrice: "⭐ 1 Star · $0.99",
       pcCommonAiNote: "🤖 Saju, tarot and palm readings here are AI-generated content for reference only. Please do not rely on them for important decisions.",
       pcCommonBiz: "Byeolbyeol Studio · Business Registration No. 882-25-02271 · 801/802, Donggyeong Plaza, 262 Aenggogae-ro, Yeonsu-gu, Incheon, Korea · Customer center +82-10-8082-9466"
     },
@@ -8244,7 +8286,7 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcTarotFree: "無料",
       pcTarotSpicyTitle: "辛口ばあちゃん",
       pcTarotSpicySub: "本音の辛口診断",
-      pcTarotStar1: "⭐ 星1個",
+      pcTarotStar1: "⭐ 星1個 · ¥150",
       pcTarotRwsTitle: "正統RWS78枚",
       pcTarotRwsSub: "正逆156通りの読み",
       pcTarotRwsPill: "正統デッキ",
@@ -8288,6 +8330,11 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcSajuBadge: "✨ 6つの運勢・無料プレビュー",
       pcSajuName: "星々四柱",
       pcSajuOpen: "星々四柱を開く",
+      pcCardPriceSuffix: " · ¥150",
+      pcSajuMoreLabel: "その他の運勢",
+      pcSajuHealthChip: "🍀 健康運",
+      pcSajuPetChip: "🐾 ペット相性",
+      pcSajuChipPrice: "⭐ 星1個 · ¥150",
       pcCommonAiNote: "🤖 本サイトの四柱推命・タロット・手相の鑑定はAIによる参考コンテンツです。大切な決断の根拠にはしないでください。",
       pcCommonBiz: "별별스튜디오 · 事業者登録番号 882-25-02271 · 仁川広域市延寿区エンゴゲロ262 東慶プラザ 801号/802号 · カスタマーセンター +82-10-8082-9466"
     },
@@ -8301,7 +8348,7 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcTarotFree: "免費",
       pcTarotSpicyTitle: "毒舌阿嬤",
       pcTarotSpicySub: "真心毒舌爆擊",
-      pcTarotStar1: "⭐ 星星 1 顆",
+      pcTarotStar1: "⭐ 星星 1 顆 · NT$30",
       pcTarotRwsTitle: "正統RWS 78張",
       pcTarotRwsSub: "正逆 156 種解讀",
       pcTarotRwsPill: "正統牌組",
@@ -8345,6 +8392,11 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
       pcSajuBadge: "✨ 6 種運勢・免費預覽",
       pcSajuName: "星辰八字",
       pcSajuOpen: "開啟星辰八字",
+      pcCardPriceSuffix: " · NT$30",
+      pcSajuMoreLabel: "其他運勢",
+      pcSajuHealthChip: "🍀 健康運",
+      pcSajuPetChip: "🐾 毛孩合盤",
+      pcSajuChipPrice: "⭐ 星星 1 顆 · NT$30",
       pcCommonAiNote: "🤖 本站的八字・塔羅・手相解讀為 AI 生成的參考內容，請勿作為重要決定的依據。",
       pcCommonBiz: "별별스튜디오 · 商業登記號碼 882-25-02271 · 仁川廣域市延壽區鸚哥蓋路262 東慶廣場 801室/802室 · 客服中心 +82-10-8082-9466"
     }
@@ -12764,7 +12816,11 @@ renderUpsellCorners();
       const ms = card.querySelector(".mc-sub");
       const img = card.querySelector("img");
       if (mt) mt.textContent = title;
-      if (pp) pp.textContent = price;
+      if (pp) {
+        /* 🖥️ v35: PC 3열 홈에서만 별별손금처럼 가격까지 표시 — 모바일은 기존 pill 그대로(.pc-price-suffix 숨김) */
+        const sfx = (String(price).indexOf("⭐") !== -1 && t.pcCardPriceSuffix) ? '<span class="pc-price-suffix">' + t.pcCardPriceSuffix + "</span>" : "";
+        pp.innerHTML = price + sfx;
+      }
       if (ms) ms.textContent = desc;
       if (img && t.cardAlts && t.cardAlts[i]) img.alt = t.cardAlts[i];
     });
