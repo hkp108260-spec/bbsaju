@@ -37,10 +37,11 @@
  *  • v31: 🧹 FAQ·개인정보처리방침 출생 지역 옛 문구 정리 (2026-12-31) — guide/index.html·guide/en/index.html FAQ(JSON-LD 포함)·본문에서 출생 지역 선택·진태양시 보정 기능 설명 제거(입력한 표준시 그대로 계산·진태양시 보정은 하지 않음 안내) · guide/saju-basics.html은 진태양시 개념 설명만 남기고 별별사주 UI 언급 삭제 · index.html 개인정보처리방침 모달 4개 국어(KO·EN·JA·ZH)와 guide/privacy.html·guide/en/privacy.html 수집 항목을 생년월일(양력)·태어난 시간·성별로 통일(출생 지역(도시)·Gemini 전송 도시 제거) · guide/five-elements.html·guide/zodiac-2027.html '출생 지역' 문구 제거 · sw.js bbsaju-sw-v31.
  *  • v32: 🛡️ 자동번역 방지·lang 동기화 (2026-12-31) — <meta name="google" content="notranslate"> + <html translate="no" class="notranslate">(index.html·en/index.html) · ?lang= 전환 시 document.documentElement.lang = ko/en/ja/zh-Hant 동기화 확인 · sw.js bbsaju-sw-v32.
  *  • v33: 🎨 PC 3열 홈 상·하단 일직선 정렬 + 📲 별별타로 옆 '바탕화면 바로가기' + 🧾 3개 공통 푸터(AI 기반 표기) (2027-01-01) — ① ≥1120px 홈에서 3열을 같은 너비(1fr×3)·같은 높이로 늘리고 하단 열기 버튼 라인을 픽셀까지 일치 ② 가운데 별별사주: PC 첫화면에서만 탭·가+ 큰 글씨 줄을 숨기고 좌우 카드와 같은 높이의 배지 행 + 타이틀(bbsaju.com) 옆에 언어·로그인 배치, 빨간맛·보관함·별 나눠주기·아침 알림·홈 화면 설치 숨김, 맨 아래 '별별사주 열기 →'(오늘의 운세 진입) ③ 별별타로 타이틀 옆 '📲 바탕화면 바로가기'(4개 국어 · 기존 beforeinstallprompt/설치 안내 시트 연결) · 별별타로 미니 타일 RWS 78장(💰 금전 아이콘)·레노먼드 36장(💖 하트 아이콘) 배지를 '사이다 할멈'과 같은 ⭐ 별 1개 배지로 통일 · 오늘의 1장 부제 '정통타로 78장'(EN Classic RWS 78 · JA 正統タロット78枚 · ZH 正統塔羅78張) · 별별손금 미니 타일 4개를 실제 songeum.bbsaju.com 홈과 동일하게(✨ 오늘의 손금 기운 무료 → ✋ 내 손금 정밀 풀이 ⭐ 별 1개·990원 → 💞 손금 궁합 ⭐ 별 2개·1,900원 → 🐑 2027 정미년 운 흐름 ⭐ 별 1개·990원, 링크 #daily·#palm·#compat·#2027, 해외 $0.99/$1.99·¥150/¥300·NT$30/NT$60) ④ 개인정보처리방침·이용약관·사주 가이드·문의·사업자 정보·AI 기반 표기를 3열 아래 전체 너비 공통 푸터로 이동(모바일·세부 화면은 기존 그대로) ⑤ 다른 별별 앱 링크에 ko 포함 항상 ?lang= 명시(언어 연동 버그 수정).
+ *  • v34: 🍪 공통 언어 쿠키 bb_lang(.bbsaju.com) 동기화 + 뒤로가기(bfcache·back_forward) 복귀 시 쿠키 최우선 반영 (2027-01-01) — ① 언어 변경·부팅 확정 시 bb_lang=<ko|en|ja|zh> 쿠키 저장(Domain=.bbsaju.com·Path=/·Max-Age=1년·SameSite=Lax·Secure, 로컬 테스트는 Domain/Secure 생략) ② 새 탭/직접 진입은 ?lang= → bb_lang → localStorage → navigator.language → ko ③ 뒤로가기·pageshow(persisted) 복원 시 bb_lang 최우선으로 UI·교차 앱 링크(href ?lang=) 즉시 갱신 ④ 교차 앱 링크는 ko 도 항상 ?lang=ko 명시 ⑤ sw.js bbsaju-sw-v34.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v33";
+const SW_VERSION = "bbsaju-sw-v34";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {
