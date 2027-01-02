@@ -1549,6 +1549,9 @@ input.date-text[aria-invalid="true"] {
 .sns-btn:active { transform: scale(0.985); }
 .sns-kakao { background: #FEE500; color: #191919; }
 .sns-naver { background: #03C75A; color: #FFFFFF; }
+/* 🌍 외국어(EN·JA·ZH) 로그인: 한국 전용 카카오·네이버 버튼 숨김 — Google·이메일만 노출 (KO는 기존 그대로) */
+html:not([lang="ko"]) #loginSheet .sns-kakao,
+html:not([lang="ko"]) #loginSheet .sns-naver { display: none !important; }
 .sns-google { background: #141414; color: #FFFFFF; }
 .sns-email { background: #FFFFFF; color: #2C2320; border: 1.5px solid rgba(44, 35, 32, 0.20); }
 .login-demo-note {
@@ -13583,10 +13586,8 @@ renderUpsellCorners();
     document.querySelectorAll("[data-sns]").forEach((btn, i) => {
       if (t.sns[i]) btn.textContent = t.sns[i];
     });
-    // 🌍 외국어(EN·JA·ZH)에서는 카카오 로그인 버튼 숨김 — Google 이 맨 위, 이메일은 유지 (한국어만 카카오+Google)
-    document.querySelectorAll("#loginSheet .sns-kakao").forEach((btn) => {
-      btn.style.display = (curLang === "ko") ? "" : "none";
-    });
+    // 🌍 외국어(EN·JA·ZH)에서는 카카오·네이버 로그인 버튼 숨김 — 위 CSS(html:not([lang="ko"]) #loginSheet …)가
+    //    html lang 변경 즉시 적용한다. KO에서는 두 버튼의 인라인 스타일을 건드리지 않는다(auth-client-patch의 네이버 숨김과 충돌 방지).
     // 🌍 언어별 공유 버튼 즉시 갱신
     try { renderShareRow(); } catch (e) {}
 
