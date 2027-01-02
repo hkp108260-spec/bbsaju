@@ -43,10 +43,11 @@
  *  • v37: 📜 만세력 엔진 정밀 보강 (2027-01-01) — ① 음력 생일·윤달 입력/양력 변환(profileSheet 4개 국어 양력/음력 토글·윤달 체크·localStorage 저장, KARI 기준 1920~2050 오프라인 테이블 내장, 요약 바·사주 화면에 변환 양력 표시) ② 한국 서머타임(1948~1951·1955~1960·1987~1988 −60분) · 옛 표준시(1954-03-21~1961-08-09 UTC+8:30 +30분) 자동 보정(KO 기본 ON · EN/JA/ZH 기본 OFF · 결과 화면에 보정 배지) ③ 태양 황경 VSOP87+IAU1980 장동+ΔT 정밀 계산으로 절입 시각 오차 ±20초 수준(v36 근사식 ±12분) · 23:00 일주 변경(자시 환일) 기준 명시 ④ 지장간(여기·중기·정기)·대운수(양남음녀 순행/음남양녀 역행 · 절입까지 일수÷3 반올림) 표시 + window.lastChart·AI 데이터 포함 ⑤ sw.js bbsaju-sw-v37.
  *  • v38: ⭐ 별 유효기간 1년 약관·충전 안내 (2027-01-01) — 이용약관 4개 국어(⭐ 별의 충전·사용)에 "⭐ 별의 유효기간은 결제·지급일로부터 1년입니다(유료·무상 동일)"(EN·JA·ZH 동일) 추가 · 별 나눠주기(별 충전) 모달 별 가격 안내에 "유효기간 1년"(EN Valid for 1 year · JA 有効期限 1年 · ZH 有效期限 1年) · guide 약관 KO·EN 반영 · sw.js bbsaju-sw-v38.
  *  • v39: 🌍 외국어(EN·JA·ZH) 로그인 모달에서 카카오·네이버 버튼 숨김 (2027-01-02) — `html:not([lang="ko"]) #loginSheet .sns-kakao, html:not([lang="ko"]) #loginSheet .sns-naver { display:none !important }` 추가로 외국어 로그인은 Google+이메일만 노출(한국어는 기존 그대로: 카카오·Google·이메일) · 언어 전환 시 html lang 변경으로 즉시 반영 · applyLang의 카카오 인라인 숨김 제거(KO 인라인 스타일 미간섭, auth-client-patch 네이버 숨김과 충돌 없음) · sw.js bbsaju-sw-v39.
+ *  • v40: 🎁 초대 전환 3가지 개선 (2027-01-02) — ① 결과 화면 모든 .share-row(11개: love·wealth·exam·career·health·pet·spicychem·saju·today·year2027·match)에 컴팩트 파스텔 알약 `🎁 둘 다 ⭐+1`(EN 🎁 +1 Star Each · JA 🎁 二人とも⭐+1 · ZH 🎁 雙方各得⭐+1) 추가 → 클릭 시 refreshTicketUI()+open 으로 #shareTicketSheet 열림 ② PC 3열 홈(html.bb-home-3col)에 `#pcShareInviteBtn`(`🎁 초대하고 ⭐ 받기`, 4개 국어) 알약 노출 — 모바일은 기존 ref-card 그대로 ③ #shareTicketSheet 상단 refConditionNote를 한 줄 카피로(친구 첫 로그인 시 둘 다 ⭐ 1개 · 하루 최대 5명 / 4개 국어), 기술 유의문은 접힌 details의 refPreviewNote·auth-client-patch ticketNoteLive(출시 전 무료 미리보기)에 유지 · auth-client-patch.js?v=v27 · sw.js bbsaju-sw-v40.
  * ========================================================================== */
 "use strict";
 
-const SW_VERSION = "bbsaju-sw-v39";
+const SW_VERSION = "bbsaju-sw-v40";
 const STATIC_CACHE = SW_VERSION + "-static";
 
 function scopeUrl(path) {

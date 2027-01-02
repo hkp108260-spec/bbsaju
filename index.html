@@ -3135,9 +3135,21 @@ html.large-text .birth-gate .bg-desc { font-size: 16px; }
   border-color: transparent;
   box-shadow: 0 7px 18px rgba(178, 30, 82, 0.28);
 }
+/* 🎁 v40: 결과 화면 초대 유도 알약 — 둘 다 ⭐+1 (누르면 별 나눠주기 시트 #shareTicketSheet) */
+.share-invite-btn {
+  border: 1.5px solid rgba(214, 132, 72, 0.40);
+  background: linear-gradient(135deg, #FFF0C6 0%, #FFDEE9 56%, #FFE7CF 100%);
+  color: #6B2E43;
+  font-weight: 800;
+  padding: 0 18px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(214, 130, 120, 0.20);
+}
+.share-invite-btn:active { transform: scale(0.97); }
 @media (max-width: 369px) {
   .share-row { gap: 6px; }
   .share-card-btn { padding: 0 14px; }
+  .share-invite-btn { padding: 0 14px; }
 }
 #shareCardModal { z-index: 82; }
 .share-card-modal { max-width: 430px; }
@@ -3927,6 +3939,33 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
 
 /* 🖥️ v35: 별별사주 PC 전용 — '그 외 운세' 콤팩트 알약 박스(기본 숨김 → PC 3열 홈에서만 표시) · 가격 접미사는 PC에서만 */
 .pc-saju-more { display: none; }
+/* 🎁 v40: PC 3열 홈 전용 초대 알약 — 모바일은 ref-card(#openShareTicketBtn), PC는 이 알약만 (기본 숨김 → ≥1120px 3열 홈에서만 표시) */
+.pc-share-invite {
+  display: none;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(224, 132, 126, 0.42);
+  background: linear-gradient(135deg, #FFEFC4 0%, #FFDCE8 54%, #FFE6CC 100%);
+  color: #6B2E43;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(214, 130, 120, 0.16);
+  position: relative;
+  z-index: 1;
+  transition: transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.pc-share-invite:hover { filter: brightness(1.03); }
+.pc-share-invite:active { transform: scale(0.985); }
+.pc-share-invite:focus-visible { outline: 2.5px solid rgba(224, 120, 150, 0.85); outline-offset: 2px; }
 .pc-saju-more-label { font-size: 10.5px; font-weight: 800; color: #9A7A45; letter-spacing: 0.02em; margin-bottom: 6px; }
 .pc-saju-more-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .pc-saju-chip {
@@ -3994,6 +4033,9 @@ html[lang="zh-Hant"] .pc-saju-head .pc-app-name { font-size: 24px; }
   html.bb-home-3col .quick-links, html:has(#panel-home.active) .quick-links { margin-top: auto; }
   html.bb-home-3col .pc-saju-open, html:has(#panel-home.active) .pc-saju-open { display: flex; margin-top: 10px; }
   .pc-saju-open { background: linear-gradient(135deg, #E9A23F 0%, #D97E2B 100%); color: #FFFFFF; box-shadow: 0 10px 22px rgba(190, 110, 40, 0.30); }
+
+  /* ⑧ 🎁 v40: PC 3열 홈 초대 알약 — PC 방문자도 '🎁 초대하고 ⭐ 받기' 를 바로 본다 (모바일 하단 ref-card 대신) */
+  html.bb-home-3col .pc-share-invite, html:has(#panel-home.active) .pc-share-invite { display: flex; align-items: center; justify-content: center; gap: 6px; }
 
   /* 🖥️ v35: 별별사주 첫화면 타일 2×2 + 나머지(건강운·펫궁합) 콤팩트 알약 + 가격 표기(별별타로·별별손금과 동일 형식) */
   html.bb-home-3col .menu-grid, html:has(#panel-home.active) .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -4399,6 +4441,11 @@ html.large-text .dw-line { font-size: 15px; }
       <span class="ref-arrow" aria-hidden="true">→</span>
     </button>
 
+    <!-- 🖥️ v40: PC 3열 홈 전용 초대 알약 — 초대하고 ⭐ 받기 (클릭 → 별 나눠주기 시트 #shareTicketSheet) -->
+    <button class="pc-share-invite" id="pcShareInviteBtn" type="button" aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 별 받기" data-i18n-aria="pcInviteAria">
+      <span data-i18n="pcInvitePill">🎁 초대하고 ⭐ 받기</span>
+    </button>
+
     <div class="quick-links">
       <button class="quick-btn" data-go="saju" type="button">
         <span data-i18n="quickSaju">내 사주팔자</span><span>→</span>
@@ -4444,6 +4491,9 @@ html.large-text .dw-line { font-size: 15px; }
       <button class="share-btn share-card-btn" type="button" data-share-card="love">
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
+      </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
       </button>
     </div>
   </section>
@@ -4491,6 +4541,9 @@ html.large-text .dw-line { font-size: 15px; }
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
       </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
+      </button>
     </div>
   </section>
 
@@ -4535,6 +4588,9 @@ html.large-text .dw-line { font-size: 15px; }
       <button class="share-btn share-card-btn" type="button" data-share-card="exam">
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
+      </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
       </button>
     </div>
   </section>
@@ -4581,6 +4637,9 @@ html.large-text .dw-line { font-size: 15px; }
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
       </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
+      </button>
     </div>
   </section>
 
@@ -4625,6 +4684,9 @@ html.large-text .dw-line { font-size: 15px; }
       <button class="share-btn share-card-btn" type="button" data-share-card="health">
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
+      </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
       </button>
     </div>
   </section>
@@ -4698,6 +4760,9 @@ html.large-text .dw-line { font-size: 15px; }
       <button class="share-btn share-card-btn hot" type="button" data-share-card="pet">
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
+      </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
       </button>
     </div>
   </section>
@@ -4781,6 +4846,9 @@ html.large-text .dw-line { font-size: 15px; }
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
       </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
+      </button>
     </div>
   </section>
 
@@ -4831,6 +4899,9 @@ html.large-text .dw-line { font-size: 15px; }
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
       </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
+      </button>
     </div>
   </section>
 
@@ -4870,6 +4941,9 @@ html.large-text .dw-line { font-size: 15px; }
       <button class="share-btn share-card-btn" type="button" data-share-card="today">
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
+      </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
       </button>
     </div>
   </section>
@@ -4911,6 +4985,9 @@ html.large-text .dw-line { font-size: 15px; }
       <button class="share-btn share-card-btn hot" type="button" data-share-card="year2027">
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
+      </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
       </button>
     </div>
   </section>
@@ -4966,6 +5043,9 @@ html.large-text .dw-line { font-size: 15px; }
       <button class="share-btn share-card-btn" type="button" data-share-card="match">
         <span class="scb-ico" aria-hidden="true">📸</span>
         <span class="card-label">결과 카드</span>
+      </button>
+      <button class="share-btn share-invite-btn" type="button" data-open-ticket aria-haspopup="dialog" aria-controls="shareTicketSheet" aria-label="친구를 초대하고 둘 다 별 1개 받기" data-i18n-aria="shareInviteAria">
+        <span class="share-invite-label" data-i18n="shareInvitePill">🎁 둘 다 ⭐+1</span>
       </button>
       </div>
     </div>
@@ -5266,7 +5346,7 @@ html.large-text .dw-line { font-size: 15px; }
         <span class="ticket-daily-label" data-i18n="refStatToday">오늘 초대</span>
         <span class="ticket-daily-count" id="refTodayCount">0/5</span>
       </div>
-      <p class="ticket-cond-note" data-i18n="refConditionNote">초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음</p>
+      <p class="ticket-cond-note" data-i18n="refConditionNote">친구 첫 로그인 시 둘 다 ⭐ 1개 · 하루 최대 5명</p>
       <div class="ticket-share-row" id="ticketShareRow" role="group" aria-label="카톡·SNS로 공유" data-i18n-aria="refShareRowAria"></div>
       <details class="ticket-more-panel">
         <summary data-i18n="refMoreToggle">초대 링크 · 현황 · 코드 직접 입력</summary>
@@ -5279,7 +5359,7 @@ html.large-text .dw-line { font-size: 15px; }
             <div class="ticket-stat"><div class="ticket-stat-num" id="refJoinedCount">0</div><div class="ticket-stat-label" data-i18n="refStatJoined">들어온 친구</div></div>
             <div class="ticket-stat"><div class="ticket-stat-num" id="refTicketCount">0</div><div class="ticket-stat-label" data-i18n="refStatTickets">내 별</div></div>
           </div>
-          <p class="ticket-note" data-i18n="refPreviewNote">출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음)</p>
+          <p class="ticket-note" data-i18n="refPreviewNote">출시 전 무료 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 링크로 신규 첫 로그인 완료 기준 · 하루 최대 5명 · 매일 자정 초기화 · 누적 제한 없음)</p>
           <p class="ticket-pack-note" data-i18n="refPackNote">⭐ 별 가격 (정식 오픈 시): ⭐ 별 1개 990원 · ⭐ 별 2개 1,900원 · ⭐ 별 3개 2,900원 · ⭐ 별 5개 4,500원 · ⭐ 별 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!) · 유효기간 1년</p>
           <div class="ticket-section-label" data-i18n="refRedeemLabel">초대 코드 직접 입력</div>
           <div class="ticket-redeem-row">
@@ -5906,7 +5986,7 @@ html.large-text .dw-line { font-size: 15px; }
       switchAria: "별별 앱 전환",
       refTitle: "별 나눠주기",
       refSub: "친구 1명당 둘 다 ⭐ 별 1개! · 하루 최대 5명",
-      refConditionNote: "초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음",
+      refConditionNote: "친구 첫 로그인 시 둘 다 ⭐ 1개 · 하루 최대 5명",
       refStatToday: "오늘 초대",
       refPillFmt: "보유 {n}개",
       refPillOne: "보유 1개",
@@ -5934,7 +6014,7 @@ html.large-text .dw-line { font-size: 15px; }
       refStatSent: "보낸 초대",
       refStatJoined: "들어온 친구",
       refStatTickets: "내 별",
-      refPreviewNote: "출시 전 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 링크로 신규 첫 로그인 완료 기준 · 매일 자정 초기화 · 누적 제한 없음)",
+      refPreviewNote: "출시 전 무료 미리보기예요. 실제 친구 초대 집계·기기 간 동기화·중복 방지는 SNS 로그인과 DB 연동 후 활성화돼요. (초대 링크로 신규 첫 로그인 완료 기준 · 하루 최대 5명 · 매일 자정 초기화 · 누적 제한 없음)",
       refPackNote: "⭐ 별 가격 (정식 오픈 시): ⭐ 별 1개 990원 · ⭐ 별 2개 1,900원 · ⭐ 별 3개 2,900원 · ⭐ 별 5개 4,500원 · ⭐ 별 10+1개 9,900원 (10개 구매 시 1개 서비스 · 총 11개!) · 유효기간 1년",
       refRedeemLabel: "초대 코드 직접 입력",
       refCodePlaceholder: "예: BB7K2Q",
@@ -6312,7 +6392,7 @@ html.large-text .dw-line { font-size: 15px; }
       switchAria: "Switch app",
       refTitle: "Share Stars",
       refSub: "1 Star for both of you! · Max 5/day",
-      refConditionNote: "New first-time login via link · Resets daily (KST) · No lifetime cap",
+      refConditionNote: "Both get ⭐ 1 on friend's first login · Up to 5/day",
       refStatToday: "Invited today",
       refPillFmt: "{n} Stars",
       refPillOne: "1 Star",
@@ -6340,7 +6420,7 @@ html.large-text .dw-line { font-size: 15px; }
       refStatSent: "Invites sent",
       refStatJoined: "Friends joined",
       refStatTickets: "My Stars",
-      refPreviewNote: "Pre-launch preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch. (New first-time login via link · Resets daily (KST) · No lifetime cap)",
+      refPreviewNote: "Pre-launch free preview. Real invite tracking, cross-device sync and anti-abuse turn on once SNS login and the DB launch. (New first-time login via link · Up to 5 friends/day · Resets daily at midnight (KST) · No lifetime cap)",
       refPackNote: "⭐ Star pricing (at official launch): ⭐ 1 Star $0.99 · ⭐ 2 Stars $1.99 · ⭐ 3 Stars $2.99 · ⭐ 5 Stars $4.99 · ⭐ 10+1 Stars $9.99 (Buy 10, get 1 free · 11 total!) · Valid for 1 year",
       refRedeemLabel: "Enter an invite code",
       refCodePlaceholder: "e.g. BB7K2Q",
@@ -6718,7 +6798,7 @@ html.large-text .dw-line { font-size: 15px; }
       switchAria: "アプリを切り替え",
       refTitle: "星をシェア",
       refSub: "1人ごとに両方 ⭐ 星1個！ · 1日最大5人",
-      refConditionNote: "新規初回ログイン完了時 · 毎日0時リセット · 累計上限なし",
+      refConditionNote: "友だちの初回ログインで二人とも⭐1個・1日5人まで",
       refStatToday: "今日の招待",
       refPillFmt: "保有 {n}個",
       refPillOne: "保有 1個",
@@ -6746,7 +6826,7 @@ html.large-text .dw-line { font-size: 15px; }
       refStatSent: "送った招待",
       refStatJoined: "参加した友だち",
       refStatTickets: "私の星",
-      refPreviewNote: "リリース前のプレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。（新規初回ログイン完了時 · 毎日0時リセット · 累計上限なし）",
+      refPreviewNote: "リリース前の無料プレビューです。実際の招待数の集計・端末間の同期・重複防止は、SNSログインとDB連携の開始後に有効になります。（新規初回ログイン完了時 · 1日最大5人 · 毎日0時リセット · 累計上限なし）",
       refPackNote: "⭐ 星の価格（正式リリース時）：⭐ 星1個 ¥150・⭐ 星2個 ¥300・⭐ 星3個 ¥450・⭐ 星5個 ¥750・⭐ 星10+1個 ¥1,500（10個購入で1個サービス・合計11個！） · 有効期限 1年",
       refRedeemLabel: "招待コードを直接入力",
       refCodePlaceholder: "例：BB7K2Q",
@@ -7124,7 +7204,7 @@ html.large-text .dw-line { font-size: 15px; }
       switchAria: "切換應用",
       refTitle: "分享星星",
       refSub: "每邀1位雙方各得 ⭐ 1顆星！ · 每天最多5位",
-      refConditionNote: "透過邀請連結完成首次註冊登入 · 每日午夜重置 · 無累計上限",
+      refConditionNote: "好友首次登入雙方各得⭐1顆・每日最多5人",
       refStatToday: "今日邀請",
       refPillFmt: "持有 {n} 顆",
       refPillOne: "持有 1 顆",
@@ -7152,7 +7232,7 @@ html.large-text .dw-line { font-size: 15px; }
       refStatSent: "已送出的邀請",
       refStatJoined: "加入的朋友",
       refStatTickets: "我的星星",
-      refPreviewNote: "上市前預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。（透過邀請連結完成首次註冊登入 · 每日午夜重置 · 無累計上限）",
+      refPreviewNote: "上市前免費預覽。實際邀請統計、跨裝置同步與防止重複領取，將在 SNS 登入與資料庫串接後啟用。（透過邀請連結完成首次註冊登入 · 每日最多5人 · 每日午夜重置 · 無累計上限）",
       refPackNote: "⭐ 星星價格（正式上市時）：⭐ 星星 1 顆 NT$30・⭐ 星星 2 顆 NT$60・⭐ 星星 3 顆 NT$90・⭐ 星星 5 顆 NT$150・⭐ 星星 10+1 顆 NT$300（買10送1・共11顆！） · 有效期限 1年",
       refRedeemLabel: "直接輸入邀請碼",
       refCodePlaceholder: "例：BB7K2Q",
@@ -9003,6 +9083,35 @@ html.large-text .dw-line { font-size: 15px; }
       base[key] = ex[key];
     });
   });
+
+  /* 🎁 v40: 결과 화면 초대 알약 · PC 3열 홈 초대 알약 (4개 국어) */
+  const V40_I18N = {
+    ko: {
+      shareInvitePill: "🎁 둘 다 ⭐+1",
+      shareInviteAria: "친구를 초대하고 둘 다 별 1개 받기",
+      pcInvitePill: "🎁 초대하고 ⭐ 받기",
+      pcInviteAria: "친구를 초대하고 별 받기"
+    },
+    en: {
+      shareInvitePill: "🎁 +1 Star Each",
+      shareInviteAria: "Invite a friend — you both get 1 Star",
+      pcInvitePill: "🎁 Invite & get ⭐",
+      pcInviteAria: "Invite a friend and get a Star"
+    },
+    ja: {
+      shareInvitePill: "🎁 二人とも⭐+1",
+      shareInviteAria: "友だちを招待して二人とも星1個もらう",
+      pcInvitePill: "🎁 招待して⭐ゲット",
+      pcInviteAria: "友だちを招待して星をもらう"
+    },
+    zh: {
+      shareInvitePill: "🎁 雙方各得⭐+1",
+      shareInviteAria: "邀請好友，雙方各得 1 顆星",
+      pcInvitePill: "🎁 邀請好友拿⭐",
+      pcInviteAria: "邀請好友並獲得星星"
+    }
+  };
+  Object.keys(V40_I18N).forEach((k) => { if (I18N[k]) Object.assign(I18N[k], V40_I18N[k]); });
 
   /* 🔗 언어별 페이지 메타 (document.title · meta description · og:/twitter: 카드) — 정적 HTML 은 한국어 기본값 그대로 두고, 언어가 바뀔 때마다 맞춰 준다 */
   const META_I18N = {
@@ -11384,9 +11493,16 @@ html.large-text .dw-line { font-size: 15px; }
   }
 
   const ticketSheet = document.getElementById("shareTicketSheet");
-  document.getElementById("openShareTicketBtn")?.addEventListener("click", () => {
+  function openShareTicketSheet() {
     refreshTicketUI();
     if (ticketSheet) ticketSheet.classList.add("open");
+  }
+  document.getElementById("openShareTicketBtn")?.addEventListener("click", openShareTicketSheet);
+  // 🎁 v40: 결과 화면 .share-row 초대 알약(🎁 둘 다 ⭐+1) · PC 3열 홈 초대 알약(🎁 초대하고 ⭐ 받기)
+  document.getElementById("pcShareInviteBtn")?.addEventListener("click", openShareTicketSheet);
+  document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-open-ticket]") : null;
+    if (btn) openShareTicketSheet();
   });
   document.getElementById("ticketShareRow")?.addEventListener("click", (e) => {
     const btn = e.target && e.target.closest ? e.target.closest("[data-share]") : null;
@@ -13838,7 +13954,7 @@ renderUpsellCorners();
 <!-- Supabase Auth (Google · Kakao · Email) + live 990원 ticket DB UI.
      Graceful fallback: if keys are placeholders OR the CDN is unreachable
      (e.g. offline embedded preview), nothing changes and the preview UI stays. -->
-<script src="auth-client-patch.js?v=v26"></script>
+<script src="auth-client-patch.js?v=v27"></script>
 
 <!-- ✨ Gemini AI 맞춤 문장 (Supabase Edge Function generate-reading) — 실패 시 조용히 기본 풀이로 폴백 -->
 <script src="ai-client-patch.js"></script>
